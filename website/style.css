@@ -142,3 +142,4 @@ td:first-child { font-weight: 650; white-space: nowrap; }
   th, td { padding-right: 0.75rem; }
 }
 .hash { overflow-wrap: anywhere; }
+.page-head .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 1.5rem 0 0; }

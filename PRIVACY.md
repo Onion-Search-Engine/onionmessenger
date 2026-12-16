@@ -40,8 +40,13 @@ Profiles you exported and files you saved elsewhere stay where you put them.
 
 ## The website
 
-The website runs no scripts, sets no cookies and loads nothing from other sites. Like any web server,
-the one that hosts it receives the IP address of visitors and the pages they ask for.
+The website runs no scripts of its own, sets no cookies and loads nothing from other sites. It is
+delivered by Cloudflare, which receives the IP address of visitors and the pages they ask for, and
+passes them on to our server. If Cloudflare suspects an attack, it may show a check of its own, with a
+script and a cookie.
+
+Downloads and the source code are on GitHub, which receives the same kind of data when you open its
+pages.
 
 ## If you write to us
 

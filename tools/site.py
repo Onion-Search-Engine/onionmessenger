@@ -26,6 +26,7 @@ APK_SIZE = "50 MB"
 CERTIFICATE_SHA256 = "5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844666d20"
 REPOSITORY = "https://github.com/Onion-Search-Engine/onionmessenger"
 RELEASE = f"{REPOSITORY}/releases/tag/v{VERSION}"
+APK = f"{REPOSITORY}/releases/download/v{VERSION}/onion-messenger-{VERSION}.apk"
 
 NAV = [("index.html", "Overview"), ("download.html", "Download"), ("app.html", "The app"), ("architecture.html", "How it works"),
        ("security.html", "Security"), ("roadmap.html", "Roadmap"), ("contact.html", "Contact")]
@@ -118,7 +119,7 @@ INDEX = f"""
       <div>
         <h2>Like any messenger, minus the middleman</h2>
         <p class="lead">Most apps hand your messages to a company's server. Here the two phones find each other and talk directly. If your contact is offline, the message waits on your phone and leaves when they are back.</p>
-        <p>The app is free software and comes in eleven languages: English, German, French, Spanish, Portuguese, Russian, Chinese, Korean, Japanese, Arabic and Persian. The translations still need review by native speakers.</p>
+        <p>The app is free software, with its <a href="{REPOSITORY}">source code on GitHub</a>. It comes in eleven languages: English, German, French, Spanish, Portuguese, Russian, Chinese, Korean, Japanese, Arabic and Persian. The translations still need review by native speakers.</p>
       </div>
       <div class="phones">
         {shot("chats", "List of chats in Onion Messenger, connected over Tor")}
@@ -176,13 +177,14 @@ DOWNLOAD = f"""
     <h1>Download the beta</h1>
     <p class="lead">Version {VERSION} for Android 8.0 or later, about {APK_SIZE}. Both people need the app.</p>
     {WARNING}
-    <p class="actions"><a class="button" href="{RELEASE}">Download from GitHub</a></p>
+    <p class="actions"><a class="button" href="{APK}">Download the APK</a> <a href="{RELEASE}">Release notes</a> <a href="{REPOSITORY}">Source code</a></p>
     <h2>Install it</h2>
     <ol>
-      <li>On the phone, open the release page and download the file that ends in <code>.apk</code>.</li>
-      <li>Open the file, and let your browser or file manager install apps when Android asks.</li>
-      <li>Android may warn that the developer is not verified, or make you wait a day before it allows this. The app is not in the Play Store.</li>
-      <li>Create a profile, and follow the screen about running in the background. On Samsung phones, also add the app to those that never sleep.</li>
+      <li><strong>Download the file on your phone.</strong> Open this page there and tap “Download the APK”. The file comes from GitHub. Your browser may warn about this type of file. Below you can read how to check it.</li>
+      <li><strong>Open it</strong> from the notification or from the Downloads folder.</li>
+      <li><strong>Allow the installation.</strong> The app is not in the Play Store, so Android asks whether your browser or file manager may install apps. Switch that on in the settings it opens, then go back. You can switch it off again afterwards.</li>
+      <li><strong>If Android warns that the developer is not verified</strong>, it may first want you to change a setting and wait a day. Follow what it says on the screen.</li>
+      <li><strong>Open Onion Messenger and create a profile.</strong> Follow the screen about running in the background, or messages will arrive late. On Samsung phones, also add the app to those that never sleep.</li>
     </ol>
     <h2>Keep it up to date</h2>
     <p>The app does not update itself and does not tell you about new versions. Look at the <a href="{REPOSITORY}/releases">releases page</a> now and then. A new version installs over the old one and keeps your data. Export your profile from time to time all the same.</p>
@@ -194,7 +196,6 @@ DOWNLOAD = f"""
     <p>Android refuses an update that is signed with another one.</p>
     <h2>Tell us what happens</h2>
     <p>This version has been tried on two phones. If something does not work on yours, <a href="{REPOSITORY}/issues">open an issue</a> with the phone model and the Android version. Leave out contact codes, names and messages, because everyone can read it. For vulnerabilities, use the address on the <a href="contact.html">contact page</a>.</p>
-    <p>The <a href="{REPOSITORY}">source code</a> is there too.</p>
 """
 
 ARCHITECTURE = """
@@ -365,7 +366,8 @@ PRIVACY = """
       <li><strong>Network and background use:</strong> to send and receive messages. The app asks before it is exempted from battery optimisation, and works without that, though messages may then arrive late.</li>
     </ul>
     <h2>The website</h2>
-    <p>The website runs no scripts, sets no cookies and loads nothing from other sites. Like any web server, the one that hosts it receives the IP address of visitors and the pages they ask for.</p>
+    <p>The website runs no scripts of its own, sets no cookies and loads nothing from other sites. It is delivered by Cloudflare, which receives the IP address of visitors and the pages they ask for, and passes them on to our server. If Cloudflare suspects an attack, it may show a check of its own, with a script and a cookie.</p>
+    <p>Downloads and the source code are on GitHub, which receives the same kind of data when you open its pages.</p>
     <h2>If you write to us</h2>
     <p>We receive your email address and what you write, and use them to answer you.</p>
     <h2>Contact</h2>
@@ -457,7 +459,7 @@ def page(file, title, description, body):
   <main id="content">{body}  </main>
   <footer>
     <div class="bar">
-      <p><strong>Onion Messenger</strong><br>Free software under the GPL, version 3.<br>Not affiliated with the Tor Project.</p>
+      <p><strong>Onion Messenger</strong><br>Free software under the GPL, version 3: <a href="{REPOSITORY}">source code</a>.<br>Not affiliated with the Tor Project.</p>
       <p>{COMPANY}<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
       <p><a href="contact.html">Contact and legal</a> · <a href="privacy.html">Privacy policy</a><br>This site runs no scripts, sets no cookies and loads nothing from elsewhere.</p>
     </div>
@@ -480,6 +482,12 @@ def small_pictures():
 small_pictures()
 for file, (title, description, body) in PAGES.items():
     (OUT / file).write_text(page(file, title, description, body))
+# Shown by the web server at any address, so its links have to start from the top of the site.
+missing = page("404.html", "Page not found | Onion Messenger", "This page does not exist.",
+               '\n    <div class="page-head"><h1>Page not found</h1>\n'
+               '    <p class="lead">There is nothing at this address. Go to the <a href="index.html">overview</a> '
+               'or the <a href="download.html">download page</a>.</p></div>\n')
+(OUT / "404.html").write_text(missing.replace("<head>", '<head>\n  <base href="/">\n  <meta name="robots" content="noindex">', 1))
 if BASE:
     urls = "".join(f"  <url><loc>{BASE}{'' if file == 'index.html' else file}</loc></url>\n" for file in PAGES)
     (OUT / "sitemap.xml").write_text(
