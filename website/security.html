@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security: Double Ratchet with ML-KEM-768 | Onion Messenger</title>
+  <meta name="description" content="What Onion Messenger protects and what it does not: Double Ratchet, X25519 with post-quantum ML-KEM-768, encrypted storage and known limits.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="Security: Double Ratchet with ML-KEM-768 | Onion Messenger">
+  <meta property="og:description" content="What Onion Messenger protects and what it does not: Double Ratchet, X25519 with post-quantum ML-KEM-768, encrypted storage and known limits.">
+  <link rel="canonical" href="https://onionmessenger.org/security.html">
+  <meta property="og:url" content="https://onionmessenger.org/security.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html"><img src="icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="download.html">Download</a>
+        <a href="app.html">The app</a>
+        <a href="architecture.html">How it works</a>
+        <a href="security.html" aria-current="page">Security</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">    <div class="page-head"><h1>Security model</h1>
+    <p class="warning"><strong>Experimental beta, not audited.</strong> Nobody has independently reviewed this software, including its encryption. Do not use it where your safety depends on secrecy.</p></div>
+    <section class="split">
+    <h2>Encryption</h2>
+      <div>
+    <p>Every connection is encrypted as a whole with temporary X25519 and ML-KEM-768 keys, which hides who is talking on networks that do not do so themselves. Inside it, the two people have a session that works like Signal's published Double Ratchet, written from scratch for this app:</p>
+    <ul>
+      <li><strong>Each message has its own AES-256-GCM key.</strong> Keys are made from the one before and then deleted, so a copied session does not open messages read earlier.</li>
+      <li><strong>Each change of direction brings new keys.</strong> Whoever copied a session is locked out again after one exchange.</li>
+      <li><strong>Both kinds of key every time.</strong> Where the specification uses X25519, this app mixes in ML-KEM-768 as well, to hold up against future quantum computers.</li>
+    </ul>
+    <p>A session starts with one-time keys that the recipient's phone makes on the spot, together with the long-term keys of both sides. Each file is encrypted with a random key of its own, which travels inside a message.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>What is protected</h2>
+      <div>
+    <ul>
+      <li>Over Tor or I2P, someone watching your network sees that you use it, but not who you talk to or what you say.</li>
+      <li>Recorded messages stay unreadable unless both X25519 and ML-KEM-768 are broken, even if the phone's long-term keys are stolen later.</li>
+      <li>A stranger who has your code can only send a request, and learns nothing until you accept it. They cannot pass for one of your contacts, whose keys they do not have.</li>
+      <li>Files and pictures from contacts you have not verified are never downloaded or shown unless you ask.</li>
+      <li>Keys, contacts, pictures, settings and messages are encrypted on the phone with a key held by the Android Keystore.</li>
+      <li>The place, the time, the device and other hidden details are removed from pictures before they are sent. If that fails, the picture is not sent.</li>
+      <li>Received files are never opened in another app by themselves. Only pictures are shown, small, in the chat.</li>
+      <li>Notifications only say that a message has arrived, unless you choose to show names and text.</li>
+      <li>An exported profile is encrypted with AES-256-GCM under a key derived from your password with Argon2id, which makes guessing slow.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>What is not protected yet</h2>
+      <div>
+    <ul>
+      <li><strong>Stolen long-term keys.</strong> The ratchet recovers from a copied session, not from this: whoever has a phone's long-term keys can start new sessions in its owner's name until the profile is replaced. The app does not show when a contact starts a new session.</li>
+      <li><strong>Hidden details in other files.</strong> Videos, PDFs, GIFs and documents are sent as they are. The app says so before sending.</li>
+      <li><strong>Files you open or save.</strong> The app you open a file with can keep it, and a saved copy is not encrypted.</li>
+      <li><strong>Requests can be flooded.</strong> Someone with your code can make up any number of senders and use up the limits, which keeps others from asking. Switch open requests off and give out invitations if that happens.</li>
+      <li><strong>Pictures from verified contacts are decoded when they arrive.</strong> A flaw in Android's picture decoder could be used against you by a contact. Setting automatic downloads to “Never” lets you decide for each file.</li>
+      <li><strong>Names and pictures can be imitated.</strong> A contact can change theirs at any time, even to those of someone else you know. The key fingerprint cannot be copied, and a name you give a contact yourself stays.</li>
+      <li><strong>Your message history.</strong> Conversations stay on the phone until you remove the contact. Whoever can open the app's storage can read them.</li>
+      <li><strong>Other connections reveal more than Tor.</strong> Wi-Fi and Bluetooth show people nearby that the app is in use. Direct connections show your IP address to your contact and to network operators. Use only Tor if that is a risk for you.</li>
+      <li><strong>Sender authentication is not post-quantum.</strong> A future quantum computer could forge messages.</li>
+      <li><strong>Your online status is visible</strong> to anyone who knows your onion or I2P address.</li>
+      <li><strong>Message length and timing are only partly hidden.</strong> Padding hides the exact length, but not whether a message is long or when it was sent.</li>
+      <li><strong>The key of your Tor address is stored without that extra encryption</strong>, because Tor has to read it. Android keeps it away from other apps. Whoever gets it can take over your address, but cannot read your messages or pass for you.</li>
+      <li><strong>An exported profile is only as safe as its password.</strong> Anyone with the file and the password can read it and act as you.</li>
+      <li><strong>A compromised phone</strong> can reveal everything the app can show.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Adding contacts safely</h2>
+      <div>
+    <p>A contact counts as unverified until you have checked who is behind the keys. Scan the code directly from their phone when you are together, or compare the safety number in person or on a call: someone who can replace a code in transit can replace the person behind it.</p>
+    <p>If you later scan a code with other keys, or add someone who uses the address of a verified contact, the app warns you and the contact becomes unverified again.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>Free software under the GPL, version 3.<br>Not affiliated with the Tor Project.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">Contact and legal</a> · <a href="privacy.html">Privacy policy</a><br>This site runs no scripts, sets no cookies and loads nothing from elsewhere.</p>
+    </div>
+  </footer>
+</body>
+</html>

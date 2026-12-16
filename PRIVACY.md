@@ -1,0 +1,53 @@
+# Privacy policy
+
+For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
+16 December 2026.
+
+**In short: the app has no server of ours and no account, and it sends us nothing.** There are no
+statistics, advertisements, trackers or automatic crash reports.
+
+## What stays on your phone
+
+Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The
+app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen
+language, which other apps cannot read. Android's own backup is switched off for this app.
+
+Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
+Profiles you exported and files you saved elsewhere stay where you put them.
+
+## What others receive
+
+- **Your contacts** receive your name, your picture if you chose one, your addresses, your public keys
+  and what you send them. They keep their copy. Neither you nor we can delete it.
+- **Someone whose code you add** receives a request with your name, addresses, public keys and the message
+  you write with it, even if they do not accept. You only learn if they accept.
+- **The networks you use** carry encrypted data. Over Tor or I2P, your internet provider can see that
+  you use that network, but not who you talk to. The volunteers who run these networks and the bridges
+  are independent of us. On its first start, I2P downloads a list of routers from its public servers.
+- **On Wi-Fi and Bluetooth**, people nearby can see that someone uses the app.
+- **With direct connections**, which are off until you allow them for a contact, that contact and the
+  networks in between see your IP address.
+- **Apps you open a file with** receive that file.
+
+## Permissions
+
+- **Camera:** only to scan contact codes. Pictures from it are not stored or sent.
+- **Bluetooth**, and on Android 11 and older **location**, which those versions require for
+  finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.
+- **Notifications:** to tell you about new messages.
+- **Network and background use:** to send and receive messages. The app asks before it is exempted from
+  battery optimisation, and works without that, though messages may then arrive late.
+
+## The website
+
+The website runs no scripts, sets no cookies and loads nothing from other sites. Like any web server,
+the one that hosts it receives the IP address of visitors and the pages they ask for.
+
+## If you write to us
+
+We receive your email address and what you write, and use them to answer you.
+
+## Contact
+
+Onion Search Engine LLC, 244 Madison Avenue #1031, New York, NY 10016, United States. The email address
+is in the [README](README.md#contact).

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onion Messenger: private peer-to-peer messenger over Tor</title>
+  <meta name="description" content="A private messenger for Android without servers, accounts or phone numbers. Encrypted messages and files go from phone to phone over Tor, I2P or Bluetooth.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="Onion Messenger: private peer-to-peer messenger over Tor">
+  <meta property="og:description" content="A private messenger for Android without servers, accounts or phone numbers. Encrypted messages and files go from phone to phone over Tor, I2P or Bluetooth.">
+  <link rel="canonical" href="https://onionmessenger.org/">
+  <meta property="og:url" content="https://onionmessenger.org/">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Onion Messenger", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android 8.0 or later", "description": "A private messenger for Android without servers, accounts or phone numbers. Encrypted messages and files go from phone to phone over Tor, I2P or Bluetooth.", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "publisher": {"@type": "Organization", "name": "Onion Search Engine LLC", "address": {"@type": "PostalAddress", "streetAddress": "244 Madison Avenue #1031", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10016", "addressCountry": "US"}}, "url": "https://onionmessenger.org/", "image": "https://onionmessenger.org/social.png", "screenshot": "https://onionmessenger.org/screenshots/chat.webp"}</script>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html"><img src="icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="download.html">Download</a>
+        <a href="app.html">The app</a>
+        <a href="architecture.html">How it works</a>
+        <a href="security.html">Security</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Private messages, straight from phone to phone</h1>
+          <p>Onion Messenger is a peer-to-peer messenger for Android. Text, pictures and files travel through Tor directly to the other person. No server in between, no phone number, no account.</p>
+          <p class="actions"><a class="button" href="download.html">Get the beta</a> <a class="quiet" href="app.html">See the app</a> <a class="quiet" href="security.html">How it protects you</a></p>
+        </div>
+        <svg class="rings" viewBox="0 0 640 640" role="img" aria-labelledby="rings-title">
+          <title id="rings-title">A message inside three layers: the network, the encrypted connection and the Double Ratchet</title>
+          <defs>
+            <path id="r1" d="M56,320 A264,264 0 0 1 584,320"/>
+            <path id="r2" d="M121,320 A199,199 0 0 1 519,320"/>
+            <path id="r3" d="M186,320 A134,134 0 0 1 454,320"/>
+          </defs>
+          <circle class="ring1" cx="320" cy="320" r="304"/>
+          <circle class="ring2" cx="320" cy="320" r="238"/>
+          <circle class="ring3" cx="320" cy="320" r="173"/>
+          <circle class="core" cx="320" cy="320" r="112"/>
+          <text><textPath href="#r1" startOffset="50%">Tor, I2P, Wi-Fi or Bluetooth</textPath></text>
+          <text><textPath href="#r2" startOffset="50%">X25519 + ML-KEM-768</textPath></text>
+          <text><textPath href="#r3" startOffset="50%">Double Ratchet</textPath></text>
+          <image href="logo.webp" x="216" y="212" width="208" height="208"/>
+        </svg>
+      </div>
+    </section>
+    <div class="band"><p class="warning"><strong>Experimental beta, not audited.</strong> Nobody has independently reviewed this software, including its encryption. Do not use it where your safety depends on secrecy.</p></div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Like any messenger, minus the middleman</h2>
+        <p class="lead">Most apps hand your messages to a company's server. Here the two phones find each other and talk directly. If your contact is offline, the message waits on your phone and leaves when they are back.</p>
+        <p>The app is free software and comes in eleven languages: English, German, French, Spanish, Portuguese, Russian, Chinese, Korean, Japanese, Arabic and Persian. The translations still need review by native speakers.</p>
+      </div>
+      <div class="phones">
+        <img src="screenshots/chats.webp" alt="List of chats in Onion Messenger, connected over Tor" width="540" height="1200" loading="lazy">
+        <img src="screenshots/chat.webp" alt="A conversation with messages, a document and a picture" width="540" height="1200" loading="lazy">
+        <img src="screenshots/connections.webp" alt="Connection settings: Tor, I2P, direct IP, Bluetooth and Wi-Fi" width="540" height="1200" loading="lazy">
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>What it does</h2>
+      <dl class="features">
+        <div><dt>Hides where you are</dt><dd>Over Tor, neither side learns the other's IP address. Bridges help where Tor is blocked, and I2P offers a second way.</dd></div>
+        <div><dt>Works without internet</dt><dd>Phones on the same Wi-Fi network, or within a few metres over Bluetooth, can talk directly.</dd></div>
+        <div><dt>Encrypts with two methods at once</dt><dd>X25519 and the post-quantum ML-KEM-768 work together. An attacker has to break both to read a message.</dd></div>
+        <div><dt>Changes keys all the time</dt><dd>A Double Ratchet gives every message its own key, so a copied key does not open the rest of the conversation.</dd></div>
+        <div><dt>Sends files of any kind</dt><dd>Up to 100 MB, encrypted, and resumed if the connection drops. The place and other hidden details are removed from pictures first.</dd></div>
+        <div><dt>Lets you check who it is</dt><dd>You add people with a QR code that contains a fingerprint of their keys. A safety number, the same on both phones, confirms that nobody is in between.</dd></div>
+        <div><dt>Keeps strangers at the door</dt><dd>New people send a request and learn nothing until you accept. Let in only those you invited, if you prefer, and block anyone for good.</dd></div>
+        <div><dt>Keeps your profile yours</dt><dd>Export it to an encrypted file and carry on after a reinstall or on a new phone, with the same contacts and address.</dd></div>
+        <div><dt>Goes direct if you ask</dt><dd>Direct connections are faster but reveal your IP address. They are off until you allow them, contact by contact.</dd></div>
+        <div><dt>Keeps quiet</dt><dd>Notifications only say that a message has arrived, unless you choose to show names and text.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Three steps to the first message</h2>
+        <ol class="steps">
+          <li><strong>Choose a name.</strong> The app makes your keys and your own onion address on the phone.</li>
+          <li><strong>Share your code.</strong> The other person scans it, and you accept their request. Nobody can write to you before that.</li>
+          <li><strong>Write.</strong> The app picks a connection that works, encrypts the message and delivers it.</li>
+        </ol>
+        <p><a href="architecture.html">Follow a message in detail</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Do both phones have to be online?</summary><p>Yes, at the same time, because no server keeps the message. Connecting through Tor can take from a few seconds to a couple of minutes. The app stays connected in the background, which uses some battery.</p></details>
+        <details><summary>Why do messages arrive late when the screen is off?</summary><p>Your phone has probably put the app to sleep to save battery. Open Settings, “Running in the background”, and allow the app to stay awake. On Samsung phones, also add it to the apps that never sleep, under the background usage limits in the battery settings.</p></details>
+        <details><summary>Do I need another app for Tor or I2P?</summary><p>No. Both are built in. Where Tor is blocked, choose an obfs4 or Snowflake bridge in the settings, or enter your own.</p></details>
+        <details><summary>Can I download it?</summary><p>Yes, as an experimental beta for Android 8.0 or later. The <a href="download.html">download page</a> explains how to install it, and the <a href="roadmap.html">roadmap</a> lists what is missing. The app is free software under the GNU General Public License, version 3.</p></details>
+        <details><summary>Can I rely on it if secrecy is vital?</summary><p>No. Nobody independent has reviewed it so far. The <a href="security.html">security page</a> says what is protected and what is not.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>Free software under the GPL, version 3.<br>Not affiliated with the Tor Project.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">Contact and legal</a> · <a href="privacy.html">Privacy policy</a><br>This site runs no scripts, sets no cookies and loads nothing from elsewhere.</p>
+    </div>
+  </footer>
+</body>
+</html>

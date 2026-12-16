@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How peer-to-peer messaging over Tor works | Onion Messenger</title>
+  <meta name="description" content="How Onion Messenger delivers messages and files between two phones without a server, over Tor, I2P, Wi-Fi, Bluetooth or direct IP.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="How peer-to-peer messaging over Tor works | Onion Messenger">
+  <meta property="og:description" content="How Onion Messenger delivers messages and files between two phones without a server, over Tor, I2P, Wi-Fi, Bluetooth or direct IP.">
+  <link rel="canonical" href="https://onionmessenger.org/architecture.html">
+  <meta property="og:url" content="https://onionmessenger.org/architecture.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html"><img src="icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="download.html">Download</a>
+        <a href="app.html">The app</a>
+        <a href="architecture.html" aria-current="page">How it works</a>
+        <a href="security.html">Security</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">    <div class="page-head"><h1>How it works</h1>
+    <p class="lead">The app is built in layers. Only the lowest one knows about the network, so other networks can be added without changing encryption, contacts or the interface.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Layer</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Profile, contacts, QR codes and chat</td></tr>
+        <tr><td>Messenger</td><td>Queues, encrypts, sends, retries, receives and stores messages and files</td></tr>
+        <tr><td>Encryption</td><td>Identity keys, encrypted connections, and a Double Ratchet session with each contact</td></tr>
+        <tr><td>Transport</td><td>Moves bytes between two devices: Tor, I2P, Wi-Fi, Bluetooth or direct IP</td></tr>
+      </tbody>
+    </table></div></div>
+    <section class="split">
+    <h2>Connections</h2>
+      <div>
+    <p>Only Tor is on at first. When several connections reach a contact, the app tries them in this order.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Connection</th><th>Where it works</th><th>What others can see</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>On the same network, even without internet</td><td>Others on the network see that you use the app</td></tr>
+        <tr><td>Bluetooth</td><td>Within a few metres, on Android 10 or later</td><td>People nearby see that someone uses the app</td></tr>
+        <tr><td>Direct IP</td><td>If at least one side can be reached from the internet</td><td>Your contact and the networks in between see both IP addresses</td></tr>
+        <tr><td>Tor</td><td>Anywhere with internet</td><td>Your network sees that you use Tor</td></tr>
+        <tr><td>I2P</td><td>Anywhere with internet</td><td>Your network and the I2P routers you connect to see that you use I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Where Tor is blocked, the app can use obfs4 or Snowflake bridges, either built in or your own. If no bridge answers it waits, and never connects to Tor without one.</p>
+    <p>I2P needs no other app: its router runs inside this one. It does not publish your IP address in the I2P directory, and carries no traffic for others.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Contact codes</h2>
+      <div>
+    <p>A contact code holds a name, a list of typed addresses such as <code>tor:….onion</code>, and a SHA-256 fingerprint of both public keys. The ML-KEM key alone is over a kilobyte, which makes for an awkward QR code, so the keys are downloaded on first contact and checked against the fingerprint before use.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Contact requests</h2>
+      <div>
+    <p>Whoever adds your code sends you a request with their name, their addresses, their keys and, if they like, a short message. It is encrypted to you and proves that the keys are theirs. Your phone confirms that it has arrived, and gives the same answer whether the request is kept, ignored or blocked.</p>
+    <p>One sender can ask three times a day, and all together ten times an hour, with at most thirty waiting. An invitation is a code with a random token that passes these limits once, within 24 hours. You can switch off requests without an invitation.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Sending a message</h2>
+      <div>
+    <ol>
+      <li>The message is saved in an encrypted queue on the sender's phone.</li>
+      <li>The app connects to the recipient over the first connection that works, and encrypts that connection with temporary keys.</li>
+      <li>On first contact the app downloads the recipient's public keys and checks their fingerprint. The recipient proves that it holds the matching private keys before the sender says who they are.</li>
+      <li>The message is encrypted with the next key of the session between the two, and sent. If there is no session yet, or one side has lost it, a new one starts here.</li>
+      <li>The recipient's app decrypts it, stores it and confirms. Only then does it leave the queue.</li>
+    </ol>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Sending a file</h2>
+      <div>
+    <p>The sender's phone makes an encrypted copy under a random key, and offers it in a message that holds the key, the name and the size. The recipient's app then fetches the file in blocks of 64 KiB and checks each one. If the connection drops, it continues with the next block missing. Text messages are delivered between the blocks.</p>
+    <p>Files above a size you choose, and all files from unverified contacts, are only fetched when you ask for them. Both phones store files encrypted, and opening one decrypts it piece by piece, without writing it to disk.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>When something changes or fails</h2>
+      <div>
+    <p>When your own addresses or your picture change, your contacts are told in the same way. Your IP address only goes to contacts you allow.</p>
+    <p>If any step fails, the app tries again, first after a few seconds and later every ten minutes. Messages from people you have not accepted are refused.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>Free software under the GPL, version 3.<br>Not affiliated with the Tor Project.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">Contact and legal</a> · <a href="privacy.html">Privacy policy</a><br>This site runs no scripts, sets no cookies and loads nothing from elsewhere.</p>
+    </div>
+  </footer>
+</body>
+</html>

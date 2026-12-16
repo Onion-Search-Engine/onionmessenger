@@ -1,0 +1,414 @@
+<img src="branding/logo.png" alt="Onion Messenger logo" width="160">
+
+# Onion Messenger
+
+A peer-to-peer messenger for Android. Messages travel directly between two devices, over Tor by
+default and optionally over I2P, local Wi-Fi, Bluetooth or a direct internet connection, with hybrid
+post-quantum encryption and a Double Ratchet on top. It sends text and files. There is no account and
+no server.
+
+> [!WARNING]
+> **This is an experimental, unaudited beta.** Nobody has independently reviewed its design or its code. That
+> includes the Double Ratchet, which was written for this project and differs from the published
+> specification. Do not use it where your safety depends on secrecy.
+
+## Download
+
+The APK is on the [releases page](https://github.com/Onion-Search-Engine/onionmessenger/releases), with
+instructions. It needs Android 8.0 or later. Updates are not automatic. Releases are signed with the
+certificate that has this SHA-256 fingerprint:
+
+```
+5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844666d20
+```
+
+## How it works
+
+1. Creating a profile generates an X25519 and an ML-KEM-768 key pair, encrypted on disk under an
+   Android Keystore key.
+2. The app runs its own Tor daemon and publishes a v3 onion service. That is your address.
+3. You share a contact code, as a QR code or as text. It holds your name, your addresses and a
+   fingerprint of your public keys.
+4. One person adds the other's code, and the other accepts the request, or both add each other. On first
+   contact the apps exchange their full keys over the transport and refuse them unless they match the
+   fingerprint.
+5. Each message is encrypted separately and sent straight to the recipient's device. If they are
+   offline it waits in a queue on your device and is retried.
+
+<p>
+  <img src="website/screenshots/chats.png" alt="List of chats" width="200">
+  <img src="website/screenshots/chat.png" alt="A conversation" width="200">
+  <img src="website/screenshots/connections.png" alt="Connection settings" width="200">
+  <img src="website/screenshots/profile.png" alt="Profile" width="200">
+</p>
+
+## Files
+
+The paper clip in a chat sends any file of up to 100 MB, over whichever connection is in use. The
+recipient's app downloads files of up to 10 MB by itself if they come from a *verified* contact. Larger
+ones, and all files from unverified contacts, wait until the recipient taps *Download*. The limit can be
+changed in the settings. An interrupted download goes on where it
+stopped, and text messages are delivered between its parts.
+
+- **Pictures are cleaned first.** Place, time, device, previews and comments are removed from JPEG,
+  PNG and WebP files without touching the image. HEIC and AVIF pictures are converted to JPEG, which
+  needs Android 9. A picture that cannot be cleaned is not sent.
+- **Everything else is sent as it is**, including videos, PDFs, GIFs and office documents, which may
+  contain your name or a place. The app says so before sending.
+- Files are stored encrypted. To open one, the app decrypts it piece by piece for the app you choose,
+  without writing it to disk. That app may keep it, and *Save a copy* writes an unencrypted copy.
+- **Pictures from verified contacts are shown in the chat** once they are downloaded, if they are JPEG, PNG or WebP.
+  The preview is made by Android's own decoder and kept in memory only. Other files show just their
+  name. Nothing is opened in another app without asking first.
+- The sender keeps the file until they delete it or the contact. Deleting it before the recipient has
+  downloaded it withdraws it.
+
+## Profile and backup
+
+Under Settings, your profile holds an optional **picture**. It is scaled down, stripped of any hidden
+data such as where a photo was taken, and sent encrypted to your contacts.
+
+**Export profile** writes your keys, name, picture, contacts, settings, Tor and I2P addresses and, if
+you want, messages to one file, encrypted with AES-256-GCM under a key derived from your password with
+Argon2id. **Import profile** opens it after reinstalling the app or on another phone. Contacts do not
+have to add you again.
+
+- A forgotten password cannot be recovered. Anyone with the file and the password can act as you.
+- Use a profile on one device at a time. If two are online, messages reach only one of them.
+- Export again now and then: a file holds only what existed when it was made.
+- Contact requests and blocks are included. Open invitations are not, so that restoring an old file
+  cannot bring back one that was used or revoked.
+- Sent and received files are not included. Received ones can be downloaded again if the sender still
+  has them.
+- The state of the Double Ratchet is left out on purpose: going back to an old state would use keys
+  twice. After an import, the apps start new sessions by themselves.
+
+### What is stored on the phone
+
+| Data | Stored |
+|------|--------|
+| Private keys, ratchet sessions, the key of your I2P address, name, picture, contacts, requests, invitations, messages, settings | Encrypted with AES-256-GCM under an Android Keystore key |
+| Sent and received files | Encrypted with AES-256-GCM, each under its own random key, which is stored with the message |
+| Key and name of your Tor address | Readable by the app only, but not encrypted by it, because Tor needs the files |
+| Cache and state of Tor and of the I2P router, chosen language | Readable by the app only, not encrypted by it |
+
+## Contact requests
+
+Whoever has your code can ask to be added, with their name and up to 200 characters. The request is
+encrypted to you and proves that the sender holds their keys. It waits under *Contact requests*, where
+you can **accept**, **decline** or **block**. The notification says only that there is a request.
+
+- The sender's app learns that the request has arrived at your phone, and nothing else. The answer is
+  the same whether it was kept, ignored because of a limit, or blocked. Only accepting shows.
+- **Limits** keep floods out: three requests a day from one sender, ten an hour and thirty waiting from all
+  together. A block is permanent until you lift it or add the person yourself.
+- Requests from anyone with your code can be **switched off**. Then only invitations get through.
+- An **invitation** is a contact code with a random token. It is good for one request, within 24 hours,
+  and can be revoked. Such a request is marked *Invited* and passes the limits and the switch, but not
+  a block. You still have to accept it.
+
+## Verified contacts
+
+A contact is **unverified** until you make sure that the keys belong to the person: compare the 60-digit
+safety number, which is the same on both phones, or scan their code from their own phone. The app does
+not show the profile picture or pictures of unverified contacts, and downloads none of their files,
+unless you ask.
+
+Keys never change for a contact: other keys are always another contact. If you scan a code that does not
+match, or add someone else who uses the address of a verified contact, that contact becomes unverified
+again and the app shows a warning. A request under the name of one of your contacts is pointed out too.
+
+Contacts from before this feature start as unverified.
+
+## Contacts and notifications
+
+**Your own name** can be changed under Settings, your profile. Contacts get the new one encrypted, as
+soon as the two phones can connect. Your keys stay the same. Someone who gave you a name of their own
+keeps seeing that.
+
+A contact can be **renamed**; only you see that name. **Removing** one deletes the whole conversation
+from your device. They are not told, and their messages are refused. To write again, they need to send a new request.
+
+**Notifications** say only that a message has arrived. Android and other apps may keep what a
+notification shows, so names and text appear there only if you switch that on in the settings.
+
+## Running in the background
+
+No server can wake the app, so it has to stay connected. Android and some manufacturers suspend apps to
+save battery, and then messages arrive late or not at all. The app explains this once after you create
+or import a profile, and later under Settings, *Running in the background*. There you can let Android
+exempt it from battery optimisation.
+
+**Samsung phones** need one more step, which only the user can take: in the battery settings, open the
+background usage limits and add Onion Messenger to the apps that never sleep.
+
+## Connections
+
+Each can be switched on and off in the settings. When several reach a contact, the app tries them
+in this order:
+
+| Connection | Default | Works | Who learns what |
+|------------|---------|-------|-----------------|
+| Wi-Fi      | Off | Same local network, even without internet | Others on the network see that you use the app |
+| Bluetooth  | Off | Within a few metres, Android 10 or later | People nearby see that someone uses the app |
+| Direct IP  | Off | If at least one side is reachable from the internet | The contact and the networks in between see both IP addresses |
+| Tor        | On  | Anywhere with internet | Your network sees that you use Tor |
+| I2P        | Off | Anywhere with internet | Your network and the I2P routers you connect to see that you use I2P |
+
+**Direct IP** is also off for each contact until you allow it. An IP address is never sent to a
+contact you have not allowed, and it is left out of your contact code unless you include it. The
+app does not ask any outside server for your address, so behind a router you need to forward the
+port shown in the settings and enter your public address there. Many mobile networks allow no
+incoming connections at all.
+
+**Tor bridges** help where Tor is blocked: built-in obfs4 and Snowflake, or your own bridge lines. If
+no bridge answers, the app keeps waiting; it does not fall back to connecting to Tor directly. The
+built-in list is a copy of the Tor Project's and has to be refreshed with app updates. Bridges are
+not available on 32-bit x86 devices.
+
+**I2P** is a second anonymous network, independent of Tor, for when Tor does not work. The complete
+router runs inside the app, so nothing else has to be installed. It runs in hidden mode: your IP
+address is not published in the network's directory, and the phone carries no traffic for others. On
+its first start it downloads a list of routers over HTTPS from I2P's public servers. It needs more
+battery than Tor. If the router fails to connect for five minutes, the app starts it afresh.
+
+When your addresses change, contacts are told in an encrypted message.
+
+## Languages
+
+English is the default. German, French, Spanish, Portuguese, Russian, Chinese, Korean, Japanese,
+Arabic and Persian are included and can be chosen in the app. The translations have **not been
+reviewed by native speakers**. To add a language, add `res/values-xx/strings.xml`, and list its code
+in `AppLanguage.SUPPORTED` and `res/xml/locales_config.xml`.
+
+## Code layout
+
+Everything is in `app/src/main/java/com/onionmessenger/app`.
+
+| Package     | Responsibility |
+|-------------|----------------|
+| `crypto`    | `Identity` (key pairs, fingerprint), `Ratchet` (messages), `SecureChannel` (connection), `PasswordBox` (backup file) |
+| `files`     | `FileStore` (encrypted files), `PictureCleaner`, choosing files and showing them to other apps |
+| `contacts`  | `Contact`, `Avatar` and the versioned `ContactCode`, `SafetyNumber` |
+| `transport` | The `Transport` interface, its Tor, I2P, Wi-Fi, Bluetooth and direct implementations, and bridges |
+| `messenger` | `Messenger` (queue, retries, receiving, downloads), the peer protocol, stored conversations and sessions, requests and invitations, `Backup` |
+| `settings`  | Connection settings |
+| `storage`   | `Vault`, and `KeystoreVault` for encryption at rest |
+| `ui`        | Jetpack Compose screens |
+
+The `i2p` module packs the official I2P router into one jar and moves its own copy of some Bouncy
+Castle classes to another package, because it clashes with ours. When updating I2P, copy
+`installer/resources/certificates/{reseed,ssl}` from the same release to
+`app/src/main/assets/i2p/certificates`.
+
+The texts in all languages are kept in `tools/strings.py` and written with
+`python3 tools/strings.py .`
+
+The wire formats are documented where they are implemented: `SecureChannel.kt`, `Ratchet.kt`,
+`FileStore.kt`, `ContactCode.kt`, `Protocol.kt` and `Beacon.kt`.
+
+### Adding a transport
+
+Implement `Transport` with its own address scheme (such as `tor:`), add it to the list in
+`OnionMessengerApp` and give it a switch in the settings. Encryption, contacts and storage do not
+change. Contact codes can carry
+several addresses, and the messenger tries those it has a running transport for, in order. The
+tests already run the messenger over a second, loopback transport.
+
+## Encryption
+
+There are two layers. First, every connection is encrypted as a whole with fresh X25519 and
+ML-KEM-768 keys that are thrown away afterwards, so nobody on a Wi-Fi network or along the internet
+path can see which identities are talking. Only someone who has the recipient's contact code gets
+past the first step, and the caller reveals who they are only after the recipient has proved it
+holds its keys.
+
+Nearby devices find each other through a short tag that only people with the contact code can
+recognise. To others it is random and changes regularly.
+
+Inside the connection, messages belong to a **session** between the two people, which follows
+[Signal's Double Ratchet specification](https://signal.org/docs/specifications/doubleratchet/) with
+one change. The code is our own.
+
+- **Every message has its own key**, taken from a chain that only moves forward. Whoever copies the
+  state of a session cannot open messages that were read before.
+- **Every time the direction of the conversation changes**, both fresh X25519 and fresh ML-KEM-768
+  keys are mixed in. Whoever copied the state is locked out again after one exchange. The
+  specification uses X25519 alone here; with both, this holds as long as either of them does.
+
+```
+root, chain = HKDF-SHA256(X25519(own, peer) | ML-KEM-768 secret, salt = root, info = domain | SHA-256(keys | ciphertext))
+message key = HMAC-SHA256(chain, 1), next chain = HMAC-SHA256(chain, 2)
+```
+
+The apps are always connected directly when they talk, so a session starts with one-time keys made
+on the spot instead of keys left on a server:
+
+```
+secret = X25519(sender identity, one-time) | X25519(ephemeral, recipient identity)
+         | X25519(ephemeral, one-time) | ML-KEM-768 secret for the recipient identity | channel binding
+```
+
+The first part proves who the sender is, and the last ties the session to the connection. Each state
+is saved before it is used, so a crash cannot make the app use a key twice. Up to 256 overtaken or
+lost messages can still be opened later. If one side loses its session, for example by importing a
+profile, the next message starts a new one.
+
+**Files** are cut into blocks of 64 KiB, each sealed with AES-256-GCM under its number and a random
+key made for that file. The key travels in a message like any other. The last block is filled up, so
+the network sees only roughly how large a file is.
+
+### Known limits
+
+- The ratchet recovers from a copied *session*, not from stolen *long-term keys*: with those, someone
+  can start new sessions in your name until you create a new profile. The app does not tell you when
+  a contact starts a new session.
+- Recovery needs an exchange. While only one side writes, no new keys are mixed in.
+- Messages and file keys stay on the phone until you delete the file or the contact, so whoever can
+  open the app's storage can read them, ratchet or not.
+- Proving who the sender is relies on X25519 alone, so it is not post-quantum.
+- Padding rounds messages up to 256 bytes, 512 bytes and so on. It hides exact lengths, not whether
+  a message is long, and not when messages are sent.
+- Anyone who knows your onion or I2P address can tell when you are online. Anyone who has your contact code
+  can also download your public keys and recognise your device nearby over Wi-Fi or Bluetooth.
+- Wi-Fi, Bluetooth and direct IP show others that you use this app. Use only Tor if that is a risk.
+- Tor stores the onion service key in app-private storage, not wrapped by the Keystore. Whoever
+  copies it can take over your address and stop messages from reaching you, but cannot read them or
+  confirm their delivery.
+- Uninstalling the app destroys the identity unless you have exported it.
+- All conversations are rewritten on each change, which will become slow with long histories.
+- Keys cost nothing to make, so someone with your code can use up the limits for requests and keep others
+  from asking. Switch open requests off and give out invitations if that happens.
+- *Verified* means what you have checked yourself. The app cannot tell whether you really compared.
+- A picture from a verified contact is decoded as soon as it has been downloaded and the chat is on screen. A
+  flaw in Android's decoder could be used against you that way. Set automatic downloads to *Never* to
+  decide for each file.
+- Contacts choose their own name and picture and can change them at any time, even to those of another
+  contact. The app does not point out the change. The key fingerprint cannot be copied, and a name you
+  give a contact yourself stays.
+- A verified contact can fill your storage with files below the download limit. Lower it or remove them.
+- Both sides need a current version: one from before the Double Ratchet cannot connect to this one.
+
+### What has been tried
+
+Automated tests cover encryption, the protocol, contact codes, bridge parsing and direct connections
+on one machine. Chat over Tor, obfs4, I2P, Wi-Fi and Bluetooth has been tried between two Android
+emulators, as have profile pictures, notifications, renaming and removing contacts, and moving a profile by
+export, reinstallation and import. With the Double Ratchet and files, the trial was repeated over Tor
+only: messages both ways, a photo, a document, and a 30 MB file whose download was cut off and went
+on by itself. In one of 17 test starts the I2P router got stuck for an unknown
+reason, which is why the app restarts it. Snowflake has
+been tried up to connecting.
+
+The release build of 0.9.0-beta, shrunk by R8, was tried the same way between two emulators: text, a
+document and a picture over Tor, and text over I2P alone and through an obfs4 bridge. So were contact
+requests over Tor: accepting, verifying by safety number, blocking, and an invitation while open requests
+were off. Limits, replays and forged requests are covered by automated tests only.
+
+An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
+(Android 17). Connecting and
+sending text and photos worked over Tor, I2P and Wi-Fi. Bluetooth and files of more than 10 MB worked
+too. Messages still arrived after an hour with the screen off, but only once the app was set to never
+sleep in Samsung's settings. Both phones then moved to the release build of 0.9.0-beta by export and
+import, and messages over Tor worked. Not tried on real phones yet: bridges. Direct connections over the
+internet have not been made to work between real phones: with only those switched on, the two phones did
+not reach each other.
+
+## Building
+
+You need Android Studio with Android SDK Platform 37.0. If `JAVA_HOME` is not set, use the JDK that
+comes with Android Studio:
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+```
+
+```bash
+./gradlew test
+```
+
+```bash
+./gradlew assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. It runs on Android 8.0 (API 26)
+and later.
+
+### Release builds
+
+A release has to be signed with your own key. Whoever loses that key can no longer update the app for
+those who installed it, so keep copies of it in safe places, and never put it in git. Describe it in
+`keystore.properties`, which git ignores:
+
+```properties
+storeFile=/path/to/release.jks
+storePassword=...
+keyAlias=onionmessenger
+```
+
+```bash
+./gradlew assembleRelease
+```
+
+The APK is written to `app/build/outputs/apk/release/`. It is unsigned, and cannot be installed, if
+`keystore.properties` is missing. R8 removes unused code from release builds but keeps the names.
+Tor, I2P and the bridges are left whole (`app/proguard-rules.pro`), because they load classes by name.
+
+Raise `versionCode` in `app/build.gradle.kts` and describe the changes in [CHANGELOG.md](CHANGELOG.md)
+for every release. A release does not install over a debug build, because their keys differ: export the
+profile, uninstall the debug build, then import the profile.
+
+One test exchanges data between two onion services through the real Tor network. It takes a few
+minutes and only runs on request:
+
+```bash
+./gradlew test -PliveTor=true
+```
+
+Another joins the real I2P network and calls its own address through it:
+
+```bash
+./gradlew test -PliveI2p=true
+```
+
+## Website
+
+`website/` is plain HTML and CSS with no scripts and no external resources. The pages are written by
+`python3 tools/site.py website`, so change the texts there. It needs `cwebp` (`brew install webp`) to
+make the small versions of the pictures. All links are relative, so the same files work on a domain
+and on an onion service.
+
+Before publishing, add the address of the site:
+`python3 tools/site.py website https://onionmessenger.org`. This adds
+the canonical links, the sitemap, the rules for crawlers and the preview picture (`social.png`) that
+search engines and other apps need.
+
+The screenshots are taken from the running app. After changing the interface, start two emulators on
+ports 5580 and 5582 and run this. It **erases the app's data** on them:
+
+```bash
+python3 tools/screenshots.py
+```
+
+## Logo
+
+`branding/logo-original.png` is the source. On a Mac, this recreates every icon from it:
+
+```bash
+swift branding/make-icons.swift . /tmp/icons-preview.png
+```
+
+## Licence
+
+[GPL-3.0](LICENSE). The bundled I2P router is mostly in the public domain, with parts under BSD, MIT,
+LGPL and similar licences, listed in
+[its licence file](https://github.com/i2p/i2p.i2p/blob/master/LICENSE.txt). All software in the app and its
+licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Update that file with the libraries.
+
+## Contact
+
+Onion Search Engine LLC, 244 Madison Avenue #1031, New York, NY 10016, United States.
+General inquiries: info@onionsearchengine.com
+
+To report a vulnerability see [SECURITY.md](SECURITY.md). What happens to personal data is described in
+[PRIVACY.md](PRIVACY.md).

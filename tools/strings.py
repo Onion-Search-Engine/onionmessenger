@@ -1,0 +1,2106 @@
+# Writes the texts of the app in all languages: python3 tools/strings.py .
+import os,sys
+keys='''back storage_error_title storage_error_body welcome_title welcome_body welcome_warning name_label create_profile
+transport_lan transport_bt transport_ip status_off status_connecting status_no_network status_ready status_blocked status_unsupported status_failed
+offline connect disconnect all_off settings contacts_empty_title contacts_empty_body my_code add_contact no_messages message_from_me
+my_code_body my_code_waiting my_code_qr my_address key_fingerprint copy share clipboard_label include_ip include_ip_body
+scan scan_prompt code_label code_invalid code_own code_unreachable verify_fingerprint
+message_label send status_queued status_delivered chat_empty issue_unreachable issue_rejected issue_key_mismatch message_too_long
+contact_details addresses no_addresses allow_direct allow_direct_body connections tor_body lan_body bt_body ip_body ip_port ip_host ip_host_help save
+bridges bridges_body bridge_none bridge_obfs4 bridge_snowflake bridge_custom bridge_lines bridge_lines_help bridge_invalid
+language language_system notification_title notification_text channel_name channel_description chats profile profile_body choose_picture remove_picture picture_body name_body background background_body background_allowed background_restricted background_allow background_samsung background_samsung_body background_open background_continue backup backup_body export_title export_body import_title import_body choose_backup password password_help password_repeat password_mismatch include_messages include_messages_body export_done import_wrong import_invalid file_error one_device replace_title replace_body replace cancel i2p_body preview preview_body new_message messages rename rename_body contact_name original_name remove_contact remove_title remove_body issue_no_space attach send_file_title send_file_picture send_file_other file_preparing file_too_large file_waiting file_progress file_gone download open save_copy save_copy_note delete_file file_received_body no_app auto_download auto_download_body never up_to requests requests_body requests_empty requests_open requests_open_body request_new request_accept request_decline request_decline_all request_block request_same_name request_waiting request_note invited unverified verified unverified_body key_alert invites invites_body invite_create invite_until invite_revoke invite_over blocked unblock verify_title verify_body safety_number verify_scan mark_verified mark_unverified in_person in_person_body'''.split()
+T={}
+T['en']='''Back
+Your data cannot be opened
+The encrypted storage on this device could not be read. Nothing has been deleted or overwritten.
+Welcome to Onion Messenger
+Messages travel directly between devices. There is no account and no server. Choose the name your contacts will see.
+This is an experimental beta that has not been independently audited. Do not rely on it where your safety depends on secrecy.
+Your name
+Create profile
+Wi-Fi
+Bluetooth
+Direct IP
+Off
+Connecting: %1$d%%
+No network
+On
+Turn Bluetooth on and allow access
+Not supported on this device
+Error: %1$s
+You are offline
+Connect
+Disconnect
+All connections are switched off in the settings
+Settings
+No contacts yet
+Share your code, or add the code of someone else. You can write to each other once the request has been accepted.
+My code
+Add contact
+No messages yet
+You: %1$s
+Let your contact scan this, or send it to them through a channel you both trust.
+You have no address yet. Until Tor or I2P has connected for the first time, this code only works nearby, over Wi-Fi or Bluetooth.
+QR code with your contact code
+Your address
+Key fingerprint
+Copy
+Share
+Onion Messenger contact code
+Include my IP address
+Anyone who sees this code will learn your IP address.
+Scan QR code
+Point the camera at your contact's code
+Contact code
+This is not a valid contact code
+This is your own code
+This contact uses only connections this version does not support
+If this code did not come straight from your contact's screen, compare the fingerprint with them.
+Message
+Send
+Waiting
+Delivered
+Say hello to %1$s
+%1$s cannot be reached right now. Waiting messages are sent automatically.
+%1$s has not accepted your messages. Have they added your code?
+The keys found at this address do not belong to %1$s. Nothing was sent. Ask them for a new code.
+This message is too long
+Contact details
+Addresses
+None known
+Allow direct connection
+Faster than Tor, but you and %1$s will see each other's IP address. Both of you must allow it.
+Connections
+Hides where you are and who you talk to. Recommended.
+Finds contacts on the same network, even without internet. Others on the network can see that you use this app.
+Finds contacts a few metres away, even without internet. People nearby can see that someone is using this app.
+Connects over the internet without Tor, only with contacts you allow. They and the network operators can see your IP address.
+Port
+Public address (optional)
+Fill this in if your router forwards port %1$s to this device.
+Save
+Tor bridge
+Use a bridge if Tor is blocked where you are.
+No bridge
+Built-in obfs4
+Built-in Snowflake
+My own bridges
+Bridges, one per line
+Get them from bridges.torproject.org or from @GetBridgesBot on Telegram.
+This is not a valid bridge
+Language
+System default
+Onion Messenger is running
+Your contacts can reach you
+Connection
+Shown while your contacts can reach you
+Chats
+Profile
+Picture, keys and backup
+Choose picture
+Remove
+Your contacts see this picture. It is sent to them encrypted.
+Your contacts see this name. It is sent to them encrypted.
+Running in the background
+Messages come straight from the other phone, so this app has to stay reachable. Android may put it to sleep to save battery, and then messages arrive late or not at all. Staying awake uses a little more battery.
+The app may stay awake
+Android may put the app to sleep
+Allow it to stay awake
+On Samsung phones
+Samsung also puts apps to sleep by its own rules. In the battery settings, open the background usage limits and add Onion Messenger to the apps that never sleep.
+Open battery settings
+Continue
+Backup
+Export or import your profile
+Export profile
+Saves your keys, name, picture, contacts, settings and Tor and I2P addresses in one encrypted file. Anyone who has the file and the password can read it and act as you.
+Import profile
+Opens a file made with “Export profile”. It replaces the profile on this device.
+Choose file
+Password
+At least %1$s characters. It cannot be recovered if you forget it.
+Repeat password
+The passwords do not match
+Include messages
+Turn this off to save only your profile and contacts. Files are never included.
+Profile exported
+Wrong password, or the file is damaged
+This is not a usable Onion Messenger backup
+The file could not be read or saved
+Use a profile on one device at a time. If two are online, messages reach only one of them.
+Replace this profile?
+The current profile, contacts and messages on this device will be lost unless you have exported them.
+Replace
+Cancel
+Like Tor, hides who you talk to. Connecting can take a few minutes and uses more battery. Useful as a second way if Tor fails.
+Show names and messages in notifications
+When off, notifications only say that a message has arrived. When on, other apps and the notification history may be able to read them.
+New message
+Messages
+Rename
+Only you see this name. Leave it empty to use “%1$s” again.
+Name
+Calls themselves %1$s
+Remove contact
+Remove %1$s?
+The contact and all messages with them are deleted from this device. This cannot be undone. They are not told. To write to you again, they need to send a new request.
+There is not enough free space on this device for the files from %1$s.
+Send a file
+Send this file?
+The place, the time, the device and other hidden details are removed from the picture before it is sent.
+The file is sent exactly as it is. Documents and videos can contain hidden details, such as your name or a place.
+Preparing the file…
+Files can be up to %1$s
+Not downloaded yet
+%1$s of %2$s
+No longer available
+Download
+Open
+Save a copy
+Here the file is encrypted. A saved copy is not, and the app you open it with can keep it.
+Delete file
+This file comes from %1$s. Open it only if you were expecting it: files can be harmful, even from people you trust.
+No app on this device can open this file
+Automatic downloads
+Larger files wait until you tap “Download”.
+Never
+Up to %1$s
+Contact requests
+People who have your code can ask to be added. They learn nothing until you accept.
+No requests
+Allow requests from anyone with my code
+When off, only people with an invitation can ask.
+New contact request
+Accept
+Decline
+Decline all
+Block
+You already have a contact called %1$s. This request comes with other keys, so it may be from someone else.
+Your request is on its way. Messages to %1$s wait until it has been accepted.
+Message with the request (optional)
+Invited
+Unverified
+Verified
+Files and pictures from unverified contacts are never downloaded or shown unless you ask.
+Careful: other keys have turned up for %1$s. Verify this contact again before you trust it.
+Invitations
+A code that works for one request, within 24 hours. You still decide whether to accept it.
+New invitation
+Valid until %1$s
+Revoke
+This invitation is no longer valid
+Blocked
+Unblock
+Verify contact
+Compare this number with the one on the phone of %1$s, side by side or on a call. If both are the same, nobody has come between you.
+Safety number
+Scan their code instead
+Mark as verified
+Remove verification
+We are together
+I scanned this code from their own phone. The contact is marked as verified.'''
+T['de']='''Zurück
+Deine Daten können nicht geöffnet werden
+Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
+Willkommen bei Onion Messenger
+Nachrichten gehen direkt von Gerät zu Gerät. Es gibt kein Konto und keinen Server. Wähle den Namen, den deine Kontakte sehen.
+Dies ist eine experimentelle Beta, die nicht unabhängig geprüft wurde. Verlass dich nicht darauf, wenn deine Sicherheit von Geheimhaltung abhängt.
+Dein Name
+Profil erstellen
+WLAN
+Bluetooth
+Direkte IP
+Aus
+Verbindung wird hergestellt: %1$d %%
+Kein Netzwerk
+An
+Schalte Bluetooth ein und erlaube den Zugriff
+Auf diesem Gerät nicht unterstützt
+Fehler: %1$s
+Du bist offline
+Verbinden
+Trennen
+Alle Verbindungen sind in den Einstellungen ausgeschaltet
+Einstellungen
+Noch keine Kontakte
+Teile deinen Code oder füge den einer anderen Person hinzu. Ihr könnt euch schreiben, sobald die Anfrage angenommen wurde.
+Mein Code
+Kontakt hinzufügen
+Noch keine Nachrichten
+Du: %1$s
+Lass deinen Kontakt diesen Code scannen oder sende ihn über einen Weg, dem ihr beide vertraut.
+Du hast noch keine Adresse. Bis Tor oder I2P zum ersten Mal verbunden war, funktioniert dieser Code nur in der Nähe, über WLAN oder Bluetooth.
+QR-Code mit deinem Kontaktcode
+Deine Adresse
+Schlüssel-Fingerabdruck
+Kopieren
+Teilen
+Onion-Messenger-Kontaktcode
+Meine IP-Adresse einschließen
+Wer diesen Code sieht, erfährt deine IP-Adresse.
+QR-Code scannen
+Richte die Kamera auf den Code deines Kontakts
+Kontaktcode
+Das ist kein gültiger Kontaktcode
+Das ist dein eigener Code
+Dieser Kontakt nutzt nur Verbindungen, die diese Version nicht unterstützt
+Wenn dieser Code nicht direkt vom Bildschirm deines Kontakts stammt, vergleicht den Fingerabdruck miteinander.
+Nachricht
+Senden
+Wartet
+Zugestellt
+Sag Hallo zu %1$s
+%1$s ist gerade nicht erreichbar. Wartende Nachrichten werden automatisch gesendet.
+%1$s hat deine Nachrichten nicht angenommen. Wurde dein Code dort schon hinzugefügt?
+Die Schlüssel an dieser Adresse gehören nicht zu %1$s. Es wurde nichts gesendet. Bitte um einen neuen Code.
+Diese Nachricht ist zu lang
+Kontaktdetails
+Adressen
+Keine bekannt
+Direkte Verbindung erlauben
+Schneller als Tor, aber du und %1$s seht gegenseitig eure IP-Adresse. Ihr müsst es beide erlauben.
+Verbindungen
+Verbirgt, wo du bist und mit wem du sprichst. Empfohlen.
+Findet Kontakte im selben Netzwerk, auch ohne Internet. Andere im Netzwerk können sehen, dass du diese App nutzt.
+Findet Kontakte im Umkreis weniger Meter, auch ohne Internet. Personen in der Nähe können sehen, dass jemand diese App nutzt.
+Verbindet über das Internet ohne Tor, nur mit Kontakten, denen du es erlaubst. Sie und die Netzbetreiber können deine IP-Adresse sehen.
+Port
+Öffentliche Adresse (optional)
+Ausfüllen, wenn dein Router Port %1$s an dieses Gerät weiterleitet.
+Speichern
+Tor-Brücke
+Nutze eine Brücke, wenn Tor bei dir blockiert wird.
+Keine Brücke
+Integriertes obfs4
+Integriertes Snowflake
+Eigene Brücken
+Brücken, eine pro Zeile
+Du bekommst sie auf bridges.torproject.org oder von @GetBridgesBot auf Telegram.
+Das ist keine gültige Brücke
+Sprache
+Systemstandard
+Onion Messenger läuft
+Deine Kontakte können dich erreichen
+Verbindung
+Wird angezeigt, solange deine Kontakte dich erreichen können
+Chats
+Profil
+Bild, Schlüssel und Sicherung
+Bild auswählen
+Entfernen
+Deine Kontakte sehen dieses Bild. Es wird ihnen verschlüsselt gesendet.
+Deine Kontakte sehen diesen Namen. Er wird ihnen verschlüsselt gesendet.
+Betrieb im Hintergrund
+Nachrichten kommen direkt vom anderen Telefon, deshalb muss diese App erreichbar bleiben. Android kann sie zum Stromsparen in den Ruhezustand versetzen. Dann kommen Nachrichten spät oder gar nicht an. Aktiv zu bleiben verbraucht etwas mehr Akku.
+Die App darf aktiv bleiben
+Android kann die App in den Ruhezustand versetzen
+Aktiv bleiben lassen
+Auf Samsung-Telefonen
+Samsung versetzt Apps zusätzlich nach eigenen Regeln in den Ruhezustand. Öffne in den Akkueinstellungen die Grenzen der Hintergrundnutzung und füge Onion Messenger zu den Apps hinzu, die nie in den Ruhezustand versetzt werden.
+Akkueinstellungen öffnen
+Weiter
+Sicherung
+Profil exportieren oder importieren
+Profil exportieren
+Speichert Schlüssel, Namen, Bild, Kontakte, Einstellungen sowie Tor- und I2P-Adresse in einer verschlüsselten Datei. Wer die Datei und das Passwort hat, kann sie lesen und sich als du ausgeben.
+Profil importieren
+Öffnet eine mit „Profil exportieren“ erstellte Datei. Sie ersetzt das Profil auf diesem Gerät.
+Datei auswählen
+Passwort
+Mindestens %1$s Zeichen. Ein vergessenes Passwort lässt sich nicht wiederherstellen.
+Passwort wiederholen
+Die Passwörter stimmen nicht überein
+Nachrichten einschließen
+Ausschalten, um nur Profil und Kontakte zu speichern. Dateien sind nie enthalten.
+Profil exportiert
+Falsches Passwort oder beschädigte Datei
+Das ist keine verwendbare Onion-Messenger-Sicherung
+Die Datei konnte nicht gelesen oder gespeichert werden
+Verwende ein Profil immer nur auf einem Gerät. Sind zwei online, kommen Nachrichten nur auf einem an.
+Dieses Profil ersetzen?
+Das aktuelle Profil, die Kontakte und die Nachrichten auf diesem Gerät gehen verloren, wenn du sie nicht exportiert hast.
+Ersetzen
+Abbrechen
+Verbirgt wie Tor, mit wem du sprichst. Das Verbinden kann einige Minuten dauern und mehr Akku brauchen. Nützlich als zweiter Weg, falls Tor ausfällt.
+Namen und Nachrichten in Benachrichtigungen zeigen
+Wenn aus, melden Benachrichtigungen nur, dass eine Nachricht da ist. Wenn an, können andere Apps und der Benachrichtigungsverlauf sie möglicherweise lesen.
+Neue Nachricht
+Nachrichten
+Umbenennen
+Nur du siehst diesen Namen. Lass das Feld leer, um wieder „%1$s“ zu verwenden.
+Name
+Nennt sich %1$s
+Kontakt entfernen
+%1$s entfernen?
+Der Kontakt und alle Nachrichten mit ihm werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen. Der Kontakt erfährt nichts davon. Um dir wieder zu schreiben, muss er eine neue Anfrage senden.
+Auf diesem Gerät ist nicht genug Speicherplatz für die Dateien von %1$s frei.
+Datei senden
+Diese Datei senden?
+Ort, Zeit, Gerät und andere versteckte Angaben werden vor dem Senden aus dem Bild entfernt.
+Die Datei wird genau so gesendet, wie sie ist. Dokumente und Videos können versteckte Angaben enthalten, etwa deinen Namen oder einen Ort.
+Datei wird vorbereitet…
+Dateien dürfen bis zu %1$s groß sein
+Noch nicht heruntergeladen
+%1$s von %2$s
+Nicht mehr verfügbar
+Herunterladen
+Öffnen
+Kopie speichern
+Hier ist die Datei verschlüsselt. Eine gespeicherte Kopie ist es nicht, und die App, mit der du sie öffnest, kann sie behalten.
+Datei löschen
+Diese Datei kommt von %1$s. Öffne sie nur, wenn du sie erwartet hast: Dateien können schädlich sein, auch von Menschen, denen du vertraust.
+Keine App auf diesem Gerät kann diese Datei öffnen
+Automatische Downloads
+Größere Dateien warten, bis du auf „Herunterladen“ tippst.
+Nie
+Bis zu %1$s
+Kontaktanfragen
+Wer deinen Code hat, kann anfragen. Bis du annimmst, erfährt die Person nichts.
+Keine Anfragen
+Anfragen von allen mit meinem Code erlauben
+Wenn aus, können nur Personen mit einer Einladung anfragen.
+Neue Kontaktanfrage
+Annehmen
+Ablehnen
+Alle ablehnen
+Blockieren
+Du hast schon einen Kontakt namens %1$s. Diese Anfrage kommt mit anderen Schlüsseln, also vielleicht von jemand anderem.
+Deine Anfrage ist unterwegs. Nachrichten an %1$s warten, bis sie angenommen wurde.
+Nachricht zur Anfrage (optional)
+Eingeladen
+Nicht verifiziert
+Verifiziert
+Dateien und Bilder von nicht verifizierten Kontakten werden nie ungefragt geladen oder angezeigt.
+Vorsicht: Für %1$s sind andere Schlüssel aufgetaucht. Verifiziere diesen Kontakt erneut, bevor du ihm vertraust.
+Einladungen
+Ein Code, der 24 Stunden lang für eine einzige Anfrage gilt. Ob du sie annimmst, entscheidest weiterhin du.
+Neue Einladung
+Gültig bis %1$s
+Widerrufen
+Diese Einladung ist nicht mehr gültig
+Blockiert
+Blockierung aufheben
+Kontakt verifizieren
+Vergleiche diese Nummer mit der auf dem Telefon von %1$s, nebeneinander oder am Telefon. Sind beide gleich, steht niemand zwischen euch.
+Sicherheitsnummer
+Stattdessen Code scannen
+Als verifiziert markieren
+Verifizierung entfernen
+Wir sind zusammen
+Ich habe diesen Code direkt vom Telefon der Person gescannt. Der Kontakt wird als verifiziert markiert.'''
+T['fr']='''Retour
+Impossible d'ouvrir vos données
+Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
+Bienvenue dans Onion Messenger
+Les messages vont directement d'un appareil à l'autre. Il n'y a ni compte ni serveur. Choisissez le nom que verront vos contacts.
+Ceci est une bêta expérimentale, qui n'a pas fait l'objet d'un audit indépendant. Ne vous y fiez pas si votre sécurité dépend du secret.
+Votre nom
+Créer le profil
+Wi-Fi
+Bluetooth
+IP directe
+Désactivé
+Connexion : %1$d %%
+Aucun réseau
+Activé
+Activez le Bluetooth et autorisez l'accès
+Non pris en charge sur cet appareil
+Erreur : %1$s
+Vous êtes hors ligne
+Se connecter
+Se déconnecter
+Toutes les connexions sont désactivées dans les paramètres
+Paramètres
+Aucun contact
+Partagez votre code ou ajoutez celui d'une autre personne. Vous pourrez vous écrire dès que la demande sera acceptée.
+Mon code
+Ajouter un contact
+Aucun message
+Vous : %1$s
+Faites scanner ce code à votre contact, ou envoyez-le par un moyen auquel vous faites tous deux confiance.
+Vous n'avez pas encore d'adresse. Tant que Tor ou I2P ne s'est pas connecté une première fois, ce code ne fonctionne qu'à proximité, par Wi-Fi ou Bluetooth.
+Code QR contenant votre code de contact
+Votre adresse
+Empreinte des clés
+Copier
+Partager
+Code de contact Onion Messenger
+Inclure mon adresse IP
+Toute personne qui voit ce code connaîtra votre adresse IP.
+Scanner un code QR
+Pointez l'appareil photo vers le code de votre contact
+Code de contact
+Ce code de contact n'est pas valide
+C'est votre propre code
+Ce contact n'utilise que des connexions que cette version ne prend pas en charge
+Si ce code ne vient pas directement de l'écran de votre contact, comparez l'empreinte ensemble.
+Message
+Envoyer
+En attente
+Remis
+Dites bonjour à %1$s
+%1$s est injoignable pour le moment. Les messages en attente seront envoyés automatiquement.
+%1$s n'a pas accepté vos messages. Votre code a-t-il bien été ajouté ?
+Les clés trouvées à cette adresse n'appartiennent pas à %1$s. Rien n'a été envoyé. Demandez un nouveau code.
+Ce message est trop long
+Détails du contact
+Adresses
+Aucune connue
+Autoriser la connexion directe
+Plus rapide que Tor, mais %1$s et vous verrez vos adresses IP respectives. Vous devez tous deux l'autoriser.
+Connexions
+Masque où vous êtes et à qui vous parlez. Recommandé.
+Trouve les contacts sur le même réseau, même sans Internet. Les autres personnes du réseau peuvent voir que vous utilisez cette application.
+Trouve les contacts à quelques mètres, même sans Internet. Les personnes proches peuvent voir que quelqu'un utilise cette application.
+Connexion par Internet sans Tor, uniquement avec les contacts que vous autorisez. Eux et les opérateurs réseau peuvent voir votre adresse IP.
+Port
+Adresse publique (facultatif)
+À remplir si votre routeur redirige le port %1$s vers cet appareil.
+Enregistrer
+Pont Tor
+Utilisez un pont si Tor est bloqué là où vous êtes.
+Aucun pont
+obfs4 intégré
+Snowflake intégré
+Mes propres ponts
+Ponts, un par ligne
+Obtenez-les sur bridges.torproject.org ou auprès de @GetBridgesBot sur Telegram.
+Ce pont n'est pas valide
+Langue
+Langue du système
+Onion Messenger est actif
+Vos contacts peuvent vous joindre
+Connexion
+Affiché tant que vos contacts peuvent vous joindre
+Discussions
+Profil
+Photo, clés et sauvegarde
+Choisir une image
+Supprimer
+Vos contacts voient cette image. Elle leur est envoyée chiffrée.
+Vos contacts voient ce nom. Il leur est envoyé chiffré.
+Fonctionnement en arrière-plan
+Les messages viennent directement de l'autre téléphone : cette application doit donc rester joignable. Android peut la mettre en veille pour économiser la batterie, et les messages arrivent alors en retard ou pas du tout. Rester active consomme un peu plus de batterie.
+L'application peut rester active
+Android peut mettre l'application en veille
+Autoriser à rester active
+Sur les téléphones Samsung
+Samsung met aussi les applications en veille selon ses propres règles. Dans les paramètres de la batterie, ouvrez les limites d'utilisation en arrière-plan et ajoutez Onion Messenger aux applications jamais mises en veille.
+Ouvrir les paramètres de la batterie
+Continuer
+Sauvegarde
+Exporter ou importer votre profil
+Exporter le profil
+Enregistre vos clés, nom, image, contacts, paramètres et adresses Tor et I2P dans un fichier chiffré. Toute personne qui a le fichier et le mot de passe peut le lire et se faire passer pour vous.
+Importer un profil
+Ouvre un fichier créé avec « Exporter le profil ». Il remplace le profil de cet appareil.
+Choisir un fichier
+Mot de passe
+Au moins %1$s caractères. Il est impossible de le récupérer en cas d'oubli.
+Répéter le mot de passe
+Les mots de passe ne correspondent pas
+Inclure les messages
+Désactivez pour n'enregistrer que le profil et les contacts. Les fichiers ne sont jamais inclus.
+Profil exporté
+Mot de passe incorrect ou fichier endommagé
+Ce n'est pas une sauvegarde Onion Messenger utilisable
+Le fichier n'a pas pu être lu ou enregistré
+Utilisez un profil sur un seul appareil à la fois. Si deux sont en ligne, les messages n'arrivent que sur l'un d'eux.
+Remplacer ce profil ?
+Le profil, les contacts et les messages actuels de cet appareil seront perdus si vous ne les avez pas exportés.
+Remplacer
+Annuler
+Comme Tor, masque à qui vous parlez. La connexion peut prendre quelques minutes et consomme plus de batterie. Utile comme second chemin si Tor ne marche pas.
+Afficher noms et messages dans les notifications
+Si désactivé, les notifications indiquent seulement qu'un message est arrivé. Si activé, d'autres applis et l'historique des notifications pourraient les lire.
+Nouveau message
+Messages
+Renommer
+Vous seul voyez ce nom. Laissez vide pour reprendre « %1$s ».
+Nom
+Se fait appeler %1$s
+Supprimer le contact
+Supprimer %1$s ?
+Le contact et tous les messages échangés seront supprimés de cet appareil. C'est irréversible. Le contact n'en est pas informé. Pour vous écrire de nouveau, il devra envoyer une nouvelle demande.
+Il n'y a pas assez d'espace libre sur cet appareil pour les fichiers de %1$s.
+Envoyer un fichier
+Envoyer ce fichier ?
+Le lieu, la date, l'appareil et les autres données cachées sont retirés de l'image avant l'envoi.
+Le fichier est envoyé tel quel. Les documents et les vidéos peuvent contenir des données cachées, comme votre nom ou un lieu.
+Préparation du fichier…
+Les fichiers peuvent atteindre %1$s
+Pas encore téléchargé
+%1$s sur %2$s
+N'est plus disponible
+Télécharger
+Ouvrir
+Enregistrer une copie
+Ici, le fichier est chiffré. Une copie enregistrée ne l'est pas, et l'application qui l'ouvre peut la conserver.
+Supprimer le fichier
+Ce fichier vient de %1$s. Ne l'ouvrez que si vous l'attendiez : un fichier peut être dangereux, même venant de personnes de confiance.
+Aucune application de cet appareil ne peut ouvrir ce fichier
+Téléchargements automatiques
+Les fichiers plus gros attendent que vous touchiez « Télécharger ».
+Jamais
+Jusqu'à %1$s
+Demandes de contact
+Les personnes qui ont votre code peuvent demander à être ajoutées. Elles n'apprennent rien tant que vous n'acceptez pas.
+Aucune demande
+Autoriser les demandes de toute personne ayant mon code
+Si désactivé, seules les personnes invitées peuvent faire une demande.
+Nouvelle demande de contact
+Accepter
+Refuser
+Tout refuser
+Bloquer
+Vous avez déjà un contact nommé %1$s. Cette demande vient avec d'autres clés : il peut s'agir de quelqu'un d'autre.
+Votre demande est en route. Les messages pour %1$s attendent qu'elle soit acceptée.
+Message joint à la demande (facultatif)
+Sur invitation
+Non vérifié
+Vérifié
+Les fichiers et images des contacts non vérifiés ne sont jamais téléchargés ni affichés sans votre accord.
+Attention : d'autres clés sont apparues pour %1$s. Vérifiez de nouveau ce contact avant de lui faire confiance.
+Invitations
+Un code valable pour une seule demande, pendant 24 heures. C'est toujours vous qui décidez de l'accepter.
+Nouvelle invitation
+Valable jusqu'au %1$s
+Révoquer
+Cette invitation n'est plus valable
+Bloqués
+Débloquer
+Vérifier le contact
+Comparez ce numéro avec celui affiché sur le téléphone de %1$s, côte à côte ou lors d'un appel. S'ils sont identiques, personne ne s'est glissé entre vous.
+Numéro de sécurité
+Scanner plutôt son code
+Marquer comme vérifié
+Retirer la vérification
+Nous sommes ensemble
+J'ai scanné ce code sur son propre téléphone. Le contact est marqué comme vérifié.'''
+T['es']='''Atrás
+No se pueden abrir tus datos
+No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
+Te damos la bienvenida a Onion Messenger
+Los mensajes viajan directamente entre dispositivos. No hay cuenta ni servidor. Elige el nombre que verán tus contactos.
+Esta es una beta experimental que no ha sido auditada de forma independiente. No confíes en ella si tu seguridad depende del secreto.
+Tu nombre
+Crear perfil
+Wi-Fi
+Bluetooth
+IP directa
+Desactivado
+Conectando: %1$d %%
+Sin red
+Activado
+Activa el Bluetooth y permite el acceso
+No compatible con este dispositivo
+Error: %1$s
+Estás sin conexión
+Conectar
+Desconectar
+Todas las conexiones están desactivadas en los ajustes
+Ajustes
+Aún no hay contactos
+Comparte tu código o añade el de otra persona. Podréis escribiros cuando se acepte la solicitud.
+Mi código
+Añadir contacto
+Aún no hay mensajes
+Tú: %1$s
+Deja que tu contacto lo escanee o envíaselo por un medio en el que ambos confiéis.
+Aún no tienes dirección. Hasta que Tor o I2P se conecte por primera vez, este código solo funciona de cerca, por Wi-Fi o Bluetooth.
+Código QR con tu código de contacto
+Tu dirección
+Huella de las claves
+Copiar
+Compartir
+Código de contacto de Onion Messenger
+Incluir mi dirección IP
+Cualquiera que vea este código conocerá tu dirección IP.
+Escanear código QR
+Apunta la cámara al código de tu contacto
+Código de contacto
+Este código de contacto no es válido
+Este es tu propio código
+Este contacto solo usa conexiones que esta versión no admite
+Si este código no viene directamente de la pantalla de tu contacto, comparad la huella.
+Mensaje
+Enviar
+En espera
+Entregado
+Saluda a %1$s
+No se puede contactar con %1$s ahora mismo. Los mensajes en espera se envían automáticamente.
+%1$s no ha aceptado tus mensajes. ¿Ha añadido tu código?
+Las claves encontradas en esta dirección no pertenecen a %1$s. No se ha enviado nada. Pídele un código nuevo.
+Este mensaje es demasiado largo
+Detalles del contacto
+Direcciones
+Ninguna conocida
+Permitir conexión directa
+Más rápida que Tor, pero %1$s y tú veréis la dirección IP del otro. Ambos tenéis que permitirlo.
+Conexiones
+Oculta dónde estás y con quién hablas. Recomendado.
+Encuentra contactos en la misma red, incluso sin internet. Otras personas de la red pueden ver que usas esta aplicación.
+Encuentra contactos a pocos metros, incluso sin internet. Las personas cercanas pueden ver que alguien usa esta aplicación.
+Conecta por internet sin Tor, solo con los contactos que permitas. Ellos y los operadores de red pueden ver tu dirección IP.
+Puerto
+Dirección pública (opcional)
+Rellénalo si tu router redirige el puerto %1$s a este dispositivo.
+Guardar
+Puente de Tor
+Usa un puente si Tor está bloqueado donde estás.
+Sin puente
+obfs4 integrado
+Snowflake integrado
+Mis propios puentes
+Puentes, uno por línea
+Consíguelos en bridges.torproject.org o con @GetBridgesBot en Telegram.
+Este puente no es válido
+Idioma
+Predeterminado del sistema
+Onion Messenger está activo
+Tus contactos pueden localizarte
+Conexión
+Se muestra mientras tus contactos pueden localizarte
+Chats
+Perfil
+Imagen, claves y copia de seguridad
+Elegir imagen
+Quitar
+Tus contactos ven esta imagen. Se les envía cifrada.
+Tus contactos ven este nombre. Se les envía cifrado.
+Funcionamiento en segundo plano
+Los mensajes llegan directamente desde el otro teléfono, así que esta aplicación tiene que seguir localizable. Android puede suspenderla para ahorrar batería, y entonces los mensajes llegan tarde o no llegan. Mantenerse activa gasta un poco más de batería.
+La aplicación puede mantenerse activa
+Android puede suspender la aplicación
+Permitir que siga activa
+En teléfonos Samsung
+Samsung también suspende aplicaciones según sus propias reglas. En los ajustes de batería, abre los límites de uso en segundo plano y añade Onion Messenger a las aplicaciones que nunca se suspenden.
+Abrir ajustes de batería
+Continuar
+Copia de seguridad
+Exportar o importar tu perfil
+Exportar perfil
+Guarda tus claves, nombre, imagen, contactos, ajustes y direcciones de Tor e I2P en un archivo cifrado. Quien tenga el archivo y la contraseña podrá leerlo y hacerse pasar por ti.
+Importar perfil
+Abre un archivo creado con «Exportar perfil». Sustituye el perfil de este dispositivo.
+Elegir archivo
+Contraseña
+Al menos %1$s caracteres. No se puede recuperar si la olvidas.
+Repetir contraseña
+Las contraseñas no coinciden
+Incluir mensajes
+Desactívalo para guardar solo el perfil y los contactos. Los archivos nunca se incluyen.
+Perfil exportado
+Contraseña incorrecta o archivo dañado
+Esto no es una copia de Onion Messenger utilizable
+No se ha podido leer o guardar el archivo
+Usa un perfil en un solo dispositivo a la vez. Si hay dos conectados, los mensajes solo llegan a uno.
+¿Sustituir este perfil?
+El perfil, los contactos y los mensajes actuales de este dispositivo se perderán si no los has exportado.
+Sustituir
+Cancelar
+Como Tor, oculta con quién hablas. Conectarse puede tardar unos minutos y gasta más batería. Útil como segunda vía si Tor falla.
+Mostrar nombres y mensajes en las notificaciones
+Si está desactivado, las notificaciones solo dicen que ha llegado un mensaje. Si está activado, otras apps y el historial de notificaciones podrían leerlos.
+Mensaje nuevo
+Mensajes
+Cambiar nombre
+Solo tú ves este nombre. Déjalo vacío para volver a usar «%1$s».
+Nombre
+Se hace llamar %1$s
+Eliminar contacto
+¿Eliminar a %1$s?
+El contacto y todos los mensajes con esta persona se borrarán de este dispositivo. No se puede deshacer. No recibirá ningún aviso. Para volver a escribirte tendrá que enviar una nueva solicitud.
+No hay suficiente espacio libre en este dispositivo para los archivos de %1$s.
+Enviar un archivo
+¿Enviar este archivo?
+El lugar, la fecha, el dispositivo y otros datos ocultos se quitan de la imagen antes de enviarla.
+El archivo se envía tal como está. Los documentos y vídeos pueden contener datos ocultos, como tu nombre o un lugar.
+Preparando el archivo…
+Los archivos pueden ocupar hasta %1$s
+Aún no descargado
+%1$s de %2$s
+Ya no está disponible
+Descargar
+Abrir
+Guardar una copia
+Aquí el archivo está cifrado. Una copia guardada no lo está, y la aplicación con la que lo abras puede conservarlo.
+Eliminar archivo
+Este archivo viene de %1$s. Ábrelo solo si lo esperabas: un archivo puede ser dañino aunque venga de personas de confianza.
+Ninguna aplicación de este dispositivo puede abrir este archivo
+Descargas automáticas
+Los archivos más grandes esperan a que toques «Descargar».
+Nunca
+Hasta %1$s
+Solicitudes de contacto
+Quien tenga tu código puede pedirte que le añadas. No sabrá nada hasta que aceptes.
+No hay solicitudes
+Permitir solicitudes de cualquiera con mi código
+Si está desactivado, solo pueden pedirlo quienes tengan una invitación.
+Nueva solicitud de contacto
+Aceptar
+Rechazar
+Rechazar todas
+Bloquear
+Ya tienes un contacto llamado %1$s. Esta solicitud llega con otras claves, así que puede ser de otra persona.
+Tu solicitud está en camino. Los mensajes para %1$s esperan hasta que se acepte.
+Mensaje con la solicitud (opcional)
+Con invitación
+Sin verificar
+Verificado
+Los archivos e imágenes de contactos sin verificar nunca se descargan ni se muestran sin que lo pidas.
+Cuidado: han aparecido otras claves para %1$s. Vuelve a verificar este contacto antes de confiar en él.
+Invitaciones
+Un código que sirve para una sola solicitud, durante 24 horas. Tú sigues decidiendo si la aceptas.
+Nueva invitación
+Válida hasta %1$s
+Revocar
+Esta invitación ya no es válida
+Bloqueados
+Desbloquear
+Verificar contacto
+Compara este número con el del teléfono de %1$s, en persona o en una llamada. Si son iguales, nadie se ha interpuesto entre vosotros.
+Número de seguridad
+Escanear su código
+Marcar como verificado
+Quitar la verificación
+Estamos juntos
+He escaneado este código desde su propio teléfono. El contacto se marca como verificado.'''
+T['pt']='''Voltar
+Não é possível abrir os seus dados
+Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
+Boas-vindas ao Onion Messenger
+As mensagens viajam diretamente entre dispositivos. Não há conta nem servidor. Escolha o nome que os seus contactos verão.
+Esta é uma versão beta experimental que não foi auditada de forma independente. Não confie nela se a sua segurança depender do sigilo.
+O seu nome
+Criar perfil
+Wi-Fi
+Bluetooth
+IP direto
+Desligado
+A ligar: %1$d%%
+Sem rede
+Ligado
+Ligue o Bluetooth e permita o acesso
+Não suportado neste dispositivo
+Erro: %1$s
+Está offline
+Ligar
+Desligar
+Todas as ligações estão desativadas nas definições
+Definições
+Ainda não há contactos
+Partilhe o seu código ou adicione o de outra pessoa. Poderão escrever-se quando o pedido for aceite.
+O meu código
+Adicionar contacto
+Ainda não há mensagens
+Você: %1$s
+Deixe o seu contacto ler este código ou envie-o por um meio em que ambos confiem.
+Ainda não tem endereço. Até o Tor ou o I2P se ligar pela primeira vez, este código só funciona por perto, por Wi-Fi ou Bluetooth.
+Código QR com o seu código de contacto
+O seu endereço
+Impressão digital das chaves
+Copiar
+Partilhar
+Código de contacto do Onion Messenger
+Incluir o meu endereço IP
+Quem vir este código ficará a saber o seu endereço IP.
+Ler código QR
+Aponte a câmara para o código do seu contacto
+Código de contacto
+Este código de contacto não é válido
+Este é o seu próprio código
+Este contacto só usa ligações que esta versão não suporta
+Se este código não veio diretamente do ecrã do seu contacto, comparem a impressão digital.
+Mensagem
+Enviar
+Em espera
+Entregue
+Diga olá a %1$s
+Não é possível contactar %1$s neste momento. As mensagens em espera são enviadas automaticamente.
+%1$s não aceitou as suas mensagens. O seu código já foi adicionado?
+As chaves encontradas neste endereço não pertencem a %1$s. Nada foi enviado. Peça um novo código.
+Esta mensagem é demasiado longa
+Detalhes do contacto
+Endereços
+Nenhum conhecido
+Permitir ligação direta
+Mais rápida do que o Tor, mas você e %1$s verão o endereço IP um do outro. Ambos têm de permitir.
+Ligações
+Oculta onde está e com quem fala. Recomendado.
+Encontra contactos na mesma rede, mesmo sem internet. Outras pessoas na rede podem ver que usa esta aplicação.
+Encontra contactos a poucos metros, mesmo sem internet. Pessoas próximas podem ver que alguém usa esta aplicação.
+Liga pela internet sem Tor, apenas com os contactos que permitir. Eles e os operadores de rede podem ver o seu endereço IP.
+Porta
+Endereço público (opcional)
+Preencha se o seu router encaminhar a porta %1$s para este dispositivo.
+Guardar
+Ponte do Tor
+Use uma ponte se o Tor estiver bloqueado onde está.
+Sem ponte
+obfs4 integrado
+Snowflake integrado
+As minhas pontes
+Pontes, uma por linha
+Obtenha-as em bridges.torproject.org ou com @GetBridgesBot no Telegram.
+Esta ponte não é válida
+Idioma
+Predefinição do sistema
+O Onion Messenger está ativo
+Os seus contactos podem contactá-lo
+Ligação
+Apresentada enquanto os seus contactos o podem contactar
+Conversas
+Perfil
+Imagem, chaves e cópia de segurança
+Escolher imagem
+Remover
+Os seus contactos veem esta imagem. É-lhes enviada cifrada.
+Os seus contactos veem este nome. É-lhes enviado cifrado.
+Funcionamento em segundo plano
+As mensagens vêm diretamente do outro telemóvel, por isso esta aplicação tem de continuar contactável. O Android pode suspendê-la para poupar bateria, e então as mensagens chegam tarde ou não chegam. Manter-se ativa gasta um pouco mais de bateria.
+A aplicação pode manter-se ativa
+O Android pode suspender a aplicação
+Permitir que fique ativa
+Em telemóveis Samsung
+A Samsung também suspende aplicações segundo as suas próprias regras. Nas definições da bateria, abra os limites de utilização em segundo plano e adicione o Onion Messenger às aplicações que nunca são suspensas.
+Abrir definições da bateria
+Continuar
+Cópia de segurança
+Exportar ou importar o seu perfil
+Exportar perfil
+Guarda as suas chaves, nome, imagem, contactos, definições e endereços Tor e I2P num ficheiro cifrado. Quem tiver o ficheiro e a palavra-passe pode lê-lo e fazer-se passar por si.
+Importar perfil
+Abre um ficheiro criado com «Exportar perfil». Substitui o perfil deste dispositivo.
+Escolher ficheiro
+Palavra-passe
+Pelo menos %1$s caracteres. Não pode ser recuperada se a esquecer.
+Repetir palavra-passe
+As palavras-passe não coincidem
+Incluir mensagens
+Desative para guardar apenas o perfil e os contactos. Os ficheiros nunca são incluídos.
+Perfil exportado
+Palavra-passe errada ou ficheiro danificado
+Isto não é uma cópia do Onion Messenger utilizável
+Não foi possível ler ou guardar o ficheiro
+Use um perfil num só dispositivo de cada vez. Se dois estiverem ligados, as mensagens só chegam a um.
+Substituir este perfil?
+O perfil, os contactos e as mensagens atuais deste dispositivo perdem-se se não os tiver exportado.
+Substituir
+Cancelar
+Como o Tor, oculta com quem fala. A ligação pode demorar alguns minutos e gasta mais bateria. Útil como segunda via se o Tor falhar.
+Mostrar nomes e mensagens nas notificações
+Se desativado, as notificações dizem apenas que chegou uma mensagem. Se ativado, outras apps e o histórico de notificações poderão lê-los.
+Nova mensagem
+Mensagens
+Mudar o nome
+Só você vê este nome. Deixe vazio para voltar a usar “%1$s”.
+Nome
+Usa o nome %1$s
+Remover contacto
+Remover %1$s?
+O contacto e todas as mensagens trocadas serão apagados deste dispositivo. Não é possível anular. O contacto não é avisado. Para voltar a escrever-lhe, terá de enviar um novo pedido.
+Não há espaço livre suficiente neste dispositivo para os ficheiros de %1$s.
+Enviar um ficheiro
+Enviar este ficheiro?
+O lugar, a data, o dispositivo e outros dados ocultos são removidos da imagem antes do envio.
+O ficheiro é enviado tal como está. Documentos e vídeos podem conter dados ocultos, como o seu nome ou um lugar.
+A preparar o ficheiro…
+Os ficheiros podem ter até %1$s
+Ainda não transferido
+%1$s de %2$s
+Já não está disponível
+Transferir
+Abrir
+Guardar uma cópia
+Aqui o ficheiro está cifrado. Uma cópia guardada não está, e a aplicação usada para o abrir pode conservá-lo.
+Eliminar ficheiro
+Este ficheiro vem de %1$s. Abra-o apenas se o esperava: os ficheiros podem ser nocivos, mesmo vindos de pessoas de confiança.
+Nenhuma aplicação neste dispositivo pode abrir este ficheiro
+Transferências automáticas
+Os ficheiros maiores esperam até tocar em “Transferir”.
+Nunca
+Até %1$s
+Pedidos de contacto
+Quem tem o seu código pode pedir para ser adicionado. Nada saberá até que aceite.
+Sem pedidos
+Permitir pedidos de qualquer pessoa com o meu código
+Se desativado, só quem tem um convite pode pedir.
+Novo pedido de contacto
+Aceitar
+Recusar
+Recusar todos
+Bloquear
+Já tem um contacto chamado %1$s. Este pedido vem com outras chaves, por isso pode ser de outra pessoa.
+O seu pedido está a caminho. As mensagens para %1$s aguardam até ser aceite.
+Mensagem com o pedido (opcional)
+Com convite
+Não verificado
+Verificado
+Os ficheiros e imagens de contactos não verificados nunca são transferidos nem mostrados sem que o peça.
+Cuidado: surgiram outras chaves para %1$s. Verifique novamente este contacto antes de confiar nele.
+Convites
+Um código que serve para um único pedido, durante 24 horas. Continua a ser você a decidir se o aceita.
+Novo convite
+Válido até %1$s
+Revogar
+Este convite já não é válido
+Bloqueados
+Desbloquear
+Verificar contacto
+Compare este número com o que aparece no telemóvel de %1$s, lado a lado ou numa chamada. Se forem iguais, ninguém se intrometeu entre vós.
+Número de segurança
+Ler antes o código
+Marcar como verificado
+Remover a verificação
+Estamos juntos
+Li este código no próprio telemóvel da pessoa. O contacto fica marcado como verificado.'''
+T['ru']='''Назад
+Не удаётся открыть ваши данные
+Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
+Добро пожаловать в Onion Messenger
+Сообщения передаются напрямую между устройствами. Нет ни учётной записи, ни сервера. Выберите имя, которое увидят ваши контакты.
+Это экспериментальная бета-версия, не прошедшая независимый аудит. Не полагайтесь на неё, если от секретности зависит ваша безопасность.
+Ваше имя
+Создать профиль
+Wi-Fi
+Bluetooth
+Прямой IP
+Выключено
+Подключение: %1$d %%
+Нет сети
+Включено
+Включите Bluetooth и разрешите доступ
+Не поддерживается на этом устройстве
+Ошибка: %1$s
+Вы не в сети
+Подключиться
+Отключиться
+Все подключения выключены в настройках
+Настройки
+Контактов пока нет
+Поделитесь своим кодом или добавьте код другого человека. Писать друг другу можно, когда запрос будет принят.
+Мой код
+Добавить контакт
+Сообщений пока нет
+Вы: %1$s
+Дайте контакту отсканировать код или отправьте его по каналу, которому вы оба доверяете.
+У вас пока нет адреса. До первого подключения к Tor или I2P этот код работает только поблизости, по Wi-Fi или Bluetooth.
+QR-код с вашим кодом контакта
+Ваш адрес
+Отпечаток ключей
+Копировать
+Поделиться
+Код контакта Onion Messenger
+Добавить мой IP-адрес
+Любой, кто увидит этот код, узнает ваш IP-адрес.
+Сканировать QR-код
+Наведите камеру на код вашего контакта
+Код контакта
+Это недействительный код контакта
+Это ваш собственный код
+Этот контакт использует только подключения, которые эта версия не поддерживает
+Если код получен не прямо с экрана вашего контакта, сверьте с ним отпечаток.
+Сообщение
+Отправить
+Ожидает
+Доставлено
+Поздоровайтесь: %1$s
+Контакт %1$s сейчас недоступен. Ожидающие сообщения отправятся автоматически.
+Контакт %1$s не принимает ваши сообщения. Ваш код уже добавлен?
+Ключи по этому адресу не принадлежат контакту %1$s. Ничего не отправлено. Попросите новый код.
+Сообщение слишком длинное
+Сведения о контакте
+Адреса
+Неизвестны
+Разрешить прямое подключение
+Быстрее, чем Tor, но вы и %1$s увидите IP-адреса друг друга. Разрешить должны вы оба.
+Подключения
+Скрывает, где вы находитесь и с кем общаетесь. Рекомендуется.
+Находит контакты в той же сети, даже без интернета. Другие в этой сети могут видеть, что вы используете приложение.
+Находит контакты в нескольких метрах, даже без интернета. Люди рядом могут видеть, что кто-то использует приложение.
+Подключается через интернет без Tor, только с разрешёнными вами контактами. Они и операторы сети видят ваш IP-адрес.
+Порт
+Публичный адрес (необязательно)
+Заполните, если ваш роутер перенаправляет порт %1$s на это устройство.
+Сохранить
+Мост Tor
+Используйте мост, если Tor у вас заблокирован.
+Без моста
+Встроенный obfs4
+Встроенный Snowflake
+Свои мосты
+Мосты, по одному в строке
+Их можно получить на bridges.torproject.org или у @GetBridgesBot в Telegram.
+Это недействительный мост
+Язык
+Как в системе
+Onion Messenger работает
+Ваши контакты могут связаться с вами
+Подключение
+Показывается, пока контакты могут с вами связаться
+Чаты
+Профиль
+Фото, ключи и резервная копия
+Выбрать изображение
+Удалить
+Ваши контакты видят это изображение. Оно отправляется им в зашифрованном виде.
+Ваши контакты видят это имя. Оно отправляется им в зашифрованном виде.
+Работа в фоновом режиме
+Сообщения приходят прямо с другого телефона, поэтому приложение должно оставаться на связи. Android может усыпить его для экономии заряда, и тогда сообщения приходят с опозданием или не приходят вовсе. Постоянная работа расходует немного больше заряда.
+Приложение может оставаться активным
+Android может усыпить приложение
+Разрешить оставаться активным
+На телефонах Samsung
+Samsung также усыпляет приложения по собственным правилам. В настройках батареи откройте ограничения использования в фоновом режиме и добавьте Onion Messenger в список приложений, которые никогда не переходят в спящий режим.
+Открыть настройки батареи
+Продолжить
+Резервная копия
+Экспорт или импорт профиля
+Экспортировать профиль
+Сохраняет ключи, имя, изображение, контакты, настройки и адреса Tor и I2P в одном зашифрованном файле. Любой, у кого есть файл и пароль, сможет прочитать его и выдавать себя за вас.
+Импортировать профиль
+Открывает файл, созданный через «Экспортировать профиль». Он заменит профиль на этом устройстве.
+Выбрать файл
+Пароль
+Не менее %1$s символов. Забытый пароль восстановить нельзя.
+Повторите пароль
+Пароли не совпадают
+Включить сообщения
+Выключите, чтобы сохранить только профиль и контакты. Файлы никогда не включаются.
+Профиль экспортирован
+Неверный пароль или файл повреждён
+Это не подходящая резервная копия Onion Messenger
+Не удалось прочитать или сохранить файл
+Используйте профиль только на одном устройстве. Если в сети сразу два, сообщения придут лишь на одно.
+Заменить этот профиль?
+Текущие профиль, контакты и сообщения на этом устройстве будут потеряны, если вы их не экспортировали.
+Заменить
+Отмена
+Как и Tor, скрывает, с кем вы общаетесь. Подключение может занять несколько минут и расходует больше заряда. Полезно как запасной путь, если Tor не работает.
+Показывать имена и сообщения в уведомлениях
+Если выключено, уведомления лишь сообщают о новом сообщении. Если включено, их смогут прочитать другие приложения, они могут остаться и в истории уведомлений.
+Новое сообщение
+Сообщения
+Переименовать
+Это имя видите только вы. Оставьте поле пустым, чтобы вернуть «%1$s».
+Имя
+Называет себя %1$s
+Удалить контакт
+Удалить контакт %1$s?
+Контакт и вся переписка с ним будут удалены с этого устройства. Отменить это нельзя. Контакт не получит уведомления. Чтобы снова писать вам, ему придётся отправить новый запрос.
+На этом устройстве недостаточно места для файлов от %1$s.
+Отправить файл
+Отправить этот файл?
+Место, время, устройство и другие скрытые сведения удаляются из изображения перед отправкой.
+Файл отправляется без изменений. Документы и видео могут содержать скрытые сведения, например ваше имя или место.
+Подготовка файла…
+Размер файла — не более %1$s
+Ещё не загружено
+%1$s из %2$s
+Больше не доступен
+Загрузить
+Открыть
+Сохранить копию
+Здесь файл зашифрован. Сохранённая копия не зашифрована, а приложение, в котором вы его откроете, может оставить его у себя.
+Удалить файл
+Отправитель файла: %1$s. Открывайте его, только если ждали: файлы могут быть вредоносными, даже от тех, кому вы доверяете.
+На этом устройстве нет приложения для этого файла
+Автоматическая загрузка
+Файлы большего размера ждут, пока вы не нажмёте «Загрузить».
+Никогда
+До %1$s
+Запросы на добавление
+Те, у кого есть ваш код, могут попросить добавить их. Пока вы не примете запрос, они ничего не узнают.
+Запросов нет
+Разрешить запросы всем, у кого есть мой код
+Если выключено, запрос могут отправить только приглашённые.
+Новый запрос на добавление
+Принять
+Отклонить
+Отклонить все
+Заблокировать
+У вас уже есть контакт с именем %1$s. Этот запрос пришёл с другими ключами, поэтому может быть от другого человека.
+Ваш запрос отправляется. Сообщения для %1$s подождут, пока его не примут.
+Сообщение к запросу (необязательно)
+По приглашению
+Не проверен
+Проверен
+Файлы и изображения от непроверенных контактов никогда не загружаются и не показываются без вашей просьбы.
+Осторожно: для %1$s появились другие ключи. Проверьте этот контакт заново, прежде чем доверять ему.
+Приглашения
+Код действует для одного запроса в течение 24 часов. Принимать ли его, по-прежнему решаете вы.
+Новое приглашение
+Действует до %1$s
+Отозвать
+Это приглашение больше не действует
+Заблокированные
+Разблокировать
+Проверить контакт
+Сравните этот номер с номером на телефоне %1$s, рядом или по телефону. Если они совпадают, между вами никого нет.
+Номер безопасности
+Сканировать код собеседника
+Отметить как проверенный
+Снять отметку о проверке
+Мы рядом
+Код отсканирован прямо с телефона этого человека. Контакт будет отмечен как проверенный.'''
+T['zh']='''返回
+无法打开您的数据
+无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
+欢迎使用 Onion Messenger
+消息在设备之间直接传送，没有账号，也没有服务器。请选择联系人将看到的名字。
+这是未经独立审计的实验性测试版。如果您的安全取决于保密，请不要依赖它。
+您的名字
+创建个人资料
+Wi-Fi
+蓝牙
+直连 IP
+关闭
+正在连接：%1$d%%
+无网络
+开启
+请打开蓝牙并允许访问
+此设备不支持
+错误：%1$s
+您处于离线状态
+连接
+断开连接
+所有连接方式都已在设置中关闭
+设置
+还没有联系人
+分享您的代码，或添加他人的代码。请求被接受后即可互发消息。
+我的代码
+添加联系人
+还没有消息
+您：%1$s
+让联系人扫描此代码，或通过双方都信任的渠道发送。
+您还没有地址。在首次连接 Tor 或 I2P 之前，此代码只能在附近通过 Wi-Fi 或蓝牙使用。
+包含您的联系人代码的二维码
+您的地址
+密钥指纹
+复制
+分享
+Onion Messenger 联系人代码
+包含我的 IP 地址
+任何看到此代码的人都会知道您的 IP 地址。
+扫描二维码
+将相机对准联系人的代码
+联系人代码
+这不是有效的联系人代码
+这是您自己的代码
+此联系人只使用本版本不支持的连接方式
+如果此代码不是直接来自联系人的屏幕，请与对方核对指纹。
+消息
+发送
+等待中
+已送达
+向 %1$s 打个招呼
+目前无法联系到 %1$s。等待中的消息会自动发送。
+%1$s 未接受您的消息。对方添加您的代码了吗？
+在此地址找到的密钥不属于 %1$s。未发送任何内容。请向对方索取新代码。
+此消息太长
+联系人详情
+地址
+无已知地址
+允许直接连接
+比 Tor 更快，但您和 %1$s 会看到彼此的 IP 地址。双方都必须允许。
+连接方式
+隐藏您的位置和通信对象。推荐使用。
+查找同一网络中的联系人，无需互联网。网络中的其他人可以看到您在使用此应用。
+查找几米之内的联系人，无需互联网。附近的人可以看到有人在使用此应用。
+不经 Tor 通过互联网连接，仅限您允许的联系人。对方和网络运营商可以看到您的 IP 地址。
+端口
+公网地址（可选）
+如果路由器将端口 %1$s 转发到此设备，请填写。
+保存
+Tor 网桥
+如果您所在地区封锁了 Tor，请使用网桥。
+不使用网桥
+内置 obfs4
+内置 Snowflake
+我自己的网桥
+网桥，每行一个
+可从 bridges.torproject.org 或 Telegram 上的 @GetBridgesBot 获取。
+这不是有效的网桥
+语言
+跟随系统
+Onion Messenger 正在运行
+联系人可以联系到您
+连接
+在联系人可以联系到您时显示
+聊天
+个人资料
+头像、密钥和备份
+选择图片
+移除
+联系人会看到此图片。图片以加密方式发送给他们。
+联系人会看到此名称。名称以加密方式发送给他们。
+后台运行
+消息直接来自对方的手机，因此本应用必须保持可连接。Android 可能会为了省电而让它休眠，这时消息会延迟到达，甚至无法到达。保持运行会多消耗少量电量。
+应用可以保持运行
+Android 可能会让应用休眠
+允许保持运行
+在三星手机上
+三星还会按自己的规则让应用休眠。请在电池设置中打开后台使用限制，并将 Onion Messenger 添加到从不休眠的应用中。
+打开电池设置
+继续
+备份
+导出或导入您的个人资料
+导出个人资料
+将您的密钥、名字、头像、联系人、设置以及 Tor 和 I2P 地址保存到一个加密文件中。任何拥有该文件和密码的人都能读取它并冒充您。
+导入个人资料
+打开用“导出个人资料”创建的文件。它会替换此设备上的个人资料。
+选择文件
+密码
+至少 %1$s 个字符。忘记后无法找回。
+重复密码
+两次输入的密码不一致
+包含消息
+关闭后仅保存个人资料和联系人。文件始终不包含在内。
+个人资料已导出
+密码错误或文件已损坏
+这不是可用的 Onion Messenger 备份
+无法读取或保存文件
+同一时间只在一台设备上使用同一个人资料。如果两台同时在线，消息只会到达其中一台。
+替换此个人资料？
+如果尚未导出，此设备上当前的个人资料、联系人和消息将会丢失。
+替换
+取消
+与 Tor 一样，可隐藏您与谁交谈。连接可能需要几分钟，耗电更多。Tor 无法使用时可作为第二条途径。
+在通知中显示名字和消息
+关闭时，通知只提示有新消息。开启时，其他应用和通知历史记录可能会读到这些内容。
+新消息
+消息
+重命名
+只有您能看到这个名字。留空则恢复使用“%1$s”。
+名字
+对方自称 %1$s
+删除联系人
+删除 %1$s？
+该联系人以及与其的所有消息将从此设备上删除，且无法撤销。对方不会收到通知。若要再次给您发消息，对方需要发送新的请求。
+此设备的可用空间不足，无法接收 %1$s 的文件。
+发送文件
+发送此文件？
+发送前会从图片中移除地点、时间、设备等隐藏信息。
+文件将原样发送。文档和视频可能包含隐藏信息，例如您的姓名或地点。
+正在准备文件…
+文件大小上限为 %1$s
+尚未下载
+%1$s / %2$s
+不再可用
+下载
+打开
+保存副本
+文件在此处是加密的。保存的副本不加密，用来打开它的应用也可能保留它。
+删除文件
+此文件来自 %1$s。仅在您预期收到时才打开：即使来自您信任的人，文件也可能有害。
+此设备上没有可打开此文件的应用
+自动下载
+更大的文件会等您点按“下载”。
+从不
+不超过 %1$s
+联系人请求
+拥有您代码的人可以请求添加您。在您接受之前，对方不会得知任何信息。
+没有请求
+允许任何拥有我代码的人发送请求
+关闭后，只有收到邀请的人才能发送请求。
+新的联系人请求
+接受
+拒绝
+全部拒绝
+屏蔽
+您已有名为 %1$s 的联系人。此请求使用不同的密钥，因此可能来自其他人。
+您的请求正在发送。发给 %1$s 的消息会等到对方接受后送达。
+随请求附上的消息（可选）
+已邀请
+未验证
+已验证
+未经您要求，绝不会下载或显示未验证联系人的文件和图片。
+注意：%1$s 出现了不同的密钥。请重新验证此联系人后再信任。
+邀请
+仅可用于一次请求的代码，24 小时内有效。是否接受仍由您决定。
+新建邀请
+有效期至 %1$s
+撤销
+此邀请已失效
+已屏蔽
+取消屏蔽
+验证联系人
+请当面或通过电话，将此号码与 %1$s 手机上的号码进行比较。如果两者相同，说明没有人在中间冒充。
+安全号码
+改为扫描对方的代码
+标记为已验证
+取消验证
+我们在一起
+我是直接从对方手机上扫描此代码的。该联系人将标记为已验证。'''
+T['ko']='''뒤로
+데이터를 열 수 없습니다
+이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
+Onion Messenger에 오신 것을 환영합니다
+메시지는 기기 간에 직접 전달됩니다. 계정도 서버도 없습니다. 연락처에 표시될 이름을 정하세요.
+독립적인 보안 감사를 받지 않은 실험적 베타 버전입니다. 비밀 유지에 안전이 달려 있다면 이 앱에 의존하지 마세요.
+내 이름
+프로필 만들기
+Wi-Fi
+블루투스
+직접 IP
+꺼짐
+연결 중: %1$d%%
+네트워크 없음
+켜짐
+블루투스를 켜고 접근을 허용하세요
+이 기기에서 지원되지 않음
+오류: %1$s
+오프라인 상태입니다
+연결
+연결 끊기
+설정에서 모든 연결이 꺼져 있습니다
+설정
+아직 연락처가 없습니다
+내 코드를 공유하거나 다른 사람의 코드를 추가하세요. 요청이 수락되면 메시지를 주고받을 수 있습니다.
+내 코드
+연락처 추가
+아직 메시지가 없습니다
+나: %1$s
+상대방이 이 코드를 스캔하게 하거나 서로 신뢰하는 방법으로 보내세요.
+아직 주소가 없습니다. Tor나 I2P에 처음 연결될 때까지 이 코드는 가까운 곳에서 Wi-Fi나 블루투스로만 사용할 수 있습니다.
+내 연락처 코드가 담긴 QR 코드
+내 주소
+키 지문
+복사
+공유
+Onion Messenger 연락처 코드
+내 IP 주소 포함
+이 코드를 보는 사람은 누구나 내 IP 주소를 알게 됩니다.
+QR 코드 스캔
+카메라로 상대방의 코드를 비추세요
+연락처 코드
+올바른 연락처 코드가 아닙니다
+내 코드입니다
+이 연락처는 이 버전에서 지원하지 않는 연결만 사용합니다
+상대방의 화면에서 직접 받은 코드가 아니라면 함께 지문을 비교하세요.
+메시지
+보내기
+대기 중
+전달됨
+%1$s님에게 인사해 보세요
+지금은 %1$s님에게 연결할 수 없습니다. 대기 중인 메시지는 자동으로 전송됩니다.
+%1$s님이 메시지를 수락하지 않았습니다. 상대방이 내 코드를 추가했나요?
+이 주소에서 찾은 키는 %1$s님의 것이 아닙니다. 아무것도 보내지 않았습니다. 새 코드를 요청하세요.
+메시지가 너무 깁니다
+연락처 정보
+주소
+알려진 주소 없음
+직접 연결 허용
+Tor보다 빠르지만 나와 %1$s님이 서로의 IP 주소를 보게 됩니다. 두 사람 모두 허용해야 합니다.
+연결
+내 위치와 대화 상대를 숨깁니다. 권장합니다.
+인터넷 없이도 같은 네트워크에 있는 연락처를 찾습니다. 네트워크의 다른 사람이 내가 이 앱을 쓴다는 것을 볼 수 있습니다.
+인터넷 없이도 몇 미터 안의 연락처를 찾습니다. 주변 사람이 누군가 이 앱을 쓴다는 것을 볼 수 있습니다.
+Tor 없이 인터넷으로, 내가 허용한 연락처와만 연결합니다. 상대방과 통신 사업자가 내 IP 주소를 볼 수 있습니다.
+포트
+공인 주소(선택 사항)
+공유기가 포트 %1$s을(를) 이 기기로 전달하는 경우 입력하세요.
+저장
+Tor 브리지
+Tor가 차단된 곳에서는 브리지를 사용하세요.
+브리지 없음
+내장 obfs4
+내장 Snowflake
+내 브리지
+브리지, 한 줄에 하나씩
+bridges.torproject.org 또는 텔레그램의 @GetBridgesBot에서 받을 수 있습니다.
+올바른 브리지가 아닙니다
+언어
+시스템 기본값
+Onion Messenger 실행 중
+연락처가 나에게 연결할 수 있습니다
+연결
+연락처가 나에게 연결할 수 있는 동안 표시됩니다
+채팅
+프로필
+사진, 키 및 백업
+사진 선택
+제거
+연락처가 이 사진을 볼 수 있습니다. 암호화되어 전송됩니다.
+연락처가 이 이름을 볼 수 있습니다. 암호화되어 전송됩니다.
+백그라운드 실행
+메시지는 상대방의 휴대전화에서 직접 오므로 이 앱은 항상 연결 가능한 상태여야 합니다. Android가 배터리를 아끼려고 앱을 절전 상태로 전환하면 메시지가 늦게 오거나 오지 않을 수 있습니다. 계속 실행하면 배터리를 조금 더 사용합니다.
+앱이 계속 실행될 수 있습니다
+Android가 앱을 절전 상태로 전환할 수 있습니다
+계속 실행 허용
+삼성 휴대전화의 경우
+삼성은 자체 규칙에 따라서도 앱을 절전 상태로 전환합니다. 배터리 설정에서 백그라운드 사용 제한을 열고 Onion Messenger를 절전하지 않는 앱에 추가하세요.
+배터리 설정 열기
+계속
+백업
+프로필 내보내기 또는 가져오기
+프로필 내보내기
+키, 이름, 사진, 연락처, 설정, Tor 및 I2P 주소를 암호화된 파일 하나에 저장합니다. 파일과 비밀번호를 가진 사람은 누구나 내용을 읽고 나를 사칭할 수 있습니다.
+프로필 가져오기
+‘프로필 내보내기’로 만든 파일을 엽니다. 이 기기의 프로필을 대체합니다.
+파일 선택
+비밀번호
+%1$s자 이상이어야 합니다. 잊어버리면 복구할 수 없습니다.
+비밀번호 다시 입력
+비밀번호가 일치하지 않습니다
+메시지 포함
+끄면 프로필과 연락처만 저장합니다. 파일은 포함되지 않습니다.
+프로필을 내보냈습니다
+비밀번호가 틀렸거나 파일이 손상되었습니다
+사용할 수 있는 Onion Messenger 백업이 아닙니다
+파일을 읽거나 저장할 수 없습니다
+프로필은 한 번에 한 기기에서만 사용하세요. 두 기기가 온라인이면 메시지는 그중 하나에만 도착합니다.
+이 프로필을 대체할까요?
+내보내지 않았다면 이 기기의 현재 프로필, 연락처, 메시지가 사라집니다.
+대체
+취소
+Tor처럼 누구와 대화하는지 숨깁니다. 연결에 몇 분이 걸릴 수 있고 배터리를 더 씁니다. Tor가 안 될 때 두 번째 경로로 유용합니다.
+알림에 이름과 메시지 표시
+끄면 메시지가 왔다는 것만 알립니다. 켜면 다른 앱이나 알림 기록에서 내용을 읽을 수 있습니다.
+새 메시지
+메시지
+이름 바꾸기
+이 이름은 나에게만 보입니다. 비워 두면 다시 “%1$s”(으)로 표시됩니다.
+이름
+상대가 정한 이름: %1$s
+연락처 삭제
+%1$s 님을 삭제할까요?
+이 연락처와 주고받은 모든 메시지가 이 기기에서 삭제되며 되돌릴 수 없습니다. 상대에게는 알리지 않습니다. 다시 메시지를 보내려면 상대가 새 요청을 보내야 합니다.
+이 기기에 %1$s 님의 파일을 받을 여유 공간이 부족합니다.
+파일 보내기
+이 파일을 보낼까요?
+보내기 전에 사진에서 장소, 시간, 기기 등 숨은 정보를 제거합니다.
+파일은 있는 그대로 전송됩니다. 문서와 동영상에는 이름이나 장소 같은 숨은 정보가 들어 있을 수 있습니다.
+파일 준비 중…
+파일은 최대 %1$s까지 가능합니다
+아직 다운로드되지 않음
+%1$s / %2$s
+더 이상 사용할 수 없음
+다운로드
+열기
+사본 저장
+여기서는 파일이 암호화되어 있습니다. 저장한 사본은 암호화되지 않으며, 파일을 여는 앱이 파일을 보관할 수도 있습니다.
+파일 삭제
+%1$s 님이 보낸 파일입니다. 기다리던 파일일 때만 여세요. 믿는 사람이 보낸 파일도 해로울 수 있습니다.
+이 기기에는 이 파일을 열 수 있는 앱이 없습니다
+자동 다운로드
+더 큰 파일은 ‘다운로드’를 누를 때까지 기다립니다.
+안 함
+최대 %1$s
+연락처 요청
+내 코드를 가진 사람은 추가를 요청할 수 있습니다. 수락하기 전까지 상대방은 아무것도 알 수 없습니다.
+요청 없음
+내 코드를 가진 모든 사람의 요청 허용
+끄면 초대를 받은 사람만 요청할 수 있습니다.
+새 연락처 요청
+수락
+거절
+모두 거절
+차단
+이미 %1$s(이)라는 연락처가 있습니다. 이 요청은 다른 키를 사용하므로 다른 사람일 수 있습니다.
+요청을 보내는 중입니다. %1$s님에게 보내는 메시지는 요청이 수락될 때까지 기다립니다.
+요청과 함께 보낼 메시지(선택 사항)
+초대됨
+확인되지 않음
+확인됨
+확인되지 않은 연락처의 파일과 사진은 요청하지 않는 한 다운로드되거나 표시되지 않습니다.
+주의: %1$s님에 대해 다른 키가 나타났습니다. 신뢰하기 전에 이 연락처를 다시 확인하세요.
+초대
+24시간 안에 한 번의 요청에만 쓸 수 있는 코드입니다. 수락 여부는 여전히 직접 결정합니다.
+새 초대
+%1$s까지 유효
+취소하기
+이 초대는 더 이상 유효하지 않습니다
+차단됨
+차단 해제
+연락처 확인
+직접 만나거나 통화하면서 이 번호를 %1$s님의 휴대전화에 표시된 번호와 비교하세요. 두 번호가 같으면 중간에 끼어든 사람이 없는 것입니다.
+안전 번호
+대신 상대방의 코드 스캔
+확인됨으로 표시
+확인 표시 제거
+함께 있습니다
+상대방의 휴대전화에서 직접 이 코드를 스캔했습니다. 연락처가 확인됨으로 표시됩니다.'''
+T['ja']='''戻る
+データを開けません
+この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
+Onion Messenger へようこそ
+メッセージは端末間で直接送られます。アカウントもサーバーもありません。連絡先に表示される名前を決めてください。
+これは独立した監査を受けていない実験的なベータ版です。秘密の保持に安全がかかっている場合は、頼らないでください。
+あなたの名前
+プロフィールを作成
+Wi-Fi
+Bluetooth
+直接 IP
+オフ
+接続中: %1$d%%
+ネットワークなし
+オン
+Bluetooth をオンにしてアクセスを許可してください
+この端末では利用できません
+エラー: %1$s
+オフラインです
+接続
+切断
+設定ですべての接続がオフになっています
+設定
+連絡先はまだありません
+自分のコードを共有するか、相手のコードを追加してください。リクエストが承認されるとメッセージをやり取りできます。
+自分のコード
+連絡先を追加
+メッセージはまだありません
+自分: %1$s
+相手にこのコードを読み取ってもらうか、双方が信頼できる方法で送ってください。
+まだアドレスがありません。Tor か I2P に初めて接続するまで、このコードは近くで Wi-Fi か Bluetooth を使う場合のみ有効です。
+自分の連絡先コードの QR コード
+自分のアドレス
+鍵のフィンガープリント
+コピー
+共有
+Onion Messenger の連絡先コード
+自分の IP アドレスを含める
+このコードを見た人は誰でもあなたの IP アドレスを知ることになります。
+QR コードをスキャン
+相手のコードにカメラを向けてください
+連絡先コード
+有効な連絡先コードではありません
+これは自分のコードです
+この連絡先は、このバージョンが対応していない接続のみを使用しています
+相手の画面から直接読み取ったコードでない場合は、フィンガープリントを相手と照合してください。
+メッセージ
+送信
+待機中
+配信済み
+%1$s さんに挨拶しましょう
+現在 %1$s さんに接続できません。待機中のメッセージは自動的に送信されます。
+%1$s さんはメッセージを受け入れていません。相手はあなたのコードを追加しましたか？
+このアドレスで見つかった鍵は %1$s さんのものではありません。何も送信していません。新しいコードを依頼してください。
+メッセージが長すぎます
+連絡先の詳細
+アドレス
+不明
+直接接続を許可
+Tor より高速ですが、あなたと %1$s さんは互いの IP アドレスを知ることになります。双方の許可が必要です。
+接続
+あなたの居場所と会話の相手を隠します。推奨。
+インターネットがなくても同じネットワーク上の連絡先を見つけます。ネットワーク上の他の人には、あなたがこのアプリを使っていることがわかります。
+インターネットがなくても数メートル以内の連絡先を見つけます。近くの人には、誰かがこのアプリを使っていることがわかります。
+Tor を使わずインターネットで、許可した連絡先とのみ接続します。相手と通信事業者にあなたの IP アドレスが見えます。
+ポート
+公開アドレス（任意）
+ルーターがポート %1$s をこの端末に転送している場合に入力してください。
+保存
+Tor ブリッジ
+Tor がブロックされている場所ではブリッジを使ってください。
+ブリッジなし
+内蔵 obfs4
+内蔵 Snowflake
+自分のブリッジ
+ブリッジ（1 行に 1 つ）
+bridges.torproject.org または Telegram の @GetBridgesBot で入手できます。
+有効なブリッジではありません
+言語
+システムのデフォルト
+Onion Messenger は動作中です
+連絡先があなたに接続できます
+接続
+連絡先があなたに接続できる間、表示されます
+チャット
+プロフィール
+画像、鍵、バックアップ
+画像を選択
+削除
+連絡先にはこの画像が表示されます。暗号化して送信されます。
+連絡先にはこの名前が表示されます。暗号化して送信されます。
+バックグラウンドでの動作
+メッセージは相手の端末から直接届くため、このアプリは常に接続できる状態でなければなりません。Androidが電池を節約するためにアプリをスリープさせると、メッセージが遅れたり、届かなかったりします。動作し続けると、電池の消費が少し増えます。
+アプリは動作し続けることができます
+Androidがアプリをスリープさせることがあります
+動作し続けることを許可
+Samsungの端末の場合
+Samsungは独自のルールでもアプリをスリープさせます。電池の設定でバックグラウンドでの使用制限を開き、スリープさせないアプリにOnion Messengerを追加してください。
+電池の設定を開く
+続ける
+バックアップ
+プロフィールの書き出しと読み込み
+プロフィールを書き出す
+鍵、名前、画像、連絡先、設定、Tor と I2P のアドレスを 1 つの暗号化ファイルに保存します。ファイルとパスワードを持つ人は誰でも内容を読み、あなたになりすますことができます。
+プロフィールを読み込む
+「プロフィールを書き出す」で作成したファイルを開きます。この端末のプロフィールは置き換えられます。
+ファイルを選択
+パスワード
+%1$s 文字以上。忘れると復元できません。
+パスワードを再入力
+パスワードが一致しません
+メッセージを含める
+オフにするとプロフィールと連絡先のみを保存します。ファイルは含まれません。
+プロフィールを書き出しました
+パスワードが違うか、ファイルが壊れています
+使用できる Onion Messenger のバックアップではありません
+ファイルの読み取りまたは保存ができませんでした
+プロフィールは一度に 1 台の端末でのみ使ってください。2 台がオンラインの場合、メッセージは片方にしか届きません。
+このプロフィールを置き換えますか？
+書き出していない場合、この端末の現在のプロフィール、連絡先、メッセージは失われます。
+置き換える
+キャンセル
+Tor と同じく、誰と話しているかを隠します。接続に数分かかることがあり、電池の消費も増えます。Tor が使えないときの第二の経路として役立ちます。
+通知に名前とメッセージを表示
+オフの場合、通知はメッセージが届いたことだけを知らせます。オンの場合、他のアプリや通知履歴から読まれる可能性があります。
+新しいメッセージ
+メッセージ
+名前を変更
+この名前はあなたにだけ表示されます。空欄にすると「%1$s」に戻ります。
+名前
+本人が使っている名前: %1$s
+連絡先を削除
+%1$s を削除しますか？
+この連絡先と、やり取りしたすべてのメッセージがこのデバイスから削除されます。元に戻せません。相手には通知されません。再びメッセージを送るには、相手が新しいリクエストを送る必要があります。
+この端末には%1$sさんのファイルを受け取る空き容量がありません。
+ファイルを送信
+このファイルを送信しますか？
+送信前に、場所、日時、機種などの隠れた情報を画像から取り除きます。
+ファイルはそのまま送信されます。文書や動画には、名前や場所などの隠れた情報が含まれることがあります。
+ファイルを準備中…
+ファイルは%1$sまでです
+未ダウンロード
+%1$s / %2$s
+利用できなくなりました
+ダウンロード
+開く
+コピーを保存
+ここではファイルは暗号化されています。保存したコピーは暗号化されず、開いたアプリがファイルを保持することもあります。
+ファイルを削除
+%1$sさんからのファイルです。心当たりがある場合だけ開いてください。信頼する人からのファイルでも有害なことがあります。
+この端末にはこのファイルを開けるアプリがありません
+自動ダウンロード
+これより大きいファイルは「ダウンロード」をタップするまで待ちます。
+しない
+%1$sまで
+連絡先リクエスト
+あなたのコードを持つ人は追加をリクエストできます。承認するまで相手には何も伝わりません。
+リクエストはありません
+自分のコードを持つすべての人からのリクエストを許可
+オフにすると、招待された人だけがリクエストできます。
+新しい連絡先リクエスト
+承認
+拒否
+すべて拒否
+ブロック
+%1$s という名前の連絡先がすでにあります。このリクエストは別の鍵を使っているため、別人の可能性があります。
+リクエストを送信しています。%1$s さんへのメッセージは、承認されるまで待機します。
+リクエストに添えるメッセージ（任意）
+招待済み
+未確認
+確認済み
+未確認の連絡先からのファイルや画像は、あなたが求めない限りダウンロードも表示もされません。
+注意：%1$s さんに別の鍵が見つかりました。信頼する前に、この連絡先をもう一度確認してください。
+招待
+24時間以内に1回のリクエストだけに使えるコードです。承認するかどうかは引き続きあなたが決めます。
+新しい招待
+有効期限：%1$s
+取り消す
+この招待はもう有効ではありません
+ブロック中
+ブロックを解除
+連絡先を確認
+直接会うか通話で、この番号を %1$s さんの端末に表示されている番号と比べてください。同じであれば、間に誰も入り込んでいません。
+安全番号
+代わりに相手のコードをスキャン
+確認済みにする
+確認済みを取り消す
+一緒にいます
+相手の端末から直接このコードをスキャンしました。連絡先は確認済みになります。'''
+T['ar']='''رجوع
+تعذّر فتح بياناتك
+تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
+مرحبًا بك في Onion Messenger
+تنتقل الرسائل مباشرة بين الأجهزة، بلا حساب ولا خادم. اختر الاسم الذي ستراه جهات اتصالك.
+هذا إصدار تجريبي لم يخضع لتدقيق أمني مستقل. لا تعتمد عليه إذا كانت سلامتك مرهونة بالسرية.
+اسمك
+إنشاء ملف شخصي
+Wi-Fi
+بلوتوث
+IP مباشر
+متوقف
+جارٍ الاتصال: %1$d%%
+لا توجد شبكة
+مفعّل
+شغّل البلوتوث واسمح بالوصول
+غير مدعوم على هذا الجهاز
+خطأ: %1$s
+أنت غير متصل
+اتصال
+قطع الاتصال
+جميع الاتصالات متوقفة في الإعدادات
+الإعدادات
+لا توجد جهات اتصال بعد
+شارك رمزك أو أضف رمز شخص آخر. يمكنكما تبادل الرسائل بعد قبول الطلب.
+رمزي
+إضافة جهة اتصال
+لا توجد رسائل بعد
+أنت: %1$s
+دع جهة اتصالك تمسح هذا الرمز، أو أرسله عبر وسيلة تثقان بها معًا.
+ليس لديك عنوان بعد. إلى أن يتصل Tor أو I2P للمرة الأولى، يعمل هذا الرمز عن قرب فقط عبر Wi-Fi أو البلوتوث.
+رمز QR يحتوي على رمز الاتصال الخاص بك
+عنوانك
+بصمة المفاتيح
+نسخ
+مشاركة
+رمز اتصال Onion Messenger
+تضمين عنوان IP الخاص بي
+كل من يرى هذا الرمز سيعرف عنوان IP الخاص بك.
+مسح رمز QR
+وجّه الكاميرا نحو رمز جهة اتصالك
+رمز الاتصال
+رمز الاتصال هذا غير صالح
+هذا رمزك أنت
+تستخدم جهة الاتصال هذه اتصالات لا يدعمها هذا الإصدار
+إذا لم يأتِ هذا الرمز مباشرة من شاشة جهة اتصالك، فقارنا البصمة معًا.
+رسالة
+إرسال
+قيد الانتظار
+تم التسليم
+ألقِ التحية على %1$s
+يتعذّر الوصول إلى %1$s الآن. تُرسل الرسائل المنتظرة تلقائيًا.
+لم يقبل %1$s رسائلك. هل أُضيف رمزك لديه؟
+المفاتيح الموجودة في هذا العنوان لا تخص %1$s. لم يُرسل أي شيء. اطلب رمزًا جديدًا.
+هذه الرسالة طويلة جدًا
+تفاصيل جهة الاتصال
+العناوين
+لا عناوين معروفة
+السماح بالاتصال المباشر
+أسرع من Tor، لكنك أنت و%1$s سترى كل منكما عنوان IP للآخر. يجب أن يسمح كلاكما بذلك.
+الاتصالات
+يخفي مكانك ومن تتحدث إليه. موصى به.
+يجد جهات الاتصال على الشبكة نفسها حتى بلا إنترنت. يمكن للآخرين على الشبكة معرفة أنك تستخدم هذا التطبيق.
+يجد جهات الاتصال على بُعد أمتار قليلة حتى بلا إنترنت. يمكن للأشخاص القريبين معرفة أن أحدًا يستخدم هذا التطبيق.
+يتصل عبر الإنترنت بدون Tor، فقط مع جهات الاتصال التي تسمح لها. يمكنهم هم ومشغّلو الشبكة رؤية عنوان IP الخاص بك.
+المنفذ
+العنوان العام (اختياري)
+املأ هذا الحقل إذا كان جهاز التوجيه يحوّل المنفذ %1$s إلى هذا الجهاز.
+حفظ
+جسر Tor
+استخدم جسرًا إذا كان Tor محجوبًا في مكانك.
+بدون جسر
+obfs4 المدمج
+Snowflake المدمج
+جسوري الخاصة
+الجسور، واحد في كل سطر
+احصل عليها من bridges.torproject.org أو من @GetBridgesBot على تيليجرام.
+هذا الجسر غير صالح
+اللغة
+لغة النظام
+Onion Messenger قيد التشغيل
+يمكن لجهات اتصالك الوصول إليك
+الاتصال
+يظهر ما دام بإمكان جهات اتصالك الوصول إليك
+المحادثات
+الملف الشخصي
+الصورة والمفاتيح والنسخة الاحتياطية
+اختيار صورة
+إزالة
+ترى جهات اتصالك هذه الصورة، وتُرسل إليها مشفّرة.
+ترى جهات اتصالك هذا الاسم، ويُرسل إليها مشفّرًا.
+العمل في الخلفية
+تصل الرسائل مباشرةً من الهاتف الآخر، لذا يجب أن يبقى هذا التطبيق متاحًا للاتصال. قد يضعه Android في وضع السكون لتوفير البطارية، فتصل الرسائل متأخرة أو لا تصل أبدًا. يستهلك البقاء نشطًا قدرًا أكبر قليلًا من البطارية.
+يمكن للتطبيق أن يبقى نشطًا
+قد يضع Android التطبيق في وضع السكون
+السماح بالبقاء نشطًا
+على هواتف Samsung
+تضع Samsung التطبيقات في وضع السكون وفق قواعدها الخاصة أيضًا. في إعدادات البطارية، افتح حدود الاستخدام في الخلفية وأضف Onion Messenger إلى التطبيقات التي لا تدخل في وضع السكون أبدًا.
+فتح إعدادات البطارية
+متابعة
+نسخة احتياطية
+تصدير ملفك الشخصي أو استيراده
+تصدير الملف الشخصي
+يحفظ مفاتيحك واسمك وصورتك وجهات اتصالك وإعداداتك وعنواني Tor وI2P في ملف واحد مشفّر. كل من يملك الملف وكلمة المرور يمكنه قراءته وانتحال شخصيتك.
+استيراد ملف شخصي
+يفتح ملفًا أُنشئ عبر «تصدير الملف الشخصي»، ويحل محل الملف الشخصي على هذا الجهاز.
+اختيار ملف
+كلمة المرور
+%1$s أحرف على الأقل. لا يمكن استعادتها إذا نسيتها.
+تكرار كلمة المرور
+كلمتا المرور غير متطابقتين
+تضمين الرسائل
+أوقف هذا الخيار لحفظ ملفك الشخصي وجهات اتصالك فقط. لا تُضمَّن الملفات أبدًا.
+تم تصدير الملف الشخصي
+كلمة المرور خاطئة أو الملف تالف
+هذه ليست نسخة احتياطية صالحة من Onion Messenger
+تعذّرت قراءة الملف أو حفظه
+استخدم الملف الشخصي على جهاز واحد في كل مرة. إذا كان جهازان متصلين، تصل الرسائل إلى أحدهما فقط.
+استبدال هذا الملف الشخصي؟
+ستفقد الملف الشخصي وجهات الاتصال والرسائل الحالية على هذا الجهاز ما لم تكن قد صدّرتها.
+استبدال
+إلغاء
+مثل Tor، يخفي مع من تتحدث. قد يستغرق الاتصال بضع دقائق ويستهلك بطارية أكثر. مفيد كطريق ثانٍ إذا تعطّل Tor.
+إظهار الأسماء والرسائل في الإشعارات
+عند الإيقاف، تخبرك الإشعارات بوصول رسالة فقط. عند التشغيل، قد تتمكن تطبيقات أخرى وسجل الإشعارات من قراءتها.
+رسالة جديدة
+الرسائل
+إعادة التسمية
+أنت وحدك ترى هذا الاسم. اتركه فارغًا للعودة إلى “%1$s”.
+الاسم
+الاسم الذي اختاره لنفسه: %1$s
+إزالة جهة الاتصال
+هل تريد إزالة %1$s؟
+ستُحذف جهة الاتصال وجميع الرسائل معها من هذا الجهاز، ولا يمكن التراجع عن ذلك. لن يصلها أي إشعار. ولمراسلتك من جديد عليها إرسال طلب جديد.
+لا توجد مساحة خالية كافية على هذا الجهاز لملفات %1$s.
+إرسال ملف
+إرسال هذا الملف؟
+يُزال المكان والوقت والجهاز وغيرها من التفاصيل المخفية من الصورة قبل إرسالها.
+يُرسَل الملف كما هو تمامًا. قد تحتوي المستندات ومقاطع الفيديو على تفاصيل مخفية، مثل اسمك أو مكان ما.
+جارٍ تحضير الملف…
+الحد الأقصى لحجم الملفات %1$s
+لم يُنزَّل بعد
+%1$s من %2$s
+لم يعد متاحًا
+تنزيل
+فتح
+حفظ نسخة
+الملف هنا مشفَّر. النسخة المحفوظة ليست مشفَّرة، وقد يحتفظ به التطبيق الذي تفتحه به.
+حذف الملف
+هذا الملف من %1$s. لا تفتحه إلا إذا كنت تنتظره: قد تكون الملفات ضارة حتى لو جاءت من أشخاص تثق بهم.
+لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الملف
+التنزيل التلقائي
+تنتظر الملفات الأكبر حتى تضغط على «تنزيل».
+أبدًا
+حتى %1$s
+طلبات الاتصال
+يمكن لمن لديه رمزك أن يطلب إضافته. لن يعرف شيئًا حتى تقبل.
+لا توجد طلبات
+السماح بالطلبات من أي شخص لديه رمزي
+عند الإيقاف، لا يمكن إلا لمن لديه دعوة أن يرسل طلبًا.
+طلب اتصال جديد
+قبول
+رفض
+رفض الكل
+حظر
+لديك بالفعل جهة اتصال باسم %1$s. يأتي هذا الطلب بمفاتيح أخرى، لذا قد يكون من شخص آخر.
+طلبك في الطريق. تنتظر الرسائل إلى %1$s حتى يُقبل الطلب.
+رسالة مع الطلب (اختيارية)
+بدعوة
+غير موثّق
+موثّق
+لا تُنزَّل الملفات والصور من جهات الاتصال غير الموثّقة ولا تُعرض أبدًا ما لم تطلب ذلك.
+انتبه: ظهرت مفاتيح أخرى لـ %1$s. تحقّق من جهة الاتصال هذه مجددًا قبل أن تثق بها.
+الدعوات
+رمز صالح لطلب واحد خلال 24 ساعة. يبقى قرار القبول لك.
+دعوة جديدة
+صالحة حتى %1$s
+إلغاء الدعوة
+لم تعد هذه الدعوة صالحة
+المحظورون
+إلغاء الحظر
+التحقق من جهة الاتصال
+قارن هذا الرقم بالرقم الظاهر على هاتف %1$s، وجهًا لوجه أو في مكالمة. إذا تطابق الرقمان فلا أحد يتدخل بينكما.
+رقم الأمان
+مسح رمز الطرف الآخر بدلًا من ذلك
+وضع علامة موثّق
+إزالة التوثيق
+نحن معًا
+مسحتُ هذا الرمز من هاتف الشخص نفسه. ستُوضع على جهة الاتصال علامة موثّق.'''
+T['fa']='''بازگشت
+داده‌های شما باز نمی‌شود
+حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
+به Onion Messenger خوش آمدید
+پیام‌ها مستقیماً میان دستگاه‌ها جابه‌جا می‌شوند. نه حسابی هست و نه سروری. نامی را که مخاطبانتان می‌بینند انتخاب کنید.
+این نسخهٔ بتای آزمایشی است و ممیزی امنیتی مستقل نشده است. اگر امنیت شما به محرمانگی وابسته است، به آن تکیه نکنید.
+نام شما
+ساخت نمایه
+Wi-Fi
+بلوتوث
+IP مستقیم
+خاموش
+در حال اتصال: %1$d%%
+بدون شبکه
+روشن
+بلوتوث را روشن کنید و اجازهٔ دسترسی بدهید
+در این دستگاه پشتیبانی نمی‌شود
+خطا: %1$s
+شما آفلاین هستید
+اتصال
+قطع اتصال
+همهٔ اتصال‌ها در تنظیمات خاموش هستند
+تنظیمات
+هنوز مخاطبی ندارید
+کد خود را هم‌رسانی کنید یا کد کس دیگری را بیفزایید. پس از پذیرفته شدن درخواست می‌توانید به هم پیام بدهید.
+کد من
+افزودن مخاطب
+هنوز پیامی نیست
+شما: %1$s
+بگذارید مخاطبتان این کد را اسکن کند، یا آن را از راهی که هر دو به آن اعتماد دارید بفرستید.
+هنوز نشانی ندارید. تا وقتی Tor یا I2P برای نخستین بار متصل نشود، این کد فقط از نزدیک و با Wi-Fi یا بلوتوث کار می‌کند.
+کد QR حاوی کد مخاطب شما
+نشانی شما
+اثر انگشت کلیدها
+رونوشت
+هم‌رسانی
+کد مخاطب Onion Messenger
+گنجاندن نشانی IP من
+هر کس این کد را ببیند نشانی IP شما را خواهد دانست.
+اسکن کد QR
+دوربین را رو به کد مخاطبتان بگیرید
+کد مخاطب
+این کد مخاطب معتبر نیست
+این کد خودتان است
+این مخاطب فقط از اتصال‌هایی استفاده می‌کند که این نسخه پشتیبانی نمی‌کند
+اگر این کد مستقیماً از صفحهٔ مخاطبتان نیامده است، اثر انگشت را با او مقایسه کنید.
+پیام
+ارسال
+در انتظار
+تحویل شد
+به %1$s سلام کنید
+اکنون نمی‌توان به %1$s دسترسی یافت. پیام‌های در انتظار خودکار فرستاده می‌شوند.
+%1$s پیام‌های شما را نپذیرفته است. آیا کد شما را افزوده است؟
+کلیدهای یافت‌شده در این نشانی متعلق به %1$s نیست. چیزی فرستاده نشد. از او کد تازه بخواهید.
+این پیام بیش از حد طولانی است
+جزئیات مخاطب
+نشانی‌ها
+هیچ نشانی شناخته‌شده‌ای نیست
+اجازهٔ اتصال مستقیم
+سریع‌تر از Tor است، اما شما و %1$s نشانی IP یکدیگر را می‌بینید. هر دو باید اجازه بدهید.
+اتصال‌ها
+پنهان می‌کند کجا هستید و با چه کسی گفت‌وگو می‌کنید. توصیه می‌شود.
+مخاطبان را در همان شبکه پیدا می‌کند، حتی بدون اینترنت. دیگران در شبکه می‌توانند ببینند که از این برنامه استفاده می‌کنید.
+مخاطبان را در فاصلهٔ چند متری پیدا می‌کند، حتی بدون اینترنت. افراد نزدیک می‌توانند ببینند کسی از این برنامه استفاده می‌کند.
+بدون Tor و از راه اینترنت، فقط با مخاطبانی که اجازه دهید وصل می‌شود. آن‌ها و گردانندگان شبکه می‌توانند نشانی IP شما را ببینند.
+درگاه
+نشانی عمومی (اختیاری)
+اگر مسیریاب شما درگاه %1$s را به این دستگاه هدایت می‌کند، این را پر کنید.
+ذخیره
+پل Tor
+اگر Tor در محل شما مسدود است از پل استفاده کنید.
+بدون پل
+obfs4 داخلی
+Snowflake داخلی
+پل‌های خودم
+پل‌ها، هر کدام در یک خط
+آن‌ها را از bridges.torproject.org یا از @GetBridgesBot در تلگرام بگیرید.
+این پل معتبر نیست
+زبان
+پیش‌فرض سیستم
+Onion Messenger در حال اجراست
+مخاطبانتان می‌توانند به شما دسترسی یابند
+اتصال
+تا وقتی مخاطبانتان می‌توانند به شما دسترسی یابند نمایش داده می‌شود
+گفت‌وگوها
+نمایه
+تصویر، کلیدها و پشتیبان
+انتخاب تصویر
+حذف
+مخاطبانتان این تصویر را می‌بینند. رمزگذاری‌شده برایشان فرستاده می‌شود.
+مخاطبانتان این نام را می‌بینند. رمزگذاری‌شده برایشان فرستاده می‌شود.
+اجرا در پس‌زمینه
+پیام‌ها مستقیم از تلفن دیگر می‌رسند، پس این برنامه باید در دسترس بماند. ممکن است Android برای صرفه‌جویی در باتری آن را به خواب ببرد و آن‌گاه پیام‌ها دیر می‌رسند یا اصلاً نمی‌رسند. فعال ماندن کمی باتری بیشتری مصرف می‌کند.
+برنامه می‌تواند فعال بماند
+ممکن است Android برنامه را به خواب ببرد
+اجازهٔ فعال ماندن
+در تلفن‌های Samsung
+Samsung نیز برنامه‌ها را طبق قواعد خودش به خواب می‌برد. در تنظیمات باتری، محدودیت‌های استفاده در پس‌زمینه را باز کنید و Onion Messenger را به برنامه‌هایی که هرگز به خواب نمی‌روند اضافه کنید.
+باز کردن تنظیمات باتری
+ادامه
+پشتیبان
+برون‌بری یا درون‌ریزی نمایه
+برون‌بری نمایه
+کلیدها، نام، تصویر، مخاطبان، تنظیمات و نشانی‌های Tor و I2P شما را در یک پروندهٔ رمزگذاری‌شده ذخیره می‌کند. هر کس پرونده و گذرواژه را داشته باشد می‌تواند آن را بخواند و خود را جای شما جا بزند.
+درون‌ریزی نمایه
+پرونده‌ای را که با «برون‌بری نمایه» ساخته شده باز می‌کند و جایگزین نمایهٔ این دستگاه می‌شود.
+انتخاب پرونده
+گذرواژه
+دست‌کم %1$s نویسه. اگر فراموشش کنید بازیابی نمی‌شود.
+تکرار گذرواژه
+گذرواژه‌ها یکسان نیستند
+گنجاندن پیام‌ها
+برای ذخیرهٔ فقط نمایه و مخاطبان، خاموش کنید. پرونده‌ها هرگز گنجانده نمی‌شوند.
+نمایه برون‌بری شد
+گذرواژه نادرست است یا پرونده آسیب دیده است
+این یک پشتیبان قابل استفادهٔ Onion Messenger نیست
+پرونده خوانده یا ذخیره نشد
+هر نمایه را در هر زمان فقط روی یک دستگاه به کار ببرید. اگر دو دستگاه آنلاین باشند، پیام‌ها فقط به یکی می‌رسند.
+این نمایه جایگزین شود؟
+اگر نمایه، مخاطبان و پیام‌های کنونی این دستگاه را برون‌بری نکرده باشید، از دست می‌روند.
+جایگزینی
+لغو
+مانند Tor پنهان می‌کند با چه کسی گفتگو می‌کنید. اتصال ممکن است چند دقیقه طول بکشد و باتری بیشتری مصرف می‌کند. اگر Tor کار نکند، راه دوم مفیدی است.
+نمایش نام‌ها و پیام‌ها در اعلان‌ها
+اگر خاموش باشد، اعلان‌ها فقط می‌گویند پیامی رسیده است. اگر روشن باشد، شاید برنامه‌های دیگر و تاریخچهٔ اعلان‌ها بتوانند آن‌ها را بخوانند.
+پیام تازه
+پیام‌ها
+تغییر نام
+این نام را فقط شما می‌بینید. برای بازگشت به «%1$s» آن را خالی بگذارید.
+نام
+نامی که خودش برگزیده: %1$s
+حذف مخاطب
+%1$s حذف شود؟
+این مخاطب و همهٔ پیام‌های میان شما از این دستگاه پاک می‌شوند و این کار بازگشت‌پذیر نیست. به او خبر داده نمی‌شود. برای پیام دادن دوباره باید درخواست تازه‌ای بفرستد.
+فضای خالی کافی روی این دستگاه برای پرونده‌های %1$s نیست.
+فرستادن پرونده
+این پرونده فرستاده شود؟
+مکان، زمان، دستگاه و دیگر جزئیات پنهان پیش از فرستادن از تصویر پاک می‌شوند.
+پرونده درست همان‌گونه که هست فرستاده می‌شود. سندها و ویدیوها می‌توانند جزئیات پنهانی مانند نام شما یا یک مکان داشته باشند.
+در حال آماده‌سازی پرونده…
+اندازهٔ پرونده حداکثر %1$s
+هنوز بارگیری نشده
+%1$s از %2$s
+دیگر در دسترس نیست
+بارگیری
+باز کردن
+ذخیرهٔ رونوشت
+پرونده در اینجا رمزنگاری شده است. رونوشت ذخیره‌شده رمزنگاری ندارد و برنامه‌ای که پرونده را با آن باز می‌کنید ممکن است آن را نگه دارد.
+حذف پرونده
+این پرونده از %1$s است. فقط اگر منتظرش بودید آن را باز کنید: پرونده‌ها ممکن است زیان‌بار باشند، حتی از سوی افراد مورد اعتماد.
+هیچ برنامه‌ای روی این دستگاه نمی‌تواند این پرونده را باز کند
+بارگیری خودکار
+پرونده‌های بزرگ‌تر تا وقتی «بارگیری» را بزنید منتظر می‌مانند.
+هرگز
+تا %1$s
+درخواست‌های تماس
+کسانی که کد شما را دارند می‌توانند درخواست افزودن بدهند. تا نپذیرید چیزی نمی‌فهمند.
+درخواستی نیست
+اجازهٔ درخواست به هر کسی که کد مرا دارد
+اگر خاموش باشد، فقط کسانی که دعوت‌نامه دارند می‌توانند درخواست بدهند.
+درخواست تماس تازه
+پذیرفتن
+رد کردن
+رد کردن همه
+مسدود کردن
+شما از پیش مخاطبی به نام %1$s دارید. این درخواست با کلیدهای دیگری آمده است، پس شاید از کس دیگری باشد.
+درخواست شما در راه است. پیام‌ها به %1$s تا پذیرفته شدن آن منتظر می‌مانند.
+پیام همراه درخواست (اختیاری)
+دعوت‌شده
+تأییدنشده
+تأییدشده
+پرونده‌ها و تصویرهای مخاطبان تأییدنشده هرگز بی‌درخواست شما بارگیری یا نمایش داده نمی‌شوند.
+مراقب باشید: کلیدهای دیگری برای %1$s پیدا شده است. پیش از اعتماد، این مخاطب را دوباره تأیید کنید.
+دعوت‌نامه‌ها
+کدی که تا ۲۴ ساعت و تنها برای یک درخواست کار می‌کند. پذیرفتن آن همچنان با شماست.
+دعوت‌نامهٔ تازه
+معتبر تا %1$s
+باطل کردن
+این دعوت‌نامه دیگر معتبر نیست
+مسدودشده‌ها
+رفع مسدودیت
+تأیید مخاطب
+این شماره را رو‌در‌رو یا در تماس تلفنی با شمارهٔ روی تلفن %1$s مقایسه کنید. اگر یکسان باشند، کسی میان شما قرار نگرفته است.
+شمارهٔ ایمنی
+به‌جای آن کد او را اسکن کنید
+نشان‌گذاری به‌عنوان تأییدشده
+برداشتن تأیید
+کنار هم هستیم
+این کد را از تلفن خود او اسکن کردم. مخاطب تأییدشده نشان‌گذاری می‌شود.'''
+import re
+root=sys.argv[1]+'/app/src/main/res/'
+ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))
+ref=T['en'].split('\n')
+for l,t in T.items():
+    v=t.split('\n'); assert len(v)==len(keys),(l,len(v),len(keys))
+    for k,a,b in zip(keys,ref,v): assert ph(a)==ph(b),(l,k,a,b)
+    d=root+('values' if l=='en' else 'values-'+l); os.makedirs(d,exist_ok=True)
+    esc=lambda s:s.replace('&','&amp;').replace('<','&lt;').replace("'","\\'").replace('@','\\@',1) if s.startswith('@') else s.replace('&','&amp;').replace('<','&lt;').replace("'","\\'")
+    with open(d+'/strings.xml','w') as f:
+        f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n')
+        if l=='en': f.write('    <string name="app_name" translatable="false">Onion Messenger</string>\n    <string name="transport_tor" translatable="false">Tor</string>\n    <string name="transport_i2p" translatable="false">I2P</string>\n')
+        for k,s in zip(keys,v): f.write(f'    <string name="{k}">{esc(s)}</string>\n')
+        f.write('</resources>\n')
+print('ok',len(keys),'strings x',len(T))
