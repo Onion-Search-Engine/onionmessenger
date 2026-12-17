@@ -507,4 +507,7 @@
     <string name="call_ongoing_channel">Call in progress</string>
     <string name="call_ongoing">Call in progress</string>
     <string name="call_incoming_body">Who is calling shows in the app.</string>
+    <string name="call_voice">Voice: %1$s</string>
+    <string name="call_outgoing">Outgoing call</string>
+    <string name="call_cancelled">Cancelled</string>
 </resources>

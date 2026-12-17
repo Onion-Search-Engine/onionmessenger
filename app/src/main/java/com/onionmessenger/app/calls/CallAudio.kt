@@ -18,6 +18,8 @@ import android.media.audiofx.AutomaticGainControl
 import android.media.audiofx.NoiseSuppressor
 import android.os.Build
 import com.onionmessenger.app.messenger.CallMedia
+import com.onionmessenger.app.voice.LiveVoice
+import com.onionmessenger.app.voice.VoiceDisguise
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.ArrayDeque
@@ -35,9 +37,18 @@ import kotlin.concurrent.thread
  * too long, the oldest sound is dropped to keep the delay down.
  */
 class CallAudio(private val context: Context) : CallMedia {
-    override fun start(compact: Boolean, onPacket: (ByteArray) -> Unit): CallMedia.Session = Running(compact, onPacket)
+    override fun start(compact: Boolean, voice: VoiceDisguise.Preset, onPacket: (ByteArray) -> Unit): CallMedia.Session =
+        Running(compact, voice, onPacket)
 
-    private inner class Running(compact: Boolean, private val onPacket: (ByteArray) -> Unit) : CallMedia.Session {
+    private inner class Running(
+        compact: Boolean,
+        voice: VoiceDisguise.Preset,
+        private val onPacket: (ByteArray) -> Unit,
+    ) : CallMedia.Session {
+        private val changer = LiveVoice(voice)
+        override var voice: VoiceDisguise.Preset
+            get() = changer.preset
+            set(value) { changer.preset = value }
         private val audio = context.getSystemService(AudioManager::class.java)
         private val previousMode = audio.mode
         @Volatile private var running = true
@@ -138,11 +149,13 @@ class CallAudio(private val context: Context) : CallMedia {
                         read += n
                     }
                     if (read < frame.size) break
+                    // Always through the changer, so that choosing a voice mid-call keeps the timing.
+                    val changed = changer.process(frame)
                     val index = encoder.dequeueInputBuffer(CODEC_WAIT_US)
                     if (index >= 0) {
                         val input = checkNotNull(encoder.getInputBuffer(index))
                         input.clear()
-                        input.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(frame)
+                        input.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(changed)
                         encoder.queueInputBuffer(index, 0, frame.size * 2, samples * 1_000_000 / SAMPLE_RATE, 0)
                         samples += frame.size
                     }

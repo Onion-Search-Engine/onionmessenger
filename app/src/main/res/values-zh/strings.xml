@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">进行中的通话</string>
     <string name="call_ongoing">通话中</string>
     <string name="call_incoming_body">在应用中查看来电者。</string>
+    <string name="call_voice">声音：%1$s</string>
+    <string name="call_outgoing">呼出通话</string>
+    <string name="call_cancelled">已取消</string>
 </resources>

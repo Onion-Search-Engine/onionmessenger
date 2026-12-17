@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">진행 중인 통화</string>
     <string name="call_ongoing">통화 중</string>
     <string name="call_incoming_body">누가 전화했는지는 앱에서 볼 수 있습니다.</string>
+    <string name="call_voice">목소리: %1$s</string>
+    <string name="call_outgoing">발신 통화</string>
+    <string name="call_cancelled">취소됨</string>
 </resources>

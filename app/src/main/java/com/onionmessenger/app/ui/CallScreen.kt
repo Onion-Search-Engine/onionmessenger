@@ -1,6 +1,12 @@
 package com.onionmessenger.app.ui
 
 import android.Manifest
+import com.onionmessenger.app.voice.VoiceDisguise
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Box
 import android.content.Context
 import android.os.PowerManager
 import android.view.WindowManager
@@ -101,6 +107,10 @@ private fun CallView(messenger: Messenger, contact: Contact, call: CallState) {
             Text(stringResource(R.string.call_over, routeName(call.route)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.weight(1f))
+        if (call !is CallState.Ended) {
+            VoiceChoice(messenger)
+            Spacer(Modifier.height(32.dp))
+        }
         when (call) {
             is CallState.Incoming -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 RoundButton(R.drawable.ic_call_end, stringResource(R.string.call_decline), MaterialTheme.colorScheme.error) { messenger.hangUp() }
@@ -171,6 +181,32 @@ private fun RoundButton(icon: Int, label: String, color: Color, onClick: () -> U
         ) { SmallIcon(icon, label) }
         Spacer(Modifier.height(8.dp))
         Text(label, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/** Which voice the other person hears; can be changed before answering and during the call. */
+@Composable
+private fun VoiceChoice(messenger: Messenger) {
+    var voice by remember { mutableStateOf(messenger.callVoice) }
+    var open by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton({ open = true }) {
+            SmallIcon(R.drawable.ic_mic, null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.call_voice, stringResource(labelOf(voice))))
+        }
+        DropdownMenu(open, { open = false }) {
+            for (choice in VoiceDisguise.Preset.entries) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(labelOf(choice))) },
+                    onClick = {
+                        voice = choice
+                        messenger.callVoice = choice
+                        open = false
+                    },
+                )
+            }
+        }
     }
 }
 

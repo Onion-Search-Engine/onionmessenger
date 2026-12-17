@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">تماس در جریان</string>
     <string name="call_ongoing">تماس در جریان است</string>
     <string name="call_incoming_body">تماس‌گیرنده در برنامه نشان داده می‌شود.</string>
+    <string name="call_voice">صدا: %1$s</string>
+    <string name="call_outgoing">تماس خروجی</string>
+    <string name="call_cancelled">لغو شد</string>
 </resources>

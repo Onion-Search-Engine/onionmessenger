@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">通話中</string>
     <string name="call_ongoing">通話中</string>
     <string name="call_incoming_body">発信者はアプリで表示されます。</string>
+    <string name="call_voice">声: %1$s</string>
+    <string name="call_outgoing">発信</string>
+    <string name="call_cancelled">キャンセル</string>
 </resources>

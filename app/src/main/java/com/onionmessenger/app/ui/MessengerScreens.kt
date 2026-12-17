@@ -328,6 +328,7 @@ private fun ContactRow(contact: Contact, last: Message?, onClick: () -> Unit) = 
         Text(
             when {
                 last == null -> stringResource(R.string.no_messages)
+                last.call != null -> "📞 " + callLine(last)
                 last.isOutgoing -> stringResource(R.string.message_from_me, last.preview)
                 else -> last.preview
             },

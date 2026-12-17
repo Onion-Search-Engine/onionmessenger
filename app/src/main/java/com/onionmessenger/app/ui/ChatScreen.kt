@@ -1,5 +1,9 @@
 package com.onionmessenger.app.ui
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.focus.onFocusChanged
@@ -139,7 +143,7 @@ fun ChatScreen(
                         val day = dayOf(message.sentAt)
                         val previous = newestFirst.getOrNull(index + 1)
                         if (previous == null || dayOf(previous.sentAt) != day) DayLabel(day)
-                        MessageBubble(message, onActions = { actingOn = message }) {
+                        if (message.call != null) CallLine(message) else MessageBubble(message, onActions = { actingOn = message }) {
                             Column {
                                 message.replyTo?.let { quoted -> messages.find { it.id == quoted } }?.let {
                                     Quote(it, contact, Modifier.padding(start = 8.dp, top = 8.dp, end = 8.dp))
@@ -273,6 +277,27 @@ private fun DayLabel(day: String) = Text(
     day, Modifier.fillMaxWidth().padding(vertical = 12.dp), textAlign = TextAlign.Center,
     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
 )
+
+/** A call, in the middle of the chat: who called, and how long it lasted or why it did not happen. */
+@Composable
+private fun CallLine(message: Message) = Row(
+    Modifier.fillMaxWidth().padding(vertical = 4.dp),
+    horizontalArrangement = Arrangement.Center,
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    val time = DateUtils.formatDateTime(LocalContext.current, message.sentAt, DateUtils.FORMAT_SHOW_TIME)
+    val missed = !message.isOutgoing && message.call?.seconds == 0L
+    Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceContainer) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painterResource(R.drawable.ic_call), null, Modifier.size(16.dp),
+                tint = if (missed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.width(8.dp))
+            Text("${callLine(message)} · $time", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
 
 @Composable
 private fun MessageBubble(message: Message, onActions: () -> Unit, content: @Composable () -> Unit) = Column(

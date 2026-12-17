@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">Chamada em andamento</string>
     <string name="call_ongoing">Chamada em andamento</string>
     <string name="call_incoming_body">Quem está ligando aparece no app.</string>
+    <string name="call_voice">Voz: %1$s</string>
+    <string name="call_outgoing">Chamada efetuada</string>
+    <string name="call_cancelled">Cancelada</string>
 </resources>

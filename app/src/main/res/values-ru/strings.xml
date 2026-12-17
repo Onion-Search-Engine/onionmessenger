@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">Текущий звонок</string>
     <string name="call_ongoing">Идёт звонок</string>
     <string name="call_incoming_body">Кто звонит, видно в приложении.</string>
+    <string name="call_voice">Голос: %1$s</string>
+    <string name="call_outgoing">Исходящий звонок</string>
+    <string name="call_cancelled">Отменён</string>
 </resources>

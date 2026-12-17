@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">Llamada en curso</string>
     <string name="call_ongoing">Llamada en curso</string>
     <string name="call_incoming_body">Quién llama se ve en la app.</string>
+    <string name="call_voice">Voz: %1$s</string>
+    <string name="call_outgoing">Llamada saliente</string>
+    <string name="call_cancelled">Cancelada</string>
 </resources>

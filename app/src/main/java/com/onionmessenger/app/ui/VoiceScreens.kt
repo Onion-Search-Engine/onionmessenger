@@ -180,7 +180,7 @@ internal fun VoiceDialog(settings: SettingsStore, onSend: (VoiceAudio.Encoded, V
     )
 }
 
-private fun labelOf(preset: VoiceDisguise.Preset) = when (preset) {
+internal fun labelOf(preset: VoiceDisguise.Preset) = when (preset) {
     VoiceDisguise.Preset.OWN -> R.string.voice_own
     VoiceDisguise.Preset.WOMAN -> R.string.voice_woman
     VoiceDisguise.Preset.MAN -> R.string.voice_man

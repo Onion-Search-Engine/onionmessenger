@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">Laufender Anruf</string>
     <string name="call_ongoing">Anruf läuft</string>
     <string name="call_incoming_body">Wer anruft, siehst du in der App.</string>
+    <string name="call_voice">Stimme: %1$s</string>
+    <string name="call_outgoing">Ausgehender Anruf</string>
+    <string name="call_cancelled">Abgebrochen</string>
 </resources>

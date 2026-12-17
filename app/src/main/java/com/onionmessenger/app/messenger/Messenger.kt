@@ -590,6 +590,13 @@ class Messenger internal constructor(
         get() = session?.speaker ?: false
         set(value) { session?.speaker = value }
 
+    /** The voice for calls: chosen before or during a call, and kept for the next one. */
+    @Volatile var callVoice: com.onionmessenger.app.voice.VoiceDisguise.Preset = com.onionmessenger.app.voice.VoiceDisguise.Preset.OWN
+        set(value) {
+            field = value
+            session?.voice = value
+        }
+
     /** Calls [contactId], over the quickest way that reaches them. Does nothing if a call is going on. */
     fun call(contactId: String) {
         val contact = store.conversations.value.contact(contactId) ?: return
@@ -631,7 +638,7 @@ class Messenger internal constructor(
                     }
                 }
             } finally {
-                endCall(contactId, reason, talked)
+                endCall(contactId, reason, talked, outgoing = true)
             }
         }
     }
@@ -665,7 +672,31 @@ class Messenger internal constructor(
             reason = result.first
             talked = result.second
         } finally {
-            endCall(contactId, reason, talked)
+            endCall(contactId, reason, talked, outgoing = false)
+        }
+    }
+
+    /**
+     * Puts the call in the chat, like a message that neither side sends. It disappears with the chat's
+     * other messages, and counts as read: a missed call has its own notification.
+     */
+    private fun logCall(contactId: String, reason: EndReason, seconds: Long, outgoing: Boolean) {
+        // Cancelled before it rang anywhere: nothing happened worth keeping.
+        if (outgoing && seconds == 0L && reason == EndReason.HUNG_UP && callState.value is CallState.Calling) return
+        scope.launch {
+            val sent = now()
+            store.update { data ->
+                val contact = data.contact(contactId) ?: return@update data
+                val expiry = contact.expiry
+                data.copy(
+                    messages = data.messages + Message(
+                        UUID.randomUUID().toString(), contactId, "", sent,
+                        if (outgoing) MessageStatus.DELIVERED else MessageStatus.RECEIVED,
+                        expiresIn = expiry, expiresAt = expiry?.let { sent + it * 1000 },
+                        call = CallLog(seconds, reason.name),
+                    ),
+                )
+            }
         }
     }
 
@@ -743,7 +774,7 @@ class Messenger internal constructor(
             // Talking.
             val started = System.nanoTime()
             callState.value = CallState.Active(contactId, started / 1_000_000, scheme)
-            session = checkNotNull(media).start(compactCalls()) { packet ->
+            session = checkNotNull(media).start(compactCalls(), callVoice) { packet ->
                 try {
                     send(Frame(FrameType.AUDIO, packet))
                 } catch (_: IOException) {
@@ -764,7 +795,8 @@ class Messenger internal constructor(
         }
     }
 
-    private fun endCall(contactId: String, reason: EndReason, seconds: Long) {
+    private fun endCall(contactId: String, reason: EndReason, seconds: Long, outgoing: Boolean) {
+        logCall(contactId, reason, seconds, outgoing)
         session?.stop()
         session = null
         decision = null
@@ -1173,7 +1205,8 @@ class Messenger internal constructor(
     private suspend fun removeTheirs(contact: Contact, id: String) {
         val message = store.conversations.value.messages.find { it.contactId == contact.id && !it.isOutgoing && it.id == id } ?: return
         store.update { data ->
-            val incoming = data.messagesWith(contact.id).filter { !it.isOutgoing }
+            // Calls are never unread: they are left out of the count.
+            val incoming = data.messagesWith(contact.id).filter { !it.isOutgoing && it.call == null }
             val unseen = incoming.indexOfFirst { it.isSame(message) } >= incoming.size - (data.contact(contact.id)?.unread ?: 0)
             data.copy(
                 contacts = data.contacts.map {

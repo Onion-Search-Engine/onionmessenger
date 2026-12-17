@@ -79,12 +79,29 @@ data class Message(
     val expiresIn: Long? = null,
     val expiresAt: Long? = null,
     val replyTo: String? = null,
+    val call: CallLog? = null,
 ) {
     val isOutgoing: Boolean get() = status != MessageStatus.RECEIVED
 
     /** For places with room for one line. */
-    val preview: String get() = if (file == null) text else "📎 $text"
+    val preview: String get() = when {
+        call != null -> "📞 $text"
+        file == null -> text
+        else -> "📎 $text"
+    }
 }
+
+/**
+ * A call, as a line in the chat. Kept on this phone only: neither side sends it. The message is
+ * outgoing for a call made here, and its text is empty until the chat screen words it.
+ */
+@Serializable
+data class CallLog(
+    /** How long the two talked; 0 if they never did. */
+    val seconds: Long,
+    /** A [com.onionmessenger.app.messenger.EndReason], by name. */
+    val reason: String,
+)
 
 data class Conversations(
     val contacts: List<Contact> = emptyList(),

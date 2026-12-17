@@ -1,5 +1,7 @@
 package com.onionmessenger.app.messenger
 
+import com.onionmessenger.app.voice.VoiceDisguise
+
 /**
  * A voice call with one contact, as the app shows it. At most one call exists at a time; another
  * contact calling meanwhile hears that the line is busy.
@@ -31,7 +33,7 @@ enum class EndReason { HUNG_UP, DECLINED, BUSY, NO_ANSWER, UNREACHABLE, LOST, MI
  */
 interface CallMedia {
     /** Starts both directions. [onPacket] is called on a thread of its own with each encoded packet to send. */
-    fun start(compact: Boolean, onPacket: (ByteArray) -> Unit): Session
+    fun start(compact: Boolean, voice: VoiceDisguise.Preset, onPacket: (ByteArray) -> Unit): Session
 
     interface Session {
         /** A packet from the other phone, in the order sent. Returns at once. */
@@ -39,6 +41,9 @@ interface CallMedia {
 
         var muted: Boolean
         var speaker: Boolean
+
+        /** How the user's voice is changed before it is sent; can change during the call. */
+        var voice: VoiceDisguise.Preset
         fun stop()
     }
 }

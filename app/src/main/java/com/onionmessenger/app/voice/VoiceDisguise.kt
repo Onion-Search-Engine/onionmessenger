@@ -25,8 +25,8 @@ import kotlin.math.sqrt
  */
 object VoiceDisguise {
     const val SAMPLE_RATE = 16_000
-    private const val FRAME = 1024
-    private const val HOP = FRAME / 4
+    internal const val FRAME = 1024
+    internal const val HOP = FRAME / 4
     private const val LIFTER = 28
 
     enum class Preset { OWN, WOMAN, MAN, CHILD, DEEP, ROBOT }
@@ -105,26 +105,56 @@ object VoiceDisguise {
         return found[found.size / 2]
     }
 
-    private val hann = FloatArray(FRAME) { (0.5 - 0.5 * cos(2 * PI * it / FRAME)).toFloat() }
+    private val hann = DoubleArray(FRAME) { 0.5 - 0.5 * cos(2 * PI * it / FRAME) }
 
     /** Pitch moved by [pitch], envelope by [formants], length unchanged. */
-    private fun shifted(input: FloatArray, pitch: Double, formants: Double): FloatArray {
-        val bins = FRAME / 2 + 1
+    private fun shifted(input: FloatArray, pitch: Double, formants: Double): FloatArray =
+        overlapAdd(input, Shifter(pitch, formants))
+
+    /** Runs [frames] over [input], one frame every [HOP] samples, and adds up what it gives back. */
+    private fun overlapAdd(input: FloatArray, frames: FrameChanger): FloatArray {
         val output = FloatArray(input.size + FRAME)
-        val lastPhase = DoubleArray(bins)
-        val sumPhase = DoubleArray(bins)
-        val expected = 2 * PI * HOP / FRAME
-        val re = DoubleArray(FRAME)
-        val im = DoubleArray(FRAME)
-        val magnitude = DoubleArray(bins)
-        val frequency = DoubleArray(bins)
-        val newMagnitude = DoubleArray(bins)
-        val newFrequency = DoubleArray(bins)
+        val frame = DoubleArray(FRAME)
         var position = -FRAME + HOP
         while (position < input.size) {
             for (i in 0 until FRAME) {
                 val at = position + i
-                re[i] = if (at in input.indices) (input[at] * hann[i]).toDouble() else 0.0
+                frame[i] = if (at in input.indices) input[at].toDouble() else 0.0
+            }
+            frames.change(frame)
+            for (i in 0 until FRAME) {
+                val at = position + i
+                if (at >= 0 && at < output.size) output[at] += frame[i].toFloat()
+            }
+            position += HOP
+        }
+        // Four overlapping Hann windows, applied twice, add up to 1.5.
+        return FloatArray(input.size) { output[it] / 1.5f }
+    }
+
+    /** Changes one frame of [FRAME] samples in place, windowed on the way in and out; keeps what it needs from frame to frame. */
+    internal interface FrameChanger {
+        fun change(frame: DoubleArray)
+    }
+
+    /** The phase vocoder: pitch moved by [pitch], envelope by [formants]. Either can change between frames. */
+    internal class Shifter(@Volatile var pitch: Double, @Volatile var formants: Double) : FrameChanger {
+        private val bins = FRAME / 2 + 1
+        private val lastPhase = DoubleArray(bins)
+        private val sumPhase = DoubleArray(bins)
+        private val expected = 2 * PI * HOP / FRAME
+        private val re = DoubleArray(FRAME)
+        private val im = DoubleArray(FRAME)
+        private val magnitude = DoubleArray(bins)
+        private val frequency = DoubleArray(bins)
+        private val newMagnitude = DoubleArray(bins)
+        private val newFrequency = DoubleArray(bins)
+
+        override fun change(frame: DoubleArray) {
+            val pitch = pitch
+            val formants = formants
+            for (i in 0 until FRAME) {
+                re[i] = frame[i] * hann[i]
                 im[i] = 0.0
             }
             Fft.transform(re, im, inverse = false)
@@ -165,14 +195,8 @@ object VoiceDisguise {
                 im[FRAME - k] = -im[k]
             }
             Fft.transform(re, im, inverse = true)
-            for (i in 0 until FRAME) {
-                val at = position + i
-                if (at >= 0 && at < output.size) output[at] += (re[i] * hann[i]).toFloat()
-            }
-            position += HOP
+            for (i in 0 until FRAME) frame[i] = re[i] * hann[i]
         }
-        // Four overlapping Hann windows, applied twice, add up to 1.5.
-        return FloatArray(input.size) { output[it] / 1.5f }
     }
 
     /** Smooth outline of the spectrum, by keeping only the first terms of its cepstrum. */
@@ -192,20 +216,21 @@ object VoiceDisguise {
     }
 
     /** Envelope over a steady buzz, plus a little noise for hissing sounds. */
-    private fun robot(input: FloatArray, random: Random): FloatArray {
-        val bins = FRAME / 2 + 1
-        val buzz = 95.0 * (1 + (random.nextDouble() * 2 - 1) * 0.05)
-        val output = FloatArray(input.size + FRAME)
-        val re = DoubleArray(FRAME)
-        val im = DoubleArray(FRAME)
-        val magnitude = DoubleArray(bins)
-        val noise = java.util.Random(random.nextLong())
-        var position = -FRAME + HOP
-        var buzzPhase = 0.0
-        while (position < input.size) {
+    private fun robot(input: FloatArray, random: Random): FloatArray = overlapAdd(input, Robot(random))
+
+    /** Keeps only the envelope of each frame and puts a steady buzz under it. */
+    internal class Robot(random: Random) : FrameChanger {
+        private val bins = FRAME / 2 + 1
+        private val buzz = 95.0 * (1 + (random.nextDouble() * 2 - 1) * 0.05)
+        private val re = DoubleArray(FRAME)
+        private val im = DoubleArray(FRAME)
+        private val magnitude = DoubleArray(bins)
+        private val noise = Random(random.nextLong())
+        private var buzzPhase = 0.0
+
+        override fun change(frame: DoubleArray) {
             for (i in 0 until FRAME) {
-                val at = position + i
-                re[i] = if (at in input.indices) (input[at] * hann[i]).toDouble() else 0.0
+                re[i] = frame[i] * hann[i]
                 im[i] = 0.0
             }
             Fft.transform(re, im, inverse = false)
@@ -226,14 +251,9 @@ object VoiceDisguise {
                 im[FRAME - k] = -im[k]
             }
             Fft.transform(re, im, inverse = true)
-            for (i in 0 until FRAME) {
-                val at = position + i
-                if (at >= 0 && at < output.size) output[at] += (re[i] * hann[i]).toFloat()
-            }
+            for (i in 0 until FRAME) frame[i] = re[i] * hann[i]
             buzzPhase += 2 * PI * buzz * HOP / SAMPLE_RATE
-            position += HOP
         }
-        return FloatArray(input.size) { output[it] / 1.5f }
     }
 
     private fun peakOf(samples: FloatArray) = samples.maxOfOrNull { abs(it) } ?: 0f

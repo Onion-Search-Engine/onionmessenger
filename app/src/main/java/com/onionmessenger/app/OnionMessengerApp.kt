@@ -550,6 +550,10 @@ class OnionMessengerApp : Application() {
             media = com.onionmessenger.app.calls.CallAudio(this),
             compactCalls = { com.onionmessenger.app.files.SendSize.of(current().sendSize) == com.onionmessenger.app.files.SendSize.MINIMUM },
         ).also { it.start() }
+        // Calls start in the voice last chosen for voice messages: someone who hides their voice there
+        // will want it hidden on a call too. It can be changed on the call screen.
+        messenger.callVoice = com.onionmessenger.app.voice.VoiceDisguise.Preset.entries.firstOrNull { it.name == current().voice }
+            ?: com.onionmessenger.app.voice.VoiceDisguise.Preset.OWN
 
         // Besides its switch, each transport restarts when a setting it read at start changes.
         follow(lan, settings.settings.map { Wish(it.lan) })

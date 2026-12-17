@@ -504,4 +504,7 @@
     <string name="call_ongoing_channel">مكالمة جارية</string>
     <string name="call_ongoing">مكالمة جارية</string>
     <string name="call_incoming_body">يظهر المتصل داخل التطبيق.</string>
+    <string name="call_voice">الصوت: %1$s</string>
+    <string name="call_outgoing">مكالمة صادرة</string>
+    <string name="call_cancelled">أُلغيت</string>
 </resources>
