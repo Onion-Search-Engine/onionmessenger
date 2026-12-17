@@ -597,7 +597,14 @@ minute of video with *Save data* comes to about 2.4 MB there rather than 1.5 MB.
 two sound channels first made the app close; it is now mixed to one channel, and a video that cannot be
 made smaller leads to the question whether to send the original. Voice messages were sent as
 `voice.ogg`. The emulator's microphone records silence, so the voice at 8 kbit/s was listened to from
-recordings on a computer.
+recordings on a computer. The release was then used on both real phones, the Galaxy A72 and the Galaxy Z
+Fold5, where its new features worked, and videos and voice messages went quickly over Tor.
+
+For 0.18.1-beta, on two emulators, a 10-second video recorded in the app went as 2.5 MB instead of 3.8 MB;
+the recording was deleted after sending and after cancelling, and the gallery stayed empty. A video
+covered with emoji, with everything but one area blurred, arrived in the right places and the right way
+up. On the Galaxy Z Fold5, *Cover faces* was used on a video recorded in the app with a clearly visible
+face: the emoji covered the face and followed it.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and
