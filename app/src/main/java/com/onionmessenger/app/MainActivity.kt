@@ -1,5 +1,6 @@
 package com.onionmessenger.app
 
+import android.content.pm.ApplicationInfo
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -54,11 +55,15 @@ class MainActivity : ComponentActivity() {
         val app = application as OnionMessengerApp
         // Not after a rotation, which delivers the same intent again.
         if (savedInstanceState == null) openChatFrom(intent)
+        // For the website's screenshots, taken from debug builds by tools/screenshots.py. Never in a release.
+        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0 && intent.getBooleanExtra(EXTRA_SCREENSHOTS, false)) {
+            screenshotsForWebsite = true
+        }
         // Keeps screenshots, screen recording and the preview in recent apps from showing anything.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
                 app.lock.options.collect { options ->
-                    if (options.blockScreenshots) {
+                    if (options.blockScreenshots && !screenshotsForWebsite) {
                         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                     } else {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -94,5 +99,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private companion object {
+        const val EXTRA_SCREENSHOTS = "screenshots"
+
+        /** Until the process ends. */
+        @Volatile var screenshotsForWebsite = false
     }
 }

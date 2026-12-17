@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0-beta
+
+Passing the app on. Still an **experimental beta that nobody has independently audited**.
+
+- *Share the app* in Settings: sends the app's own installation file through Android's share menu, so it
+  can be passed on without internet or where the website is blocked. The screen shows the signing
+  certificate's fingerprint and the file's SHA-256 to compare, and what the receiver has to do.
+- The same screen has a QR code and a link to the website's download page.
+- The website shows the screens of 0.11 to 0.13.
+
 ## 0.12.0-beta
 
 Conversations. Still an **experimental beta that nobody has independently audited**.

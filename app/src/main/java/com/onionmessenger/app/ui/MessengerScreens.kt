@@ -77,6 +77,7 @@ internal const val LANGUAGE = "language"
 internal const val DOWNLOADS = "downloads"
 internal const val BACKGROUND = "background"
 internal const val PRIVACY = "privacy"
+internal const val SHARE_APP = "share-app"
 private const val BACKGROUND_GUIDE = "background-guide"
 internal const val REQUESTS = "requests"
 private const val REQUESTS_FROM_CHATS = "new-requests"
@@ -98,7 +99,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen.startsWith(VERIFY) -> DETAILS + screen.removePrefix(VERIFY)
         screen.startsWith(INVITE) -> REQUESTS
         screen == BACKUP -> PROFILE
-        screen in listOf(PROFILE, CONNECTIONS, BRIDGES, LANGUAGE, DOWNLOADS, BACKGROUND, REQUESTS, PRIVACY) -> SETTINGS
+        screen in listOf(PROFILE, CONNECTIONS, BRIDGES, LANGUAGE, DOWNLOADS, BACKGROUND, REQUESTS, PRIVACY, SHARE_APP) -> SETTINGS
         else -> CHATS
     }
     val back = { screen = parent }
@@ -156,6 +157,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen == CONNECTIONS -> ConnectionsScreen(running, back)
         screen == BRIDGES || screen == BRIDGES_FROM_CHATS -> BridgesScreen(running, back)
         screen == LANGUAGE -> LanguageScreen(back)
+        screen == SHARE_APP -> ShareAppScreen(back)
         screen == PRIVACY -> PrivacyScreen(app, onShowChats = { screen = CHATS }, onBack = back)
         screen == DOWNLOADS -> DownloadsScreen(running, back)
         screen == BACKGROUND -> BackgroundScreen(back)

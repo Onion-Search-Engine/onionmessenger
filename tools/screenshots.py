@@ -161,6 +161,19 @@ def choose_file(device, name):
     device.wait("Send this file?", 30)
 
 
+def start(device):
+    """Debug builds started this way allow screenshots, which the app blocks by default."""
+    device.sh(f"am start -W -n {APP}/.MainActivity --ez screenshots true")
+
+
+def scroll_to(device, text):
+    for _ in range(8):
+        if text in device.texts():
+            return
+        device.scroll_down()
+    sys.exit(f"{device.name}: no '{text}' in {device.texts()}")
+
+
 def prepare(device, name):
     device.adb("install", "-r", "-g", str(APK))
     device.sh(f"pm clear {APP}")
@@ -170,7 +183,7 @@ def prepare(device, name):
                     "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true"):
         device.sh("settings put global sysui_demo_allowed 1")
         device.sh(f"am broadcast -a com.android.systemui.demo -e command {command}")
-    device.sh(f"am start -W -n {APP}/.MainActivity")
+    start(device)
     device.wait("Create profile")
     if name == "Alice":
         device.shot("welcome")
@@ -253,8 +266,14 @@ def main():
     alice.back()
     time.sleep(3)
     alice.shot("chat")
+    alice.tap("Emoji")
+    alice.shot("emoji")
+    alice.back()
     alice.tap("Contact details")
     alice.shot("contact")
+    scroll_to(alice, "1 day")
+    alice.tap("1 day")
+    alice.shot("disappearing")
     alice.tab("Chats")
     bob.type("I have your ticket")
     bob.tap("Send")
@@ -274,6 +293,40 @@ def main():
     alice.shot("settings")
     alice.tap("Connections")
     alice.shot("connections")
+    alice.tab("Settings")
+    scroll_to(alice, "Share the app")
+    alice.tap("Share the app")
+    alice.shot("share-app")
+
+    # If the phone is taken.
+    password = "screenshots"
+    alice.tab("Settings")
+    scroll_to(alice, "Lock and privacy")
+    alice.tap("Lock and privacy")
+    alice.tap("Set a password")
+    alice.type(password, field=0)
+    alice.type(password, field=1)
+    alice.tap("Save")
+    alice.wait("Change password")
+    alice.shot("privacy")
+    scroll_to(alice, "Calculator")
+    alice.tap("Calculator")
+    alice.shot("disguise")
+    alice.tap("Onion Messenger")
+    while "Lock now" not in alice.texts():
+        alice.sh("input swipe 500 700 500 1700")
+        time.sleep(1)
+    alice.tap("Lock now", last=True)
+    time.sleep(5)
+    # Started again the same way, so that screenshots stay allowed on the lock screen.
+    alice.sh(f"am force-stop {APP}")
+    start(alice)
+    alice.wait("Enter your password")
+    alice.shot("lock")
+    alice.type(password)
+    alice.tap("Unlock")
+    alice.wait("Chats", 60)
+
     alice.tab("Chats")
     alice.sh(f"cmd locale set-app-locales {APP} --locales ar")
     alice.shot("chats-arabic")

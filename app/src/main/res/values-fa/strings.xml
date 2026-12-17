@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">پنهان کردن دوباره</string>
     <string name="emoji">ایموجی</string>
     <string name="keyboard">صفحه‌کلید</string>
+    <string name="share_app">اشتراک‌گذاری برنامه</string>
+    <string name="share_app_body">دادن برنامه به کسی، حتی بدون اینترنت</string>
+    <string name="share_offline">بدون اینترنت</string>
+    <string name="share_offline_body">پروندهٔ نصب خود این برنامه، %1$s، را با Quick Share، بلوتوث، یک گفتگو یا هر راه دیگری که تلفنتان دارد می‌فرستد. چیزی از ما نمی‌گذرد، پس جایی که وب‌سایت مسدود است هم کار می‌کند.</string>
+    <string name="share_send">فرستادن پروندهٔ نصب</string>
+    <string name="share_receiver">برای کسی که آن را می‌گیرد</string>
+    <string name="share_receiver_body">پرونده را باز کنید و وقتی اندروید پرسید، اجازهٔ نصب بدهید. فقط از کسی بپذیرید که به او اعتماد دارید: پروندهٔ دست‌کاری‌شده می‌تواند از شما جاسوسی کند. اگر ممکن است، این عددها را با صفحهٔ دانلود وب‌سایت یا تلفن فرستنده مقایسه کنید. اندروید به‌روزرسانی‌هایی را که با گواهی دیگری امضا شده‌اند رد می‌کند.</string>
+    <string name="share_certificate">گواهی امضا، SHA-256</string>
+    <string name="share_file_hash">پروندهٔ نصب %1$s، SHA-256</string>
+    <string name="share_hashing">در حال محاسبه…</string>
+    <string name="share_online">با اینترنت</string>
+    <string name="share_online_body">فرد دیگر این کد را اسکن می‌کند یا پیوند را باز می‌کند و برنامه را از وب‌سایت می‌گیرد.</string>
+    <string name="share_link">پیوند</string>
 </resources>

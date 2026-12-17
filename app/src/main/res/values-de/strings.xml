@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">Wieder verbergen</string>
     <string name="emoji">Emoji</string>
     <string name="keyboard">Tastatur</string>
+    <string name="share_app">App weitergeben</string>
+    <string name="share_app_body">Auch ohne Internet an jemanden weitergeben</string>
+    <string name="share_offline">Ohne Internet</string>
+    <string name="share_offline_body">Sendet die Installationsdatei dieser App, %1$s, per Quick Share, Bluetooth, Chat oder was Ihr Telefon sonst anbietet. Nichts läuft über uns, daher klappt es auch, wo die Website gesperrt ist.</string>
+    <string name="share_send">Installationsdatei senden</string>
+    <string name="share_receiver">Für die Person, die sie erhält</string>
+    <string name="share_receiver_body">Öffnen Sie die Datei und erlauben Sie die Installation, wenn Android fragt. Nehmen Sie sie nur von jemandem an, dem Sie vertrauen: Eine veränderte Datei könnte Sie ausspionieren. Vergleichen Sie, wenn möglich, diese Zahlen mit denen auf der Download-Seite der Website oder auf dem Telefon des Absenders. Android lehnt spätere Updates ab, die mit einem anderen Zertifikat signiert sind.</string>
+    <string name="share_certificate">Signaturzertifikat, SHA-256</string>
+    <string name="share_file_hash">Installationsdatei %1$s, SHA-256</string>
+    <string name="share_hashing">Wird berechnet…</string>
+    <string name="share_online">Mit Internet</string>
+    <string name="share_online_body">Die andere Person scannt diesen Code oder öffnet den Link und lädt die App von der Website.</string>
+    <string name="share_link">Link</string>
 </resources>

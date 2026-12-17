@@ -116,6 +116,12 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
+        <provider
+            android:name=".files.AppPackageProvider"
+            android:authorities="${applicationId}.app"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <service
             android:name=".ConnectionService"
             android:exported="false"

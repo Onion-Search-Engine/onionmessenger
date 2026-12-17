@@ -259,4 +259,17 @@
     <string name="hidden_hide_again">Hide again</string>
     <string name="emoji">Emoji</string>
     <string name="keyboard">Keyboard</string>
+    <string name="share_app">Share the app</string>
+    <string name="share_app_body">Give it to someone, even without internet</string>
+    <string name="share_offline">Without internet</string>
+    <string name="share_offline_body">Sends this app\'s own installation file, %1$s, with Quick Share, Bluetooth, a chat or whatever else your phone offers. Nothing goes through us, so it also works where the website is blocked.</string>
+    <string name="share_send">Send the installation file</string>
+    <string name="share_receiver">For the person who receives it</string>
+    <string name="share_receiver_body">Open the file and allow the installation when Android asks. Accept it only from someone you trust: a changed file could spy on you. Where possible, compare these numbers with those on the website\'s download page or on the sender\'s phone. Android refuses later updates signed with another certificate.</string>
+    <string name="share_certificate">Signing certificate, SHA-256</string>
+    <string name="share_file_hash">Installation file %1$s, SHA-256</string>
+    <string name="share_hashing">Calculating…</string>
+    <string name="share_online">With internet</string>
+    <string name="share_online_body">The other person scans this code or opens the link, and downloads the app from the website.</string>
+    <string name="share_link">Link</string>
 </resources>

@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">Masquer de nouveau</string>
     <string name="emoji">Emoji</string>
     <string name="keyboard">Clavier</string>
+    <string name="share_app">Partager l\'application</string>
+    <string name="share_app_body">La donner à quelqu\'un, même sans internet</string>
+    <string name="share_offline">Sans internet</string>
+    <string name="share_offline_body">Envoie le fichier d\'installation de cette application, %1$s, par Quick Share, Bluetooth, une discussion ou tout autre moyen proposé par votre téléphone. Rien ne passe par nous, donc cela marche aussi là où le site est bloqué.</string>
+    <string name="share_send">Envoyer le fichier d\'installation</string>
+    <string name="share_receiver">Pour la personne qui le reçoit</string>
+    <string name="share_receiver_body">Ouvrez le fichier et autorisez l\'installation quand Android le demande. Ne l\'acceptez que de quelqu\'un de confiance : un fichier modifié pourrait vous espionner. Si possible, comparez ces nombres avec ceux de la page de téléchargement du site ou du téléphone de l\'expéditeur. Android refuse les mises à jour signées avec un autre certificat.</string>
+    <string name="share_certificate">Certificat de signature, SHA-256</string>
+    <string name="share_file_hash">Fichier d\'installation %1$s, SHA-256</string>
+    <string name="share_hashing">Calcul en cours…</string>
+    <string name="share_online">Avec internet</string>
+    <string name="share_online_body">L\'autre personne scanne ce code ou ouvre le lien, et télécharge l\'application depuis le site.</string>
+    <string name="share_link">Lien</string>
 </resources>

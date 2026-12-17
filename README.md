@@ -22,6 +22,12 @@ certificate that has this SHA-256 fingerprint:
 5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844666d20
 ```
 
+Someone who already has the app can pass it on without internet: *Settings → Share the app* sends its
+own installation file through Android's share menu (Quick Share, Bluetooth, a chat), and shows the
+fingerprint above and the file's SHA-256 for the receiver to compare. The same screen has a QR code of
+the website's download page. Accept the file only from someone you trust; Android refuses later updates
+signed with another certificate.
+
 ## How it works
 
 1. Creating a profile generates an X25519 and an ML-KEM-768 key pair, encrypted on disk under an
@@ -396,6 +402,9 @@ in the chat, a waiting message gone after five minutes, hiding the chat, a wrong
 nothing, the right code bringing it back, and *Hide again*. Agreeing on the time with the contact, the
 warning about a new session and the deletion on both sides are covered by automated tests with two
 complete messengers; no second phone was used.
+
+For 0.13.0-beta, *Share the app* was tried on an emulator: the file name and the share menu with Quick
+Share, the certificate fingerprint and file hash, and the QR code of the download page.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

@@ -213,7 +213,7 @@ internal fun rememberScanner(onScanned: (ContactCode) -> Unit): () -> Unit {
 }
 
 /** One pixel per module; the view scales it up without smoothing. */
-private fun qrCode(text: String): Bitmap {
+internal fun qrCode(text: String): Bitmap {
     val hints = mapOf(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.L, EncodeHintType.MARGIN to 4)
     val matrix = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, hints)
     val pixels = IntArray(matrix.width * matrix.height) { index ->
@@ -222,9 +222,9 @@ private fun qrCode(text: String): Bitmap {
     return Bitmap.createBitmap(pixels, matrix.width, matrix.height, Bitmap.Config.ARGB_8888)
 }
 
-private fun Context.copy(code: String) = getSystemService(ClipboardManager::class.java)
+internal fun Context.copy(code: String) = getSystemService(ClipboardManager::class.java)
     .setPrimaryClip(ClipData.newPlainText(getString(R.string.clipboard_label), code))
 
-private fun Context.share(code: String) = startActivity(
+internal fun Context.share(code: String) = startActivity(
     Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, code), null),
 )

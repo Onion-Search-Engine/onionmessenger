@@ -58,7 +58,11 @@
       <li>Recorded messages stay unreadable unless both X25519 and ML-KEM-768 are broken, even if the phone's long-term keys are stolen later.</li>
       <li>A stranger who has your code can only send a request, and learns nothing until you accept it. They cannot pass for one of your contacts, whose keys they do not have.</li>
       <li>Files and pictures from contacts you have not verified are never downloaded or shown unless you ask.</li>
-      <li>Keys, contacts, pictures, settings and messages are encrypted on the phone with a key held by the Android Keystore.</li>
+      <li>Keys, contacts, pictures, settings and messages are encrypted on the phone twice: under a key held by the Android Keystore, and under a data key that an optional app password protects with Argon2id. After “Lock now” or a restart, nothing can be read without the password.</li>
+      <li>An optional emergency PIN, typed instead of the password, erases everything in the app at once and leaves it looking newly installed.</li>
+      <li>Screenshots and the preview in recent apps are blocked, and the app can appear on the home screen as a calculator, notes or weather app.</li>
+      <li>Messages can disappear from both phones after a time agreed for each chat, and chats can be hidden under a code. The app never tells whether a code is right.</li>
+      <li>The app warns when a contact starts a new session while the old one was still in use, which can mean that someone else has their keys.</li>
       <li>The place, the time, the device and other hidden details are removed from pictures before they are sent. If that fails, the picture is not sent.</li>
       <li>Received files are never opened in another app by themselves. Only pictures are shown, small, in the chat.</li>
       <li>Notifications only say that a message has arrived, unless you choose to show names and text.</li>
@@ -70,13 +74,14 @@
     <h2>What is not protected yet</h2>
       <div>
     <ul>
-      <li><strong>Stolen long-term keys.</strong> The ratchet recovers from a copied session, not from this: whoever has a phone's long-term keys can start new sessions in its owner's name until the profile is replaced. The app does not show when a contact starts a new session.</li>
+      <li><strong>Stolen long-term keys.</strong> The ratchet recovers from a copied session, not from this: whoever has a phone's long-term keys can start new sessions in its owner's name until the profile is replaced. The app warns when that happens while an old session was in use, but cannot tell a thief from a new installation.</li>
       <li><strong>Hidden details in other files.</strong> Videos, PDFs, GIFs and documents are sent as they are. The app says so before sending.</li>
       <li><strong>Files you open or save.</strong> The app you open a file with can keep it, and a saved copy is not encrypted.</li>
       <li><strong>Requests can be flooded.</strong> Someone with your code can make up any number of senders and use up the limits, which keeps others from asking. Switch open requests off and give out invitations if that happens.</li>
       <li><strong>Pictures from verified contacts are decoded when they arrive.</strong> A flaw in Android's picture decoder could be used against you by a contact. Setting automatic downloads to “Never” lets you decide for each file.</li>
       <li><strong>Names and pictures can be imitated.</strong> A contact can change theirs at any time, even to those of someone else you know. The key fingerprint cannot be copied, and a name you give a contact yourself stays.</li>
-      <li><strong>Your message history.</strong> Conversations stay on the phone until you remove the contact. Whoever can open the app's storage can read them.</li>
+      <li><strong>Your message history.</strong> Conversations stay on the phone until you remove the contact, unless messages are set to disappear. While the app runs behind its lock screen, its key is in memory, so someone who can read the phone's memory can read them. Only “Lock now” or a restart removes the key.</li>
+      <li><strong>A disguised app is not invisible.</strong> The system settings still list it under its real name, and the emergency PIN does nothing against a copy taken before.</li>
       <li><strong>Other connections reveal more than Tor.</strong> Wi-Fi and Bluetooth show people nearby that the app is in use. Direct connections show your IP address to your contact and to network operators. Use only Tor if that is a risk for you.</li>
       <li><strong>Sender authentication is not post-quantum.</strong> A future quantum computer could forge messages.</li>
       <li><strong>Your online status is visible</strong> to anyone who knows your onion or I2P address.</li>

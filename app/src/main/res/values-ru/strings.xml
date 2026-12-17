@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">Скрыть снова</string>
     <string name="emoji">Эмодзи</string>
     <string name="keyboard">Клавиатура</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="share_app_body">Передать кому-то, даже без интернета</string>
+    <string name="share_offline">Без интернета</string>
+    <string name="share_offline_body">Отправляет установочный файл этого приложения, %1$s, через Quick Share, Bluetooth, чат или другой способ, который предлагает телефон. Ничего не проходит через нас, поэтому это работает и там, где сайт заблокирован.</string>
+    <string name="share_send">Отправить установочный файл</string>
+    <string name="share_receiver">Для того, кто получает</string>
+    <string name="share_receiver_body">Откройте файл и разрешите установку, когда Android спросит. Принимайте его только от того, кому доверяете: изменённый файл может шпионить за вами. По возможности сравните эти числа с указанными на странице загрузки сайта или на телефоне отправителя. Android отклоняет обновления, подписанные другим сертификатом.</string>
+    <string name="share_certificate">Сертификат подписи, SHA-256</string>
+    <string name="share_file_hash">Установочный файл %1$s, SHA-256</string>
+    <string name="share_hashing">Вычисляется…</string>
+    <string name="share_online">С интернетом</string>
+    <string name="share_online_body">Другой человек сканирует этот код или открывает ссылку и скачивает приложение с сайта.</string>
+    <string name="share_link">Ссылка</string>
 </resources>

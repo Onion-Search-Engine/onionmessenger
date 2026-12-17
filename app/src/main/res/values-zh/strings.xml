@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">再次隐藏</string>
     <string name="emoji">表情符号</string>
     <string name="keyboard">键盘</string>
+    <string name="share_app">分享应用</string>
+    <string name="share_app_body">把应用给别人，无需联网也可以</string>
+    <string name="share_offline">无需联网</string>
+    <string name="share_offline_body">通过快速分享、蓝牙、聊天或手机提供的其他方式，发送本应用自己的安装文件（%1$s）。文件不经过我们，因此在网站被封锁的地方也能用。</string>
+    <string name="share_send">发送安装文件</string>
+    <string name="share_receiver">给接收者的说明</string>
+    <string name="share_receiver_body">打开文件，并在 Android 询问时允许安装。只接受你信任的人发来的文件：被篡改的文件可能会监视你。如有可能，请将这些数字与网站下载页面或发送者手机上显示的数字对比。Android 会拒绝用其他证书签名的更新。</string>
+    <string name="share_certificate">签名证书 SHA-256</string>
+    <string name="share_file_hash">安装文件 %1$s 的 SHA-256</string>
+    <string name="share_hashing">正在计算…</string>
+    <string name="share_online">联网时</string>
+    <string name="share_online_body">对方扫描此二维码或打开链接，从网站下载应用。</string>
+    <string name="share_link">链接</string>
 </resources>

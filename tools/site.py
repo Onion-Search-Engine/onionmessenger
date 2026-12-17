@@ -47,8 +47,15 @@ SHOTS = [
         ("chat", "A conversation", "Each message shows whether it is waiting or has been delivered. Pictures you receive appear in the chat."),
         ("send-file", "Sending a file", "The app says what happens to hidden details before anything leaves the phone."),
         ("open-file", "Opening a file", "Nothing is opened in another app until you say so."),
+        ("emoji", "Emoji", "Pick them from the message field. They look the same on every phone, and nothing is downloaded."),
         ("chats-dark", "Dark theme", "Follows the setting of your phone."),
         ("contact", "Contact details", "Rename, verify or remove a contact."),
+        ("disappearing", "Disappearing messages", "Agreed with the contact for each chat. A chat can also be hidden under a code."),
+    ]),
+    ("If your phone is taken", "Protection for the moment someone else holds it.", [
+        ("privacy", "Lock and privacy", "An app password, an emergency PIN that erases everything, and blocked screenshots."),
+        ("disguise", "A disguised icon", "The app can appear as a calculator, notes or weather app."),
+        ("lock", "Locked", "Nothing on the lock screen says what the app is."),
     ]),
     ("Making it yours", "Each choice says what it means for your privacy.", [
         ("settings", "Settings", "Everything in one menu, with the current choice on each entry."),
@@ -56,6 +63,7 @@ SHOTS = [
         ("profile", "Profile", "An optional picture, sent encrypted to your contacts."),
         ("background", "Running in the background", "Why the app has to stay awake, and how to allow it."),
         ("backup", "Backup", "Export your profile to a file protected by a password, and import it on another phone."),
+        ("share-app", "Share the app", "Pass on the installation file without internet, or show the way to this website."),
         ("chats-arabic", "Eleven languages", "Arabic and Persian read from right to left."),
     ]),
 ]
@@ -140,6 +148,7 @@ INDEX = f"""
         <div><dt>Keeps strangers at the door</dt><dd>New people send a request and learn nothing until you accept. Let in only those you invited, if you prefer, and block anyone for good.</dd></div>
         <div><dt>Keeps your profile yours</dt><dd>Export it to an encrypted file and carry on after a reinstall or on a new phone, with the same contacts and address.</dd></div>
         <div><dt>Goes direct if you ask</dt><dd>Direct connections are faster but reveal your IP address. They are off until you allow them, contact by contact.</dd></div>
+        <div><dt>Passes from hand to hand</dt><dd>Where the site is blocked, a friend's phone can send you the app without internet, with Quick Share or Bluetooth.</dd></div>
         <div><dt>Keeps quiet</dt><dd>Notifications only say that a message has arrived, unless you choose to show names and text.</dd></div>
       </dl>
     </section>
@@ -194,6 +203,8 @@ DOWNLOAD = f"""
     <p>All our versions are signed with the same certificate. Its SHA-256 is:</p>
     <p><code class="hash">{CERTIFICATE_SHA256}</code></p>
     <p>Android refuses an update that is signed with another one.</p>
+    <h2>Get it from someone who has it</h2>
+    <p>Where this site or GitHub is blocked, someone who already has the app can pass it on without internet: in Settings, “Share the app” sends the installation file with Quick Share, Bluetooth or a chat. Accept it only from someone you trust, and compare the certificate above with the one their screen shows. Install it as described above, from step 2.</p>
     <h2>Tell us what happens</h2>
     <p>This version has been tried on two phones. If something does not work on yours, <a href="{REPOSITORY}/issues">open an issue</a> with the phone model and the Android version. Leave out contact codes, names and messages, because everyone can read it. For vulnerabilities, use the address on the <a href="contact.html">contact page</a>.</p>
 """
@@ -289,6 +300,7 @@ SECURITY = f"""
       <li><strong>The key of your Tor address is stored without that extra encryption</strong>, because Tor has to read it. Android keeps it away from other apps. Whoever gets it can take over your address, but cannot read your messages or pass for you.</li>
       <li><strong>An exported profile is only as safe as its password.</strong> Anyone with the file and the password can read it and act as you.</li>
       <li><strong>A compromised phone</strong> can reveal everything the app can show.</li>
+      <li><strong>An app passed on by hand</strong> can be a changed copy if it does not come straight from a phone you trust. Compare its certificate with the one on the download page.</li>
     </ul>
     <h2>Adding contacts safely</h2>
     <p>A contact counts as unverified until you have checked who is behind the keys. Scan the code directly from their phone when you are together, or compare the safety number in person or on a call: someone who can replace a code in transit can replace the person behind it.</p>
@@ -308,6 +320,7 @@ ROADMAP = """
       <li>Tor bridges: automatic from the Tor Project, obfs4, Snowflake, WebTunnel, meek and your own, with a hint when Tor cannot connect</li>
       <li>App password, emergency PIN, blocked screenshots and a disguised app icon</li>
       <li>Disappearing messages, hidden chats and emoji</li>
+      <li>Passing the app on without internet, with the fingerprints to compare</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>

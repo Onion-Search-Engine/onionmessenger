@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">إخفاء مجددًا</string>
     <string name="emoji">الرموز التعبيرية</string>
     <string name="keyboard">لوحة المفاتيح</string>
+    <string name="share_app">مشاركة التطبيق</string>
+    <string name="share_app_body">أعطه لشخص ما، حتى دون إنترنت</string>
+    <string name="share_offline">دون إنترنت</string>
+    <string name="share_offline_body">يرسل ملف تثبيت هذا التطبيق نفسه، %1$s، عبر المشاركة السريعة أو البلوتوث أو محادثة أو أي وسيلة أخرى يوفرها هاتفك. لا يمر شيء عبرنا، لذلك يعمل حتى حيث يكون الموقع محجوبًا.</string>
+    <string name="share_send">إرسال ملف التثبيت</string>
+    <string name="share_receiver">لمن يستلمه</string>
+    <string name="share_receiver_body">افتح الملف واسمح بالتثبيت عندما يطلب أندرويد ذلك. لا تقبله إلا ممن تثق به: قد يتجسس عليك ملف معدَّل. إن أمكن، قارن هذه الأرقام بما في صفحة التنزيل على الموقع أو على هاتف المرسل. يرفض أندرويد التحديثات الموقعة بشهادة أخرى.</string>
+    <string name="share_certificate">شهادة التوقيع، SHA-256</string>
+    <string name="share_file_hash">ملف التثبيت %1$s، SHA-256</string>
+    <string name="share_hashing">جارٍ الحساب…</string>
+    <string name="share_online">مع الإنترنت</string>
+    <string name="share_online_body">يمسح الشخص الآخر هذا الرمز أو يفتح الرابط، وينزّل التطبيق من الموقع.</string>
+    <string name="share_link">الرابط</string>
 </resources>

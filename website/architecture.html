@@ -61,7 +61,7 @@
         <tr><td>I2P</td><td>Anywhere with internet</td><td>Your network and the I2P routers you connect to see that you use I2P</td></tr>
       </tbody>
     </table></div>
-    <p>Where Tor is blocked, the app can use obfs4 or Snowflake bridges, either built in or your own. If no bridge answers it waits, and never connects to Tor without one.</p>
+    <p>Where Tor is blocked, the app can use bridges. With automatic bridges it asks the Tor Project's Moat service, as Tor Browser does, which bridges work in your country: obfs4, Snowflake, WebTunnel or meek. The request is disguised as a visit to a site on a content delivery network, and encrypted all the way to the Tor Project. If a kind of bridge does not connect within a few minutes, the app tries the next. Built-in obfs4 and Snowflake bridges and your own bridge lines work too. If no bridge answers it waits, and never connects to Tor without one.</p>
     <p>I2P needs no other app: its router runs inside this one. It does not publish your IP address in the I2P directory, and carries no traffic for others.</p>
       </div>
     </section>

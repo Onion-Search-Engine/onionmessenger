@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">다시 숨기기</string>
     <string name="emoji">이모지</string>
     <string name="keyboard">키보드</string>
+    <string name="share_app">앱 공유</string>
+    <string name="share_app_body">인터넷 없이도 다른 사람에게 주기</string>
+    <string name="share_offline">인터넷 없이</string>
+    <string name="share_offline_body">이 앱의 설치 파일(%1$s)을 Quick Share, 블루투스, 채팅 등 휴대폰이 제공하는 방법으로 보냅니다. 저희를 거치지 않으므로 웹사이트가 차단된 곳에서도 됩니다.</string>
+    <string name="share_send">설치 파일 보내기</string>
+    <string name="share_receiver">받는 사람에게</string>
+    <string name="share_receiver_body">파일을 열고 Android가 물으면 설치를 허용하세요. 신뢰하는 사람에게서만 받으세요. 변조된 파일은 당신을 감시할 수 있습니다. 가능하면 이 숫자를 웹사이트 다운로드 페이지나 보낸 사람의 휴대폰에 표시된 숫자와 비교하세요. Android는 다른 인증서로 서명된 업데이트를 거부합니다.</string>
+    <string name="share_certificate">서명 인증서 SHA-256</string>
+    <string name="share_file_hash">설치 파일 %1$s SHA-256</string>
+    <string name="share_hashing">계산 중…</string>
+    <string name="share_online">인터넷이 있을 때</string>
+    <string name="share_online_body">상대가 이 코드를 스캔하거나 링크를 열어 웹사이트에서 앱을 내려받습니다.</string>
+    <string name="share_link">링크</string>
 </resources>

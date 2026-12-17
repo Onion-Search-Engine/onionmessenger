@@ -91,6 +91,7 @@ fun SettingsScreen(app: AppState.Running, lock: AppLock, tabs: @Composable () ->
             R.drawable.ic_person_add, stringResource(R.string.requests),
             stringResource(if (requests.pending.isEmpty()) R.string.requests_empty else R.string.request_new),
         ) { onOpen(REQUESTS) }
+        MenuRow(R.drawable.ic_share, stringResource(R.string.share_app), stringResource(R.string.share_app_body)) { onOpen(SHARE_APP) }
         MenuRow(
             R.drawable.ic_battery, stringResource(R.string.background),
             stringResource(if (rememberExempt()) R.string.background_allowed else R.string.background_restricted),

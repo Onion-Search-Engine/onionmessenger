@@ -256,4 +256,17 @@
     <string name="hidden_hide_again">再び隠す</string>
     <string name="emoji">絵文字</string>
     <string name="keyboard">キーボード</string>
+    <string name="share_app">アプリを共有</string>
+    <string name="share_app_body">インターネットなしでも誰かに渡す</string>
+    <string name="share_offline">インターネットなし</string>
+    <string name="share_offline_body">このアプリ自身のインストールファイル（%1$s）を、クイック共有、Bluetooth、チャットなど端末が提供する方法で送ります。私たちを経由しないので、ウェブサイトがブロックされている場所でも使えます。</string>
+    <string name="share_send">インストールファイルを送る</string>
+    <string name="share_receiver">受け取る人へ</string>
+    <string name="share_receiver_body">ファイルを開き、Android に聞かれたらインストールを許可してください。信頼できる人からだけ受け取ってください。改ざんされたファイルはあなたを監視するおそれがあります。できれば、これらの数値をウェブサイトのダウンロードページや送信者の端末の表示と照合してください。Android は別の証明書で署名された更新を拒否します。</string>
+    <string name="share_certificate">署名証明書の SHA-256</string>
+    <string name="share_file_hash">インストールファイル %1$s の SHA-256</string>
+    <string name="share_hashing">計算中…</string>
+    <string name="share_online">インターネットあり</string>
+    <string name="share_online_body">相手がこのコードを読み取るかリンクを開き、ウェブサイトからアプリをダウンロードします。</string>
+    <string name="share_link">リンク</string>
 </resources>

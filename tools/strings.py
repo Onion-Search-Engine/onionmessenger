@@ -11,7 +11,8 @@ bridges bridges_body bridge_none bridge_obfs4 bridge_snowflake bridge_custom bri
 language language_system notification_title notification_text channel_name channel_description chats profile profile_body choose_picture remove_picture picture_body name_body background background_body background_allowed background_restricted background_allow background_samsung background_samsung_body background_open background_continue backup backup_body export_title export_body import_title import_body choose_backup password password_help password_repeat password_mismatch include_messages include_messages_body export_done import_wrong import_invalid file_error one_device replace_title replace_body replace cancel i2p_body preview preview_body new_message messages rename rename_body contact_name original_name remove_contact remove_title remove_body issue_no_space attach send_file_title send_file_picture send_file_other file_preparing file_too_large file_waiting file_progress file_gone download open save_copy save_copy_note delete_file file_received_body no_app auto_download auto_download_body never up_to requests requests_body requests_empty requests_open requests_open_body request_new request_accept request_decline request_decline_all request_block request_same_name request_waiting request_note invited unverified verified unverified_body key_alert invites invites_body invite_create invite_until invite_revoke invite_over blocked unblock verify_title verify_body safety_number verify_scan mark_verified mark_unverified in_person in_person_body
 bridge_auto bridge_auto_body bridge_use_auto tor_stalled tor_stalled_none tor_stalled_auto tor_stalled_other
 lock_title lock_unlock lock_wrong lock_wait privacy privacy_on privacy_off app_password app_password_body password_set password_change password_remove password_current password_new password_same_as_pin auto_lock auto_lock_now auto_lock_after lock_now lock_now_body emergency_pin emergency_pin_body pin_set pin_change pin_remove pin_label pin_repeat pin_same_as_password screenshots screenshots_body disguise disguise_body disguise_calculator disguise_notes disguise_weather disguise_notification disguise_running
-session_renewed understood expiry expiry_body expiry_off expiry_minutes expiry_hour expiry_day expiry_week expiry_label hide_chat hide_chat_body hide_code hide_repeat hide_confirm unhide_chat hidden_chats hidden_chats_body hidden_show hidden_shown hidden_hide_again emoji keyboard'''.split()
+session_renewed understood expiry expiry_body expiry_off expiry_minutes expiry_hour expiry_day expiry_week expiry_label hide_chat hide_chat_body hide_code hide_repeat hide_confirm unhide_chat hidden_chats hidden_chats_body hidden_show hidden_shown hidden_hide_again emoji keyboard
+share_app share_app_body share_offline share_offline_body share_send share_receiver share_receiver_body share_certificate share_file_hash share_hashing share_online share_online_body share_link'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -268,7 +269,20 @@ Show
 Hidden chats are shown
 Hide again
 Emoji
-Keyboard'''
+Keyboard
+Share the app
+Give it to someone, even without internet
+Without internet
+Sends this app's own installation file, %1$s, with Quick Share, Bluetooth, a chat or whatever else your phone offers. Nothing goes through us, so it also works where the website is blocked.
+Send the installation file
+For the person who receives it
+Open the file and allow the installation when Android asks. Accept it only from someone you trust: a changed file could spy on you. Where possible, compare these numbers with those on the website's download page or on the sender's phone. Android refuses later updates signed with another certificate.
+Signing certificate, SHA-256
+Installation file %1$s, SHA-256
+Calculating…
+With internet
+The other person scans this code or opens the link, and downloads the app from the website.
+Link'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -524,7 +538,20 @@ Zeigen
 Verborgene Chats werden gezeigt
 Wieder verbergen
 Emoji
-Tastatur'''
+Tastatur
+App weitergeben
+Auch ohne Internet an jemanden weitergeben
+Ohne Internet
+Sendet die Installationsdatei dieser App, %1$s, per Quick Share, Bluetooth, Chat oder was Ihr Telefon sonst anbietet. Nichts läuft über uns, daher klappt es auch, wo die Website gesperrt ist.
+Installationsdatei senden
+Für die Person, die sie erhält
+Öffnen Sie die Datei und erlauben Sie die Installation, wenn Android fragt. Nehmen Sie sie nur von jemandem an, dem Sie vertrauen: Eine veränderte Datei könnte Sie ausspionieren. Vergleichen Sie, wenn möglich, diese Zahlen mit denen auf der Download-Seite der Website oder auf dem Telefon des Absenders. Android lehnt spätere Updates ab, die mit einem anderen Zertifikat signiert sind.
+Signaturzertifikat, SHA-256
+Installationsdatei %1$s, SHA-256
+Wird berechnet…
+Mit Internet
+Die andere Person scannt diesen Code oder öffnet den Link und lädt die App von der Website.
+Link'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -780,7 +807,20 @@ Afficher
 Les discussions masquées sont affichées
 Masquer de nouveau
 Emoji
-Clavier'''
+Clavier
+Partager l'application
+La donner à quelqu'un, même sans internet
+Sans internet
+Envoie le fichier d'installation de cette application, %1$s, par Quick Share, Bluetooth, une discussion ou tout autre moyen proposé par votre téléphone. Rien ne passe par nous, donc cela marche aussi là où le site est bloqué.
+Envoyer le fichier d'installation
+Pour la personne qui le reçoit
+Ouvrez le fichier et autorisez l'installation quand Android le demande. Ne l'acceptez que de quelqu'un de confiance : un fichier modifié pourrait vous espionner. Si possible, comparez ces nombres avec ceux de la page de téléchargement du site ou du téléphone de l'expéditeur. Android refuse les mises à jour signées avec un autre certificat.
+Certificat de signature, SHA-256
+Fichier d'installation %1$s, SHA-256
+Calcul en cours…
+Avec internet
+L'autre personne scanne ce code ou ouvre le lien, et télécharge l'application depuis le site.
+Lien'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1036,7 +1076,20 @@ Mostrar
 Se muestran los chats ocultos
 Volver a ocultar
 Emoji
-Teclado'''
+Teclado
+Compartir la aplicación
+Dársela a alguien, incluso sin internet
+Sin internet
+Envía el archivo de instalación de esta aplicación, %1$s, por Quick Share, Bluetooth, un chat o lo que ofrezca su teléfono. Nada pasa por nosotros, así que también funciona donde el sitio web está bloqueado.
+Enviar el archivo de instalación
+Para quien lo recibe
+Abra el archivo y permita la instalación cuando Android lo pida. Acéptelo solo de alguien de confianza: un archivo modificado podría espiarle. Si puede, compare estos números con los de la página de descarga del sitio o con el teléfono de quien lo envía. Android rechaza actualizaciones firmadas con otro certificado.
+Certificado de firma, SHA-256
+Archivo de instalación %1$s, SHA-256
+Calculando…
+Con internet
+La otra persona escanea este código o abre el enlace, y descarga la aplicación del sitio web.
+Enlace'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -1292,7 +1345,20 @@ Mostrar
 As conversas ocultas estão à vista
 Ocultar de novo
 Emoji
-Teclado'''
+Teclado
+Compartilhar o aplicativo
+Passar para alguém, mesmo sem internet
+Sem internet
+Envia o arquivo de instalação deste aplicativo, %1$s, por Quick Share, Bluetooth, uma conversa ou o que o seu telefone oferecer. Nada passa por nós, então funciona também onde o site está bloqueado.
+Enviar o arquivo de instalação
+Para quem recebe
+Abra o arquivo e permita a instalação quando o Android pedir. Aceite só de alguém de confiança: um arquivo alterado poderia espionar você. Se possível, compare estes números com os da página de download do site ou do telefone de quem enviou. O Android recusa atualizações assinadas com outro certificado.
+Certificado de assinatura, SHA-256
+Arquivo de instalação %1$s, SHA-256
+Calculando…
+Com internet
+A outra pessoa escaneia este código ou abre o link e baixa o aplicativo do site.
+Link'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -1548,7 +1614,20 @@ PIN-код должен отличаться от пароля
 Скрытые чаты показаны
 Скрыть снова
 Эмодзи
-Клавиатура'''
+Клавиатура
+Поделиться приложением
+Передать кому-то, даже без интернета
+Без интернета
+Отправляет установочный файл этого приложения, %1$s, через Quick Share, Bluetooth, чат или другой способ, который предлагает телефон. Ничего не проходит через нас, поэтому это работает и там, где сайт заблокирован.
+Отправить установочный файл
+Для того, кто получает
+Откройте файл и разрешите установку, когда Android спросит. Принимайте его только от того, кому доверяете: изменённый файл может шпионить за вами. По возможности сравните эти числа с указанными на странице загрузки сайта или на телефоне отправителя. Android отклоняет обновления, подписанные другим сертификатом.
+Сертификат подписи, SHA-256
+Установочный файл %1$s, SHA-256
+Вычисляется…
+С интернетом
+Другой человек сканирует этот код или открывает ссылку и скачивает приложение с сайта.
+Ссылка'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -1804,7 +1883,20 @@ PIN 码必须与密码不同
 正在显示隐藏的聊天
 再次隐藏
 表情符号
-键盘'''
+键盘
+分享应用
+把应用给别人，无需联网也可以
+无需联网
+通过快速分享、蓝牙、聊天或手机提供的其他方式，发送本应用自己的安装文件（%1$s）。文件不经过我们，因此在网站被封锁的地方也能用。
+发送安装文件
+给接收者的说明
+打开文件，并在 Android 询问时允许安装。只接受你信任的人发来的文件：被篡改的文件可能会监视你。如有可能，请将这些数字与网站下载页面或发送者手机上显示的数字对比。Android 会拒绝用其他证书签名的更新。
+签名证书 SHA-256
+安装文件 %1$s 的 SHA-256
+正在计算…
+联网时
+对方扫描此二维码或打开链接，从网站下载应用。
+链接'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -2060,7 +2152,20 @@ PIN은 비밀번호와 달라야 합니다
 숨긴 채팅 표시 중
 다시 숨기기
 이모지
-키보드'''
+키보드
+앱 공유
+인터넷 없이도 다른 사람에게 주기
+인터넷 없이
+이 앱의 설치 파일(%1$s)을 Quick Share, 블루투스, 채팅 등 휴대폰이 제공하는 방법으로 보냅니다. 저희를 거치지 않으므로 웹사이트가 차단된 곳에서도 됩니다.
+설치 파일 보내기
+받는 사람에게
+파일을 열고 Android가 물으면 설치를 허용하세요. 신뢰하는 사람에게서만 받으세요. 변조된 파일은 당신을 감시할 수 있습니다. 가능하면 이 숫자를 웹사이트 다운로드 페이지나 보낸 사람의 휴대폰에 표시된 숫자와 비교하세요. Android는 다른 인증서로 서명된 업데이트를 거부합니다.
+서명 인증서 SHA-256
+설치 파일 %1$s SHA-256
+계산 중…
+인터넷이 있을 때
+상대가 이 코드를 스캔하거나 링크를 열어 웹사이트에서 앱을 내려받습니다.
+링크'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -2316,7 +2421,20 @@ OK
 隠したチャットを表示中
 再び隠す
 絵文字
-キーボード'''
+キーボード
+アプリを共有
+インターネットなしでも誰かに渡す
+インターネットなし
+このアプリ自身のインストールファイル（%1$s）を、クイック共有、Bluetooth、チャットなど端末が提供する方法で送ります。私たちを経由しないので、ウェブサイトがブロックされている場所でも使えます。
+インストールファイルを送る
+受け取る人へ
+ファイルを開き、Android に聞かれたらインストールを許可してください。信頼できる人からだけ受け取ってください。改ざんされたファイルはあなたを監視するおそれがあります。できれば、これらの数値をウェブサイトのダウンロードページや送信者の端末の表示と照合してください。Android は別の証明書で署名された更新を拒否します。
+署名証明書の SHA-256
+インストールファイル %1$s の SHA-256
+計算中…
+インターネットあり
+相手がこのコードを読み取るかリンクを開き、ウェブサイトからアプリをダウンロードします。
+リンク'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -2572,7 +2690,20 @@ Onion Messenger قيد التشغيل
 المحادثات المخفية ظاهرة
 إخفاء مجددًا
 الرموز التعبيرية
-لوحة المفاتيح'''
+لوحة المفاتيح
+مشاركة التطبيق
+أعطه لشخص ما، حتى دون إنترنت
+دون إنترنت
+يرسل ملف تثبيت هذا التطبيق نفسه، %1$s، عبر المشاركة السريعة أو البلوتوث أو محادثة أو أي وسيلة أخرى يوفرها هاتفك. لا يمر شيء عبرنا، لذلك يعمل حتى حيث يكون الموقع محجوبًا.
+إرسال ملف التثبيت
+لمن يستلمه
+افتح الملف واسمح بالتثبيت عندما يطلب أندرويد ذلك. لا تقبله إلا ممن تثق به: قد يتجسس عليك ملف معدَّل. إن أمكن، قارن هذه الأرقام بما في صفحة التنزيل على الموقع أو على هاتف المرسل. يرفض أندرويد التحديثات الموقعة بشهادة أخرى.
+شهادة التوقيع، SHA-256
+ملف التثبيت %1$s، SHA-256
+جارٍ الحساب…
+مع الإنترنت
+يمسح الشخص الآخر هذا الرمز أو يفتح الرابط، وينزّل التطبيق من الموقع.
+الرابط'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -2828,7 +2959,20 @@ PIN باید با رمز عبور فرق داشته باشد
 گفتگوهای پنهان نمایش داده می‌شوند
 پنهان کردن دوباره
 ایموجی
-صفحه‌کلید'''
+صفحه‌کلید
+اشتراک‌گذاری برنامه
+دادن برنامه به کسی، حتی بدون اینترنت
+بدون اینترنت
+پروندهٔ نصب خود این برنامه، %1$s، را با Quick Share، بلوتوث، یک گفتگو یا هر راه دیگری که تلفنتان دارد می‌فرستد. چیزی از ما نمی‌گذرد، پس جایی که وب‌سایت مسدود است هم کار می‌کند.
+فرستادن پروندهٔ نصب
+برای کسی که آن را می‌گیرد
+پرونده را باز کنید و وقتی اندروید پرسید، اجازهٔ نصب بدهید. فقط از کسی بپذیرید که به او اعتماد دارید: پروندهٔ دست‌کاری‌شده می‌تواند از شما جاسوسی کند. اگر ممکن است، این عددها را با صفحهٔ دانلود وب‌سایت یا تلفن فرستنده مقایسه کنید. اندروید به‌روزرسانی‌هایی را که با گواهی دیگری امضا شده‌اند رد می‌کند.
+گواهی امضا، SHA-256
+پروندهٔ نصب %1$s، SHA-256
+در حال محاسبه…
+با اینترنت
+فرد دیگر این کد را اسکن می‌کند یا پیوند را باز می‌کند و برنامه را از وب‌سایت می‌گیرد.
+پیوند'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))
