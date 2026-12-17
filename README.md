@@ -87,10 +87,35 @@ have to add you again.
 
 | Data | Stored |
 |------|--------|
-| Private keys, ratchet sessions, the key of your I2P address, name, picture, contacts, requests, invitations, messages, settings | Encrypted with AES-256-GCM under an Android Keystore key |
+| Private keys, ratchet sessions, the key of your I2P address, name, picture, contacts, requests, invitations, messages, settings | Encrypted twice with AES-256-GCM: under a random data key, and under an Android Keystore key |
+| The data key | Without an app password, encrypted under the Keystore key only. With one, also under a key derived from the password with Argon2id (64 MiB, 3 passes) |
+| Whether there is a password, the emergency PIN as an Argon2id hash, the lock options | Encrypted under the Keystore key, as they are needed before the password is entered |
 | Sent and received files | Encrypted with AES-256-GCM, each under its own random key, which is stored with the message |
 | Key and name of your Tor address | Readable by the app only, but not encrypted by it, because Tor needs the files |
 | Cache and state of Tor and of the I2P router, chosen language | Readable by the app only, not encrypted by it |
+
+## Lock and privacy
+
+These settings are for a phone that someone else may take or look at.
+
+- **App password.** Asked when the app starts and after a chosen time in the background: at once,
+  or after 1, 5 or 30 minutes. It protects the data key described above, so without the password a
+  copy of the phone's storage, even together with the Keystore key, opens nothing. While the app runs
+  in the background, the key stays in memory so that messages keep arriving; the lock screen then only
+  hides the app. *Lock now* closes the app and forgets the key: until the password is entered again,
+  nothing can be read and no messages arrive, and the same holds after a restart of the phone. After
+  five wrong attempts, each further one waits 30 seconds, doubling each time. A forgotten password
+  cannot be recovered.
+- **Emergency PIN.** Typed into the same field instead of the password, it erases everything at once:
+  first the Keystore key, which makes all stored data unreadable even where flash memory keeps old
+  copies, then all files of the app, Tor's onion service keys included, after stopping Tor. The app
+  then shows the welcome screen, as after a new installation. Contacts are not told. The PIN must
+  differ from the password, and removing the password removes it too.
+- **Screenshots** are blocked by default, which also hides the app in the list of recent apps.
+- **App icon.** The app can appear on the home screen as *Calculator*, *Notes* or *Weather*, with a
+  plain icon. Notifications then carry that name and say nothing about messages or names. The real name
+  still appears in the phone's list of apps in the system settings, and inside the app, after the lock
+  screen, which shows neither name nor logo. Some launchers take a moment to show the change.
 
 ## Contact requests
 
@@ -274,7 +299,13 @@ the network sees only roughly how large a file is.
   a contact starts a new session.
 - Recovery needs an exchange. While only one side writes, no new keys are mixed in.
 - Messages and file keys stay on the phone until you delete the file or the contact, so whoever can
-  open the app's storage can read them, ratchet or not.
+  open the app's storage can read them, ratchet or not. An app password helps only while the key is not
+  in memory: after *Lock now* or a restart, not while the app runs behind its lock screen.
+- The app password and the emergency PIN are checked on the phone. Someone who copies the storage
+  together with the Keystore key, which the phone's hardware is meant to prevent, can try passwords
+  offline at the speed Argon2id allows. Choose a long one.
+- The emergency PIN only works if it is typed into the app. It does not help against a copy taken
+  before, against a phone that is switched off, or against someone who uninstalls the app.
 - Proving who the sender is relies on X25519 alone, so it is not post-quantum.
 - Padding rounds messages up to 256 bytes, 512 bytes and so on. It hides exact lengths, not whether
   a message is long, and not when messages are sent.
@@ -321,6 +352,14 @@ through two WebTunnel bridges entered by hand. With an unreachable bridge, the c
 could not connect after two and a half minutes, and one tap on automatic bridges connected it. Moving on
 to the next kind of bridge after a stall is covered by automated tests only, as no real block was
 available to try it against.
+
+For 0.11.0-beta, the release build was installed over 0.10.0-beta with a profile on an emulator, and
+the existing data was moved under the data key without loss. Setting the password and the emergency
+PIN, *Lock now* (the app restarted without Tor or the connection service), a wrong and a right password,
+the lock after one minute and at once in the background, the Calculator icon in the app drawer with a
+plain notification, and screenshots coming out black were all tried. The emergency PIN was tried in a
+debug build: afterwards the welcome screen appeared, and of the app's 17 files, Tor's onion key among
+them, only the new empty lock and a file of Android's own were left.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

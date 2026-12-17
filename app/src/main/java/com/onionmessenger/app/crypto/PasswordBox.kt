@@ -33,6 +33,11 @@ object PasswordBox {
 
     fun seal(password: String, data: ByteArray, random: SecureRandom = SecureRandom()): ByteArray {
         require(password.length >= MIN_PASSWORD_LENGTH) { "Password too short" }
+        return sealAny(password, data, random)
+    }
+
+    /** As [seal], for a password whose length the caller has already checked. */
+    internal fun sealAny(password: String, data: ByteArray, random: SecureRandom = SecureRandom()): ByteArray {
         val header = MAGIC + VERSION + ByteArray(SALT_SIZE + NONCE_SIZE).also(random::nextBytes)
         return header + cipher(Cipher.ENCRYPT_MODE, password, header).doFinal(data)
     }
@@ -49,20 +54,29 @@ object PasswordBox {
         }
     }
 
+    /** Argon2id with the same cost as the boxes, for checking a secret without storing it. */
+    internal fun derive(secret: String, salt: ByteArray): ByteArray {
+        val out = ByteArray(32)
+        argon2(secret, salt, out)
+        return out
+    }
+
+    private fun argon2(secret: String, salt: ByteArray, out: ByteArray) = Argon2BytesGenerator().run {
+        init(
+            Argon2Parameters.Builder(Argon2Parameters.ARGON2_id)
+                .withVersion(Argon2Parameters.ARGON2_VERSION_13)
+                .withMemoryAsKB(MEMORY_KIB).withIterations(PASSES).withParallelism(1)
+                .withSalt(salt)
+                .build(),
+        )
+        // Keyboards may produce the same accented letter in different encodings.
+        generateBytes(Normalizer.normalize(secret, Normalizer.Form.NFC).toByteArray(), out)
+    }
+
     private fun cipher(mode: Int, password: String, header: ByteArray): Cipher {
         val saltStart = MAGIC.size + 1
         val key = ByteArray(32)
-        Argon2BytesGenerator().run {
-            init(
-                Argon2Parameters.Builder(Argon2Parameters.ARGON2_id)
-                    .withVersion(Argon2Parameters.ARGON2_VERSION_13)
-                    .withMemoryAsKB(MEMORY_KIB).withIterations(PASSES).withParallelism(1)
-                    .withSalt(header.copyOfRange(saltStart, saltStart + SALT_SIZE))
-                    .build(),
-            )
-            // Keyboards may produce the same accented letter in different encodings.
-            generateBytes(Normalizer.normalize(password, Normalizer.Form.NFC).toByteArray(), key)
-        }
+        argon2(password, header.copyOfRange(saltStart, saltStart + SALT_SIZE), key)
         return Cipher.getInstance("AES/GCM/NoPadding").apply {
             init(mode, SecretKeySpec(key, "AES"), GCMParameterSpec(TAG_SIZE * 8, header, HEADER_SIZE - NONCE_SIZE, NONCE_SIZE))
             updateAAD(header)

@@ -16,7 +16,10 @@ import com.onionmessenger.app.messenger.Profile
 import com.onionmessenger.app.messenger.RequestStore
 import com.onionmessenger.app.messenger.SessionStore
 import com.onionmessenger.app.settings.SettingsStore
+import com.onionmessenger.app.storage.AppLock
 import com.onionmessenger.app.storage.KeystoreVault
+import com.onionmessenger.app.storage.SealedVault
+import com.onionmessenger.app.storage.Vault
 import com.onionmessenger.app.transport.Beacon
 import com.onionmessenger.app.transport.BluetoothTransport
 import com.onionmessenger.app.transport.DirectTransport
@@ -53,6 +56,8 @@ sealed interface AppState {
     data object Loading : AppState
     data object NeedsProfile : AppState
     data object StorageError : AppState
+    /** The app password has to be entered before anything can be read. */
+    data object Locked : AppState
     class Running(
         val profile: Profile,
         val store: ConversationStore,
@@ -70,7 +75,18 @@ sealed interface AppState {
 /** Owns everything that must outlive the activity: the messenger keeps working in the background. */
 class OnionMessengerApp : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val vault by lazy { KeystoreVault(File(filesDir, "vault")) }
+    private val outerVault by lazy { KeystoreVault(File(filesDir, "vault")) }
+    val lock by lazy { AppLock(outerVault) }
+
+    /** Readable only once the data key is known: after start without a password, or after unlocking. */
+    @Volatile private var sealedVault: SealedVault? = null
+    @Volatile private var dataKey: ByteArray? = null
+    private val vault: Vault get() = sealedVault ?: throw IllegalStateException("Locked")
+
+    /** The app is running but hidden behind the lock screen, after some time in the background. */
+    private val _screenLocked = MutableStateFlow(false)
+    val screenLocked: StateFlow<Boolean> = _screenLocked.asStateFlow()
+    private var backgroundSince = 0L
     internal val files by lazy { FileStore(File(filesDir, "files")) }
     private val torEnvironment by lazy { androidTorEnvironment() }
     private val onionDirectory get() = TorTransport.serviceDirectory(torEnvironment)
@@ -94,10 +110,125 @@ class OnionMessengerApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        scope.launch(Dispatchers.IO) {
+            val key = try {
+                lock.keyWithoutPassword()
+            } catch (e: Exception) {
+                Log.e(TAG, "Cannot read the lock", e)
+                _state.value = AppState.StorageError
+                return@launch
+            }
+            if (key == null) _state.value = AppState.Locked else open(key)
+        }
+    }
+
+    private fun open(key: ByteArray) {
+        dataKey = key
+        val sealed = SealedVault(outerVault, key)
+        sealedVault = sealed
         openStorage {
+            if (lock.needsMigration) {
+                outerVault.names().filter { it != AppLock.ENTRY }.forEach(sealed::migrate)
+                lock.migrated()
+            }
             finishImport()
             Profile.load(vault)
         }
+    }
+
+    /**
+     * Checks [secret] on the lock screen. The emergency PIN wipes everything and starts afresh, looking
+     * like a new installation; the caller learns nothing about it, as the process ends.
+     */
+    suspend fun unlock(secret: String): AppLock.Attempt = withContext(Dispatchers.IO) {
+        val attempt = lock.attempt(secret)
+        when (attempt) {
+            is AppLock.Attempt.Opened -> if (state.value == AppState.Locked) open(attempt.key) else _screenLocked.value = false
+            AppLock.Attempt.Emergency -> wipe()
+            else -> Unit
+        }
+        attempt
+    }
+
+    enum class LockChange { DONE, WRONG_PASSWORD, SAME_AS_PIN, SAME_AS_PASSWORD }
+
+    /** Sets or changes the app password. [current] is needed if there is one already. */
+    suspend fun setPassword(current: String?, new: String): LockChange = withContext(Dispatchers.IO) {
+        val key = dataKey ?: return@withContext LockChange.WRONG_PASSWORD
+        when {
+            lock.options.value.hasPassword && (current == null || !lock.isPassword(current)) -> LockChange.WRONG_PASSWORD
+            lock.isEmergencyPin(new) -> LockChange.SAME_AS_PIN
+            else -> {
+                lock.setPassword(key, new)
+                LockChange.DONE
+            }
+        }
+    }
+
+    /** Removes the password, and with it the emergency PIN. */
+    suspend fun removePassword(current: String): LockChange = withContext(Dispatchers.IO) {
+        val key = dataKey
+        if (key == null || !lock.isPassword(current)) return@withContext LockChange.WRONG_PASSWORD
+        lock.removePassword(key)
+        LockChange.DONE
+    }
+
+    suspend fun setEmergencyPin(pin: String): LockChange = withContext(Dispatchers.IO) {
+        if (lock.isPassword(pin)) return@withContext LockChange.SAME_AS_PASSWORD
+        lock.setEmergencyPin(pin)
+        LockChange.DONE
+    }
+
+    suspend fun removeEmergencyPin() = withContext(Dispatchers.IO) { lock.removeEmergencyPin() }
+
+    suspend fun setAutoLock(seconds: Int) = withContext(Dispatchers.IO) { lock.setAutoLock(seconds) }
+
+    suspend fun setBlockScreenshots(block: Boolean) = withContext(Dispatchers.IO) { lock.setBlockScreenshots(block) }
+
+    /** The key in memory, for changing the password. Null while locked. */
+    internal fun currentKey(): ByteArray? = dataKey
+
+    fun onScreenHidden() {
+        backgroundSince = System.currentTimeMillis()
+    }
+
+    fun onScreenShown() {
+        val options = lock.options.value
+        if (options.hasPassword && backgroundSince != 0L &&
+            System.currentTimeMillis() - backgroundSince >= options.autoLockSeconds * 1000L
+        ) _screenLocked.value = true
+        backgroundSince = 0L
+    }
+
+    /**
+     * Forgets the data key: until the password is entered again, nothing can be read, and no
+     * messages arrive.
+     */
+    fun lockNow() {
+        disconnect()
+        restart()
+    }
+
+    /**
+     * Destroys all data at once by deleting the key of the vault, then everything the app has written,
+     * Tor's onion service keys included, so that what follows looks like a new installation.
+     */
+    private suspend fun wipe(): Nothing {
+        val running = state.value as? AppState.Running
+        disconnect()
+        getSystemService(android.app.NotificationManager::class.java).cancelAll()
+        try {
+            outerVault.destroyKey()
+        } catch (e: Exception) {
+            Log.w(TAG, "Wipe: ${e.javaClass.simpleName}")
+        }
+        // Tor runs in a process of its own, which could write its files again.
+        withTimeoutOrNull(STOP_TIMEOUT) {
+            running?.transports?.forEach { transport -> transport.state.first { it == TransportState.Stopped } }
+        }
+        (listOf(torEnvironment.workDirectory, torEnvironment.cacheDirectory) +
+            dataDir.listFiles().orEmpty().filter { it.name != "lib" }).forEach { it.deleteRecursively() }
+        restart()
     }
 
     fun createProfile(name: String) {

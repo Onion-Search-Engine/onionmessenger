@@ -48,7 +48,9 @@ class MessageNotifier(private val context: Context) {
             if (pending.isEmpty()) manager.cancel(REQUEST_ID)
             if (!known.containsAll(pending) && visibleChat.value != ALL_CHATS && visibleChat.value != REQUESTS) {
                 val texts = AppLanguage.wrap(context)
-                manager.notify(REQUEST_ID, build(texts.getString(R.string.app_name), texts.getString(R.string.request_new), pending.size, null))
+                val disguise = Disguise.current(context)
+                val text = if (disguise == Disguise.NONE) texts.getString(R.string.request_new) else texts.getString(R.string.disguise_notification)
+                manager.notify(REQUEST_ID, build(texts.getString(disguise.label), text, pending.size, null))
             }
             known = pending
         }
@@ -62,15 +64,18 @@ class MessageNotifier(private val context: Context) {
 
         val arrived = new.contacts.filter { it.unread > (old.contact(it.id)?.unread ?: 0) && it.id != visibleChat }
         if (arrived.isEmpty() || visibleChat == ALL_CHATS) return
-        if (preview) {
+        val disguise = Disguise.current(context)
+        // A disguised app keeps its notifications as plain as the icon: no names, no text.
+        if (preview && disguise == Disguise.NONE) {
             arrived.forEach { contact ->
                 val text = new.messages.last { it.contactId == contact.id && !it.isOutgoing }.preview
                 manager.notify(tagOf(contact), MESSAGE_ID, build(contact.displayName, text, contact.unread, contact))
             }
         } else {
             val texts = AppLanguage.wrap(context)
-            val title = texts.getString(R.string.app_name)
-            manager.notify(MESSAGE_ID, build(title, texts.getString(R.string.new_message), new.contacts.sumOf { it.unread }, null))
+            val title = texts.getString(disguise.label)
+            val text = if (disguise == Disguise.NONE) texts.getString(R.string.new_message) else texts.getString(R.string.disguise_notification)
+            manager.notify(MESSAGE_ID, build(title, text, new.contacts.sumOf { it.unread }, null))
         }
     }
 
@@ -86,7 +91,7 @@ class MessageNotifier(private val context: Context) {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         return Notification.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(Disguise.current(context).notificationIcon)
             .setColor(context.getColor(R.color.brand))
             .setContentTitle(title)
             .setContentText(text)

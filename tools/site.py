@@ -262,7 +262,9 @@ SECURITY = f"""
       <li>Recorded messages stay unreadable unless both X25519 and ML-KEM-768 are broken, even if the phone's long-term keys are stolen later.</li>
       <li>A stranger who has your code can only send a request, and learns nothing until you accept it. They cannot pass for one of your contacts, whose keys they do not have.</li>
       <li>Files and pictures from contacts you have not verified are never downloaded or shown unless you ask.</li>
-      <li>Keys, contacts, pictures, settings and messages are encrypted on the phone with a key held by the Android Keystore.</li>
+      <li>Keys, contacts, pictures, settings and messages are encrypted on the phone twice: under a key held by the Android Keystore, and under a data key that an optional app password protects with Argon2id. After “Lock now” or a restart, nothing can be read without the password.</li>
+      <li>An optional emergency PIN, typed instead of the password, erases everything in the app at once and leaves it looking newly installed.</li>
+      <li>Screenshots and the preview in recent apps are blocked, and the app can appear on the home screen as a calculator, notes or weather app.</li>
       <li>The place, the time, the device and other hidden details are removed from pictures before they are sent. If that fails, the picture is not sent.</li>
       <li>Received files are never opened in another app by themselves. Only pictures are shown, small, in the chat.</li>
       <li>Notifications only say that a message has arrived, unless you choose to show names and text.</li>
@@ -276,7 +278,8 @@ SECURITY = f"""
       <li><strong>Requests can be flooded.</strong> Someone with your code can make up any number of senders and use up the limits, which keeps others from asking. Switch open requests off and give out invitations if that happens.</li>
       <li><strong>Pictures from verified contacts are decoded when they arrive.</strong> A flaw in Android's picture decoder could be used against you by a contact. Setting automatic downloads to “Never” lets you decide for each file.</li>
       <li><strong>Names and pictures can be imitated.</strong> A contact can change theirs at any time, even to those of someone else you know. The key fingerprint cannot be copied, and a name you give a contact yourself stays.</li>
-      <li><strong>Your message history.</strong> Conversations stay on the phone until you remove the contact. Whoever can open the app's storage can read them.</li>
+      <li><strong>Your message history.</strong> Conversations stay on the phone until you remove the contact. While the app runs behind its lock screen, its key is in memory, so someone who can read the phone's memory can read them. Only “Lock now” or a restart removes the key.</li>
+      <li><strong>A disguised app is not invisible.</strong> The system settings still list it under its real name, and the emergency PIN does nothing against a copy taken before.</li>
       <li><strong>Other connections reveal more than Tor.</strong> Wi-Fi and Bluetooth show people nearby that the app is in use. Direct connections show your IP address to your contact and to network operators. Use only Tor if that is a risk for you.</li>
       <li><strong>Sender authentication is not post-quantum.</strong> A future quantum computer could forge messages.</li>
       <li><strong>Your online status is visible</strong> to anyone who knows your onion or I2P address.</li>
@@ -301,6 +304,7 @@ ROADMAP = """
       <li>A Double Ratchet with X25519 and ML-KEM-768</li>
       <li>Connections over Tor, I2P, local Wi-Fi, Bluetooth and, if allowed, direct IP. All but direct IP have worked between two real phones</li>
       <li>Tor bridges: automatic from the Tor Project, obfs4, Snowflake, WebTunnel, meek and your own, with a hint when Tor cannot connect</li>
+      <li>App password, emergency PIN, blocked screenshots and a disguised app icon</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -347,7 +351,7 @@ PRIVACY = """
     <p class="lead">The app has no server of ours and no account, and it sends us nothing. There are no statistics, advertisements, trackers or automatic crash reports.</p>
     <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 17 December 2026.</p>
     <h2>What stays on your phone</h2>
-    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. Android's own backup is switched off for this app.</p>
+    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it.</p>
     <p>Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything. Profiles you exported and files you saved elsewhere stay where you put them.</p>
     <h2>What others receive</h2>
     <ul>

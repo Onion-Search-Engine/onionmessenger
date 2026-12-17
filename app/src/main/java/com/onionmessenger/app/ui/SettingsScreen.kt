@@ -36,6 +36,7 @@ import com.onionmessenger.app.AppState
 import com.onionmessenger.app.R
 import com.onionmessenger.app.files.FileStore
 import com.onionmessenger.app.settings.BridgeMode
+import com.onionmessenger.app.storage.AppLock
 import com.onionmessenger.app.settings.Settings
 import com.onionmessenger.app.transport.BluetoothTransport
 import com.onionmessenger.app.transport.BridgeLine
@@ -45,7 +46,7 @@ import kotlinx.coroutines.launch
 
 /** A menu. Each entry shows its current value, so most questions are answered without opening it. */
 @Composable
-fun SettingsScreen(app: AppState.Running, tabs: @Composable () -> Unit, onOpen: (String) -> Unit) =
+fun SettingsScreen(app: AppState.Running, lock: AppLock, tabs: @Composable () -> Unit, onOpen: (String) -> Unit) =
     ScrollingPage(stringResource(R.string.settings), onBack = null, bottomBar = tabs) {
         val settings by app.settings.settings.collectAsStateWithLifecycle()
         val avatar by app.profile.avatar.collectAsStateWithLifecycle()
@@ -74,6 +75,10 @@ fun SettingsScreen(app: AppState.Running, tabs: @Composable () -> Unit, onOpen: 
             if (enabled.isEmpty()) stringResource(R.string.status_off) else enabled.joinToString(" · "),
         ) { onOpen(CONNECTIONS) }
         MenuRow(R.drawable.ic_bridge, stringResource(R.string.bridges), stringResource(settings.bridgeMode.label)) { onOpen(BRIDGES) }
+        val lock by lock.options.collectAsStateWithLifecycle()
+        MenuRow(R.drawable.ic_lock, stringResource(R.string.privacy), stringResource(if (lock.hasPassword) R.string.privacy_on else R.string.privacy_off)) {
+            onOpen(PRIVACY)
+        }
         MenuRow(
             R.drawable.ic_language, stringResource(R.string.language),
             AppLanguage.current(LocalContext.current)?.let(AppLanguage::nameOf) ?: stringResource(R.string.language_system),

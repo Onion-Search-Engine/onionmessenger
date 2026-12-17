@@ -26,7 +26,13 @@ class ConnectionService : Service() {
         } else {
             startForeground(NOTIFICATION_ID, notification())
         }
-        // Android may have restarted us after killing the process, with no activity around.
+        // Android may have restarted us after killing the process, with no activity around. Without
+        // the app password nothing can be read then, so the service waits for the user instead.
+        if (app.lock.options.value.hasPassword && app.currentKey() == null) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
         app.goOnline()
         return START_STICKY
     }
@@ -45,11 +51,17 @@ class ConnectionService : Service() {
         val disconnect = PendingIntent.getService(
             this, 0, Intent(this, ConnectionService::class.java).setAction(ACTION_DISCONNECT), PendingIntent.FLAG_IMMUTABLE,
         )
+        val disguise = Disguise.current(this)
+        val (title, text) = if (disguise == Disguise.NONE) {
+            texts.getString(R.string.notification_title) to texts.getString(R.string.notification_text)
+        } else {
+            texts.getString(disguise.label) to texts.getString(R.string.disguise_running)
+        }
         return Notification.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(disguise.notificationIcon)
             .setColor(getColor(R.color.brand))
-            .setContentTitle(texts.getString(R.string.notification_title))
-            .setContentText(texts.getString(R.string.notification_text))
+            .setContentTitle(title)
+            .setContentText(text)
             .setContentIntent(open)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, texts.getString(R.string.disconnect), disconnect).build())

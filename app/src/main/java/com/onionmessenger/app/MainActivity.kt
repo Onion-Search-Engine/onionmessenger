@@ -5,6 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -14,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.onionmessenger.app.ui.LoadingScreen
+import com.onionmessenger.app.ui.LockScreen
 import com.onionmessenger.app.ui.MessengerScreens
 import com.onionmessenger.app.ui.OnionTheme
 import com.onionmessenger.app.ui.StorageErrorScreen
@@ -32,17 +38,45 @@ class MainActivity : ComponentActivity() {
         (application as OnionMessengerApp).requestedChat.value = contact
     }
 
+    override fun onStart() {
+        super.onStart()
+        (application as OnionMessengerApp).onScreenShown()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        (application as OnionMessengerApp).onScreenHidden()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = application as OnionMessengerApp
         // Not after a rotation, which delivers the same intent again.
         if (savedInstanceState == null) openChatFrom(intent)
+        // Keeps screenshots, screen recording and the preview in recent apps from showing anything.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.CREATED) {
+                app.lock.options.collect { options ->
+                    if (options.blockScreenshots) {
+                        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    } else {
+                        window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    }
+                }
+            }
+        }
         setContent {
             OnionTheme {
                 val state by app.state.collectAsStateWithLifecycle()
+                val screenLocked by app.screenLocked.collectAsStateWithLifecycle()
+                if (screenLocked && state is AppState.Running) {
+                    LockScreen(app::unlock)
+                    return@OnionTheme
+                }
                 when (val current = state) {
                     AppState.Loading -> LoadingScreen()
+                    AppState.Locked -> LockScreen(app::unlock)
                     AppState.NeedsProfile -> WelcomeScreen(app::createProfile, app::importProfile)
                     AppState.StorageError -> StorageErrorScreen()
                     is AppState.Running -> {

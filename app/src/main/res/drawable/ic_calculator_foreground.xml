@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A plain calculator, for an app icon that does not reveal what the app is. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M38,28h32a4,4 0,0 1,4 4v44a4,4 0,0 1,-4 4h-32a4,4 0,0 1,-4 -4v-44a4,4 0,0 1,4 -4z" />
+    <path android:fillColor="#37474F" android:pathData="M40,34h28v10h-28z" />
+    <path android:fillColor="#37474F" android:pathData="M40,50h7v6h-7zM50.5,50h7v6h-7zM61,50h7v6h-7zM40,60h7v6h-7zM50.5,60h7v6h-7zM40,70h7v6h-7zM50.5,70h7v6h-7z" />
+    <path android:fillColor="#FF7043" android:pathData="M61,60h7v16h-7z" />
+</vector>

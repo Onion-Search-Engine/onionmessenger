@@ -1,0 +1,93 @@
+package com.onionmessenger.app.storage
+
+import com.onionmessenger.app.messenger.MemoryVault
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.security.GeneralSecurityException
+
+class AppLockTest {
+    private var now = 1_000_000L
+    private val outer = MemoryVault()
+    private fun lock() = AppLock(outer) { now }
+
+    @Test
+    fun `without a password the key is kept and found again`() {
+        val key = lock().keyWithoutPassword()
+        assertNotNull(key)
+        assertArrayEquals(key, lock().keyWithoutPassword())
+    }
+
+    @Test
+    fun `with a password the key is only found with it`() {
+        val lock = lock()
+        val key = lock.keyWithoutPassword()!!
+        lock.setPassword(key, "correct horse")
+        val later = lock()
+        assertNull(later.keyWithoutPassword())
+        assertTrue(later.options.value.hasPassword)
+        assertEquals(AppLock.Attempt.Wrong, later.attempt("wrong one"))
+        val opened = later.attempt("correct horse") as AppLock.Attempt.Opened
+        assertArrayEquals(key, opened.key)
+        // The stored lock does not contain the key in the clear.
+        val stored = outer.read(AppLock.ENTRY)!!.decodeToString()
+        assertFalse(stored.contains(java.util.Base64.getEncoder().encodeToString(key)))
+    }
+
+    @Test
+    fun `removing the password keeps the same key and drops the PIN`() {
+        val lock = lock()
+        val key = lock.keyWithoutPassword()!!
+        lock.setPassword(key, "correct horse")
+        lock.setEmergencyPin("2468")
+        lock.removePassword(key)
+        assertArrayEquals(key, lock().keyWithoutPassword())
+        assertFalse(lock().options.value.hasEmergencyPin)
+    }
+
+    @Test
+    fun `the emergency PIN is recognised`() {
+        val lock = lock()
+        val key = lock.keyWithoutPassword()!!
+        lock.setPassword(key, "correct horse")
+        lock.setEmergencyPin("2468")
+        assertEquals(AppLock.Attempt.Emergency, lock().attempt("2468"))
+        assertTrue(lock.isEmergencyPin("2468"))
+        assertFalse(lock.isEmergencyPin("correct horse"))
+    }
+
+    @Test
+    fun `wrong attempts are slowed down, also across restarts`() {
+        val lock = lock()
+        lock.setPassword(lock.keyWithoutPassword()!!, "correct horse")
+        repeat(4) { assertEquals(AppLock.Attempt.Wrong, lock.attempt("nope$it")) }
+        val wait = lock.attempt("nope") as AppLock.Attempt.Wait
+        assertEquals(now + 30_000, wait.until)
+        // Even the right password waits, and a restart changes nothing.
+        assertTrue(lock().attempt("correct horse") is AppLock.Attempt.Wait)
+        now += 30_001
+        assertTrue(lock().attempt("correct horse") is AppLock.Attempt.Opened)
+        assertEquals(AppLock.Attempt.Wrong, lock().attempt("nope"))
+    }
+
+    @Test
+    fun `sealed entries need the key, and old ones are moved over`() {
+        outer.write("profile", "old data".toByteArray())
+        val key = ByteArray(32) { it.toByte() }
+        val sealed = SealedVault(outer, key)
+        assertThrows(GeneralSecurityException::class.java) { sealed.read("profile") }
+        sealed.migrate("profile")
+        sealed.migrate("profile")
+        assertEquals("old data", sealed.read("profile")!!.decodeToString())
+        assertFalse(outer.read("profile")!!.decodeToString().contains("old data"))
+        // Another key, or the entry under another name, does not open it.
+        assertThrows(GeneralSecurityException::class.java) { SealedVault(outer, ByteArray(32)).read("profile") }
+        outer.write("other", outer.read("profile")!!)
+        assertThrows(GeneralSecurityException::class.java) { sealed.read("other") }
+    }
+}

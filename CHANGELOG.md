@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.0-beta
+
+For a phone that someone else may take. Still an **experimental beta that nobody has independently
+audited**.
+
+- An optional app password, asked at start and after a chosen time in the background. It protects a
+  new data key under which everything stored is encrypted a second time. Existing data is moved over on
+  the first start.
+- *Lock now*, which closes the app and forgets the key until the password is entered again.
+- An emergency PIN that, typed instead of the password, erases all data of the app at once and leaves
+  it looking newly installed.
+- Screenshots and the preview in recent apps are blocked by default.
+- The app can appear on the home screen as Calculator, Notes or Weather, with plain notifications.
+
 ## 0.10.0-beta
 
 Getting through where Tor is blocked. Still an **experimental beta that nobody has independently

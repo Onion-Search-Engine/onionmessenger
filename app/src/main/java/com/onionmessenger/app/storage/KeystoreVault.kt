@@ -56,7 +56,16 @@ class KeystoreVault(private val directory: File) : Vault {
 
     override fun delete(name: String) = file(name).delete()
 
-    private fun file(name: String) = AtomicFile(File(directory, "$name.vault"))
+    /** Every entry, for moving them all to a new format. */
+    fun names(): List<String> =
+        directory.listFiles().orEmpty().map { it.name }.filter { it.endsWith(SUFFIX) }.map { it.removeSuffix(SUFFIX) }
+
+    /** Makes every entry unreadable at once, also copies taken earlier. */
+    fun destroyKey() {
+        KeyStore.getInstance(PROVIDER).apply { load(null) }.deleteEntry(KEY_ALIAS)
+    }
+
+    private fun file(name: String) = AtomicFile(File(directory, "$name$SUFFIX"))
 
     private fun existingKey(): SecretKey? =
         KeyStore.getInstance(PROVIDER).apply { load(null) }.getKey(KEY_ALIAS, null) as SecretKey?
@@ -80,5 +89,6 @@ class KeystoreVault(private val directory: File) : Vault {
         const val NONCE_SIZE = 12
         const val HEADER_SIZE = 1 + NONCE_SIZE
         const val TAG_BITS = 128
+        const val SUFFIX = ".vault"
     }
 }

@@ -252,7 +252,7 @@ internal fun rememberImport(replaces: Boolean, import: suspend (ByteArray, Strin
 }
 
 @Composable
-private fun PasswordField(value: String, onChange: (String) -> Unit, label: String, support: String?, isError: Boolean) =
+internal fun PasswordField(value: String, onChange: (String) -> Unit, label: String, support: String?, isError: Boolean) =
     OutlinedTextField(
         value, onChange,
         label = { Text(label) },

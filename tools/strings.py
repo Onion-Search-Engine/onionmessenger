@@ -9,7 +9,8 @@ message_label send status_queued status_delivered chat_empty issue_unreachable i
 contact_details addresses no_addresses allow_direct allow_direct_body connections tor_body lan_body bt_body ip_body ip_port ip_host ip_host_help save
 bridges bridges_body bridge_none bridge_obfs4 bridge_snowflake bridge_custom bridge_lines bridge_lines_help bridge_invalid
 language language_system notification_title notification_text channel_name channel_description chats profile profile_body choose_picture remove_picture picture_body name_body background background_body background_allowed background_restricted background_allow background_samsung background_samsung_body background_open background_continue backup backup_body export_title export_body import_title import_body choose_backup password password_help password_repeat password_mismatch include_messages include_messages_body export_done import_wrong import_invalid file_error one_device replace_title replace_body replace cancel i2p_body preview preview_body new_message messages rename rename_body contact_name original_name remove_contact remove_title remove_body issue_no_space attach send_file_title send_file_picture send_file_other file_preparing file_too_large file_waiting file_progress file_gone download open save_copy save_copy_note delete_file file_received_body no_app auto_download auto_download_body never up_to requests requests_body requests_empty requests_open requests_open_body request_new request_accept request_decline request_decline_all request_block request_same_name request_waiting request_note invited unverified verified unverified_body key_alert invites invites_body invite_create invite_until invite_revoke invite_over blocked unblock verify_title verify_body safety_number verify_scan mark_verified mark_unverified in_person in_person_body
-bridge_auto bridge_auto_body bridge_use_auto tor_stalled tor_stalled_none tor_stalled_auto tor_stalled_other'''.split()
+bridge_auto bridge_auto_body bridge_use_auto tor_stalled tor_stalled_none tor_stalled_auto tor_stalled_other
+lock_title lock_unlock lock_wrong lock_wait privacy privacy_on privacy_off app_password app_password_body password_set password_change password_remove password_current password_new password_same_as_pin auto_lock auto_lock_now auto_lock_after lock_now lock_now_body emergency_pin emergency_pin_body pin_set pin_change pin_remove pin_label pin_repeat pin_same_as_password screenshots screenshots_body disguise disguise_body disguise_calculator disguise_notes disguise_weather disguise_notification disguise_running'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -206,7 +207,44 @@ Find bridges automatically
 Tor cannot connect
 Tor may be blocked where you are. A bridge can get around the block.
 Trying other bridges. This can take a few minutes. You can also choose a bridge yourself.
-This bridge may be blocked where you are. Try automatic bridges or another kind.'''
+This bridge may be blocked where you are. Try automatic bridges or another kind.
+Enter your password
+Unlock
+Wrong password
+Too many attempts. Try again in %1$d s.
+Lock and privacy
+Password on
+No password
+App password
+Asked when the app opens and after some time in the background. Without it, your profile, contacts, messages and files cannot be decrypted, even from a copy of the phone's storage. If you forget it, everything is lost: nobody can recover it.
+Set a password
+Change password
+Remove password
+Current password
+New password
+The password must differ from the emergency PIN
+Ask for the password
+As soon as the app is closed
+After %1$d min in the background
+Lock now
+Closes the app and forgets the key. Until the password is entered again, nothing can be read and no messages arrive.
+Emergency PIN
+Entering this PIN instead of the password erases everything in the app at once: profile, contacts, messages and files. The app then looks newly installed. This cannot be undone, and your contacts are not told.
+Set an emergency PIN
+Change emergency PIN
+Remove emergency PIN
+Emergency PIN
+Repeat PIN
+The PIN must differ from the password
+Block screenshots
+Also hides the app's content in the list of recent apps.
+App icon
+How the app appears on the home screen. While it is disguised, notifications show no names or text. The phone's settings still show the real name.
+Calculator
+Notes
+Weather
+Open to see what is new
+Running in the background'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -402,7 +440,44 @@ Brücken automatisch finden
 Tor kann keine Verbindung herstellen
 Tor wird bei dir vielleicht blockiert. Eine Brücke kann die Sperre umgehen.
 Andere Brücken werden versucht. Das kann einige Minuten dauern. Du kannst auch selbst eine Brücke wählen.
-Diese Brücke wird bei dir vielleicht blockiert. Versuche automatische Brücken oder eine andere Art.'''
+Diese Brücke wird bei dir vielleicht blockiert. Versuche automatische Brücken oder eine andere Art.
+Gib dein Passwort ein
+Entsperren
+Falsches Passwort
+Zu viele Versuche. Versuche es in %1$d s erneut.
+Sperre und Privatsphäre
+Passwort an
+Kein Passwort
+App-Passwort
+Wird beim Öffnen der App und nach einiger Zeit im Hintergrund abgefragt. Ohne es lassen sich Profil, Kontakte, Nachrichten und Dateien nicht entschlüsseln, auch nicht aus einer Kopie des Telefonspeichers. Wenn du es vergisst, ist alles verloren: Niemand kann es wiederherstellen.
+Passwort festlegen
+Passwort ändern
+Passwort entfernen
+Aktuelles Passwort
+Neues Passwort
+Das Passwort muss sich von der Notfall-PIN unterscheiden
+Passwort abfragen
+Sobald die App geschlossen wird
+Nach %1$d min im Hintergrund
+Jetzt sperren
+Schließt die App und vergisst den Schlüssel. Bis das Passwort erneut eingegeben wird, ist nichts lesbar und es kommen keine Nachrichten an.
+Notfall-PIN
+Wer diese PIN statt des Passworts eingibt, löscht sofort alles in der App: Profil, Kontakte, Nachrichten und Dateien. Danach sieht die App wie neu installiert aus. Das lässt sich nicht rückgängig machen, und deine Kontakte erfahren nichts davon.
+Notfall-PIN festlegen
+Notfall-PIN ändern
+Notfall-PIN entfernen
+Notfall-PIN
+PIN wiederholen
+Die PIN muss sich vom Passwort unterscheiden
+Screenshots blockieren
+Verbirgt den Inhalt der App auch in der Liste der zuletzt verwendeten Apps.
+App-Symbol
+Wie die App auf dem Startbildschirm erscheint. Solange sie getarnt ist, zeigen Benachrichtigungen keine Namen und keinen Text. In den Einstellungen des Telefons steht weiterhin der echte Name.
+Rechner
+Notizen
+Wetter
+Öffnen, um Neues zu sehen
+Läuft im Hintergrund'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -598,7 +673,44 @@ Trouver des ponts automatiquement
 Tor ne parvient pas à se connecter
 Tor est peut-être bloqué là où vous êtes. Un pont peut contourner le blocage.
 Essai d’autres ponts. Cela peut prendre quelques minutes. Vous pouvez aussi choisir un pont vous-même.
-Ce pont est peut-être bloqué là où vous êtes. Essayez les ponts automatiques ou un autre type.'''
+Ce pont est peut-être bloqué là où vous êtes. Essayez les ponts automatiques ou un autre type.
+Saisissez votre mot de passe
+Déverrouiller
+Mot de passe incorrect
+Trop de tentatives. Réessayez dans %1$d s.
+Verrouillage et confidentialité
+Mot de passe activé
+Aucun mot de passe
+Mot de passe de l’application
+Demandé à l’ouverture de l’application et après un moment en arrière-plan. Sans lui, votre profil, vos contacts, vos messages et vos fichiers ne peuvent pas être déchiffrés, même à partir d’une copie du stockage du téléphone. Si vous l’oubliez, tout est perdu : personne ne peut le récupérer.
+Définir un mot de passe
+Changer le mot de passe
+Supprimer le mot de passe
+Mot de passe actuel
+Nouveau mot de passe
+Le mot de passe doit être différent du code PIN d’urgence
+Demander le mot de passe
+Dès que l’application est fermée
+Après %1$d min en arrière-plan
+Verrouiller maintenant
+Ferme l’application et oublie la clé. Tant que le mot de passe n’est pas saisi à nouveau, rien ne peut être lu et aucun message n’arrive.
+Code PIN d’urgence
+Saisir ce code PIN à la place du mot de passe efface aussitôt tout ce que contient l’application : profil, contacts, messages et fichiers. L’application semble alors nouvellement installée. C’est irréversible, et vos contacts n’en sont pas informés.
+Définir un code PIN d’urgence
+Changer le code PIN d’urgence
+Supprimer le code PIN d’urgence
+Code PIN d’urgence
+Répéter le code PIN
+Le code PIN doit être différent du mot de passe
+Bloquer les captures d’écran
+Masque aussi le contenu de l’application dans la liste des applications récentes.
+Icône de l’application
+L’apparence de l’application sur l’écran d’accueil. Tant qu’elle est déguisée, les notifications n’affichent ni noms ni texte. Les paramètres du téléphone montrent toujours son vrai nom.
+Calculatrice
+Notes
+Météo
+Ouvrir pour voir les nouveautés
+Fonctionne en arrière-plan'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -794,7 +906,44 @@ Buscar puentes automáticamente
 Tor no consigue conectarse
 Puede que Tor esté bloqueado donde estás. Un puente puede saltarse el bloqueo.
 Probando otros puentes. Puede tardar unos minutos. También puedes elegir un puente tú mismo.
-Puede que este puente esté bloqueado donde estás. Prueba los puentes automáticos u otro tipo.'''
+Puede que este puente esté bloqueado donde estás. Prueba los puentes automáticos u otro tipo.
+Introduce tu contraseña
+Desbloquear
+Contraseña incorrecta
+Demasiados intentos. Vuelve a intentarlo en %1$d s.
+Bloqueo y privacidad
+Contraseña activada
+Sin contraseña
+Contraseña de la app
+Se pide al abrir la app y tras un rato en segundo plano. Sin ella, tu perfil, tus contactos, tus mensajes y tus archivos no se pueden descifrar, ni siquiera desde una copia del almacenamiento del teléfono. Si la olvidas, se pierde todo: nadie puede recuperarla.
+Poner una contraseña
+Cambiar contraseña
+Quitar contraseña
+Contraseña actual
+Contraseña nueva
+La contraseña debe ser distinta del PIN de emergencia
+Pedir la contraseña
+En cuanto se cierra la app
+Tras %1$d min en segundo plano
+Bloquear ahora
+Cierra la app y olvida la clave. Hasta que se vuelva a introducir la contraseña, no se puede leer nada ni llegan mensajes.
+PIN de emergencia
+Introducir este PIN en lugar de la contraseña borra al instante todo lo que hay en la app: perfil, contactos, mensajes y archivos. Después la app parece recién instalada. No se puede deshacer, y tus contactos no reciben ningún aviso.
+Poner un PIN de emergencia
+Cambiar el PIN de emergencia
+Quitar el PIN de emergencia
+PIN de emergencia
+Repetir PIN
+El PIN debe ser distinto de la contraseña
+Bloquear capturas de pantalla
+También oculta el contenido de la app en la lista de apps recientes.
+Icono de la app
+Cómo aparece la app en la pantalla de inicio. Mientras está disfrazada, las notificaciones no muestran nombres ni texto. Los ajustes del teléfono siguen mostrando su nombre real.
+Calculadora
+Notas
+El tiempo
+Abre para ver las novedades
+Funcionando en segundo plano'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -990,7 +1139,44 @@ Encontrar pontes automaticamente
 O Tor não consegue ligar
 O Tor pode estar bloqueado onde está. Uma ponte pode contornar o bloqueio.
 A experimentar outras pontes. Pode demorar alguns minutos. Também pode escolher uma ponte.
-Esta ponte pode estar bloqueada onde está. Experimente as pontes automáticas ou outro tipo.'''
+Esta ponte pode estar bloqueada onde está. Experimente as pontes automáticas ou outro tipo.
+Introduza a sua palavra-passe
+Desbloquear
+Palavra-passe errada
+Demasiadas tentativas. Tente novamente dentro de %1$d s.
+Bloqueio e privacidade
+Palavra-passe ativa
+Sem palavra-passe
+Palavra-passe da app
+Pedida ao abrir a app e após algum tempo em segundo plano. Sem ela, o seu perfil, os contactos, as mensagens e os ficheiros não podem ser decifrados, nem a partir de uma cópia do armazenamento do telemóvel. Se a esquecer, perde-se tudo: ninguém a pode recuperar.
+Definir uma palavra-passe
+Alterar palavra-passe
+Remover palavra-passe
+Palavra-passe atual
+Nova palavra-passe
+A palavra-passe tem de ser diferente do PIN de emergência
+Pedir a palavra-passe
+Logo que a app é fechada
+Após %1$d min em segundo plano
+Bloquear agora
+Fecha a app e esquece a chave. Até a palavra-passe ser introduzida de novo, nada pode ser lido e não chegam mensagens.
+PIN de emergência
+Introduzir este PIN em vez da palavra-passe apaga imediatamente tudo o que está na app: perfil, contactos, mensagens e ficheiros. A app fica então como acabada de instalar. Não pode ser desfeito, e os seus contactos não são avisados.
+Definir um PIN de emergência
+Alterar o PIN de emergência
+Remover o PIN de emergência
+PIN de emergência
+Repetir PIN
+O PIN tem de ser diferente da palavra-passe
+Bloquear capturas de ecrã
+Também oculta o conteúdo da app na lista de apps recentes.
+Ícone da app
+Como a app aparece no ecrã inicial. Enquanto estiver disfarçada, as notificações não mostram nomes nem texto. As definições do telemóvel continuam a mostrar o nome verdadeiro.
+Calculadora
+Notas
+Meteorologia
+Abra para ver as novidades
+A funcionar em segundo plano'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -1186,7 +1372,44 @@ Samsung также усыпляет приложения по собственн
 Tor не может подключиться
 Возможно, Tor у вас заблокирован. Мост может обойти блокировку.
 Пробуем другие мосты. Это может занять несколько минут. Можно также выбрать мост самостоятельно.
-Возможно, этот мост у вас заблокирован. Попробуйте автоматические мосты или другой тип.'''
+Возможно, этот мост у вас заблокирован. Попробуйте автоматические мосты или другой тип.
+Введите пароль
+Разблокировать
+Неверный пароль
+Слишком много попыток. Повторите через %1$d с.
+Блокировка и конфиденциальность
+Пароль включён
+Без пароля
+Пароль приложения
+Запрашивается при открытии приложения и после некоторого времени в фоне. Без него профиль, контакты, сообщения и файлы нельзя расшифровать, даже из копии памяти телефона. Если вы его забудете, всё будет потеряно: восстановить его никто не сможет.
+Задать пароль
+Изменить пароль
+Удалить пароль
+Текущий пароль
+Новый пароль
+Пароль должен отличаться от экстренного PIN-кода
+Запрашивать пароль
+Сразу после закрытия приложения
+Через %1$d мин в фоне
+Заблокировать сейчас
+Закрывает приложение и забывает ключ. Пока пароль не введён снова, ничего нельзя прочитать и сообщения не приходят.
+Экстренный PIN-код
+Ввод этого PIN-кода вместо пароля сразу стирает всё в приложении: профиль, контакты, сообщения и файлы. После этого приложение выглядит только что установленным. Отменить это нельзя, и ваши контакты ничего не узнают.
+Задать экстренный PIN-код
+Изменить экстренный PIN-код
+Удалить экстренный PIN-код
+Экстренный PIN-код
+Повторите PIN-код
+PIN-код должен отличаться от пароля
+Запретить скриншоты
+Также скрывает содержимое приложения в списке недавних приложений.
+Значок приложения
+Как приложение выглядит на главном экране. Пока оно замаскировано, уведомления не показывают имён и текста. В настройках телефона по-прежнему видно настоящее название.
+Калькулятор
+Заметки
+Погода
+Откройте, чтобы увидеть новое
+Работает в фоне'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -1382,7 +1605,44 @@ Android 可能会让应用休眠
 Tor 无法连接
 您所在地区可能封锁了 Tor。网桥可以绕过封锁。
 正在尝试其他网桥，可能需要几分钟。您也可以自己选择网桥。
-此网桥在您所在地区可能被封锁。请尝试自动网桥或其他类型。'''
+此网桥在您所在地区可能被封锁。请尝试自动网桥或其他类型。
+请输入密码
+解锁
+密码错误
+尝试次数过多。请在 %1$d 秒后重试。
+锁定与隐私
+已设密码
+未设密码
+应用密码
+打开应用时以及在后台一段时间后会要求输入。没有它，您的资料、联系人、消息和文件都无法解密，即使拿到手机存储的副本也一样。如果忘记密码，一切都会丢失：任何人都无法找回。
+设置密码
+更改密码
+移除密码
+当前密码
+新密码
+密码必须与紧急 PIN 码不同
+何时要求密码
+应用关闭后立即
+在后台 %1$d 分钟后
+立即锁定
+关闭应用并清除内存中的密钥。在再次输入密码之前，任何内容都无法读取，也不会收到消息。
+紧急 PIN 码
+输入此 PIN 码而不是密码，会立即清除应用中的一切：资料、联系人、消息和文件。之后应用看起来像刚安装的一样。此操作无法撤销，您的联系人也不会收到通知。
+设置紧急 PIN 码
+更改紧急 PIN 码
+移除紧急 PIN 码
+紧急 PIN 码
+再次输入 PIN 码
+PIN 码必须与密码不同
+阻止截屏
+同时在最近使用的应用列表中隐藏应用内容。
+应用图标
+应用在主屏幕上的样子。伪装期间，通知不显示姓名和文字。手机设置中仍会显示真实名称。
+计算器
+笔记
+天气
+打开查看新内容
+正在后台运行'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -1578,7 +1838,44 @@ Tor처럼 누구와 대화하는지 숨깁니다. 연결에 몇 분이 걸릴 �
 Tor에 연결할 수 없습니다
 이곳에서 Tor가 차단되었을 수 있습니다. 브리지로 차단을 우회할 수 있습니다.
 다른 브리지를 시도하는 중입니다. 몇 분 걸릴 수 있습니다. 브리지를 직접 선택할 수도 있습니다.
-이곳에서 이 브리지가 차단되었을 수 있습니다. 자동 브리지나 다른 종류를 시도하세요.'''
+이곳에서 이 브리지가 차단되었을 수 있습니다. 자동 브리지나 다른 종류를 시도하세요.
+비밀번호를 입력하세요
+잠금 해제
+비밀번호가 틀렸습니다
+시도 횟수가 너무 많습니다. %1$d초 후에 다시 시도하세요.
+잠금 및 개인정보
+비밀번호 사용 중
+비밀번호 없음
+앱 비밀번호
+앱을 열 때와 백그라운드에서 일정 시간이 지난 뒤 묻습니다. 비밀번호가 없으면 휴대폰 저장소를 복사하더라도 프로필, 연락처, 메시지, 파일을 복호화할 수 없습니다. 잊어버리면 모든 것을 잃습니다. 누구도 복구할 수 없습니다.
+비밀번호 설정
+비밀번호 변경
+비밀번호 제거
+현재 비밀번호
+새 비밀번호
+비밀번호는 긴급 PIN과 달라야 합니다
+비밀번호 요청 시점
+앱을 닫자마자
+백그라운드에서 %1$d분 후
+지금 잠그기
+앱을 닫고 키를 잊습니다. 비밀번호를 다시 입력할 때까지 아무것도 읽을 수 없고 메시지도 도착하지 않습니다.
+긴급 PIN
+비밀번호 대신 이 PIN을 입력하면 앱의 모든 것, 즉 프로필, 연락처, 메시지, 파일이 즉시 지워집니다. 그 후 앱은 새로 설치한 것처럼 보입니다. 되돌릴 수 없으며 연락처에는 알림이 가지 않습니다.
+긴급 PIN 설정
+긴급 PIN 변경
+긴급 PIN 제거
+긴급 PIN
+PIN 다시 입력
+PIN은 비밀번호와 달라야 합니다
+스크린샷 차단
+최근 앱 목록에서도 앱 내용을 숨깁니다.
+앱 아이콘
+홈 화면에 앱이 표시되는 모습입니다. 위장 중에는 알림에 이름이나 내용이 표시되지 않습니다. 휴대폰 설정에는 여전히 실제 이름이 표시됩니다.
+계산기
+메모
+날씨
+새 소식을 보려면 여세요
+백그라운드에서 실행 중'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -1774,7 +2071,44 @@ Tor と同じく、誰と話しているかを隠します。接続に数分か�
 Tor に接続できません
 この場所では Tor がブロックされている可能性があります。ブリッジでブロックを回避できます。
 別のブリッジを試しています。数分かかることがあります。ブリッジを自分で選ぶこともできます。
-この場所ではこのブリッジがブロックされている可能性があります。自動ブリッジか別の種類を試してください。'''
+この場所ではこのブリッジがブロックされている可能性があります。自動ブリッジか別の種類を試してください。
+パスワードを入力してください
+ロック解除
+パスワードが違います
+試行回数が多すぎます。%1$d 秒後にもう一度お試しください。
+ロックとプライバシー
+パスワードあり
+パスワードなし
+アプリのパスワード
+アプリを開いたときと、バックグラウンドでしばらく経ったときに求められます。これがないと、端末のストレージをコピーしても、プロフィール、連絡先、メッセージ、ファイルは復号できません。忘れるとすべて失われます。誰にも復元できません。
+パスワードを設定
+パスワードを変更
+パスワードを削除
+現在のパスワード
+新しいパスワード
+パスワードは緊急 PIN と異なる必要があります
+パスワードを求めるタイミング
+アプリを閉じたらすぐ
+バックグラウンドで %1$d 分後
+今すぐロック
+アプリを閉じて鍵を忘れます。もう一度パスワードを入力するまで、何も読めず、メッセージも届きません。
+緊急 PIN
+パスワードの代わりにこの PIN を入力すると、プロフィール、連絡先、メッセージ、ファイルなど、アプリ内のすべてがすぐに消去されます。その後、アプリはインストールしたばかりのように見えます。元に戻すことはできず、連絡先にも通知されません。
+緊急 PIN を設定
+緊急 PIN を変更
+緊急 PIN を削除
+緊急 PIN
+PIN をもう一度入力
+PIN はパスワードと異なる必要があります
+スクリーンショットをブロック
+最近使ったアプリの一覧でもアプリの内容を隠します。
+アプリのアイコン
+ホーム画面でのアプリの見え方です。偽装中は、通知に名前や本文が表示されません。端末の設定には本当の名前が表示されたままです。
+電卓
+メモ
+天気
+開いて新着を確認
+バックグラウンドで実行中'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -1970,7 +2304,44 @@ Onion Messenger قيد التشغيل
 تعذّر اتصال Tor
 قد يكون Tor محجوبًا في مكانك. يمكن للجسر تجاوز الحجب.
 جارٍ تجربة جسور أخرى. قد يستغرق ذلك بضع دقائق. يمكنك أيضًا اختيار جسر بنفسك.
-قد يكون هذا الجسر محجوبًا في مكانك. جرّب الجسور التلقائية أو نوعًا آخر.'''
+قد يكون هذا الجسر محجوبًا في مكانك. جرّب الجسور التلقائية أو نوعًا آخر.
+أدخل كلمة المرور
+فتح القفل
+كلمة المرور غير صحيحة
+محاولات كثيرة جدًا. أعد المحاولة بعد %1$d ث.
+القفل والخصوصية
+كلمة المرور مفعّلة
+بدون كلمة مرور
+كلمة مرور التطبيق
+تُطلب عند فتح التطبيق وبعد مدة في الخلفية. بدونها لا يمكن فك تشفير ملفك الشخصي وجهات اتصالك ورسائلك وملفاتك، حتى من نسخة من ذاكرة الهاتف. إن نسيتها ضاع كل شيء: لا يمكن لأحد استعادتها.
+تعيين كلمة مرور
+تغيير كلمة المرور
+إزالة كلمة المرور
+كلمة المرور الحالية
+كلمة المرور الجديدة
+يجب أن تختلف كلمة المرور عن رمز PIN للطوارئ
+طلب كلمة المرور
+فور إغلاق التطبيق
+بعد %1$d دقيقة في الخلفية
+القفل الآن
+يغلق التطبيق وينسى المفتاح. إلى أن تُدخل كلمة المرور من جديد، لا يمكن قراءة أي شيء ولا تصل أي رسائل.
+رمز PIN للطوارئ
+إدخال هذا الرمز بدل كلمة المرور يمحو فورًا كل ما في التطبيق: الملف الشخصي وجهات الاتصال والرسائل والملفات. بعد ذلك يبدو التطبيق كأنه مثبّت حديثًا. لا يمكن التراجع عن ذلك، ولا تُبلَّغ جهات اتصالك.
+تعيين رمز PIN للطوارئ
+تغيير رمز PIN للطوارئ
+إزالة رمز PIN للطوارئ
+رمز PIN للطوارئ
+أعد إدخال الرمز
+يجب أن يختلف الرمز عن كلمة المرور
+منع لقطات الشاشة
+يخفي أيضًا محتوى التطبيق في قائمة التطبيقات الأخيرة.
+أيقونة التطبيق
+كيف يظهر التطبيق على الشاشة الرئيسية. أثناء التمويه لا تعرض الإشعارات أسماء ولا نصوصًا. تبقى إعدادات الهاتف تُظهر الاسم الحقيقي.
+الآلة الحاسبة
+الملاحظات
+الطقس
+افتح لترى الجديد
+يعمل في الخلفية'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -2166,7 +2537,44 @@ Samsung نیز برنامه‌ها را طبق قواعد خودش به خواب
 Tor نمی‌تواند وصل شود
 شاید Tor در محل شما مسدود باشد. پل می‌تواند از مسدودسازی عبور کند.
 در حال امتحان پل‌های دیگر. ممکن است چند دقیقه طول بکشد. می‌توانید خودتان هم پلی انتخاب کنید.
-شاید این پل در محل شما مسدود باشد. پل‌های خودکار یا نوع دیگری را امتحان کنید.'''
+شاید این پل در محل شما مسدود باشد. پل‌های خودکار یا نوع دیگری را امتحان کنید.
+رمز عبور خود را وارد کنید
+باز کردن قفل
+رمز عبور نادرست است
+تلاش‌های زیادی انجام شد. پس از %1$d ثانیه دوباره امتحان کنید.
+قفل و حریم خصوصی
+رمز عبور فعال است
+بدون رمز عبور
+رمز عبور برنامه
+هنگام باز کردن برنامه و پس از مدتی در پس‌زمینه پرسیده می‌شود. بدون آن، نمایه، مخاطبان، پیام‌ها و پرونده‌های شما رمزگشایی نمی‌شوند، حتی از روی نسخه‌ای از حافظهٔ تلفن. اگر فراموشش کنید همه‌چیز از دست می‌رود: هیچ‌کس نمی‌تواند آن را بازیابی کند.
+تعیین رمز عبور
+تغییر رمز عبور
+حذف رمز عبور
+رمز عبور فعلی
+رمز عبور جدید
+رمز عبور باید با PIN اضطراری فرق داشته باشد
+زمان پرسیدن رمز عبور
+بلافاصله پس از بستن برنامه
+پس از %1$d دقیقه در پس‌زمینه
+همین حالا قفل کن
+برنامه را می‌بندد و کلید را فراموش می‌کند. تا رمز عبور دوباره وارد نشود، چیزی خوانده نمی‌شود و پیامی نمی‌رسد.
+PIN اضطراری
+وارد کردن این PIN به‌جای رمز عبور، همه‌چیز را در برنامه فوراً پاک می‌کند: نمایه، مخاطبان، پیام‌ها و پرونده‌ها. پس از آن برنامه تازه نصب‌شده به نظر می‌رسد. این کار برگشت‌پذیر نیست و به مخاطبان شما خبر داده نمی‌شود.
+تعیین PIN اضطراری
+تغییر PIN اضطراری
+حذف PIN اضطراری
+PIN اضطراری
+تکرار PIN
+PIN باید با رمز عبور فرق داشته باشد
+جلوگیری از نماگرفت
+محتوای برنامه را در فهرست برنامه‌های اخیر هم پنهان می‌کند.
+نماد برنامه
+ظاهر برنامه در صفحهٔ اصلی. تا وقتی برنامه پنهان‌شده است، اعلان‌ها نام یا متنی نشان نمی‌دهند. تنظیمات تلفن همچنان نام واقعی را نشان می‌دهد.
+ماشین‌حساب
+یادداشت‌ها
+آب‌وهوا
+برای دیدن موارد تازه باز کنید
+در پس‌زمینه در حال اجرا'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

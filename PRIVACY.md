@@ -10,7 +10,9 @@ statistics, advertisements, trackers or automatic crash reports.
 
 Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The
 app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen
-language, which other apps cannot read. Android's own backup is switched off for this app.
+language, which other apps cannot read. If you set an app password, the encryption also depends on
+it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all
+of it.
 
 Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
 Profiles you exported and files you saved elsewhere stay where you put them.

@@ -80,7 +80,7 @@ fun WelcomeScreen(onCreate: (String) -> Unit, onImport: suspend (ByteArray, Stri
 }
 
 @Composable
-private fun MessagePage(content: @Composable ColumnScope.() -> Unit) = Surface(Modifier.fillMaxSize()) {
+internal fun MessagePage(content: @Composable ColumnScope.() -> Unit) = Surface(Modifier.fillMaxSize()) {
     Column(
         Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
