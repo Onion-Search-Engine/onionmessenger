@@ -4,7 +4,7 @@ Onion Messenger is free software under the [GNU General Public License, version 
 contains the software listed here, each under its own licence. The texts those licences ask to pass on
 follow below. The full text of the GPL is in [LICENSE](LICENSE).
 
-The versions are those in release 0.12.0-beta. Their source code is at the addresses given.
+The versions are those in release 0.13.0-beta. Their source code is at the addresses given.
 
 | Software | Version | Licence |
 |---|---|---|
