@@ -31,7 +31,8 @@ The versions are those in release 0.13.0-beta. Their source code is at the addre
 | [AndroidX and Jetpack Compose](https://github.com/androidx/androidx) | see app/build.gradle.kts | Apache-2.0 |
 | [Kotlin and kotlinx libraries](https://github.com/JetBrains/kotlin) | see app/build.gradle.kts | Apache-2.0 |
 | [Guava ListenableFuture, JSpecify](https://github.com/google/guava) | 1.0, 1.0.0 | Apache-2.0 |
-| [Guava and failureaccess](https://github.com/google/guava), used by CameraX | 33.3.1-android, 1.0.2 | Apache-2.0 |
+| [AndroidX Media3 Transformer, Effect, Common, Container, Muxer, ExoPlayer and their parts](https://github.com/androidx/media), for making videos smaller | 1.11.1 | Apache-2.0 |
+| [Guava and failureaccess](https://github.com/google/guava), used by CameraX and Media3 | 33.3.1-android, 1.0.2 | Apache-2.0 |
 | [Dagger](https://github.com/google/dagger), used by CameraX | 2.59 | Apache-2.0 |
 | [javax.inject](https://github.com/javax-inject/javax-inject), [Jakarta Dependency Injection](https://github.com/jakartaee/inject) | 1, 2.0.1 | Apache-2.0 |
 | [AutoValue annotations](https://github.com/google/auto), [J2ObjC annotations](https://github.com/google/j2objc) | 1.6.3, 3.0.0 | Apache-2.0 |

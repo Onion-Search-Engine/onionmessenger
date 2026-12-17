@@ -67,6 +67,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.onionmessenger.app.R
 import com.onionmessenger.app.files.PictureEdit
+import com.onionmessenger.app.files.SendSize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -76,7 +77,7 @@ import kotlinx.coroutines.withContext
  * stays in memory: it is never written to the gallery or anywhere else in the clear.
  */
 @Composable
-internal fun PictureDialog(start: Bitmap?, onSend: suspend (ByteArray) -> Unit, onClose: () -> Unit) {
+internal fun PictureDialog(start: Bitmap?, size: SendSize, onSend: suspend (PictureEdit.Encoded) -> Unit, onClose: () -> Unit) {
     var picture by remember { mutableStateOf(start) }
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize(), color = Color.Black) {
@@ -84,7 +85,7 @@ internal fun PictureDialog(start: Bitmap?, onSend: suspend (ByteArray) -> Unit, 
             if (current == null) {
                 InAppCamera(onTaken = { picture = it }, onClose = onClose)
             } else {
-                PictureEditor(current, onSend = onSend, onCancel = { if (start == null) picture = null else onClose() })
+                PictureEditor(current, size, onSend = onSend, onCancel = { if (start == null) picture = null else onClose() })
             }
         }
     }
@@ -161,7 +162,7 @@ private fun InAppCamera(onTaken: (Bitmap) -> Unit, onClose: () -> Unit) {
 
 /** Shows the picture as it will be sent, covered parts included. Drag to mark an area, tap one to clear it. */
 @Composable
-private fun PictureEditor(picture: Bitmap, onSend: suspend (ByteArray) -> Unit, onCancel: () -> Unit) {
+private fun PictureEditor(picture: Bitmap, size: SendSize, onSend: suspend (PictureEdit.Encoded) -> Unit, onCancel: () -> Unit) {
     val scope = rememberCoroutineScope()
     val areas = remember { mutableStateListOf<PictureEdit.Area>() }
     var faces by remember { mutableStateOf<Int?>(null) }
@@ -255,7 +256,7 @@ private fun PictureEditor(picture: Bitmap, onSend: suspend (ByteArray) -> Unit, 
                     {
                         sending = true
                         scope.launch {
-                            val bytes = withContext(Dispatchers.Default) { PictureEdit.jpeg(PictureEdit.cover(picture, areas.toList(), style)) }
+                            val bytes = withContext(Dispatchers.Default) { PictureEdit.encode(PictureEdit.cover(picture, areas.toList(), style), size) }
                             onSend(bytes)
                         }
                     },

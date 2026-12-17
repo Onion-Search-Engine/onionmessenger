@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026, for version 0.17.
+17 December 2026, for version 0.18.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
@@ -22,6 +22,12 @@ contact's phone by their app.
 When you delete one of your messages for everyone, your contact's app is asked to delete its copy too;
 a changed app could ignore that, and what they already read, copied or saved stays with them. Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
 Profiles you exported and files you saved elsewhere stay where you put them.
+
+Pictures, videos and voice messages are made smaller on your phone before they are sent, unless you
+choose to send the original. A video being made smaller is kept unencrypted, readable by the app only,
+for as long as that takes, and deleted right after, or at the next start if the app was stopped
+meanwhile. The connection check and the safety guide use only what is on your phone: the check reads
+what Android already knows about the network, the battery settings and the clock, and sends nothing.
 
 ## What others receive
 

@@ -9,6 +9,7 @@ import android.provider.OpenableColumns
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import java.io.InputStream
 import java.io.OutputStream
 
@@ -40,6 +41,37 @@ class PickedFile private constructor(
         convert -> redraw(output)
         video -> VideoCleaner.clean({ open(context, uri) }, output)
         else -> open(context, uri).use { it.copyTo(output) }
+    }
+
+    /** Whether it is sent smaller at [size]: pictures and videos only. */
+    fun shrinksAt(size: SendSize) = size.shrinks && (isPicture || video)
+
+    /** The name it is sent under at [size]. */
+    fun nameAt(size: SendSize) = when {
+        !shrinksAt(size) -> name
+        video -> name.substringBeforeLast('.') + ".mp4"
+        else -> name.substringBeforeLast('.') + ".webp"
+    }
+
+    /** A picture drawn anew at [size], so no hidden details come along. Blocking. */
+    fun copySmaller(output: OutputStream, size: SendSize) {
+        val picture = decodePicture()
+        val encoded = try {
+            PictureEdit.encode(picture, size)
+        } finally {
+            picture.recycle()
+        }
+        output.write(encoded.bytes)
+    }
+
+    /** A video encoded anew at [size], in a temporary file the caller deletes. */
+    suspend fun shrinkVideo(size: SendSize, onProgress: (Int) -> Unit) = try {
+        VideoShrinker.shrink(context, uri, size, onProgress)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: RuntimeException) {
+        // Media3 answers some videos it cannot handle this way; the user may still send the original.
+        throw IOException("Cannot make the video smaller", e)
     }
 
     /** Only after the user has been told that the details could not be removed. Blocking. */

@@ -138,6 +138,8 @@ class OnionMessengerApp : Application() {
         super.onCreate()
         // The same pictures on every phone, also for emoji that an older Android does not know.
         EmojiCompat.init(BundledEmojiCompatConfig(this, Dispatchers.IO.asExecutor()).setReplaceAll(true))
+        // A video left half made smaller, unencrypted, if the app was stopped meanwhile.
+        scope.launch(Dispatchers.IO) { com.onionmessenger.app.files.VideoShrinker.clear(this@OnionMessengerApp) }
         scope.launch(Dispatchers.IO) {
             val key = try {
                 lock.keyWithoutPassword()
@@ -360,6 +362,9 @@ class OnionMessengerApp : Application() {
         revealedChats.value = running.messenger.hiddenKey(code)
     }
 
+    /** Mobile data, or anything else the user pays for by the byte. */
+    private fun isMetered() = getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered ?: true
+
     /** Set when the app opens a screen of the system for an answer, such as the file picker. */
     @Volatile private var expectingReturn = false
 
@@ -536,7 +541,7 @@ class OnionMessengerApp : Application() {
         val transports = listOf(lan, bluetooth, direct, tor, i2p)
         val messenger = Messenger(
             profile, store, SessionStore(vault, profile.identity), requests, files, transports, scope,
-            autoDownloadLimit = { current().autoDownloadLimit },
+            autoDownloadLimit = { if (current().dataSaver && isMetered()) 0 else current().autoDownloadLimit },
             openRequests = { current().openRequests },
         ).also { it.start() }
 

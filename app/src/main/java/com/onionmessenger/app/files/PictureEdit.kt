@@ -171,8 +171,44 @@ object PictureEdit {
         canvas.drawText(FACE, area.centerX(), area.centerY() - bounds.exactCenterY(), paint)
     }
 
-    /** Only the image: a JPEG has nothing else unless one adds it. */
-    fun jpeg(picture: Bitmap): ByteArray = ByteArrayOutputStream().also {
-        if (!picture.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it)) throw IOException("Cannot write the picture")
+    /** Only the image: a JPEG has nothing else unless one adds it. [small] for saving data: about a fifth of the bytes. */
+    /** A picture ready to send, and the extension its name gets. */
+    class Encoded(val bytes: ByteArray, val extension: String)
+
+    /**
+     * Drawn anew, so nothing but the image gets through: WebP, which is about a quarter smaller than
+     * JPEG at the same quality, or JPEG for [SendSize.ORIGINAL]. Never made larger. Blocking.
+     */
+    fun encode(picture: Bitmap, size: SendSize): Encoded {
+        val side = maxOf(picture.width, picture.height)
+        val shown = if (side > size.pictureSide) {
+            val scale = size.pictureSide.toFloat() / side
+            Bitmap.createScaledBitmap(picture, (picture.width * scale).toInt().coerceAtLeast(1), (picture.height * scale).toInt().coerceAtLeast(1), true)
+        } else {
+            picture
+        }
+        val opaque = if (shown.hasAlpha()) onWhite(shown) else shown
+        return if (size.shrinks) {
+            Encoded(compress(opaque, webp(), size.pictureQuality), "webp")
+        } else {
+            Encoded(compress(opaque, Bitmap.CompressFormat.JPEG, size.pictureQuality), "jpg")
+        }
+    }
+
+    /** For other apps, which do not all open WebP. Blocking. */
+    fun jpeg(picture: Bitmap): ByteArray = compress(if (picture.hasAlpha()) onWhite(picture) else picture, Bitmap.CompressFormat.JPEG, JPEG_QUALITY)
+
+    @Suppress("DEPRECATION")
+    private fun webp() = if (Build.VERSION.SDK_INT >= 30) Bitmap.CompressFormat.WEBP_LOSSY else Bitmap.CompressFormat.WEBP
+
+    private fun compress(picture: Bitmap, format: Bitmap.CompressFormat, quality: Int) = ByteArrayOutputStream().also {
+        if (!picture.compress(format, quality, it)) throw IOException("Cannot write the picture")
     }.toByteArray()
+
+    /** Transparent parts would turn black. */
+    private fun onWhite(picture: Bitmap): Bitmap {
+        val result = Bitmap.createBitmap(picture.width, picture.height, Bitmap.Config.ARGB_8888)
+        Canvas(result).apply { drawColor(android.graphics.Color.WHITE); drawBitmap(picture, 0f, 0f, null) }
+        return result
+    }
 }

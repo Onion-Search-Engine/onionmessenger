@@ -257,7 +257,7 @@ def main():
     bob.adb("push", str(ROOT / "branding/logo.png"), "/sdcard/Download/mascot.png")
     choose_file(bob, "mascot.png")
     bob.tap("Send")
-    alice.wait("mascot.png", 240)
+    alice.wait("mascot.webp", 240)
     choose_file(alice, "platform.png")
     alice.shot("send-file")
     alice.tap("Cover faces")
@@ -310,6 +310,12 @@ def main():
     scroll_to(alice, "New versions")
     alice.tap("New versions")
     alice.shot("updates")
+    for entry, name in (("Data and downloads", "data"), ("Connection check", "check"), ("Safety guide", "guide")):
+        alice.tab("Settings")
+        scroll_to(alice, entry)
+        alice.tap(entry)
+        time.sleep(3)
+        alice.shot(name)
 
     # If the phone is taken.
     password = "screenshots"

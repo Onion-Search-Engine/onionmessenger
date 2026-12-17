@@ -5,23 +5,81 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
+import android.media.MediaCodecList
 import android.media.MediaDataSource
 import android.media.MediaFormat
 import android.media.MediaPlayer
 import android.media.MediaRecorder
+import android.os.Build
+import com.onionmessenger.app.files.SendSize
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.nio.ByteOrder
 import kotlin.concurrent.thread
 
 /**
- * Voice messages: recorded into memory, changed by [VoiceDisguise], and written as AAC in ADTS frames,
- * which need no container and so no file on disk. Nothing is stored unencrypted at any point.
+ * Voice messages: recorded into memory, changed by [VoiceDisguise], and written as Opus in an Ogg
+ * stream, or on phones without an Opus encoder (before Android 10) as AAC in ADTS frames. Both are
+ * put together in memory, so nothing is stored unencrypted at any point.
  */
 object VoiceAudio {
-    const val FILE_NAME = "voice.aac"
+    const val OPUS_NAME = "voice.ogg"
+    const val AAC_NAME = "voice.aac"
     const val MAX_SECONDS = 300
-    private const val BIT_RATE = 24_000
+
+    fun isVoice(name: String) = name == OPUS_NAME || name == AAC_NAME
+
+    /** A voice message ready to send, and the name it goes under. */
+    class Encoded(val bytes: ByteArray, val name: String)
+
+    /** Blocking. */
+    fun encode(samples: ShortArray, size: SendSize): Encoded =
+        if (Build.VERSION.SDK_INT >= 29 && hasOpus()) {
+            Encoded(opus(samples, size.voiceBitRate), OPUS_NAME)
+        } else {
+            Encoded(aac(samples, size.voiceAacBitRate), AAC_NAME)
+        }
+
+    private fun hasOpus() = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any { info ->
+        info.isEncoder && info.supportedTypes.any { it.equals(MediaFormat.MIMETYPE_AUDIO_OPUS, ignoreCase = true) }
+    }
+
+    /** Opus, mono, from 16 kHz. Blocking. */
+    @androidx.annotation.RequiresApi(29)
+    fun opus(samples: ShortArray, bitRate: Int): ByteArray {
+        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_OPUS, VoiceDisguise.SAMPLE_RATE, 1).apply {
+            setInteger(MediaFormat.KEY_BIT_RATE, bitRate)
+            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16384)
+        }
+        var ogg: OggOpus? = null
+        fun stream(config: ByteArray?) = ogg ?: OggOpus(preSkipIn(config), VoiceDisguise.SAMPLE_RATE).also { ogg = it }
+        run(format, samples, onConfig = { stream(it) }, onPacket = { stream(null).add(it) })
+        return stream(null).finish()
+    }
+
+    /** The encoder describes itself in an OpusHead; 312 is what libopus needs at 48 kHz. */
+    private fun preSkipIn(config: ByteArray?): Int {
+        if (config == null) return 312
+        val marker = "OpusHead".toByteArray()
+        for (i in 0..config.size - 19) {
+            if ((marker.indices).all { config[i + it] == marker[it] }) {
+                return (config[i + 10].toInt() and 0xFF) or ((config[i + 11].toInt() and 0xFF) shl 8)
+            }
+        }
+        return 312
+    }
+
+    /** AAC-LC, mono, 16 kHz, in ADTS frames. Blocking. */
+    fun aac(samples: ShortArray, bitRate: Int): ByteArray {
+        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, VoiceDisguise.SAMPLE_RATE, 1).apply {
+            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
+            setInteger(MediaFormat.KEY_BIT_RATE, bitRate)
+            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16384)
+        }
+        val out = ByteArrayOutputStream()
+        run(format, samples, onConfig = {}, onPacket = { out.write(adtsHeader(it.size)); out.write(it) })
+        return out.toByteArray()
+    }
 
     /** Records from the microphone until [stop] is called or [MAX_SECONDS] have passed. */
     class Recorder {
@@ -69,15 +127,12 @@ object VoiceAudio {
         }
     }
 
-    /** AAC-LC at 24 kbit/s, mono, 16 kHz, in ADTS frames. Blocking. */
-    fun encode(samples: ShortArray): ByteArray {
-        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, VoiceDisguise.SAMPLE_RATE, 1).apply {
-            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
-            setInteger(MediaFormat.KEY_BIT_RATE, BIT_RATE)
-            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16384)
+    private fun run(format: MediaFormat, samples: ShortArray, onConfig: (ByteArray) -> Unit, onPacket: (ByteArray) -> Unit) {
+        val codec = try {
+            MediaCodec.createEncoderByType(format.getString(MediaFormat.KEY_MIME)!!)
+        } catch (e: IllegalArgumentException) {
+            throw IOException("No encoder", e)
         }
-        val codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
-        val out = ByteArrayOutputStream()
         try {
             codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             codec.start()
@@ -105,13 +160,12 @@ object VoiceAudio {
                 }
                 val index = codec.dequeueOutputBuffer(info, 10_000)
                 if (index >= 0) {
-                    if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0 && info.size > 0) {
+                    if (info.size > 0) {
                         val buffer = codec.getOutputBuffer(index)!!
                         val frame = ByteArray(info.size)
                         buffer.position(info.offset)
                         buffer.get(frame)
-                        out.write(adtsHeader(frame.size))
-                        out.write(frame)
+                        if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) onConfig(frame) else onPacket(frame)
                     }
                     codec.releaseOutputBuffer(index, false)
                     if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outputDone = true
@@ -123,7 +177,6 @@ object VoiceAudio {
             runCatching { codec.stop() }
             codec.release()
         }
-        return out.toByteArray()
     }
 
     /** AAC-LC, 16 kHz (index 8), one channel. */
@@ -143,7 +196,9 @@ object VoiceAudio {
     }
 
     /** Whether [header] starts like what [encode] writes. */
-    fun looksLikeVoice(header: ByteArray) = header.size >= 2 && header[0] == 0xFF.toByte() && (header[1].toInt() and 0xF6) == 0xF0
+    fun looksLikeVoice(header: ByteArray) =
+        header.size >= 2 && header[0] == 0xFF.toByte() && (header[1].toInt() and 0xF6) == 0xF0 ||
+            header.size >= 36 && String(header, 0, 4, Charsets.ISO_8859_1) == "OggS" && String(header, 28, 8, Charsets.ISO_8859_1) == "OpusHead"
 
     /** Plays from [source], which reads from memory or decrypts on the fly. Call [release] when done. */
     class Player(source: MediaDataSource, onEnd: () -> Unit) {

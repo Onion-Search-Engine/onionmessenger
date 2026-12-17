@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.18.0-beta
+
+Hard conditions. Still an **experimental beta that nobody has independently audited**.
+
+- Pictures, videos and voice messages are made smaller before sending, on the phone, as chosen under
+  Settings, *Data and downloads*:
+  - *Normal*, the default: pictures at up to 1600 pixels as WebP, videos at 480p (H.264, about
+    600 kbit/s, mono sound), voice in Opus at 16 kbit/s.
+  - *Save data*: pictures at up to 1024 pixels, videos at 360p and 15 frames a second, asking for about
+    1.5 MB a minute (Android 13 and later may raise that to about 2.5 MB, which the app cannot prevent),
+    voice in Opus at 8 kbit/s. On a metered network nothing is downloaded without asking.
+  - *Original*: pictures and videos as they are, only without hidden details.
+  The send dialog also offers *Send original* for a single picture or video. Videos are encoded by the
+  phone's own encoders through AndroidX Media3 Transformer, so the app ships no codec; if the phone
+  cannot do it, the app asks before sending the original. Hidden details are removed at every size, and
+  a picture drawn anew carries nothing but the image.
+- Voice messages are now Opus in an Ogg stream, put together in memory. Android 8 and 9 have no Opus
+  encoder and keep AAC. Earlier versions show an Opus voice message as a file that can be downloaded
+  and opened.
+- *Save a copy* turns a WebP picture into JPEG, which more apps open. Every version of the app shows
+  WebP pictures in the chat.
+- A *Connection check* under Settings: what usually stops messages, from what Android and the app
+  already know, with nothing sent to check. Network and internet, Android's data saver, battery
+  optimisation, an automatic clock, the state of each connection with advice on bridges, contacts out
+  of reach, and the data used.
+- A *Safety guide* under Settings, readable without internet, in all eleven languages: what the app
+  protects and what not, checking contacts, locking the app, if the phone may be taken, pictures and
+  voice, not being located, censorship, getting the app safely, and the phone itself.
+
 ## 0.17.0-beta
 
 Chats. Still an **experimental beta that nobody has independently audited**.

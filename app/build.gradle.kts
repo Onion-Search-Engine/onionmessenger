@@ -19,8 +19,8 @@ android {
         applicationId = "com.onionmessenger.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.17.0-beta"
+        versionCode = 10
+        versionName = "0.18.0-beta"
     }
 
     signingConfigs {
@@ -93,6 +93,9 @@ dependencies {
     implementation(libs.camerax.camera2)
     implementation(libs.camerax.lifecycle)
     implementation(libs.camerax.view)
+    implementation(libs.media3.transformer)
+    implementation(libs.media3.effect)
+    implementation(libs.media3.common)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)

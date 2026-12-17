@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.text.format.Formatter
 import android.widget.Toast
@@ -57,13 +58,17 @@ import com.onionmessenger.app.contacts.Contact
 import com.onionmessenger.app.files.FileStore
 import com.onionmessenger.app.files.FileTooLargeException
 import com.onionmessenger.app.files.PickedFile
+import com.onionmessenger.app.files.SendSize
 import com.onionmessenger.app.files.SharedFileProvider
+import com.onionmessenger.app.files.VideoCleaner
+import com.onionmessenger.app.files.PictureEdit
 import com.onionmessenger.app.messenger.FileState
 import com.onionmessenger.app.messenger.Message
 import com.onionmessenger.app.messenger.Messenger
 import com.onionmessenger.app.messenger.SharedFile
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -71,7 +76,7 @@ import kotlinx.coroutines.withContext
 internal fun fileSize(bytes: Long): String = Formatter.formatShortFileSize(LocalContext.current, bytes)
 
 /** Pictures taken or edited in the app have no name of their own, nor a date in it. */
-private const val PICTURE_NAME = "picture.jpg"
+private const val PICTURE_NAME = "picture"
 
 /** Chooses a file, says what will be sent, and sends it once the user agrees. */
 @Composable
@@ -87,17 +92,60 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     var camera by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Bitmap?>(null) }
     var voice by remember { mutableStateOf(false) }
+    // A video being made smaller, in percent.
+    var shrinking by remember { mutableStateOf<Int?>(null) }
+    // A video that could not be made smaller, kept until the user decides.
+    var notShrunk by remember { mutableStateOf<PickedFile?>(null) }
     val tooLarge = stringResource(R.string.file_too_large, fileSize(FileStore.MAX_SIZE))
     val unreadable = stringResource(R.string.file_error)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri = it }
     fun failed(e: IOException) = context.say(if (e is FileTooLargeException) tooLarge else unreadable)
+    val state by (context.applicationContext as OnionMessengerApp).state.collectAsStateWithLifecycle()
+    val settings = (state as? AppState.Running)?.settings
+    val size = SendSize.of(settings?.settings?.collectAsStateWithLifecycle()?.value?.sendSize ?: SendSize.NORMAL.name)
+    fun sendSize() = size
+
+    suspend fun sendSmallerVideo(file: PickedFile, at: SendSize) {
+        shrinking = 0
+        val shrunk = file.shrinkVideo(at) { shrinking = it }
+        try {
+            if (shrunk.length() > FileStore.MAX_SIZE) throw FileTooLargeException()
+            messenger.sendFile(contact.id, file.nameAt(at)) { out -> VideoCleaner.clean({ shrunk.inputStream() }, out) }
+        } finally {
+            withContext(NonCancellable + Dispatchers.IO) { shrunk.parentFile?.deleteRecursively() }
+        }
+    }
+
+    fun send(file: PickedFile, at: SendSize) {
+        preparing = true
+        scope.launch {
+            try {
+                when {
+                    !file.shrinksAt(at) -> messenger.sendFile(contact.id, file.name, file::copyTo)
+                    file.isPicture -> messenger.sendFile(contact.id, file.nameAt(at)) { file.copySmaller(it, at) }
+                    else -> sendSmallerVideo(file, at)
+                }
+            } catch (e: IOException) {
+                when {
+                    e is FileTooLargeException -> failed(e)
+                    file.isVideo && file.shrinksAt(at) -> notShrunk = file
+                    file.isVideo -> uncleaned = file
+                    else -> failed(e)
+                }
+            } finally {
+                preparing = false
+                shrinking = null
+            }
+        }
+    }
 
     LaunchedEffect(uri) {
         picked = null
         val chosen = uri ?: return@LaunchedEffect
         try {
             val file = PickedFile.inspect(context, chosen)
-            if ((file.size ?: 0) > FileStore.MAX_SIZE) throw FileTooLargeException()
+            // A video made smaller is checked once it is.
+            if ((file.size ?: 0) > FileStore.MAX_SIZE && !(file.isVideo && sendSize().shrinks)) throw FileTooLargeException()
             picked = file
         } catch (e: IOException) {
             uri = null
@@ -106,9 +154,17 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     }
     if (preparing) {
         val description = stringResource(R.string.file_preparing)
-        CircularProgressIndicator(
-            Modifier.padding(12.dp).size(24.dp).semantics { contentDescription = description }, strokeWidth = 3.dp,
-        )
+        val percent = shrinking
+        if (percent != null && percent > 0) {
+            CircularProgressIndicator(
+                { percent / 100f },
+                Modifier.padding(12.dp).size(24.dp).semantics { contentDescription = description }, strokeWidth = 3.dp,
+            )
+        } else {
+            CircularProgressIndicator(
+                Modifier.padding(12.dp).size(24.dp).semantics { contentDescription = description }, strokeWidth = 3.dp,
+            )
+        }
     } else {
         Row {
             IconButton({ pick.launch(arrayOf("*/*")) }) { SmallIcon(R.drawable.ic_attach, stringResource(R.string.attach)) }
@@ -116,17 +172,15 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             IconButton({ voice = true }) { SmallIcon(R.drawable.ic_mic, stringResource(R.string.voice_title)) }
         }
     }
-    val state by (context.applicationContext as OnionMessengerApp).state.collectAsStateWithLifecycle()
-    val settings = (state as? AppState.Running)?.settings
     if (voice && settings != null) {
         VoiceDialog(
             settings = settings,
-            onSend = { aac, preset ->
+            onSend = { encoded, preset ->
                 preparing = true
                 scope.launch {
                     try {
                         settings.update { it.copy(voice = preset.name) }
-                        messenger.sendFile(contact.id, VoiceAudio.FILE_NAME) { it.write(aac) }
+                        messenger.sendFile(contact.id, encoded.name) { it.write(encoded.bytes) }
                     } catch (e: IOException) {
                         failed(e)
                     } finally {
@@ -140,12 +194,13 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     if (camera || editing != null) {
         PictureDialog(
             start = editing,
-            onSend = { jpeg ->
+            size = size,
+            onSend = { picture ->
                 camera = false
                 editing = null
                 preparing = true
                 try {
-                    messenger.sendFile(contact.id, PICTURE_NAME) { it.write(jpeg) }
+                    messenger.sendFile(contact.id, PICTURE_NAME + "." + picture.extension) { it.write(picture.bytes) }
                 } catch (e: IOException) {
                     failed(e)
                 } finally {
@@ -163,25 +218,23 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(listOfNotNull(file.name, file.size?.let { fileSize(it) }).joinToString(" · "), fontWeight = FontWeight.Medium)
                     Text(stringResource(if (file.isVideo) R.string.send_file_video else if (file.isCleaned) R.string.send_file_picture else R.string.send_file_other))
+                    if (file.shrinksAt(size)) Text(stringResource(if (file.isVideo) R.string.send_smaller_video else R.string.send_smaller_picture))
                 }
             },
             confirmButton = {
                 TextButton({
                     uri = null
-                    preparing = true
-                    scope.launch {
-                        try {
-                            messenger.sendFile(contact.id, file.name, file::copyTo)
-                        } catch (e: IOException) {
-                            if (file.isVideo && e !is FileTooLargeException) uncleaned = file else failed(e)
-                        } finally {
-                            preparing = false
-                        }
-                    }
+                    send(file, size)
                 }) { Text(stringResource(R.string.send)) }
             },
             dismissButton = {
                 Row {
+                    if (file.shrinksAt(size)) {
+                        TextButton({
+                            uri = null
+                            send(file, SendSize.ORIGINAL)
+                        }) { Text(stringResource(R.string.send_original)) }
+                    }
                     if (file.isPicture) {
                         TextButton({
                             uri = null
@@ -200,6 +253,20 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                     TextButton({ uri = null }) { Text(stringResource(R.string.cancel)) }
                 }
             },
+        )
+    }
+    notShrunk?.let { file ->
+        AlertDialog(
+            onDismissRequest = { notShrunk = null },
+            title = { Text(stringResource(R.string.video_not_shrunk)) },
+            text = { Text(stringResource(R.string.video_not_shrunk_body)) },
+            confirmButton = {
+                TextButton({
+                    notShrunk = null
+                    send(file, SendSize.ORIGINAL)
+                }) { Text(stringResource(R.string.send_original)) }
+            },
+            dismissButton = { TextButton({ notShrunk = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     uncleaned?.let { file ->
@@ -240,7 +307,7 @@ internal fun FileCard(messenger: Messenger, contact: Contact, message: Message, 
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (isHere && !message.isOutgoing && contact.verified) PicturePreview(file)
-        if (isHere && file.name == VoiceAudio.FILE_NAME && (message.isOutgoing || contact.verified)) VoicePlayer(file)
+        if (isHere && VoiceAudio.isVoice(file.name) && (message.isOutgoing || contact.verified)) VoicePlayer(file)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             SmallIcon(R.drawable.ic_file)
             Column {
@@ -326,21 +393,31 @@ private fun rememberSaver(file: SharedFile): () -> Unit {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val failed = stringResource(R.string.file_error)
-    val contract = remember(file.name) { ActivityResultContracts.CreateDocument(SharedFileProvider.typeOf(file.name)) }
+    // Not every app opens WebP, in which pictures are sent: copies kept outside are JPEG.
+    val asJpeg = file.name.endsWith(".webp", ignoreCase = true)
+    val name = if (asJpeg) file.name.substringBeforeLast('.') + ".jpg" else file.name
+    val contract = remember(name) { ActivityResultContracts.CreateDocument(SharedFileProvider.typeOf(name)) }
     val launcher = rememberLauncherForActivityResult(contract) { uri ->
         if (uri != null) scope.launch {
             try {
                 withContext(Dispatchers.IO) {
                     val files = (context.applicationContext as OnionMessengerApp).files
+                    val jpeg = if (asJpeg) {
+                        val picture = context.contentResolver.openInputStream(SharedFileProvider.uriOf(context, file))
+                            ?.use { BitmapFactory.decodeStream(it) } ?: throw IOException("Not a picture")
+                        PictureEdit.jpeg(picture).also { picture.recycle() }
+                    } else {
+                        null
+                    }
                     val output = context.contentResolver.openOutputStream(uri) ?: throw IOException("Cannot write")
-                    output.use { files.open(file.stored, file.keyBytes, file.size).copyTo(it) }
+                    output.use { if (jpeg != null) it.write(jpeg) else files.open(file.stored, file.keyBytes, file.size).copyTo(it) }
                 }
             } catch (_: IOException) {
                 context.say(failed)
             }
         }
     }
-    return { launcher.launch(file.name) }
+    return { launcher.launch(name) }
 }
 
 /** Returns false if no app takes this kind of file. */

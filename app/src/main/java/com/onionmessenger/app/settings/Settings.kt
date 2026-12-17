@@ -35,11 +35,18 @@ data class Settings(
     val autoDownloadLimit: Long = 10_000_000,
     /** Whether to ask GitHub, over Tor, about new versions once a day. */
     val checkUpdates: Boolean = false,
+    /**
+     * How large pictures, videos and voice messages are sent, a [com.onionmessenger.app.files.SendSize].
+     * With SAVE_DATA, nothing is downloaded without asking on a metered network either.
+     */
+    val sendSize: String = "NORMAL",
     /** The voice last chosen for voice messages, a [com.onionmessenger.app.voice.VoiceDisguise.Preset]. */
     val voice: String = "OWN",
     /** Sent when the app has not been opened for the chosen number of days. */
     val farewell: Farewell? = null,
-)
+) {
+    val dataSaver: Boolean get() = sendSize == "SAVE_DATA"
+}
 
 /** A message written in advance for [contacts], by id. [sentFor] is the deadline it went out for. */
 @Serializable

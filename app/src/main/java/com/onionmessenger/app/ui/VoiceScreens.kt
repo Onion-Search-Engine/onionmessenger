@@ -39,6 +39,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.onionmessenger.app.OnionMessengerApp
 import com.onionmessenger.app.R
+import com.onionmessenger.app.files.SendSize
 import com.onionmessenger.app.messenger.SharedFile
 import com.onionmessenger.app.settings.SettingsStore
 import com.onionmessenger.app.voice.VoiceAudio
@@ -54,7 +55,7 @@ import kotlinx.coroutines.withContext
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun VoiceDialog(settings: SettingsStore, onSend: (ByteArray, VoiceDisguise.Preset) -> Unit, onClose: () -> Unit) {
+internal fun VoiceDialog(settings: SettingsStore, onSend: (VoiceAudio.Encoded, VoiceDisguise.Preset) -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var allowed by remember {
@@ -73,7 +74,7 @@ internal fun VoiceDialog(settings: SettingsStore, onSend: (ByteArray, VoiceDisgu
     var seconds by remember { mutableIntStateOf(0) }
     var recording by remember { mutableStateOf<ShortArray?>(null) }
     // The encoded message for the preset shown, made again when the preset changes.
-    var encoded by remember { mutableStateOf<ByteArray?>(null) }
+    var encoded by remember { mutableStateOf<VoiceAudio.Encoded?>(null) }
     var working by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     var player by remember { mutableStateOf<VoiceAudio.Player?>(null) }
@@ -105,7 +106,7 @@ internal fun VoiceDialog(settings: SettingsStore, onSend: (ByteArray, VoiceDisgu
         encoded = null
         working = true
         encoded = try {
-            withContext(Dispatchers.Default) { VoiceAudio.encode(VoiceDisguise.apply(samples, preset)) }
+            withContext(Dispatchers.Default) { VoiceAudio.encode(VoiceDisguise.apply(samples, preset), SendSize.of(saved.sendSize)) }
         } catch (_: Exception) {
             failed = true
             null
@@ -152,7 +153,7 @@ internal fun VoiceDialog(settings: SettingsStore, onSend: (ByteArray, VoiceDisgu
                                 stopPlaying()
                             } else {
                                 encoded?.let { bytes ->
-                                    player = VoiceAudio.Player(VoiceAudio.Bytes(bytes)) { stopPlaying() }.also { it.play() }
+                                    player = VoiceAudio.Player(VoiceAudio.Bytes(bytes.bytes)) { stopPlaying() }.also { it.play() }
                                     playing = true
                                 }
                             }

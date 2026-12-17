@@ -20,7 +20,9 @@ panic_tile panic_erase_confirm panic_erase panic_connect_title panic_connect_bod
 disguise_needs_password
 voice_title voice_choose voice_own voice_woman voice_man voice_child voice_deep voice_robot voice_warning voice_own_warning voice_record voice_stop voice_recording voice_working voice_listen voice_again voice_failed voice_play voice_cannot_play
 reply reply_you reply_cancel delete_here delete_everyone delete_everyone_title delete_everyone_body message_actions
-notes_self notes_self_body notes_self_write notes_self_add picture_emoji'''.split()
+notes_self notes_self_body notes_self_write notes_self_add picture_emoji
+data_saver data_saver_body check check_menu check_body check_phone check_no_network check_no_network_body check_not_validated check_not_validated_body check_network check_restricted check_restricted_body check_battery check_battery_body check_clock check_clock_manual check_clock_body check_tor_blocked check_tor_blocked_bridges check_none_on check_contacts check_contacts_fine check_contacts_unreachable check_contacts_unreachable_body check_data check_data_used check_data_saver_on check_data_saver_off check_kind_vpn check_kind_wifi check_kind_mobile guide guide_menu guide_body guide_limits_title guide_limits guide_verify_title guide_verify guide_lock_title guide_lock guide_taken_title guide_taken guide_media_title guide_media guide_located_title guide_located guide_censored_title guide_censored guide_install_title guide_install guide_phone_title guide_phone
+data_downloads send_size send_normal send_normal_body send_original_level send_original_body send_smaller_picture send_smaller_video send_original video_not_shrunk video_not_shrunk_body'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -419,7 +421,71 @@ Personal notes
 Only for you. Never sent, kept encrypted on this phone, and in a backup only if it includes messages.
 Write a note
 Add note
-Emoji'''
+Emoji
+Save data
+Pictures up to 1024 pixels, videos at 360p and 15 frames a second, voice at a lower quality. On mobile data, nothing is downloaded without asking.
+Connection check
+What may be in the way
+Looks at what usually stops messages, using only what Android and the app already know. Nothing is sent to check.
+This phone
+No network
+Switch on Wi-Fi or mobile data. Contacts nearby can still be reached over Bluetooth, if it is on.
+Connected to %1$s, but without internet
+Android could not reach the internet on this network. A sign-in page, as in hotels and cafés, or a block may be in the way. Open a browser to see, or try another network.
+Internet through %1$s
+Android’s data saver blocks the app in the background
+Messages then arrive only while the app is open. In Android’s settings, allow unrestricted data for Onion Messenger.
+Battery optimisation may delay messages
+Android may put the app to sleep, and messages then arrive late.
+Clock set automatically: %1$s
+Clock set by hand: %1$s
+If the date or time is wrong by more than about an hour, Tor cannot connect. Check them, and the time zone, or set them to automatic.
+Tor has been trying for a long time, so it may be blocked here. Try a bridge.
+Tor has been trying for a long time with %1$s. Try another kind of bridge.
+No connection is switched on.
+Contacts
+No contact has been out of reach lately.
+Contacts out of reach: %1$d
+Their phones may be off or offline. Messages wait and go as soon as they can be reached.
+Data
+Used by the app since the phone was started: %1$s
+Saving data is on: pictures, videos and voice messages are sent smaller still, and on mobile data nothing is downloaded without asking.
+Saving data is off. It can be switched on under Data and downloads.
+a VPN
+Wi-Fi
+mobile data
+Safety guide
+Advice for staying safe
+Short advice for staying safe. It is part of the app, so it can be read without internet.
+What it protects, and what not
+Onion Messenger hides what you write, and who you write to, from the networks in between, and has no server that could hand them over. It cannot protect you from a phone that already has spyware on it, from someone who sees your screen, or from the person you write to, who can copy or photograph anything. It is an experimental beta that nobody has independently audited.
+Make sure it is really them
+Anyone can use any name. Compare your codes in person, or in a call where you recognise the voice, and mark the contact as verified. If the app warns that a verified contact’s keys have changed, ask them in another way before writing anything sensitive.
+Lock the app
+Set an app password, and have it asked as soon as the app is closed. An emergency PIN typed instead of the password erases everything. The icon can look like a calculator, notes or weather app, which works as one and opens your chats only for your code.
+If your phone may be taken
+Use disappearing messages for chats that matter, and delete what you no longer need. Add the Quick lock tile to the quick settings to close the app with one touch. If you may be forced to open the app, a cover profile with harmless contacts opens with a second password. If you may not get your phone back, choose erasing after days without opening the app.
+Pictures, videos and voice
+Place, device and dates are removed from pictures and most videos before sending, but what they show can still give you away: faces, street signs, windows, uniforms. Cover what is not needed. A changed voice makes you hard to recognise for strangers, but not for an expert, and your words and way of speaking stay.
+Not being located
+Tor and I2P do not reveal where you are. Direct connections show your internet address to the contact, and are off until you allow them for one person: never allow them for someone you do not fully trust. Wi-Fi and Bluetooth show people nearby that someone uses the app, so switch them on only when you need them.
+When the internet is censored
+If Tor does not connect, choose automatic bridges or Snowflake in the bridge settings, and open the connection check. Without internet, contacts nearby can still write over Wi-Fi or Bluetooth, and the app and working bridges can be passed from phone to phone.
+Getting the app safely
+Install it only from the official website, from GitHub, or from someone you trust, and compare the certificate fingerprint shown under Share the app. A copy from anywhere else may have been changed. Keep backups protected by a strong password, and not on the phone itself.
+Your phone
+Keep Android up to date, use a screen lock, and do not install apps you do not need. Apps that can read the screen, such as keyboards from unknown makers or accessibility tools, can read your messages too.
+Data and downloads
+Sending pictures, videos and voice
+Normal
+Pictures up to 1600 pixels, videos at 480p, clear voice. Plenty for a phone screen.
+Original
+Pictures and videos as they are, only without hidden details. Uses the most data.
+It is sent smaller, as set under Data and downloads.
+It is made smaller first, which can take a minute. Keep the chat open meanwhile.
+Send original
+The video could not be made smaller
+This phone could not encode it anew. It can be sent as it is, still without hidden details, but it uses more data.'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -817,7 +883,71 @@ Persönliche Notizen
 Nur für dich. Nie gesendet, verschlüsselt auf diesem Telefon gespeichert und in einer Sicherung nur, wenn sie die Nachrichten enthält.
 Notiz schreiben
 Notiz hinzufügen
-Emoji'''
+Emoji
+Daten sparen
+Bilder bis 1024 Pixel, Videos in 360p mit 15 Bildern pro Sekunde, Stimme in geringerer Qualität. Über mobile Daten wird nichts ohne Nachfrage heruntergeladen.
+Verbindungsprüfung
+Was im Weg sein kann
+Prüft, was Nachrichten meistens aufhält, nur mit dem, was Android und die App schon wissen. Zum Prüfen wird nichts gesendet.
+Dieses Telefon
+Kein Netz
+Schalte WLAN oder mobile Daten ein. Kontakte in der Nähe sind über Bluetooth trotzdem erreichbar, wenn es an ist.
+Mit %1$s verbunden, aber ohne Internet
+Android konnte in diesem Netz das Internet nicht erreichen. Eine Anmeldeseite wie in Hotels und Cafés oder eine Sperre könnte im Weg sein. Öffne einen Browser, um es zu sehen, oder versuche ein anderes Netz.
+Internet über %1$s
+Der Datensparmodus von Android blockiert die App im Hintergrund
+Nachrichten kommen dann nur an, solange die App offen ist. Erlaube Onion Messenger in den Android-Einstellungen uneingeschränkte Datennutzung.
+Die Akku-Optimierung kann Nachrichten verzögern
+Android kann die App schlafen legen, und Nachrichten kommen dann spät an.
+Uhr automatisch gestellt: %1$s
+Uhr von Hand gestellt: %1$s
+Wenn Datum oder Uhrzeit um mehr als etwa eine Stunde falsch sind, kann Tor sich nicht verbinden. Prüfe sie und die Zeitzone, oder stelle sie auf automatisch.
+Tor versucht es schon lange, vielleicht ist es hier gesperrt. Versuche eine Brücke.
+Tor versucht es schon lange mit %1$s. Versuche eine andere Art von Brücke.
+Keine Verbindung ist eingeschaltet.
+Kontakte
+In letzter Zeit war kein Kontakt unerreichbar.
+Unerreichbare Kontakte: %1$d
+Ihre Telefone sind vielleicht aus oder offline. Nachrichten warten und gehen los, sobald sie erreichbar sind.
+Daten
+Von der App seit dem Start des Telefons verbraucht: %1$s
+Daten sparen ist an: Bilder, Videos und Sprachnachrichten werden noch kleiner gesendet, und über mobile Daten wird nichts ohne Nachfrage heruntergeladen.
+Daten sparen ist aus. Es lässt sich unter Daten und Downloads einschalten.
+ein VPN
+WLAN
+mobile Daten
+Sicherheitsratgeber
+Ratschläge, um sicher zu bleiben
+Kurze Ratschläge, um sicher zu bleiben. Sie gehören zur App und lassen sich ohne Internet lesen.
+Was sie schützt und was nicht
+Onion Messenger verbirgt, was du schreibst und wem, vor den Netzen dazwischen, und hat keinen Server, der es herausgeben könnte. Es schützt dich nicht vor einem Telefon, auf dem schon Spionagesoftware ist, vor jemandem, der deinen Bildschirm sieht, oder vor der Person, der du schreibst: Sie kann alles kopieren oder fotografieren. Es ist eine experimentelle Beta, die niemand unabhängig geprüft hat.
+Sicher sein, dass sie es wirklich sind
+Jeder kann jeden Namen benutzen. Vergleicht eure Codes persönlich oder in einem Anruf, in dem du die Stimme erkennst, und markiere den Kontakt als verifiziert. Warnt die App, dass sich die Schlüssel eines verifizierten Kontakts geändert haben, frage auf anderem Weg nach, bevor du etwas Heikles schreibst.
+Die App sperren
+Lege ein App-Passwort fest und lass es abfragen, sobald die App geschlossen wird. Eine Notfall-PIN statt des Passworts löscht alles. Das Symbol kann wie ein Taschenrechner, Notizen oder Wetter aussehen; die App funktioniert dann so und öffnet die Chats nur mit deinem Code.
+Wenn dir das Telefon abgenommen werden könnte
+Nutze verschwindende Nachrichten für wichtige Chats und lösche, was du nicht mehr brauchst. Füge die Kachel Schnellsperre zu den Schnelleinstellungen hinzu, um die App mit einer Berührung zu schließen. Wenn du gezwungen werden könntest, die App zu öffnen, öffnet ein Tarnprofil mit harmlosen Kontakten mit einem zweiten Passwort. Wenn du dein Telefon vielleicht nicht zurückbekommst, wähle das Löschen nach Tagen ohne Öffnen.
+Bilder, Videos und Stimme
+Ort, Gerät und Daten werden vor dem Senden aus Bildern und den meisten Videos entfernt, aber was sie zeigen, kann dich trotzdem verraten: Gesichter, Straßenschilder, Fenster, Uniformen. Decke ab, was nicht nötig ist. Eine veränderte Stimme macht dich für Fremde schwer erkennbar, aber nicht für Fachleute, und deine Worte und Sprechweise bleiben.
+Nicht geortet werden
+Tor und I2P verraten nicht, wo du bist. Direkte Verbindungen zeigen dem Kontakt deine Internetadresse und sind aus, bis du sie für eine Person erlaubst: Erlaube sie nie jemandem, dem du nicht völlig vertraust. WLAN und Bluetooth zeigen Menschen in der Nähe, dass jemand die App nutzt; schalte sie nur ein, wenn du sie brauchst.
+Wenn das Internet zensiert wird
+Wenn Tor keine Verbindung bekommt, wähle in den Brücken-Einstellungen automatische Brücken oder Snowflake und öffne die Verbindungsprüfung. Ohne Internet können Kontakte in der Nähe weiter über WLAN oder Bluetooth schreiben, und die App und funktionierende Brücken lassen sich von Telefon zu Telefon weitergeben.
+Die App sicher bekommen
+Installiere sie nur von der offiziellen Website, von GitHub oder von jemandem, dem du vertraust, und vergleiche den Zertifikat-Fingerabdruck unter App weitergeben. Eine Kopie von anderswo könnte verändert sein. Schütze Sicherungen mit einem starken Passwort und bewahre sie nicht auf dem Telefon selbst auf.
+Dein Telefon
+Halte Android aktuell, nutze eine Displaysperre und installiere keine Apps, die du nicht brauchst. Apps, die den Bildschirm lesen können, etwa Tastaturen unbekannter Hersteller oder Bedienungshilfen, können auch deine Nachrichten lesen.
+Daten und Downloads
+Senden von Bildern, Videos und Stimme
+Normal
+Bilder bis 1600 Pixel, Videos in 480p, klare Stimme. Reicht für einen Telefonbildschirm.
+Original
+Bilder und Videos so, wie sie sind, nur ohne versteckte Angaben. Verbraucht am meisten Daten.
+Es wird kleiner gesendet, wie unter Daten und Downloads eingestellt.
+Es wird erst verkleinert, was eine Minute dauern kann. Lass den Chat so lange offen.
+Original senden
+Das Video ließ sich nicht verkleinern
+Dieses Telefon konnte es nicht neu kodieren. Es lässt sich so senden, wie es ist, weiterhin ohne versteckte Angaben, verbraucht aber mehr Daten.'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1215,7 +1345,71 @@ Notes personnelles
 Pour vous seul. Jamais envoyées, gardées chiffrées sur ce téléphone, et dans une sauvegarde seulement si elle contient les messages.
 Écrire une note
 Ajouter la note
-Emoji'''
+Emoji
+Économiser les données
+Photos jusqu’à 1024 pixels, vidéos en 360p à 15 images par seconde, voix de moindre qualité. Sur les données mobiles, rien n’est téléchargé sans demander.
+Vérifier la connexion
+Ce qui peut bloquer
+Regarde ce qui bloque le plus souvent les messages, avec seulement ce qu’Android et l’application savent déjà. Rien n’est envoyé pour vérifier.
+Ce téléphone
+Pas de réseau
+Activez le Wi-Fi ou les données mobiles. Les contacts proches restent joignables par Bluetooth, s’il est activé.
+Connecté à %1$s, mais sans internet
+Android n’a pas pu joindre internet sur ce réseau. Une page de connexion, comme dans les hôtels et les cafés, ou un blocage peut être en cause. Ouvrez un navigateur pour voir, ou essayez un autre réseau.
+Internet par %1$s
+L’économiseur de données d’Android bloque l’application en arrière-plan
+Les messages n’arrivent alors que lorsque l’application est ouverte. Dans les réglages d’Android, autorisez les données sans restriction pour Onion Messenger.
+L’optimisation de la batterie peut retarder les messages
+Android peut mettre l’application en veille, et les messages arrivent alors en retard.
+Horloge réglée automatiquement : %1$s
+Horloge réglée à la main : %1$s
+Si la date ou l’heure est fausse de plus d’une heure environ, Tor ne peut pas se connecter. Vérifiez-les, ainsi que le fuseau horaire, ou passez-les en automatique.
+Tor essaie depuis longtemps, il est peut-être bloqué ici. Essayez un pont.
+Tor essaie depuis longtemps avec %1$s. Essayez un autre type de pont.
+Aucune connexion n’est activée.
+Contacts
+Aucun contact n’a été injoignable récemment.
+Contacts injoignables : %1$d
+Leurs téléphones sont peut-être éteints ou hors ligne. Les messages attendent et partent dès qu’ils sont joignables.
+Données
+Utilisées par l’application depuis le démarrage du téléphone : %1$s
+L’économie de données est activée : photos, vidéos et messages vocaux sont envoyés encore plus petits, et sur les données mobiles rien n’est téléchargé sans demander.
+L’économie de données est désactivée. Elle s’active dans Données et téléchargements.
+un VPN
+le Wi-Fi
+les données mobiles
+Guide de sécurité
+Conseils pour rester en sécurité
+De courts conseils pour rester en sécurité. Ils font partie de l’application et se lisent sans internet.
+Ce qu’elle protège, et ce qu’elle ne protège pas
+Onion Messenger cache ce que vous écrivez, et à qui, aux réseaux intermédiaires, et n’a aucun serveur qui pourrait le livrer. Il ne vous protège pas d’un téléphone qui contient déjà un logiciel espion, de quelqu’un qui voit votre écran, ni de la personne à qui vous écrivez, qui peut tout copier ou photographier. C’est une bêta expérimentale que personne n’a auditée de façon indépendante.
+S’assurer que c’est bien la bonne personne
+N’importe qui peut prendre n’importe quel nom. Comparez vos codes en personne, ou lors d’un appel où vous reconnaissez la voix, et marquez le contact comme vérifié. Si l’application signale que les clés d’un contact vérifié ont changé, demandez-lui par un autre moyen avant d’écrire quoi que ce soit de sensible.
+Verrouiller l’application
+Définissez un mot de passe et faites-le demander dès que l’application est fermée. Un code PIN d’urgence saisi à la place du mot de passe efface tout. L’icône peut ressembler à une calculatrice, des notes ou la météo ; l’application fonctionne alors comme telle et n’ouvre vos discussions qu’avec votre code.
+Si votre téléphone risque d’être pris
+Utilisez les messages éphémères pour les discussions importantes, et supprimez ce dont vous n’avez plus besoin. Ajoutez la tuile Verrouillage rapide aux réglages rapides pour fermer l’application d’un geste. Si l’on peut vous forcer à ouvrir l’application, un profil de couverture avec des contacts anodins s’ouvre avec un second mot de passe. Si vous risquez de ne pas récupérer votre téléphone, choisissez l’effacement après des jours sans ouverture.
+Photos, vidéos et voix
+Le lieu, l’appareil et les dates sont retirés des photos et de la plupart des vidéos avant l’envoi, mais ce qu’elles montrent peut encore vous trahir : visages, panneaux, fenêtres, uniformes. Masquez ce qui n’est pas nécessaire. Une voix modifiée vous rend difficile à reconnaître pour des inconnus, mais pas pour un expert, et vos mots et votre façon de parler restent.
+Ne pas être localisé
+Tor et I2P ne révèlent pas où vous êtes. Les connexions directes montrent votre adresse internet au contact et restent désactivées tant que vous ne les autorisez pas pour une personne : ne les autorisez jamais pour quelqu’un en qui vous n’avez pas une confiance totale. Le Wi-Fi et le Bluetooth montrent aux personnes proches que quelqu’un utilise l’application ; ne les activez qu’en cas de besoin.
+Quand internet est censuré
+Si Tor ne se connecte pas, choisissez les ponts automatiques ou Snowflake dans les réglages des ponts, et ouvrez la vérification de la connexion. Sans internet, les contacts proches peuvent encore écrire par Wi-Fi ou Bluetooth, et l’application ainsi que des ponts qui fonctionnent peuvent passer d’un téléphone à l’autre.
+Obtenir l’application en sécurité
+Installez-la uniquement depuis le site officiel, depuis GitHub ou par quelqu’un de confiance, et comparez l’empreinte du certificat affichée dans Partager l’application. Une copie venue d’ailleurs peut avoir été modifiée. Protégez les sauvegardes par un mot de passe solide, et ne les gardez pas sur le téléphone lui-même.
+Votre téléphone
+Gardez Android à jour, utilisez un verrouillage d’écran et n’installez pas d’applications inutiles. Les applications qui peuvent lire l’écran, comme des claviers de fabricants inconnus ou des outils d’accessibilité, peuvent aussi lire vos messages.
+Données et téléchargements
+Envoi des photos, vidéos et de la voix
+Normal
+Photos jusqu’à 1600 pixels, vidéos en 480p, voix claire. Largement assez pour un écran de téléphone.
+Original
+Photos et vidéos telles quelles, seulement sans les informations cachées. Utilise le plus de données.
+Elle est envoyée plus petite, comme réglé dans Données et téléchargements.
+Elle est d’abord réduite, ce qui peut prendre une minute. Gardez la discussion ouverte pendant ce temps.
+Envoyer l’original
+La vidéo n’a pas pu être réduite
+Ce téléphone n’a pas pu la réencoder. Elle peut être envoyée telle quelle, toujours sans informations cachées, mais elle utilise plus de données.'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1613,7 +1807,71 @@ Notas personales
 Solo para ti. Nunca se envían, se guardan cifradas en este teléfono y en una copia de seguridad solo si incluye los mensajes.
 Escribe una nota
 Añadir nota
-Emoji'''
+Emoji
+Ahorrar datos
+Fotos de hasta 1024 píxeles, vídeos en 360p a 15 imágenes por segundo, voz de menor calidad. Con datos móviles, nada se descarga sin preguntar.
+Comprobar la conexión
+Qué puede estar impidiéndolo
+Revisa lo que suele detener los mensajes, usando solo lo que Android y la aplicación ya saben. No se envía nada para comprobarlo.
+Este teléfono
+Sin red
+Activa el Wi-Fi o los datos móviles. Los contactos cercanos siguen al alcance por Bluetooth, si está activado.
+Conectado a %1$s, pero sin internet
+Android no pudo llegar a internet en esta red. Puede haber una página de inicio de sesión, como en hoteles y cafeterías, o un bloqueo. Abre un navegador para verlo o prueba otra red.
+Internet por %1$s
+El ahorro de datos de Android bloquea la aplicación en segundo plano
+Los mensajes solo llegan entonces mientras la aplicación está abierta. En los ajustes de Android, permite datos sin restricciones para Onion Messenger.
+La optimización de batería puede retrasar los mensajes
+Android puede dormir la aplicación, y los mensajes llegan tarde.
+Reloj automático: %1$s
+Reloj ajustado a mano: %1$s
+Si la fecha o la hora tienen un error de más de una hora aproximadamente, Tor no puede conectarse. Revísalas, y la zona horaria, o ponlas en automático.
+Tor lleva mucho tiempo intentándolo, quizá esté bloqueado aquí. Prueba un puente.
+Tor lleva mucho tiempo intentándolo con %1$s. Prueba otro tipo de puente.
+No hay ninguna conexión activada.
+Contactos
+Ningún contacto ha estado fuera de alcance últimamente.
+Contactos fuera de alcance: %1$d
+Puede que sus teléfonos estén apagados o sin conexión. Los mensajes esperan y salen en cuanto se pueda llegar a ellos.
+Datos
+Usados por la aplicación desde que se encendió el teléfono: %1$s
+El ahorro de datos está activado: las fotos, los vídeos y los mensajes de voz se envían aún más pequeños, y con datos móviles nada se descarga sin preguntar.
+El ahorro de datos está desactivado. Se activa en Datos y descargas.
+una VPN
+Wi-Fi
+datos móviles
+Guía de seguridad
+Consejos para estar a salvo
+Consejos breves para estar a salvo. Forman parte de la aplicación, así que se pueden leer sin internet.
+Lo que protege y lo que no
+Onion Messenger oculta lo que escribes, y a quién, de las redes intermedias, y no tiene ningún servidor que pudiera entregarlo. No te protege de un teléfono que ya tenga software espía, de alguien que vea tu pantalla ni de la persona a la que escribes, que puede copiar o fotografiar cualquier cosa. Es una beta experimental que nadie ha auditado de forma independiente.
+Asegúrate de que es quien dice ser
+Cualquiera puede usar cualquier nombre. Comparad vuestros códigos en persona, o en una llamada en la que reconozcas la voz, y marca el contacto como verificado. Si la aplicación avisa de que las claves de un contacto verificado han cambiado, pregúntale por otra vía antes de escribir nada delicado.
+Bloquea la aplicación
+Pon una contraseña y haz que se pida en cuanto se cierre la aplicación. Un PIN de emergencia escrito en lugar de la contraseña lo borra todo. El icono puede parecer una calculadora, notas o el tiempo; la aplicación funciona así y solo abre tus chats con tu código.
+Si te pueden quitar el teléfono
+Usa mensajes temporales en los chats importantes y borra lo que ya no necesites. Añade el botón Bloqueo rápido a los ajustes rápidos para cerrar la aplicación con un toque. Si te pueden obligar a abrir la aplicación, un perfil de tapadera con contactos inofensivos se abre con una segunda contraseña. Si puede que no recuperes el teléfono, elige borrar todo tras días sin abrir la aplicación.
+Fotos, vídeos y voz
+El lugar, el dispositivo y las fechas se quitan de las fotos y de la mayoría de los vídeos antes de enviarlos, pero lo que muestran aún puede delatarte: caras, letreros, ventanas, uniformes. Tapa lo que no haga falta. Una voz cambiada hace que los desconocidos te reconozcan difícilmente, pero no un experto, y tus palabras y tu forma de hablar se mantienen.
+Que no te localicen
+Tor e I2P no revelan dónde estás. Las conexiones directas muestran tu dirección de internet al contacto y están desactivadas hasta que las permites para una persona: nunca las permitas con alguien en quien no confíes del todo. El Wi-Fi y el Bluetooth muestran a quien esté cerca que alguien usa la aplicación; actívalos solo cuando los necesites.
+Cuando internet está censurado
+Si Tor no conecta, elige puentes automáticos o Snowflake en los ajustes de puentes y abre la comprobación de la conexión. Sin internet, los contactos cercanos pueden seguir escribiendo por Wi-Fi o Bluetooth, y la aplicación y los puentes que funcionan pueden pasarse de teléfono a teléfono.
+Consigue la aplicación de forma segura
+Instálala solo desde la web oficial, desde GitHub o a través de alguien de confianza, y compara la huella del certificado que aparece en Compartir la aplicación. Una copia de otro sitio puede haber sido modificada. Protege las copias de seguridad con una contraseña fuerte y no las guardes en el propio teléfono.
+Tu teléfono
+Mantén Android actualizado, usa un bloqueo de pantalla y no instales aplicaciones que no necesites. Las aplicaciones que pueden leer la pantalla, como teclados de fabricantes desconocidos o herramientas de accesibilidad, también pueden leer tus mensajes.
+Datos y descargas
+Envío de fotos, vídeos y voz
+Normal
+Fotos de hasta 1600 píxeles, vídeos en 480p, voz clara. De sobra para la pantalla de un teléfono.
+Original
+Fotos y vídeos tal como son, solo sin los datos ocultos. Usa más datos.
+Se envía más pequeño, según lo elegido en Datos y descargas.
+Primero se hace más pequeño, lo que puede tardar un minuto. Mantén el chat abierto mientras tanto.
+Enviar original
+No se pudo hacer más pequeño el vídeo
+Este teléfono no pudo codificarlo de nuevo. Se puede enviar tal como es, igualmente sin datos ocultos, pero usa más datos.'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2011,7 +2269,71 @@ Notas pessoais
 Só para você. Nunca enviadas, guardadas criptografadas neste telefone e num backup só se ele incluir as mensagens.
 Escreva uma nota
 Adicionar nota
-Emoji'''
+Emoji
+Economizar dados
+Fotos de até 1024 pixels, vídeos em 360p a 15 quadros por segundo, voz com qualidade menor. Nos dados móveis, nada é baixado sem perguntar.
+Verificar a conexão
+O que pode estar atrapalhando
+Verifica o que costuma impedir as mensagens, usando só o que o Android e o aplicativo já sabem. Nada é enviado para verificar.
+Este telefone
+Sem rede
+Ligue o Wi-Fi ou os dados móveis. Contatos próximos continuam alcançáveis por Bluetooth, se estiver ligado.
+Conectado a %1$s, mas sem internet
+O Android não conseguiu acessar a internet nesta rede. Uma página de login, como em hotéis e cafés, ou um bloqueio pode estar atrapalhando. Abra um navegador para ver, ou tente outra rede.
+Internet por %1$s
+A economia de dados do Android bloqueia o aplicativo em segundo plano
+As mensagens então só chegam enquanto o aplicativo está aberto. Nas configurações do Android, permita dados sem restrição para o Onion Messenger.
+A otimização de bateria pode atrasar mensagens
+O Android pode pôr o aplicativo para dormir, e as mensagens chegam atrasadas.
+Relógio automático: %1$s
+Relógio ajustado à mão: %1$s
+Se a data ou a hora estiverem erradas em mais de cerca de uma hora, o Tor não consegue conectar. Verifique-as, e o fuso horário, ou deixe-as automáticas.
+O Tor está tentando há muito tempo, talvez esteja bloqueado aqui. Tente uma ponte.
+O Tor está tentando há muito tempo com %1$s. Tente outro tipo de ponte.
+Nenhuma conexão está ligada.
+Contatos
+Nenhum contato ficou fora de alcance ultimamente.
+Contatos fora de alcance: %1$d
+Os telefones deles podem estar desligados ou offline. As mensagens esperam e seguem assim que for possível alcançá-los.
+Dados
+Usados pelo aplicativo desde que o telefone foi ligado: %1$s
+A economia de dados está ligada: fotos, vídeos e mensagens de voz são enviados ainda menores, e nos dados móveis nada é baixado sem perguntar.
+A economia de dados está desligada. Ela pode ser ligada em Dados e transferências.
+uma VPN
+Wi-Fi
+dados móveis
+Guia de segurança
+Conselhos para ficar seguro
+Conselhos curtos para ficar seguro. Fazem parte do aplicativo, então podem ser lidos sem internet.
+O que ele protege, e o que não
+O Onion Messenger esconde o que você escreve, e para quem, das redes no caminho, e não tem servidor que possa entregar isso. Ele não protege você de um telefone que já tenha programa espião, de alguém que veja sua tela, nem da pessoa para quem você escreve, que pode copiar ou fotografar qualquer coisa. É uma beta experimental que ninguém auditou de forma independente.
+Tenha certeza de que é mesmo a pessoa
+Qualquer um pode usar qualquer nome. Comparem seus códigos pessoalmente, ou numa ligação em que você reconheça a voz, e marque o contato como verificado. Se o aplicativo avisar que as chaves de um contato verificado mudaram, pergunte por outro meio antes de escrever algo sensível.
+Bloqueie o aplicativo
+Defina uma senha e faça que seja pedida assim que o aplicativo for fechado. Um PIN de emergência digitado no lugar da senha apaga tudo. O ícone pode parecer uma calculadora, notas ou previsão do tempo; o aplicativo funciona como tal e só abre suas conversas com o seu código.
+Se seu telefone puder ser tomado
+Use mensagens temporárias nas conversas importantes e apague o que não precisar mais. Adicione o bloco Bloqueio rápido às configurações rápidas para fechar o aplicativo com um toque. Se você puder ser forçado a abrir o aplicativo, um perfil de fachada com contatos inofensivos abre com uma segunda senha. Se talvez não recuperar o telefone, escolha apagar tudo após dias sem abrir o aplicativo.
+Fotos, vídeos e voz
+Local, aparelho e datas são removidos das fotos e da maioria dos vídeos antes do envio, mas o que eles mostram ainda pode entregar você: rostos, placas de rua, janelas, uniformes. Cubra o que não for necessário. Uma voz alterada dificulta que estranhos reconheçam você, mas não um especialista, e suas palavras e seu jeito de falar permanecem.
+Não ser localizado
+Tor e I2P não revelam onde você está. Conexões diretas mostram seu endereço de internet ao contato e ficam desligadas até você permiti-las para uma pessoa: nunca as permita para alguém em quem não confie totalmente. Wi-Fi e Bluetooth mostram a quem está perto que alguém usa o aplicativo; ligue-os só quando precisar.
+Quando a internet é censurada
+Se o Tor não conectar, escolha pontes automáticas ou Snowflake nas configurações de pontes e abra a verificação da conexão. Sem internet, contatos próximos ainda podem escrever por Wi-Fi ou Bluetooth, e o aplicativo e pontes que funcionam podem passar de telefone em telefone.
+Obtenha o aplicativo com segurança
+Instale-o só pelo site oficial, pelo GitHub ou por alguém de confiança, e compare a impressão digital do certificado mostrada em Compartilhar o aplicativo. Uma cópia de outro lugar pode ter sido alterada. Proteja os backups com uma senha forte e não os guarde no próprio telefone.
+Seu telefone
+Mantenha o Android atualizado, use bloqueio de tela e não instale aplicativos de que não precisa. Aplicativos que podem ler a tela, como teclados de fabricantes desconhecidos ou ferramentas de acessibilidade, também podem ler suas mensagens.
+Dados e transferências
+Envio de fotos, vídeos e voz
+Normal
+Fotos de até 1600 pixels, vídeos em 480p, voz clara. Mais que suficiente para a tela de um telefone.
+Original
+Fotos e vídeos como estão, só sem os dados ocultos. Usa mais dados.
+É enviado menor, como definido em Dados e transferências.
+Primeiro é reduzido, o que pode levar um minuto. Mantenha a conversa aberta enquanto isso.
+Enviar original
+Não foi possível reduzir o vídeo
+Este telefone não conseguiu codificá-lo de novo. Ele pode ser enviado como está, ainda sem dados ocultos, mas usa mais dados.'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -2409,7 +2731,71 @@ Tor перезапустится с этими мостами вместо те�
 Только для вас. Никогда не отправляются, хранятся зашифрованными на этом телефоне и попадают в резервную копию, только если в неё включены сообщения.
 Напишите заметку
 Добавить заметку
-Эмодзи'''
+Эмодзи
+Экономия данных
+Снимки до 1024 пикселей, видео в 360p с частотой 15 кадров в секунду, голос в более низком качестве. В мобильной сети ничего не загружается без запроса.
+Проверка соединения
+Что может мешать
+Проверяет, что обычно мешает сообщениям, используя только то, что уже знают Android и приложение. Для проверки ничего не отправляется.
+Этот телефон
+Нет сети
+Включите Wi-Fi или мобильные данные. Контакты поблизости по-прежнему доступны по Bluetooth, если он включён.
+Подключено к %1$s, но без интернета
+Android не смог выйти в интернет в этой сети. Возможно, мешает страница входа, как в гостиницах и кафе, или блокировка. Откройте браузер, чтобы проверить, или попробуйте другую сеть.
+Интернет через %1$s
+Экономия трафика Android блокирует приложение в фоне
+Тогда сообщения приходят, только пока приложение открыто. В настройках Android разрешите Onion Messenger неограниченный трафик.
+Оптимизация батареи может задерживать сообщения
+Android может усыплять приложение, и тогда сообщения приходят с опозданием.
+Часы настраиваются автоматически: %1$s
+Часы настроены вручную: %1$s
+Если дата или время отличаются от верных больше чем примерно на час, Tor не сможет подключиться. Проверьте их и часовой пояс или включите автоматическую настройку.
+Tor пытается подключиться уже давно, возможно, здесь он заблокирован. Попробуйте мост.
+Tor давно пытается подключиться через %1$s. Попробуйте другой вид моста.
+Ни одно соединение не включено.
+Контакты
+В последнее время все контакты были доступны.
+Недоступных контактов: %1$d
+Возможно, их телефоны выключены или не в сети. Сообщения ждут и уходят, как только до них можно достучаться.
+Данные
+Использовано приложением с момента включения телефона: %1$s
+Экономия данных включена: снимки, видео и голосовые сообщения отправляются ещё меньшего размера, а в мобильной сети ничего не загружается без запроса.
+Экономия данных выключена. Её можно включить в разделе «Данные и загрузки».
+VPN
+Wi-Fi
+мобильную сеть
+Памятка по безопасности
+Советы, как оставаться в безопасности
+Короткие советы, как оставаться в безопасности. Они встроены в приложение и читаются без интернета.
+Что оно защищает, а что нет
+Onion Messenger скрывает от промежуточных сетей, что и кому вы пишете, и у него нет сервера, который мог бы это выдать. Он не защитит от телефона, на котором уже стоит шпионская программа, от того, кто видит ваш экран, и от собеседника, который может всё скопировать или сфотографировать. Это экспериментальная бета-версия, которую никто независимо не проверял.
+Убедитесь, что это действительно они
+Любой может назваться любым именем. Сравните коды лично или во время звонка, где вы узнаёте голос, и отметьте контакт как проверенный. Если приложение предупреждает, что ключи проверенного контакта изменились, спросите его другим способом, прежде чем писать что-то важное.
+Заблокируйте приложение
+Задайте пароль приложения и включите запрос сразу после закрытия. Экстренный PIN, введённый вместо пароля, стирает всё. Значок может выглядеть как калькулятор, заметки или погода; приложение тогда так и работает и открывает чаты только по вашему коду.
+Если телефон могут отобрать
+Используйте исчезающие сообщения в важных чатах и удаляйте то, что больше не нужно. Добавьте плитку «Быстрая блокировка» в быстрые настройки, чтобы закрывать приложение одним касанием. Если вас могут заставить открыть приложение, прикрывающий профиль с безобидными контактами открывается вторым паролем. Если вы можете не вернуть телефон, выберите стирание после нескольких дней без открытия приложения.
+Фото, видео и голос
+Место, устройство и даты удаляются из фото и большинства видео перед отправкой, но то, что на них видно, всё равно может вас выдать: лица, таблички, окна, форма. Закрывайте всё лишнее. Изменённый голос мешает узнать вас посторонним, но не эксперту, а ваши слова и манера речи остаются.
+Чтобы вас не нашли
+Tor и I2P не раскрывают, где вы находитесь. Прямые соединения показывают контакту ваш интернет-адрес и выключены, пока вы не разрешите их для конкретного человека: никогда не разрешайте их тому, кому не доверяете полностью. Wi-Fi и Bluetooth показывают людям рядом, что кто-то пользуется приложением; включайте их только при необходимости.
+Если интернет цензурируется
+Если Tor не подключается, выберите в настройках мостов автоматические мосты или Snowflake и откройте проверку соединения. Без интернета контакты поблизости всё равно могут писать через Wi-Fi или Bluetooth, а приложение и рабочие мосты можно передавать с телефона на телефон.
+Как безопасно получить приложение
+Устанавливайте его только с официального сайта, с GitHub или от того, кому доверяете, и сверяйте отпечаток сертификата в разделе «Поделиться приложением». Копия из другого места может быть изменена. Защищайте резервные копии надёжным паролем и не храните их на самом телефоне.
+Ваш телефон
+Обновляйте Android, используйте блокировку экрана и не ставьте ненужных приложений. Приложения, которые могут читать экран, например клавиатуры неизвестных производителей или средства специальных возможностей, могут читать и ваши сообщения.
+Данные и загрузки
+Отправка снимков, видео и голоса
+Обычно
+Снимки до 1600 пикселей, видео в 480p, чёткий голос. Более чем достаточно для экрана телефона.
+Оригинал
+Снимки и видео как есть, только без скрытых сведений. Расходует больше всего данных.
+Будет отправлено в уменьшенном виде, как задано в разделе «Данные и загрузки».
+Сначала видео будет уменьшено, это может занять минуту. Не закрывайте пока чат.
+Отправить оригинал
+Не удалось уменьшить видео
+Этот телефон не смог перекодировать его. Можно отправить как есть, по-прежнему без скрытых сведений, но это расходует больше данных.'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -2807,7 +3193,71 @@ Tor 将用这些网桥代替你当前的选择重新启动。只有信任发送�
 仅供你自己使用。从不发送，加密保存在本手机上，只有在备份包含消息时才会被备份。
 写笔记
 添加笔记
-表情'''
+表情
+节省流量
+照片最大 1024 像素，视频为 360p、每秒 15 帧，语音质量较低。使用移动数据时，不经询问不会下载任何内容。
+连接检查
+可能的阻碍
+只根据 Android 和本应用已知的信息，检查通常阻碍消息的原因。检查时不发送任何内容。
+本手机
+没有网络
+请打开 Wi-Fi 或移动数据。如果蓝牙已打开，附近的联系人仍可联系。
+已连接到%1$s，但无法上网
+Android 无法通过此网络访问互联网。可能是酒店、咖啡馆那样的登录页面，或者被封锁了。打开浏览器查看，或换一个网络。
+通过%1$s上网
+Android 的流量节省程序在后台阻止了本应用
+这样消息只会在应用打开时到达。请在 Android 设置中允许 Onion Messenger 不受限制地使用数据。
+电池优化可能会延迟消息
+Android 可能让应用休眠，消息就会迟到。
+时钟自动设置：%1$s
+时钟手动设置：%1$s
+如果日期或时间偏差超过约一小时，Tor 就无法连接。请检查日期、时间和时区，或设为自动。
+Tor 已经尝试很久，这里可能被封锁了。请尝试网桥。
+Tor 使用%1$s已尝试很久。请换一种网桥。
+没有打开任何连接方式。
+联系人
+最近没有联系不上的联系人。
+联系不上的联系人：%1$d
+他们的手机可能已关机或离线。消息会等待，一旦能联系上就会发出。
+流量
+本应用自手机开机以来使用：%1$s
+节省流量已开启：照片、视频和语音消息以更小的尺寸发送，使用移动数据时不经询问不下载任何内容。
+节省流量已关闭。可在“流量与下载”中开启。
+VPN
+Wi-Fi
+移动数据
+安全指南
+保护自己的建议
+保护自己的简短建议。它们是应用的一部分，没有网络也能阅读。
+它能保护什么，不能保护什么
+Onion Messenger 让中间的网络看不到你写了什么、写给谁，而且没有可以交出这些内容的服务器。它无法防范已经装有间谍软件的手机、能看到你屏幕的人，或你的聊天对象——对方可以复制或拍下任何内容。这是一个未经独立审计的实验性测试版。
+确认真的是对方
+任何人都可以用任何名字。请当面比对你们的代码，或在能认出对方声音的通话中比对，然后把联系人标为已验证。如果应用提示已验证联系人的密钥变了，在写任何敏感内容之前，先用其他方式问问对方。
+锁定应用
+设置应用密码，并在应用一关闭就要求输入。输入紧急 PIN 代替密码会清除一切。图标可以伪装成计算器、笔记或天气；应用会真的这样运作，只有输入你的代码才会打开聊天。
+如果手机可能被拿走
+重要的聊天请使用阅后即焚消息，不再需要的内容请删除。把“快速锁定”磁贴加到快捷设置中，一触即可关闭应用。如果你可能被迫打开应用，用第二个密码可以打开只有无害联系人的掩护资料。如果你可能拿不回手机，请选择多日未打开应用后清除一切。
+照片、视频和声音
+发送前会从照片和大多数视频中移除地点、设备和日期，但画面内容仍可能暴露你：面孔、路牌、窗户、制服。请遮住不需要的部分。改变后的声音让陌生人难以认出你，但专家仍可能认出，而且你的用词和说话方式不会改变。
+不被定位
+Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的网络地址，默认关闭，只有你为某个人允许后才会使用：绝不要对不完全信任的人开启。Wi-Fi 和蓝牙会让附近的人看出有人在用本应用；只在需要时打开。
+当互联网受审查时
+如果 Tor 连不上，请在网桥设置中选择自动网桥或 Snowflake，并打开连接检查。没有互联网时，附近的联系人仍可通过 Wi-Fi 或蓝牙发消息，应用和可用的网桥也可以在手机之间传递。
+安全地获取应用
+只从官方网站、GitHub 或你信任的人那里安装，并比对“分享应用”中显示的证书指纹。来自其他地方的副本可能被改动过。请用强密码保护备份，并且不要把备份存在手机上。
+你的手机
+保持 Android 更新，使用屏幕锁，不要安装不需要的应用。能读取屏幕的应用，例如来路不明的输入法或无障碍工具，也能读取你的消息。
+流量与下载
+发送照片、视频和语音
+普通
+照片最大 1600 像素，视频为 480p，语音清晰。手机屏幕上看绰绰有余。
+原始
+照片和视频保持原样，只去掉隐藏信息。最耗流量。
+它会按“流量与下载”中的设置以更小的尺寸发送。
+会先压缩视频，可能需要一分钟。期间请保持聊天打开。
+发送原始文件
+无法压缩视频
+这部手机无法重新编码它。可以按原样发送，仍会去掉隐藏信息，但会用更多流量。'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -3205,7 +3655,71 @@ Tor가 현재 선택 대신 이 브리지로 다시 시작합니다. 보낸 사�
 나만 봅니다. 전송되지 않고 이 휴대폰에 암호화되어 저장되며, 메시지를 포함한 백업에만 들어갑니다.
 메모 쓰기
 메모 추가
-이모지'''
+이모지
+데이터 절약
+사진은 최대 1024픽셀, 동영상은 360p 초당 15프레임, 음성은 낮은 품질로 보냅니다. 모바일 데이터에서는 묻지 않고 아무것도 내려받지 않습니다.
+연결 점검
+방해가 될 수 있는 것
+Android와 앱이 이미 알고 있는 정보만으로 메시지를 막는 흔한 원인을 살펴봅니다. 점검하려고 아무것도 보내지 않습니다.
+이 휴대폰
+네트워크 없음
+Wi-Fi나 모바일 데이터를 켜세요. 블루투스가 켜져 있으면 가까운 연락처와는 계속 연결됩니다.
+%1$s에 연결됐지만 인터넷이 안 됨
+Android가 이 네트워크에서 인터넷에 접속하지 못했습니다. 호텔이나 카페처럼 로그인 페이지가 있거나 차단되었을 수 있습니다. 브라우저를 열어 확인하거나 다른 네트워크를 써 보세요.
+%1$s로 인터넷 사용 중
+Android 데이터 절약 모드가 백그라운드에서 앱을 막고 있음
+그러면 앱이 열려 있을 때만 메시지가 도착합니다. Android 설정에서 Onion Messenger의 데이터 사용을 제한 없음으로 허용하세요.
+배터리 최적화로 메시지가 늦어질 수 있음
+Android가 앱을 잠재울 수 있고, 그러면 메시지가 늦게 도착합니다.
+시계 자동 설정: %1$s
+시계 수동 설정: %1$s
+날짜나 시간이 한 시간 이상 틀리면 Tor가 연결할 수 없습니다. 시간대와 함께 확인하거나 자동으로 설정하세요.
+Tor가 오래 시도하고 있어 이곳에서 차단되었을 수 있습니다. 브리지를 써 보세요.
+Tor가 %1$s(으)로 오래 시도하고 있습니다. 다른 종류의 브리지를 써 보세요.
+켜진 연결이 없습니다.
+연락처
+최근 연결되지 않은 연락처가 없습니다.
+연결되지 않는 연락처: %1$d
+상대 휴대폰이 꺼져 있거나 오프라인일 수 있습니다. 메시지는 기다렸다가 연결되는 즉시 전송됩니다.
+데이터
+휴대폰을 켠 뒤 앱이 사용한 데이터: %1$s
+데이터 절약이 켜져 있습니다. 사진, 동영상, 음성 메시지를 더 작게 보내고, 모바일 데이터에서는 묻지 않고 아무것도 내려받지 않습니다.
+데이터 절약이 꺼져 있습니다. 데이터 및 다운로드에서 켤 수 있습니다.
+VPN
+Wi-Fi
+모바일 데이터
+안전 안내
+안전을 지키기 위한 조언
+안전을 지키기 위한 짧은 조언입니다. 앱에 들어 있어 인터넷 없이도 읽을 수 있습니다.
+지켜 주는 것과 지켜 주지 못하는 것
+Onion Messenger는 무엇을 누구에게 쓰는지 중간의 네트워크로부터 숨기며, 이를 넘겨줄 수 있는 서버가 없습니다. 이미 스파이웨어가 깔린 휴대폰, 화면을 보는 사람, 그리고 무엇이든 복사하거나 촬영할 수 있는 대화 상대로부터는 지켜 주지 못합니다. 아무도 독립적으로 감사하지 않은 실험적 베타입니다.
+정말 그 사람인지 확인하기
+누구나 아무 이름이나 쓸 수 있습니다. 직접 만나거나 목소리를 알아볼 수 있는 통화에서 코드를 비교하고, 연락처를 확인됨으로 표시하세요. 확인된 연락처의 키가 바뀌었다고 앱이 경고하면, 민감한 내용을 쓰기 전에 다른 방법으로 물어보세요.
+앱 잠그기
+앱 비밀번호를 정하고 앱을 닫자마자 묻도록 하세요. 비밀번호 대신 긴급 PIN을 입력하면 모든 것이 지워집니다. 아이콘을 계산기, 메모, 날씨처럼 보이게 할 수 있으며, 그러면 앱이 실제로 그렇게 작동하고 당신의 코드로만 채팅이 열립니다.
+휴대폰을 빼앗길 수 있다면
+중요한 채팅에는 사라지는 메시지를 쓰고, 필요 없는 것은 지우세요. 빠른 설정에 빠른 잠금 타일을 추가하면 한 번에 앱을 닫을 수 있습니다. 앱을 열도록 강요받을 수 있다면, 두 번째 비밀번호로 무해한 연락처만 있는 위장 프로필이 열립니다. 휴대폰을 돌려받지 못할 수도 있다면, 며칠 동안 앱을 열지 않으면 지우기를 선택하세요.
+사진, 동영상, 목소리
+보내기 전에 사진과 대부분의 동영상에서 장소, 기기, 날짜를 지우지만, 화면에 보이는 것이 여전히 당신을 드러낼 수 있습니다. 얼굴, 도로 표지판, 창문, 제복 같은 것입니다. 필요 없는 부분은 가리세요. 바꾼 목소리는 낯선 사람이 알아보기 어렵게 하지만 전문가는 다르며, 말과 말투는 그대로 남습니다.
+위치를 들키지 않기
+Tor와 I2P는 당신이 어디 있는지 드러내지 않습니다. 직접 연결은 상대에게 인터넷 주소를 보여 주며, 한 사람에게 허용하기 전까지 꺼져 있습니다. 완전히 믿지 못하는 사람에게는 절대 허용하지 마세요. Wi-Fi와 블루투스는 근처 사람들에게 누군가 앱을 쓴다는 것을 보여 주므로 필요할 때만 켜세요.
+인터넷이 검열될 때
+Tor가 연결되지 않으면 브리지 설정에서 자동 브리지나 Snowflake를 고르고 연결 점검을 열어 보세요. 인터넷이 없어도 가까운 연락처는 Wi-Fi나 블루투스로 메시지를 보낼 수 있고, 앱과 작동하는 브리지를 휴대폰끼리 전할 수 있습니다.
+앱을 안전하게 받기
+공식 웹사이트, GitHub, 또는 믿을 수 있는 사람에게서만 설치하고, 앱 공유에 표시된 인증서 지문을 비교하세요. 다른 곳에서 받은 사본은 변조되었을 수 있습니다. 백업은 강한 비밀번호로 보호하고 휴대폰 자체에는 두지 마세요.
+당신의 휴대폰
+Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱은 설치하지 마세요. 알 수 없는 제조사의 키보드나 접근성 도구처럼 화면을 읽을 수 있는 앱은 메시지도 읽을 수 있습니다.
+데이터 및 다운로드
+사진, 동영상, 음성 보내기
+보통
+사진은 최대 1600픽셀, 동영상은 480p, 음성은 선명하게. 휴대폰 화면에는 충분합니다.
+원본
+사진과 동영상을 그대로, 숨겨진 정보만 빼고 보냅니다. 데이터를 가장 많이 씁니다.
+데이터 및 다운로드의 설정대로 더 작게 보냅니다.
+먼저 크기를 줄이며, 1분 정도 걸릴 수 있습니다. 그동안 채팅을 열어 두세요.
+원본 보내기
+동영상 크기를 줄이지 못했습니다
+이 휴대폰에서 다시 인코딩하지 못했습니다. 숨겨진 정보는 여전히 빼고 그대로 보낼 수 있지만, 데이터를 더 씁니다.'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -3603,7 +4117,71 @@ Tor は現在の選択の代わりにこれらのブリッジで再起動しま�
 自分だけのものです。送信されず、このスマートフォンに暗号化して保存され、メッセージを含むバックアップにのみ入ります。
 メモを書く
 メモを追加
-絵文字'''
+絵文字
+データ節約
+写真は最大 1024 ピクセル、動画は 360p・毎秒 15 コマ、音声は低めの品質で送ります。モバイルデータでは、確認なしに何もダウンロードしません。
+接続チェック
+妨げになっているかもしれないこと
+Android とアプリがすでに知っている情報だけで、メッセージを妨げがちな原因を調べます。調べるために何かを送ることはありません。
+このスマートフォン
+ネットワークなし
+Wi-Fi かモバイルデータをオンにしてください。Bluetooth がオンなら、近くの連絡先とはつながります。
+%1$sに接続していますが、インターネットにつながりません
+Android はこのネットワークでインターネットに接続できませんでした。ホテルやカフェのようなログインページ、または遮断が原因かもしれません。ブラウザを開いて確かめるか、別のネットワークを試してください。
+%1$sでインターネットに接続中
+Android のデータセーバーがバックグラウンドでアプリを止めています
+この場合、メッセージはアプリを開いている間しか届きません。Android の設定で、Onion Messenger にデータの無制限利用を許可してください。
+バッテリーの最適化でメッセージが遅れることがあります
+Android がアプリを休止させ、メッセージが遅れて届くことがあります。
+時計は自動設定：%1$s
+時計は手動設定：%1$s
+日付や時刻が 1 時間ほど以上ずれていると、Tor は接続できません。タイムゾーンも含めて確認するか、自動設定にしてください。
+Tor が長い間接続を試みています。ここでは遮断されているかもしれません。ブリッジを試してください。
+Tor が %1$s で長い間接続を試みています。別の種類のブリッジを試してください。
+オンになっている接続がありません。
+連絡先
+最近、連絡がつかなかった連絡先はありません。
+連絡がつかない連絡先：%1$d
+相手のスマートフォンが電源オフかオフラインなのかもしれません。メッセージは待機し、つながりしだい送られます。
+データ
+スマートフォンの起動以来、このアプリが使った量：%1$s
+データ節約はオンです。写真・動画・ボイスメッセージをさらに小さくして送り、モバイルデータでは確認なしに何もダウンロードしません。
+データ節約はオフです。データとダウンロードでオンにできます。
+VPN
+Wi-Fi
+モバイルデータ
+安全ガイド
+身を守るためのアドバイス
+身を守るための短いアドバイスです。アプリに含まれているので、インターネットなしで読めます。
+守れること、守れないこと
+Onion Messenger は、何を誰に書いたかを途中のネットワークから隠し、それを渡せるサーバーも持ちません。すでにスパイウェアが入ったスマートフォン、画面を見ている人、そして何でもコピーや撮影ができるやり取りの相手からは守れません。誰も独立して監査していない試験的なベータ版です。
+本当に本人か確かめる
+誰でもどんな名前でも名乗れます。直接会うか、声で本人とわかる通話でコードを比べ、連絡先を確認済みにしてください。確認済みの連絡先の鍵が変わったと警告が出たら、大切なことを書く前に別の方法で本人に確かめてください。
+アプリをロックする
+アプリのパスワードを設定し、アプリを閉じたらすぐに求めるようにしてください。パスワードの代わりに緊急 PIN を入力すると、すべてが消去されます。アイコンを電卓、メモ、天気に見せかけることができ、アプリは実際にそのように動き、あなたのコードでのみチャットが開きます。
+スマートフォンを取り上げられるおそれがあるとき
+大切なチャットでは消えるメッセージを使い、不要なものは削除してください。クイック設定にクイックロックのタイルを追加すれば、ワンタッチでアプリを閉じられます。アプリを開くよう強要されるおそれがあるなら、2 つ目のパスワードで無害な連絡先だけのカバープロフィールが開きます。スマートフォンが戻らないおそれがあるなら、何日も開かなかったときの消去を選んでください。
+写真・動画・声
+送信前に写真とほとんどの動画から場所・機器・日時を取り除きますが、写っているものがあなたを明かすことがあります。顔、道路標識、窓、制服などです。必要ないものは隠してください。変えた声は知らない人にはわかりにくくなりますが、専門家には通用せず、言葉や話し方はそのまま残ります。
+居場所を知られない
+Tor と I2P はあなたの居場所を明かしません。直接接続は相手にインターネット上のアドレスを見せるもので、特定の人に許可するまでオフです。完全には信頼できない相手には決して許可しないでください。Wi-Fi と Bluetooth は近くの人に誰かがアプリを使っていることを知らせるので、必要なときだけオンにしてください。
+インターネットが検閲されているとき
+Tor が接続できないときは、ブリッジの設定で自動ブリッジか Snowflake を選び、接続チェックを開いてください。インターネットがなくても、近くの連絡先とは Wi-Fi や Bluetooth でやり取りでき、アプリや使えるブリッジをスマートフォンからスマートフォンへ渡せます。
+アプリを安全に入手する
+公式サイト、GitHub、または信頼できる人からのみインストールし、アプリを共有に表示される証明書のフィンガープリントを比べてください。ほかから入手したコピーは改変されているかもしれません。バックアップは強いパスワードで守り、スマートフォン自体には置かないでください。
+あなたのスマートフォン
+Android を最新に保ち、画面ロックを使い、不要なアプリは入れないでください。画面を読み取れるアプリ、たとえば作り手のわからないキーボードやユーザー補助ツールは、メッセージも読めます。
+データとダウンロード
+写真・動画・音声の送信
+標準
+写真は最大 1600 ピクセル、動画は 480p、音声はクリア。スマートフォンの画面には十分です。
+オリジナル
+写真と動画をそのまま、隠れた情報だけを取り除いて送ります。データを最も多く使います。
+データとダウンロードの設定どおり、小さくして送ります。
+まず小さくするので、1 分ほどかかることがあります。その間チャットを開いたままにしてください。
+オリジナルを送信
+動画を小さくできませんでした
+このスマートフォンでは再エンコードできませんでした。隠れた情報は取り除いたまま送れますが、データを多く使います。'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -4001,7 +4579,71 @@ Onion Messenger قيد التشغيل
 لك وحدك. لا تُرسل أبدًا، وتُحفظ مشفّرة على هذا الهاتف، ولا تدخل النسخة الاحتياطية إلا إذا تضمّنت الرسائل.
 اكتب ملاحظة
 إضافة ملاحظة
-رمز تعبيري'''
+رمز تعبيري
+توفير البيانات
+صور حتى 1024 بكسل، وفيديو بدقة 360p و15 إطارًا في الثانية، وصوت بجودة أقل. على بيانات الجوال، لا يُنزَّل شيء دون سؤال.
+فحص الاتصال
+ما قد يعيق الاتصال
+يفحص ما يوقف الرسائل عادةً، مستخدمًا فقط ما يعرفه Android والتطبيق مسبقًا. لا يُرسل أي شيء للفحص.
+هذا الهاتف
+لا توجد شبكة
+شغّل Wi-Fi أو بيانات الجوال. يبقى الوصول إلى جهات الاتصال القريبة ممكنًا عبر البلوتوث إن كان مشغّلًا.
+متصل بـ %1$s لكن دون إنترنت
+لم يتمكن Android من الوصول إلى الإنترنت على هذه الشبكة. قد تكون هناك صفحة تسجيل دخول، كما في الفنادق والمقاهي، أو حجب. افتح متصفحًا لترى، أو جرّب شبكة أخرى.
+إنترنت عبر %1$s
+موفّر البيانات في Android يمنع التطبيق في الخلفية
+عندها لا تصل الرسائل إلا والتطبيق مفتوح. في إعدادات Android، اسمح لـ Onion Messenger باستخدام البيانات دون قيود.
+تحسين البطارية قد يؤخر الرسائل
+قد يضع Android التطبيق في وضع السكون، فتصل الرسائل متأخرة.
+الساعة مضبوطة تلقائيًا: %1$s
+الساعة مضبوطة يدويًا: %1$s
+إذا كان التاريخ أو الوقت خاطئًا بأكثر من ساعة تقريبًا، لا يستطيع Tor الاتصال. تحقق منهما ومن المنطقة الزمنية، أو اجعلهما تلقائيين.
+يحاول Tor منذ وقت طويل، فربما هو محجوب هنا. جرّب جسرًا.
+يحاول Tor منذ وقت طويل عبر %1$s. جرّب نوعًا آخر من الجسور.
+لا يوجد أي اتصال مشغّل.
+جهات الاتصال
+لم تكن أي جهة اتصال بعيدة المنال مؤخرًا.
+جهات اتصال يتعذر الوصول إليها: %1$d
+ربما هواتفهم مطفأة أو غير متصلة. تنتظر الرسائل وتُرسل حالما يمكن الوصول إليهم.
+البيانات
+ما استخدمه التطبيق منذ تشغيل الهاتف: %1$s
+توفير البيانات مفعّل: تُرسل الصور والفيديو والرسائل الصوتية بحجم أصغر، وعلى بيانات الجوال لا يُنزَّل شيء دون سؤال.
+توفير البيانات معطّل. يمكن تفعيله من البيانات والتنزيلات.
+VPN
+Wi-Fi
+بيانات الجوال
+دليل الأمان
+نصائح للبقاء بأمان
+نصائح قصيرة للبقاء بأمان. هي جزء من التطبيق، فيمكن قراءتها دون إنترنت.
+ما يحميه وما لا يحميه
+يُخفي Onion Messenger ما تكتبه ولمن تكتب عن الشبكات الوسيطة، ولا يملك خادمًا يمكنه تسليم ذلك. لا يحميك من هاتف عليه برنامج تجسس أصلًا، ولا ممن يرى شاشتك، ولا من الشخص الذي تكتب إليه، فهو يستطيع نسخ أي شيء أو تصويره. إنه إصدار تجريبي لم يدققه أحد بشكل مستقل.
+تأكد أنه الشخص نفسه
+يمكن لأي أحد أن يستخدم أي اسم. قارنوا رموزكم وجهًا لوجه، أو في مكالمة تعرف فيها الصوت، ثم ضع علامة «موثّق» على جهة الاتصال. إذا نبّهك التطبيق إلى أن مفاتيح جهة اتصال موثّقة قد تغيّرت، فاسألها بطريقة أخرى قبل أن تكتب أي شيء حساس.
+اقفل التطبيق
+عيّن كلمة مرور للتطبيق واجعلها تُطلب فور إغلاقه. رمز PIN للطوارئ يُكتب بدل كلمة المرور يمحو كل شيء. يمكن أن تبدو الأيقونة كآلة حاسبة أو ملاحظات أو طقس، فيعمل التطبيق كذلك ولا يفتح محادثاتك إلا برمزك.
+إذا كان هاتفك معرّضًا للأخذ
+استخدم الرسائل المختفية في المحادثات المهمة، واحذف ما لم تعد تحتاجه. أضف مربع «قفل سريع» إلى الإعدادات السريعة لإغلاق التطبيق بلمسة واحدة. إذا كنت قد تُجبر على فتح التطبيق، فإن ملفًا شخصيًا بديلًا بجهات اتصال غير مثيرة للريبة يُفتح بكلمة مرور ثانية. إذا كنت قد لا تستعيد هاتفك، فاختر المحو بعد أيام دون فتح التطبيق.
+الصور والفيديو والصوت
+يُزال المكان والجهاز والتواريخ من الصور ومعظم مقاطع الفيديو قبل الإرسال، لكن ما تُظهره قد يكشفك: وجوه، لافتات شوارع، نوافذ، أزياء رسمية. غطِّ ما لا حاجة إليه. الصوت المُغيَّر يصعّب على الغرباء التعرف عليك، لكن ليس على خبير، وتبقى كلماتك وطريقة كلامك.
+ألّا يُعرف مكانك
+لا يكشف Tor ولا I2P مكانك. الاتصالات المباشرة تُظهر عنوانك على الإنترنت لجهة الاتصال، وهي معطّلة حتى تسمح بها لشخص بعينه: لا تسمح بها أبدًا لمن لا تثق به ثقة تامة. يُظهر Wi-Fi والبلوتوث لمن هم قريبون أن أحدًا يستخدم التطبيق، فلا تشغّلهما إلا عند الحاجة.
+عندما يخضع الإنترنت للرقابة
+إذا لم يتصل Tor، فاختر الجسور التلقائية أو Snowflake من إعدادات الجسور، وافتح فحص الاتصال. ودون إنترنت، يمكن لجهات الاتصال القريبة أن تراسلك عبر Wi-Fi أو البلوتوث، ويمكن تمرير التطبيق والجسور العاملة من هاتف إلى هاتف.
+احصل على التطبيق بأمان
+ثبّته فقط من الموقع الرسمي أو من GitHub أو من شخص تثق به، وقارن بصمة الشهادة المعروضة في «مشاركة التطبيق». قد تكون نسخة من مكان آخر معدّلة. احمِ النسخ الاحتياطية بكلمة مرور قوية، ولا تحتفظ بها على الهاتف نفسه.
+هاتفك
+حدّث Android باستمرار، واستخدم قفل الشاشة، ولا تثبّت تطبيقات لا تحتاجها. التطبيقات التي يمكنها قراءة الشاشة، مثل لوحات مفاتيح من صانعين مجهولين أو أدوات تسهيل الاستخدام، يمكنها قراءة رسائلك أيضًا.
+البيانات والتنزيلات
+إرسال الصور والفيديو والصوت
+عادي
+صور حتى 1600 بكسل، وفيديو بدقة 480p، وصوت واضح. يكفي تمامًا لشاشة هاتف.
+الأصلي
+الصور والفيديو كما هي، فقط دون التفاصيل المخفية. يستهلك أكثر البيانات.
+يُرسل بحجم أصغر، حسب الإعداد في البيانات والتنزيلات.
+يُصغَّر أولًا، وقد يستغرق ذلك دقيقة. أبقِ المحادثة مفتوحة في الأثناء.
+إرسال الأصلي
+تعذّر تصغير الفيديو
+لم يتمكن هذا الهاتف من ترميزه من جديد. يمكن إرساله كما هو، ودائمًا دون التفاصيل المخفية، لكنه يستهلك بيانات أكثر.'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -4399,7 +5041,71 @@ Tor با این پل‌ها به جای انتخاب فعلی شما دوبار�
 فقط برای شما. هرگز فرستاده نمی‌شود، رمزگذاری‌شده روی همین گوشی می‌ماند و فقط در پشتیبانی‌ای که پیام‌ها را دارد ذخیره می‌شود.
 یک یادداشت بنویسید
 افزودن یادداشت
-ایموجی'''
+ایموجی
+صرفه‌جویی در داده
+عکس تا ۱۰۲۴ پیکسل، ویدیو با کیفیت 360p و ۱۵ فریم در ثانیه، صدا با کیفیت کمتر. روی دادهٔ همراه، بدون پرسیدن چیزی بارگیری نمی‌شود.
+بررسی اتصال
+چه چیزی ممکن است مانع باشد
+آنچه معمولاً جلوی پیام‌ها را می‌گیرد بررسی می‌کند و فقط از چیزهایی استفاده می‌کند که اندروید و برنامه از قبل می‌دانند. برای بررسی چیزی فرستاده نمی‌شود.
+این گوشی
+شبکه‌ای نیست
+Wi-Fi یا دادهٔ همراه را روشن کنید. اگر بلوتوث روشن باشد، مخاطبان نزدیک همچنان در دسترس‌اند.
+به %1$s وصل است، اما بدون اینترنت
+اندروید نتوانست روی این شبکه به اینترنت برسد. شاید صفحهٔ ورود، مثل هتل‌ها و کافه‌ها، یا مسدودسازی مانع باشد. مرورگری باز کنید تا ببینید، یا شبکهٔ دیگری را امتحان کنید.
+اینترنت از طریق %1$s
+صرفه‌جویی دادهٔ اندروید برنامه را در پس‌زمینه مسدود می‌کند
+در این حالت پیام‌ها فقط وقتی برنامه باز است می‌رسند. در تنظیمات اندروید، استفادهٔ بدون محدودیت از داده را برای Onion Messenger مجاز کنید.
+بهینه‌سازی باتری ممکن است پیام‌ها را دیر کند
+اندروید ممکن است برنامه را به خواب ببرد و پیام‌ها دیر برسند.
+ساعت خودکار تنظیم شده: %1$s
+ساعت دستی تنظیم شده: %1$s
+اگر تاریخ یا ساعت بیش از حدود یک ساعت اشتباه باشد، Tor نمی‌تواند وصل شود. آن‌ها و منطقهٔ زمانی را بررسی کنید یا روی خودکار بگذارید.
+Tor مدت زیادی است تلاش می‌کند، شاید این‌جا مسدود باشد. یک پل را امتحان کنید.
+Tor مدت زیادی است با %1$s تلاش می‌کند. نوع دیگری از پل را امتحان کنید.
+هیچ اتصالی روشن نیست.
+مخاطبان
+اخیراً هیچ مخاطبی دور از دسترس نبوده است.
+مخاطبان دور از دسترس: %1$d
+شاید گوشی‌هایشان خاموش یا آفلاین باشد. پیام‌ها منتظر می‌مانند و به محض دسترسی فرستاده می‌شوند.
+داده
+مصرف برنامه از زمان روشن شدن گوشی: %1$s
+صرفه‌جویی در داده روشن است: عکس‌ها، ویدیوها و پیام‌های صوتی کوچک‌تر فرستاده می‌شوند و روی دادهٔ همراه بدون پرسیدن چیزی بارگیری نمی‌شود.
+صرفه‌جویی در داده خاموش است. می‌توان آن را در داده و بارگیری‌ها روشن کرد.
+یک VPN
+Wi-Fi
+دادهٔ همراه
+راهنمای امنیت
+توصیه‌هایی برای در امان ماندن
+توصیه‌های کوتاه برای در امان ماندن. بخشی از برنامه‌اند و بدون اینترنت هم خوانده می‌شوند.
+از چه محافظت می‌کند و از چه نه
+Onion Messenger آنچه می‌نویسید و این‌که به چه کسی می‌نویسید را از شبکه‌های میانی پنهان می‌کند و هیچ سروری ندارد که بتواند آن‌ها را تحویل دهد. از شما در برابر گوشی‌ای که از قبل جاسوس‌افزار دارد، کسی که صفحه‌تان را می‌بیند، یا کسی که به او می‌نویسید و می‌تواند هر چیزی را کپی یا عکس بگیرد، محافظت نمی‌کند. این نسخهٔ آزمایشی است که هیچ‌کس به‌طور مستقل آن را حسابرسی نکرده است.
+مطمئن شوید واقعاً خودش است
+هر کسی می‌تواند هر نامی به کار ببرد. کدهایتان را حضوری یا در تماسی که صدا را می‌شناسید مقایسه کنید و مخاطب را تأییدشده علامت بزنید. اگر برنامه هشدار داد که کلیدهای مخاطبی تأییدشده تغییر کرده، پیش از نوشتن چیزی حساس از راه دیگری از او بپرسید.
+برنامه را قفل کنید
+برای برنامه گذرواژه بگذارید و تنظیم کنید که به محض بسته شدن برنامه پرسیده شود. پین اضطراری که به جای گذرواژه وارد شود همه‌چیز را پاک می‌کند. نماد می‌تواند شبیه ماشین‌حساب، یادداشت یا آب‌وهوا باشد؛ برنامه همان‌طور کار می‌کند و گفتگوها را فقط با کد شما باز می‌کند.
+اگر ممکن است گوشی‌تان گرفته شود
+برای گفتگوهای مهم از پیام‌های ناپدیدشونده استفاده کنید و آنچه را دیگر لازم ندارید پاک کنید. کاشی قفل سریع را به تنظیمات سریع اضافه کنید تا برنامه را با یک لمس ببندید. اگر ممکن است مجبور به باز کردن برنامه شوید، نمایهٔ پوششی با مخاطبان بی‌خطر با گذرواژهٔ دوم باز می‌شود. اگر ممکن است گوشی‌تان را پس نگیرید، پاک کردن پس از چند روز باز نکردن برنامه را انتخاب کنید.
+عکس، ویدیو و صدا
+مکان، دستگاه و تاریخ‌ها پیش از ارسال از عکس‌ها و بیشتر ویدیوها حذف می‌شوند، اما آنچه نشان می‌دهند هنوز می‌تواند شما را لو بدهد: چهره‌ها، تابلوهای خیابان، پنجره‌ها، لباس‌های فرم. آنچه لازم نیست را بپوشانید. صدای تغییریافته شناختن شما را برای غریبه‌ها دشوار می‌کند، اما نه برای کارشناس، و کلمات و شیوهٔ گفتارتان می‌ماند.
+پیدا نشدن مکانتان
+Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مستقیم نشانی اینترنتی شما را به مخاطب نشان می‌دهند و تا وقتی برای یک نفر اجازه ندهید خاموش‌اند: هرگز برای کسی که کاملاً به او اعتماد ندارید اجازه ندهید. Wi-Fi و بلوتوث به افراد نزدیک نشان می‌دهند که کسی از برنامه استفاده می‌کند؛ فقط هنگام نیاز روشنشان کنید.
+وقتی اینترنت سانسور می‌شود
+اگر Tor وصل نشد، در تنظیمات پل، پل‌های خودکار یا Snowflake را انتخاب کنید و بررسی اتصال را باز کنید. بدون اینترنت، مخاطبان نزدیک همچنان می‌توانند از طریق Wi-Fi یا بلوتوث پیام بدهند و برنامه و پل‌های کارآمد را می‌توان از گوشی به گوشی داد.
+گرفتن امن برنامه
+فقط از وب‌سایت رسمی، GitHub یا کسی که به او اعتماد دارید نصبش کنید و اثر انگشت گواهی نشان‌داده‌شده در «اشتراک‌گذاری برنامه» را مقایسه کنید. نسخه‌ای از جای دیگر ممکن است تغییر کرده باشد. پشتیبان‌ها را با گذرواژه‌ای قوی محافظت کنید و روی خود گوشی نگه ندارید.
+گوشی شما
+اندروید را به‌روز نگه دارید، از قفل صفحه استفاده کنید و برنامه‌هایی را که لازم ندارید نصب نکنید. برنامه‌هایی که می‌توانند صفحه را بخوانند، مانند صفحه‌کلیدهای سازندگان ناشناس یا ابزارهای دسترس‌پذیری، پیام‌های شما را هم می‌توانند بخوانند.
+داده و بارگیری‌ها
+فرستادن عکس، ویدیو و صدا
+معمولی
+عکس تا ۱۶۰۰ پیکسل، ویدیو با کیفیت 480p، صدای واضح. برای صفحهٔ گوشی کاملاً کافی است.
+اصلی
+عکس‌ها و ویدیوها همان‌طور که هستند، فقط بدون جزئیات پنهان. بیشترین داده را مصرف می‌کند.
+طبق تنظیم داده و بارگیری‌ها کوچک‌تر فرستاده می‌شود.
+اول کوچک می‌شود که ممکن است یک دقیقه طول بکشد. در این مدت گفتگو را باز نگه دارید.
+فرستادن اصلی
+ویدیو کوچک نشد
+این گوشی نتوانست آن را دوباره رمزگذاری کند. می‌توان آن را همان‌طور که هست فرستاد، باز هم بدون جزئیات پنهان، اما دادهٔ بیشتری مصرف می‌کند.'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

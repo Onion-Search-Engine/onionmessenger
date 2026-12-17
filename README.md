@@ -61,6 +61,19 @@ ones, and all files from unverified contacts, wait until the recipient taps *Dow
 changed in the settings. An interrupted download goes on where it
 stopped, and text messages are delivered between its parts.
 
+- **Pictures, videos and voice are made smaller**, on the phone, as chosen under Settings, *Data and
+  downloads*. *Normal*, the default, draws pictures anew at up to 1600 pixels as WebP (quality 75),
+  encodes videos anew at 480p in H.264 at about 600 kbit/s with mono AAC at 64 kbit/s, and voice in Opus
+  at 16 kbit/s. *Save data* uses 1024 pixels (quality 60), 360p at 15 frames a second with about
+  170 + 32 kbit/s, asking for about 1.5 MB a minute (see the note on Android's floor under *What has
+  been tried*), and Opus at 8 kbit/s; on a metered network it also downloads
+  nothing without asking. *Original* sends pictures and videos as they are, only cleaned as below, and
+  voice at 24 kbit/s. The send dialog also has *Send original* for a single picture or video. Videos are
+  encoded by the phone's own encoders through AndroidX Media3 Transformer, with no codec in the app, in
+  a temporary file that only the app can read and that is deleted at once; the result is cleaned as
+  below. If the phone cannot do it, the app asks before sending the original. Pictures drawn anew carry
+  nothing but the image. WebP is shown by every version of the app; *Save a copy* turns it into JPEG,
+  which more apps open.
 - **Pictures are cleaned first.** Place, time, device, previews and comments are removed from JPEG,
   PNG and WebP files without touching the image. HEIC and AVIF pictures are converted to JPEG, which
   needs Android 9. A picture that cannot be cleaned is not sent.
@@ -70,8 +83,8 @@ stopped, and text messages are delivered between its parts.
   on the phone and without Google services, and covered. Anything else can be covered by dragging over
   it, and a cover is removed by tapping it. A cover is black, a blur that keeps only a few blocks of
   average colour, from which the face cannot be recovered, or an emoji drawn larger than the face over
-  such a blur. The picture is then sent as shown, as a new
-  JPEG named `picture.jpg`, without hidden details. The detector finds faces turned towards the camera;
+  such a blur. The picture is then sent as shown, drawn anew
+  at the chosen size as `picture.webp` (`picture.jpg` with *Original*), without hidden details. The detector finds faces turned towards the camera;
   faces in profile, small or far away may be missed, and the screen says so.
 - **Videos are cleaned too**, if they are MP4, MOV, 3GP or M4V, as phones record them. Such a file is a
   series of boxes, with an index that points into the picture and sound by position. Boxes holding the
@@ -87,8 +100,10 @@ stopped, and text messages are delivered between its parts.
   without writing it to disk. That app may keep it, and *Save a copy* writes an unencrypted copy.
 - **Voice messages** are recorded with the microphone button, up to five minutes, at 16 kHz into memory.
   Before sending, the voice can be changed on the phone (see *Voice disguise* below) and listened to;
-  only the changed voice is encoded, as AAC at 24 kbit/s in ADTS frames, and sent as `voice.aac` like any
-  file. It is played in the chat, decrypted as it plays, for your own messages and those of verified
+  only the changed voice is encoded, as Opus in an Ogg stream (`voice.ogg`), put together in memory, at
+  the bit rate of the chosen size, and sent like any file. The tags name no encoder or device. Android 8
+  and 9 have no Opus encoder, so there it is AAC at 16 or 24 kbit/s in ADTS frames (`voice.aac`), as in
+  0.17; both kinds play on every version from 0.18. It is played in the chat, decrypted as it plays, for your own messages and those of verified
   contacts.
 - **Pictures from verified contacts are shown in the chat** once they are downloaded, if they are JPEG, PNG or WebP.
   The preview is made by Android's own decoder and kept in memory only. Other files show just their
@@ -126,6 +141,7 @@ have to add you again.
 | Personal notes | Like the messages; in a backup only if it includes the messages |
 | Notes and city of the disguise screens | Encrypted under the Keystore key only, as they are shown before the password is entered |
 | Sent and received files | Encrypted with AES-256-GCM, each under its own random key, which is stored with the message |
+| A video while it is being made smaller | Readable by the app only, not encrypted, and deleted as soon as it is sent, or at the next start |
 | Key and name of your Tor address | Readable by the app only, but not encrypted by it, because Tor needs the files |
 | Cache and state of Tor and of the I2P router, chosen language | Readable by the app only, not encrypted by it |
 
@@ -295,6 +311,22 @@ exempt it from battery optimisation.
 
 **Samsung phones** need one more step, which only the user can take: in the battery settings, open the
 background usage limits and add Onion Messenger to the apps that never sleep.
+
+## Hard conditions
+
+- **Data and downloads**, under Settings: how large pictures, videos and voice are sent (see *Files*),
+  and up to which size files are downloaded without asking.
+- **Connection check**, under Settings: what usually stops messages, using only what Android and the
+  app already know, with nothing sent to check. It shows whether there is a network and whether Android
+  found the internet on it, whether Android's data saver blocks the app in the background, battery
+  optimisation, whether the clock is set automatically (Tor cannot connect with a clock more than about
+  an hour off), each connection's state with advice to try bridges when Tor has been trying for long,
+  how many contacts have been out of reach lately, and the data the app has used since the phone
+  started.
+- **Safety guide**, under Settings: short advice for people at risk, in the app so that it can be read
+  without internet, in all eleven languages: what the app protects and what not, checking contacts,
+  locking the app, if the phone may be taken, pictures and voice, not being located, censorship, getting
+  the app safely, and the phone itself.
 
 ## Connections
 
@@ -537,6 +569,18 @@ app is closed and the calculator icon, a picture chosen with the paper clip came
 instead of the calculator. The emulator's microphone records silence, so the changed voices were tried
 on recordings on a computer, with the same code. The release was then used on both real phones, the
 Galaxy A72 and the Galaxy Z Fold5, where its new features worked.
+
+For 0.18.0-beta, on two emulators, the connection check showed the network, the clock, Tor and the
+data used, and the safety guide opened. A 4000 × 3000 JPEG of 1.1 MB went as a WebP of 21 kB, and as
+1.1 MB with *Send original*; a picture from the app's camera went as 29 kB. A 30-second 720p screen
+recording of 26 MB, without sound, went as 5.0 MB with *Normal* and 1.2 MB with *Save data*. The
+emulator's Android raised the bit rate of these small videos to a floor of its own, about three bits a
+pixel (since Android 13 the platform may do so; phones differ), which the app cannot switch off, so a
+minute of video with *Save data* comes to about 2.4 MB there rather than 1.5 MB. A video with more than
+two sound channels first made the app close; it is now mixed to one channel, and a video that cannot be
+made smaller leads to the question whether to send the original. Voice messages were sent as
+`voice.ogg`. The emulator's microphone records silence, so the voice at 8 kbit/s was listened to from
+recordings on a computer.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

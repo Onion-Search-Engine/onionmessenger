@@ -37,6 +37,7 @@ import com.onionmessenger.app.AppLanguage
 import com.onionmessenger.app.AppState
 import com.onionmessenger.app.R
 import com.onionmessenger.app.files.FileStore
+import com.onionmessenger.app.files.SendSize
 import com.onionmessenger.app.settings.BridgeMode
 import com.onionmessenger.app.storage.AppLock
 import com.onionmessenger.app.settings.Settings
@@ -77,6 +78,7 @@ fun SettingsScreen(app: AppState.Running, lock: AppLock, tabs: @Composable () ->
             if (enabled.isEmpty()) stringResource(R.string.status_off) else enabled.joinToString(" · "),
         ) { onOpen(CONNECTIONS) }
         MenuRow(R.drawable.ic_bridge, stringResource(R.string.bridges), stringResource(settings.bridgeMode.label)) { onOpen(BRIDGES) }
+        MenuRow(R.drawable.ic_connection, stringResource(R.string.check), stringResource(R.string.check_menu)) { onOpen(CHECK) }
         val lock by lock.options.collectAsStateWithLifecycle()
         MenuRow(R.drawable.ic_lock, stringResource(R.string.privacy), stringResource(if (lock.hasPassword) R.string.privacy_on else R.string.privacy_off)) {
             onOpen(PRIVACY)
@@ -85,7 +87,10 @@ fun SettingsScreen(app: AppState.Running, lock: AppLock, tabs: @Composable () ->
             R.drawable.ic_language, stringResource(R.string.language),
             AppLanguage.current(LocalContext.current)?.let(AppLanguage::nameOf) ?: stringResource(R.string.language_system),
         ) { onOpen(LANGUAGE) }
-        MenuRow(R.drawable.ic_download, stringResource(R.string.auto_download), downloadLimit(settings.autoDownloadLimit)) {
+        MenuRow(
+            R.drawable.ic_download, stringResource(R.string.data_downloads),
+            stringResource(sizeLabel(SendSize.of(settings.sendSize))) + " · " + downloadLimit(settings.autoDownloadLimit),
+        ) {
             onOpen(DOWNLOADS)
         }
         val requests by app.requests.requests.collectAsStateWithLifecycle()
@@ -93,6 +98,7 @@ fun SettingsScreen(app: AppState.Running, lock: AppLock, tabs: @Composable () ->
             R.drawable.ic_person_add, stringResource(R.string.requests),
             stringResource(if (requests.pending.isEmpty()) R.string.requests_empty else R.string.request_new),
         ) { onOpen(REQUESTS) }
+        MenuRow(R.drawable.ic_info, stringResource(R.string.guide), stringResource(R.string.guide_menu)) { onOpen(GUIDE) }
         MenuRow(R.drawable.ic_share, stringResource(R.string.share_app), stringResource(R.string.share_app_body)) { onOpen(SHARE_APP) }
         val updates by app.updates.collectAsStateWithLifecycle()
         MenuRow(
@@ -123,7 +129,7 @@ private fun Settings.isEnabled(scheme: String) = when (scheme) {
     else -> direct
 }
 
-private val BridgeMode.label
+internal val BridgeMode.label
     get() = when (this) {
         BridgeMode.NONE -> R.string.bridge_none
         BridgeMode.AUTO -> R.string.bridge_auto
@@ -200,15 +206,34 @@ fun LanguageScreen(onBack: () -> Unit) = ScrollingPage(stringResource(R.string.l
 }
 
 @Composable
-fun DownloadsScreen(app: AppState.Running, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.auto_download), onBack) {
+fun DownloadsScreen(app: AppState.Running, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.data_downloads), onBack) {
     val settings by app.settings.settings.collectAsStateWithLifecycle()
     val change = app.rememberChange()
-    Text(stringResource(R.string.auto_download_body))
-    Section {
+    Section(stringResource(R.string.send_size)) {
+        for (size in SendSize.entries) {
+            ChoiceRow(stringResource(sizeLabel(size)), SendSize.of(settings.sendSize) == size, stringResource(sizeBody(size))) {
+                change { it.copy(sendSize = size.name) }
+            }
+        }
+    }
+    Section(stringResource(R.string.auto_download)) {
+        Text(stringResource(R.string.auto_download_body))
         for (limit in listOf(0, 1_000_000, 10_000_000, FileStore.MAX_SIZE)) {
             ChoiceRow(downloadLimit(limit), settings.autoDownloadLimit == limit) { change { it.copy(autoDownloadLimit = limit) } }
         }
     }
+}
+
+private fun sizeLabel(size: SendSize) = when (size) {
+    SendSize.NORMAL -> R.string.send_normal
+    SendSize.SAVE_DATA -> R.string.data_saver
+    SendSize.ORIGINAL -> R.string.send_original_level
+}
+
+private fun sizeBody(size: SendSize) = when (size) {
+    SendSize.NORMAL -> R.string.send_normal_body
+    SendSize.SAVE_DATA -> R.string.data_saver_body
+    SendSize.ORIGINAL -> R.string.send_original_body
 }
 
 @Composable
@@ -287,10 +312,13 @@ private fun BridgeOptions(settings: Settings, change: ((Settings) -> Settings) -
 }
 
 @Composable
-private fun ChoiceRow(label: String, selected: Boolean, onSelect: () -> Unit) = Row(
+private fun ChoiceRow(label: String, selected: Boolean, body: String? = null, onSelect: () -> Unit) = Row(
     Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton, onClick = onSelect).padding(vertical = 8.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {
     RadioButton(selected, onClick = null)
-    Text(label, Modifier.padding(start = 12.dp))
+    Column(Modifier.padding(start = 12.dp)) {
+        Text(label)
+        if (body != null) Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }

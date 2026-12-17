@@ -81,6 +81,8 @@ internal const val BACKGROUND = "background"
 internal const val PRIVACY = "privacy"
 internal const val SHARE_APP = "share-app"
 internal const val UPDATES = "updates"
+internal const val CHECK = "check"
+internal const val GUIDE = "guide"
 private const val BACKGROUND_GUIDE = "background-guide"
 internal const val REQUESTS = "requests"
 private const val REQUESTS_FROM_CHATS = "new-requests"
@@ -102,7 +104,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen.startsWith(VERIFY) -> DETAILS + screen.removePrefix(VERIFY)
         screen.startsWith(INVITE) -> REQUESTS
         screen == BACKUP -> PROFILE
-        screen in listOf(PROFILE, CONNECTIONS, BRIDGES, LANGUAGE, DOWNLOADS, BACKGROUND, REQUESTS, PRIVACY, SHARE_APP, UPDATES) -> SETTINGS
+        screen in listOf(PROFILE, CONNECTIONS, BRIDGES, LANGUAGE, DOWNLOADS, BACKGROUND, REQUESTS, PRIVACY, SHARE_APP, UPDATES, CHECK, GUIDE) -> SETTINGS
         else -> CHATS
     }
     val back = { screen = parent }
@@ -175,6 +177,8 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
             BackgroundScreen(back, onContinue = back)
         }
         screen == NOTES -> NotesScreen(running.notes, onBack = back)
+        screen == CHECK -> ConnectionCheckScreen(running, onBridges = { screen = BRIDGES }, onBackground = { screen = BACKGROUND }, onBack = back)
+        screen == GUIDE -> GuideScreen(onBack = back)
         screen == ADD_CONTACT -> AddContactScreen(
             messenger = running.messenger,
             supportedSchemes = running.transports.map { it.scheme }.toSet(),
