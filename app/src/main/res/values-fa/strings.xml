@@ -480,4 +480,24 @@
     <string name="send_minimum">کوچک‌ترین</string>
     <string name="send_minimum_body">عکس‌ها تا ۸۰۰ پیکسل، ویدیو با کیفیت 240p و ۱۲ فریم در ثانیه، صدا با کمترین کیفیت، برای اتصال‌های کند، مسدود یا گران. با داده تلفن همراه، هیچ چیز بدون پرسش دانلود نمی‌شود.</string>
     <string name="send_about">حدود %1$s</string>
+    <string name="call">تماس</string>
+    <string name="call_microphone">تماس‌ها به میکروفون نیاز دارند. می‌توانید آن را در تنظیمات اندروید برای برنامه مجاز کنید.</string>
+    <string name="call_calling">در حال تماس…</string>
+    <string name="call_ringing">در حال زنگ خوردن…</string>
+    <string name="call_incoming">تماس ورودی</string>
+    <string name="call_answer">پاسخ</string>
+    <string name="call_decline">رد</string>
+    <string name="call_hang_up">قطع</string>
+    <string name="call_mute">بی‌صدا</string>
+    <string name="call_speaker">بلندگو</string>
+    <string name="call_over">از طریق %1$s</string>
+    <string name="call_route_wifi">وای‌فای محلی</string>
+    <string name="call_route_internet">اینترنت</string>
+    <string name="call_ended">تماس تمام شد</string>
+    <string name="call_declined">رد شد</string>
+    <string name="call_busy">مشغول</string>
+    <string name="call_no_answer">پاسخی نیامد</string>
+    <string name="call_unreachable">اکنون در دسترس نیست</string>
+    <string name="call_lost">ارتباط قطع شد</string>
+    <string name="call_missed">تماس از دست رفته</string>
 </resources>

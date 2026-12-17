@@ -480,4 +480,24 @@
     <string name="send_minimum">O menor</string>
     <string name="send_minimum_body">Imagens até 800 pixels, vídeos em 240p a 12 quadros por segundo, voz na qualidade mais baixa, para conexões lentas, bloqueadas ou caras. Nos dados móveis, nada é baixado sem perguntar.</string>
     <string name="send_about">Cerca de %1$s</string>
+    <string name="call">Ligar</string>
+    <string name="call_microphone">As chamadas precisam do microfone. Você pode permitir nas configurações do Android para o app.</string>
+    <string name="call_calling">Chamando…</string>
+    <string name="call_ringing">Tocando…</string>
+    <string name="call_incoming">Chamada recebida</string>
+    <string name="call_answer">Atender</string>
+    <string name="call_decline">Recusar</string>
+    <string name="call_hang_up">Desligar</string>
+    <string name="call_mute">Silenciar</string>
+    <string name="call_speaker">Alto-falante</string>
+    <string name="call_over">Por %1$s</string>
+    <string name="call_route_wifi">o Wi-Fi local</string>
+    <string name="call_route_internet">a internet</string>
+    <string name="call_ended">Chamada encerrada</string>
+    <string name="call_declined">Recusada</string>
+    <string name="call_busy">Ocupado</string>
+    <string name="call_no_answer">Sem resposta</string>
+    <string name="call_unreachable">Inacessível agora</string>
+    <string name="call_lost">Conexão perdida</string>
+    <string name="call_missed">Chamada perdida</string>
 </resources>

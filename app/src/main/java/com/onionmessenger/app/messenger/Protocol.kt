@@ -56,6 +56,15 @@ internal object FrameType {
 
     /** Sent straight back, for [LatencyProbe]. Answered by debug builds only, and only once authenticated. */
     const val ECHO = 12
+
+    /**
+     * Since 0.19, after a MESSAGE of kind [MessagePayload.Kind.CALL] on the same connection: `call id (16)`.
+     * From then on the connection carries the call: CALL_STATE frames (`signal (1)`, see [CallSignal])
+     * and AUDIO frames (one encoded packet each), in both directions, until one side hangs up.
+     */
+    const val CALL = 13
+    const val CALL_STATE = 14
+    const val AUDIO = 15
 }
 
 internal class Frame(val type: Int, val body: ByteArray = ByteArray(0))
@@ -211,6 +220,9 @@ internal data class MessagePayload(
 
         /** The sender took back their message with this id: it is to be removed, with its file. */
         DELETE,
+
+        /** Since 0.19: the sender is about to call; the text is the call's id, which the CALL frame repeats. */
+        CALL,
 
         /** A kind added by a later version. Never sent. */
         UNKNOWN,

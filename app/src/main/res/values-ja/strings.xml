@@ -480,4 +480,24 @@
     <string name="send_minimum">最小</string>
     <string name="send_minimum_body">写真は最大 800 ピクセル、動画は 240p・毎秒 12 フレーム、音声は最低音質。遅い、遮断された、または高価な回線向けです。モバイルデータでは確認なしに何もダウンロードしません。</string>
     <string name="send_about">約 %1$s</string>
+    <string name="call">通話</string>
+    <string name="call_microphone">通話にはマイクが必要です。Android のアプリ設定で許可できます。</string>
+    <string name="call_calling">発信中…</string>
+    <string name="call_ringing">呼び出し中…</string>
+    <string name="call_incoming">着信</string>
+    <string name="call_answer">応答</string>
+    <string name="call_decline">拒否</string>
+    <string name="call_hang_up">終了</string>
+    <string name="call_mute">ミュート</string>
+    <string name="call_speaker">スピーカー</string>
+    <string name="call_over">%1$s 経由</string>
+    <string name="call_route_wifi">ローカル Wi-Fi</string>
+    <string name="call_route_internet">インターネット</string>
+    <string name="call_ended">通話終了</string>
+    <string name="call_declined">拒否されました</string>
+    <string name="call_busy">話し中</string>
+    <string name="call_no_answer">応答なし</string>
+    <string name="call_unreachable">現在つながりません</string>
+    <string name="call_lost">接続が切れました</string>
+    <string name="call_missed">不在着信</string>
 </resources>

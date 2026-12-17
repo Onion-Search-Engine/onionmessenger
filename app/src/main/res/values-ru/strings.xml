@@ -480,4 +480,24 @@
     <string name="send_minimum">Минимальный</string>
     <string name="send_minimum_body">Фото до 800 пикселей, видео 240p и 12 кадров в секунду, голос в самом низком качестве — для медленных, заблокированных или дорогих соединений. По мобильной сети ничего не загружается без вопроса.</string>
     <string name="send_about">Около %1$s</string>
+    <string name="call">Позвонить</string>
+    <string name="call_microphone">Для звонков нужен микрофон. Его можно разрешить в настройках Android для приложения.</string>
+    <string name="call_calling">Вызов…</string>
+    <string name="call_ringing">Звонит…</string>
+    <string name="call_incoming">Входящий звонок</string>
+    <string name="call_answer">Ответить</string>
+    <string name="call_decline">Отклонить</string>
+    <string name="call_hang_up">Завершить</string>
+    <string name="call_mute">Без звука</string>
+    <string name="call_speaker">Динамик</string>
+    <string name="call_over">Через %1$s</string>
+    <string name="call_route_wifi">локальный Wi-Fi</string>
+    <string name="call_route_internet">интернет</string>
+    <string name="call_ended">Звонок завершён</string>
+    <string name="call_declined">Отклонён</string>
+    <string name="call_busy">Занято</string>
+    <string name="call_no_answer">Нет ответа</string>
+    <string name="call_unreachable">Сейчас недоступен</string>
+    <string name="call_lost">Связь потеряна</string>
+    <string name="call_missed">Пропущенный звонок</string>
 </resources>

@@ -200,6 +200,8 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
             )
         }
     }
+    // Hidden chats stay hidden: a call from one rings unseen, and the caller hears no answer.
+    CallOverlay(running.messenger, conversations.contacts)
 }
 
 /** Holds back notifications for [chat] while the user is looking at it. */

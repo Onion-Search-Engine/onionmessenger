@@ -544,6 +544,8 @@ class OnionMessengerApp : Application() {
             autoDownloadLimit = { if (current().dataSaver && isMetered()) 0 else current().autoDownloadLimit },
             openRequests = { current().openRequests },
             debuggable = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0,
+            media = com.onionmessenger.app.calls.CallAudio(this),
+            compactCalls = { com.onionmessenger.app.files.SendSize.of(current().sendSize) == com.onionmessenger.app.files.SendSize.MINIMUM },
         ).also { it.start() }
 
         // Besides its switch, each transport restarts when a setting it read at start changes.

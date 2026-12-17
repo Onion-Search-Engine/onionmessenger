@@ -480,4 +480,24 @@
     <string name="send_minimum">الأصغر</string>
     <string name="send_minimum_body">صور حتى 800 بكسل، وفيديو بدقة 240p و12 إطارًا في الثانية، وصوت بأدنى جودة، للاتصالات البطيئة أو المحجوبة أو المكلفة. على بيانات الجوال لا يُنزَّل شيء دون سؤال.</string>
     <string name="send_about">نحو %1$s</string>
+    <string name="call">اتصال</string>
+    <string name="call_microphone">تحتاج المكالمات إلى الميكروفون. يمكنك السماح به من إعدادات أندرويد للتطبيق.</string>
+    <string name="call_calling">جارٍ الاتصال…</string>
+    <string name="call_ringing">يرنّ…</string>
+    <string name="call_incoming">مكالمة واردة</string>
+    <string name="call_answer">ردّ</string>
+    <string name="call_decline">رفض</string>
+    <string name="call_hang_up">إنهاء</string>
+    <string name="call_mute">كتم</string>
+    <string name="call_speaker">مكبّر الصوت</string>
+    <string name="call_over">عبر %1$s</string>
+    <string name="call_route_wifi">شبكة Wi-Fi المحلية</string>
+    <string name="call_route_internet">الإنترنت</string>
+    <string name="call_ended">انتهت المكالمة</string>
+    <string name="call_declined">مرفوضة</string>
+    <string name="call_busy">مشغول</string>
+    <string name="call_no_answer">لا رد</string>
+    <string name="call_unreachable">غير متاح الآن</string>
+    <string name="call_lost">انقطع الاتصال</string>
+    <string name="call_missed">مكالمة فائتة</string>
 </resources>

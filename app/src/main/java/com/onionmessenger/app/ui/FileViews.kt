@@ -555,4 +555,4 @@ private fun Context.open(file: SharedFile): Boolean {
     }
 }
 
-private fun Context.say(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+internal fun Context.say(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()

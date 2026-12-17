@@ -19,6 +19,10 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.selects.select
+import java.nio.ByteBuffer
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.channels.Channel
@@ -77,6 +81,10 @@ class Messenger internal constructor(
     private val now: () -> Long = System::currentTimeMillis,
     /** Debug builds answer [FrameType.ECHO], for [probeLatency]. */
     private val debuggable: Boolean = false,
+    /** Sound for calls; none means calls are neither made nor answered. */
+    private val media: CallMedia? = null,
+    /** Whether calls go at the lowest quality, to save data. */
+    private val compactCalls: () -> Boolean = { false },
 ) {
     private class Outbox(val wake: Channel<Unit>, val job: Job) {
         /** Set whenever something got through. */
@@ -557,6 +565,218 @@ class Messenger internal constructor(
         }
     }
 
+    // --- Calls ----------------------------------------------------------------------------------
+
+    private val callState = MutableStateFlow<CallState?>(null)
+
+    /** The call going on or just ended, if any. */
+    val call: StateFlow<CallState?> = callState.asStateFlow()
+
+    /** Calls announced in a message, by id, with the caller and when, waiting for their CALL frame. */
+    private val announcedCalls = ConcurrentHashMap<UUID, Pair<String, Long>>()
+
+    /** What the user decided about the call ringing here: true to answer. */
+    @Volatile private var decision: CompletableDeferred<Boolean>? = null
+
+    /** Completed when the user hangs up. */
+    @Volatile private var hangUp: CompletableDeferred<Unit>? = null
+    @Volatile private var session: CallMedia.Session? = null
+    private val callBusy = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    var muted: Boolean
+        get() = session?.muted ?: false
+        set(value) { session?.muted = value }
+    var speaker: Boolean
+        get() = session?.speaker ?: false
+        set(value) { session?.speaker = value }
+
+    /** Calls [contactId], over the quickest way that reaches them. Does nothing if a call is going on. */
+    fun call(contactId: String) {
+        val contact = store.conversations.value.contact(contactId) ?: return
+        if (media == null || !callBusy.compareAndSet(false, true)) return
+        callState.value = CallState.Calling(contactId)
+        hangUp = CompletableDeferred()
+        scope.launch(Dispatchers.IO) {
+            var reason = EndReason.UNREACHABLE
+            var talked = 0L
+            try {
+                for ((transport, address) in routesTo(contact)) {
+                    if (hangUp?.isCompleted == true) { reason = EndReason.HUNG_UP; break }
+                    val connection = try {
+                        transport.dial(address)
+                    } catch (_: IOException) {
+                        continue
+                    }
+                    val result = connection.use {
+                        try {
+                            closingOnTimeout(connection, SESSION_TIMEOUT) { extend ->
+                                val channel = FrameChannel.dial(connection, contact.fingerprint)
+                                val keys = contact.keys ?: fetchKeys(contact, channel)
+                                channel.authenticate(keys)
+                                val id = UUID.randomUUID()
+                                deliver(MessagePayload(id, now(), id.toString(), MessagePayload.Kind.CALL), keys, channel)
+                                channel.send(Frame(FrameType.CALL, uuidBytes(id)))
+                                runCall(channel, connection, contactId, transport.scheme, outgoing = true, extend)
+                            }
+                        } catch (_: IOException) {
+                            null
+                        } catch (_: DeliveryException) {
+                            null
+                        }
+                    }
+                    if (result != null) {
+                        reason = result.first
+                        talked = result.second
+                        break
+                    }
+                }
+            } finally {
+                endCall(contactId, reason, talked)
+            }
+        }
+    }
+
+    /** Answers the call ringing here. */
+    fun answer() { decision?.complete(true) }
+
+    /** Declines the call ringing here, or ends the one going on. */
+    fun hangUp() {
+        decision?.complete(false)
+        hangUp?.complete(Unit)
+    }
+
+    /** On a connection that has just announced a call: rings, and carries the call if answered. */
+    private suspend fun serveCall(channel: FrameChannel, connection: Connection, body: ByteArray, extend: () -> Unit) {
+        val id = if (body.size == 16) uuidFrom(body) else throw IOException("Invalid call")
+        val (contactId, at) = announcedCalls.remove(id) ?: throw IOException("Unknown call")
+        if (System.nanoTime() - at > CALL_ANNOUNCED_NANOS) throw IOException("Unknown call")
+        // Not a stranger: the call was announced in a message only a contact could have sealed.
+        if (media == null || !callBusy.compareAndSet(false, true)) {
+            channel.send(Frame(FrameType.CALL_STATE, byteArrayOf(CallSignal.BUSY.toByte())))
+            return
+        }
+        callState.value = CallState.Incoming(contactId)
+        decision = CompletableDeferred()
+        hangUp = CompletableDeferred()
+        var reason = EndReason.LOST
+        var talked = 0L
+        try {
+            val result = runCall(channel, connection, contactId, scheme = "", outgoing = false, extend)
+            reason = result.first
+            talked = result.second
+        } finally {
+            endCall(contactId, reason, talked)
+        }
+    }
+
+    /**
+     * Both sides of a call, once the connection is there: ringing, then the sound both ways until
+     * someone hangs up or the connection breaks. Returns why it ended and for how many seconds they talked.
+     */
+    private suspend fun runCall(
+        channel: FrameChannel,
+        connection: Connection,
+        contactId: String,
+        scheme: String,
+        outgoing: Boolean,
+        extend: () -> Unit,
+    ): Pair<EndReason, Long> = coroutineScope {
+        val sending = Any()
+        fun send(frame: Frame) = synchronized(sending) { channel.send(frame) }
+        fun signal(value: Int) = send(Frame(FrameType.CALL_STATE, byteArrayOf(value.toByte())))
+        val signals = Channel<Int>(Channel.UNLIMITED)
+        val reader = launch(Dispatchers.IO) {
+            try {
+                while (true) {
+                    val frame = channel.receive() ?: break
+                    extend()
+                    when (frame.type) {
+                        FrameType.AUDIO -> session?.play(frame.body)
+                        FrameType.CALL_STATE -> if (frame.body.size == 1) signals.send(frame.body[0].toInt())
+                        else -> break
+                    }
+                }
+            } catch (_: IOException) {
+                // The connection broke: the same as hanging up, for this call.
+            } finally {
+                signals.close()
+            }
+        }
+        val local = checkNotNull(hangUp)
+        try {
+            // Ringing.
+            if (outgoing) {
+                val answered = withTimeoutOrNull(RING_MILLIS) {
+                    while (true) {
+                        val next = select {
+                            signals.onReceiveCatching { it.getOrNull() ?: -1 }
+                            local.onAwait { 0 }
+                        }
+                        when (next) {
+                            CallSignal.RINGING -> callState.value = CallState.Ringing(contactId)
+                            CallSignal.ANSWER -> return@withTimeoutOrNull EndReason.HUNG_UP to true
+                            CallSignal.DECLINE -> return@withTimeoutOrNull EndReason.DECLINED to false
+                            CallSignal.BUSY -> return@withTimeoutOrNull EndReason.BUSY to false
+                            0 -> { signal(CallSignal.HANG_UP); return@withTimeoutOrNull EndReason.HUNG_UP to false }
+                            -1 -> return@withTimeoutOrNull EndReason.UNREACHABLE to false
+                        }
+                    }
+                    @Suppress("UNREACHABLE_CODE") null
+                } ?: run { signal(CallSignal.HANG_UP); EndReason.NO_ANSWER to false }
+                if (!answered.second) return@coroutineScope answered.first to 0L
+            } else {
+                signal(CallSignal.RINGING)
+                val asked = checkNotNull(decision)
+                val outcome = withTimeoutOrNull(RING_MILLIS) {
+                    select {
+                        asked.onAwait { if (it) 1 else 2 }
+                        signals.onReceiveCatching { 3 }
+                    }
+                }
+                when (outcome) {
+                    1 -> signal(CallSignal.ANSWER)
+                    2 -> { signal(CallSignal.DECLINE); return@coroutineScope EndReason.DECLINED to 0L }
+                    // They hung up first, or nobody answered.
+                    else -> { runCatching { signal(CallSignal.HANG_UP) }; return@coroutineScope EndReason.MISSED to 0L }
+                }
+            }
+            // Talking.
+            val started = System.nanoTime()
+            callState.value = CallState.Active(contactId, started / 1_000_000, scheme)
+            session = checkNotNull(media).start(compactCalls()) { packet ->
+                try {
+                    send(Frame(FrameType.AUDIO, packet))
+                } catch (_: IOException) {
+                    // The reader sees it too and ends the call.
+                }
+            }
+            val reason = select {
+                signals.onReceiveCatching { if (it.getOrNull() == CallSignal.HANG_UP) EndReason.HUNG_UP else EndReason.LOST }
+                local.onAwait { runCatching { signal(CallSignal.HANG_UP) }; EndReason.HUNG_UP }
+            }
+            reason to (System.nanoTime() - started) / 1_000_000_000
+        } finally {
+            session?.stop()
+            session = null
+            // Blocking reads end only when the connection closes.
+            runCatching { connection.close() }
+            reader.cancel()
+        }
+    }
+
+    private fun endCall(contactId: String, reason: EndReason, seconds: Long) {
+        session?.stop()
+        session = null
+        decision = null
+        hangUp = null
+        callState.value = CallState.Ended(contactId, reason, seconds)
+        callBusy.set(false)
+        scope.launch {
+            delay(ENDED_SHOWN_MILLIS)
+            callState.compareAndSet(CallState.Ended(contactId, reason, seconds), null)
+        }
+    }
+
     /** The contact called [name], for [probeLatency]. */
     internal fun probeTarget(name: String) = store.conversations.value.contacts.first { it.name == name }
 
@@ -786,6 +1006,12 @@ class Messenger internal constructor(
                     scope.launch { receiveRequest(request, invite) }
                     Frame(FrameType.ACK)
                 }
+                FrameType.CALL -> {
+                    if (!authenticated) throw IOException("Not authenticated")
+                    serveCall(channel, connection, frame.body, extend)
+                    // The connection carried the call and is done.
+                    break
+                }
                 FrameType.ECHO -> {
                     if (!debuggable || frame.body.size > LatencyProbe.PAYLOAD || ++echoes > LatencyProbe.MAX_ECHOES) {
                         throw IOException("Unexpected frame type ${frame.type}")
@@ -904,6 +1130,12 @@ class Messenger internal constructor(
                 removeTheirs(contact, payload.text)
                 return true
             }
+            MessagePayload.Kind.CALL -> {
+                val id = uuidOrNull(payload.text) ?: return false
+                // Only the connection the call comes on may use it, and only soon.
+                announcedCalls[id] = contact.id to System.nanoTime()
+                return true
+            }
             // From a later version: nothing to do with it, but no reason to refuse it either.
             MessagePayload.Kind.UNKNOWN -> return true
             MessagePayload.Kind.TEXT, MessagePayload.Kind.FILE -> Unit
@@ -989,6 +1221,9 @@ class Messenger internal constructor(
 
         /** Without any progress. */
         private const val SESSION_TIMEOUT = 120_000L
+        private const val RING_MILLIS = 45_000L
+        private const val ENDED_SHOWN_MILLIS = 2_500L
+        private const val CALL_ANNOUNCED_NANOS = 30_000_000_000L
         private const val SPARE_SPACE = 50L * 1024 * 1024
         const val MIN_EXPIRY = 60L
         const val MAX_EXPIRY = 365L * 24 * 60 * 60
@@ -998,6 +1233,11 @@ class Messenger internal constructor(
         private val DEFAULT_RETRY_DELAYS = listOf(5_000L, 15_000L, 30_000L, 60_000L, 120_000L, 300_000L, 600_000L)
     }
 }
+
+private fun uuidBytes(id: UUID): ByteArray =
+    ByteBuffer.allocate(16).putLong(id.mostSignificantBits).putLong(id.leastSignificantBits).array()
+
+private fun uuidFrom(bytes: ByteArray): UUID = ByteBuffer.wrap(bytes).let { UUID(it.long, it.long) }
 
 private fun uuidOrNull(text: String): UUID? = try {
     UUID.fromString(text)

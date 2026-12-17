@@ -25,7 +25,8 @@ data_saver data_saver_body check check_menu check_body check_phone check_no_netw
 data_downloads send_size send_normal send_normal_body send_original_level send_original_body send_smaller_picture send_smaller_video send_original video_not_shrunk video_not_shrunk_body
 camera_photo camera_video camera_sound_on camera_sound_off camera_record camera_stop_recording video_send_title video_recorded_body
 video_cover video_finding_faces video_faces video_no_faces video_cover_help video_keep video_keep_help
-send_minimum send_minimum_body send_about'''.split()
+send_minimum send_minimum_body send_about
+call call_microphone call_calling call_ringing call_incoming call_answer call_decline call_hang_up call_mute call_speaker call_over call_route_wifi call_route_internet call_ended call_declined call_busy call_no_answer call_unreachable call_lost call_missed'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -506,7 +507,27 @@ Blur all but one area
 Drag over the area to keep clear. Everything else is blurred, and faces in it are still covered.
 Smallest
 Pictures up to 800 pixels, videos at 240p and 12 frames a second, voice at the lowest quality, for slow, blocked or costly connections. On mobile data, nothing is downloaded without asking.
-About %1$s'''
+About %1$s
+Call
+Calls need the microphone. You can allow it in Android's settings for the app.
+Calling…
+Ringing…
+Incoming call
+Answer
+Decline
+Hang up
+Mute
+Speaker
+Over %1$s
+local Wi-Fi
+the internet
+Call ended
+Declined
+Busy
+No answer
+Not reachable now
+Connection lost
+Missed call'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -986,7 +1007,27 @@ Alles außer einem Bereich verwischen
 Ziehe über den Bereich, der klar bleiben soll. Alles andere wird verwischt, Gesichter darin bleiben verdeckt.
 Am kleinsten
 Bilder bis 800 Pixel, Videos mit 240p und 12 Bildern pro Sekunde, Sprache in niedrigster Qualität, für langsame, gesperrte oder teure Verbindungen. Über mobile Daten wird nichts ohne Nachfrage heruntergeladen.
-Etwa %1$s'''
+Etwa %1$s
+Anrufen
+Anrufe brauchen das Mikrofon. Du kannst es in den Android-Einstellungen der App erlauben.
+Wird angerufen …
+Klingelt …
+Eingehender Anruf
+Annehmen
+Ablehnen
+Auflegen
+Stumm
+Lautsprecher
+Über %1$s
+lokales WLAN
+das Internet
+Anruf beendet
+Abgelehnt
+Besetzt
+Keine Antwort
+Gerade nicht erreichbar
+Verbindung verloren
+Verpasster Anruf'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1466,7 +1507,27 @@ Flouter tout sauf une zone
 Tracez la zone à garder nette. Tout le reste est flouté, et les visages qui s’y trouvent restent masqués.
 Le plus petit
 Images jusqu’à 800 pixels, vidéos en 240p à 12 images par seconde, voix en qualité minimale, pour les connexions lentes, bloquées ou coûteuses. Sur les données mobiles, rien n’est téléchargé sans demander.
-Environ %1$s'''
+Environ %1$s
+Appeler
+Les appels ont besoin du micro. Vous pouvez l’autoriser dans les réglages Android de l’app.
+Appel en cours…
+Ça sonne…
+Appel entrant
+Répondre
+Refuser
+Raccrocher
+Muet
+Haut-parleur
+Par %1$s
+le Wi-Fi local
+Internet
+Appel terminé
+Refusé
+Occupé
+Pas de réponse
+Injoignable pour le moment
+Connexion perdue
+Appel manqué'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1946,7 +2007,27 @@ Desenfocar todo menos una zona
 Arrastra sobre la zona que quieres mantener nítida. Todo lo demás se desenfoca, y las caras dentro siguen tapadas.
 Lo más pequeño
 Imágenes de hasta 800 píxeles, vídeos a 240p y 12 fotogramas por segundo, voz en la calidad más baja, para conexiones lentas, bloqueadas o caras. Con datos móviles, nada se descarga sin preguntar.
-Unos %1$s'''
+Unos %1$s
+Llamar
+Las llamadas necesitan el micrófono. Puedes permitirlo en los ajustes de Android de la app.
+Llamando…
+Sonando…
+Llamada entrante
+Responder
+Rechazar
+Colgar
+Silenciar
+Altavoz
+Por %1$s
+la wifi local
+internet
+Llamada finalizada
+Rechazada
+Ocupado
+Sin respuesta
+No disponible ahora
+Conexión perdida
+Llamada perdida'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2426,7 +2507,27 @@ Desfocar tudo menos uma área
 Arraste sobre a área que deve ficar nítida. Todo o resto é desfocado, e os rostos nela continuam cobertos.
 O menor
 Imagens até 800 pixels, vídeos em 240p a 12 quadros por segundo, voz na qualidade mais baixa, para conexões lentas, bloqueadas ou caras. Nos dados móveis, nada é baixado sem perguntar.
-Cerca de %1$s'''
+Cerca de %1$s
+Ligar
+As chamadas precisam do microfone. Você pode permitir nas configurações do Android para o app.
+Chamando…
+Tocando…
+Chamada recebida
+Atender
+Recusar
+Desligar
+Silenciar
+Alto-falante
+Por %1$s
+o Wi-Fi local
+a internet
+Chamada encerrada
+Recusada
+Ocupado
+Sem resposta
+Inacessível agora
+Conexão perdida
+Chamada perdida'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -2906,7 +3007,27 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Проведите по области, которая останется чёткой. Всё остальное размывается, а лица в ней всё равно скрыты.
 Минимальный
 Фото до 800 пикселей, видео 240p и 12 кадров в секунду, голос в самом низком качестве — для медленных, заблокированных или дорогих соединений. По мобильной сети ничего не загружается без вопроса.
-Около %1$s'''
+Около %1$s
+Позвонить
+Для звонков нужен микрофон. Его можно разрешить в настройках Android для приложения.
+Вызов…
+Звонит…
+Входящий звонок
+Ответить
+Отклонить
+Завершить
+Без звука
+Динамик
+Через %1$s
+локальный Wi-Fi
+интернет
+Звонок завершён
+Отклонён
+Занято
+Нет ответа
+Сейчас недоступен
+Связь потеряна
+Пропущенный звонок'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -3386,7 +3507,27 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 拖画要保持清晰的区域。其余部分都会模糊，区域内的人脸仍会被遮住。
 最小
 图片最大 800 像素，视频为 240p、每秒 12 帧，语音为最低音质，适合缓慢、受封锁或昂贵的连接。使用移动数据时，不经询问不会下载任何内容。
-约 %1$s'''
+约 %1$s
+通话
+通话需要麦克风。你可以在 Android 的应用设置中允许。
+正在呼叫…
+正在响铃…
+来电
+接听
+拒绝
+挂断
+静音
+扬声器
+通过 %1$s
+本地 Wi-Fi
+互联网
+通话已结束
+已拒绝
+忙线
+无人接听
+暂时无法联系
+连接已断开
+未接来电'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -3866,7 +4007,27 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 선명하게 둘 영역을 드래그하세요. 나머지는 모두 흐려지고, 그 안의 얼굴은 계속 가려집니다.
 가장 작게
 사진은 최대 800픽셀, 동영상은 240p에 초당 12프레임, 음성은 가장 낮은 음질로 보냅니다. 느리거나 차단되었거나 비싼 연결에 알맞습니다. 모바일 데이터에서는 묻지 않고 아무것도 내려받지 않습니다.
-약 %1$s'''
+약 %1$s
+전화
+통화에는 마이크가 필요합니다. Android 앱 설정에서 허용할 수 있습니다.
+거는 중…
+신호 가는 중…
+수신 전화
+받기
+거절
+끊기
+음소거
+스피커
+%1$s 경유
+로컬 Wi-Fi
+인터넷
+통화 종료
+거절됨
+통화 중
+응답 없음
+지금은 연결할 수 없음
+연결 끊김
+부재중 전화'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -4346,7 +4507,27 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 はっきり残す範囲をドラッグしてください。それ以外はすべてぼかされ、範囲内の顔も隠されたままです。
 最小
 写真は最大 800 ピクセル、動画は 240p・毎秒 12 フレーム、音声は最低音質。遅い、遮断された、または高価な回線向けです。モバイルデータでは確認なしに何もダウンロードしません。
-約 %1$s'''
+約 %1$s
+通話
+通話にはマイクが必要です。Android のアプリ設定で許可できます。
+発信中…
+呼び出し中…
+着信
+応答
+拒否
+終了
+ミュート
+スピーカー
+%1$s 経由
+ローカル Wi-Fi
+インターネット
+通話終了
+拒否されました
+話し中
+応答なし
+現在つながりません
+接続が切れました
+不在着信'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -4826,7 +5007,27 @@ Wi-Fi
 اسحب فوق المنطقة التي تبقى واضحة. يُموَّه كل ما سواها، وتبقى الوجوه فيها مغطاة.
 الأصغر
 صور حتى 800 بكسل، وفيديو بدقة 240p و12 إطارًا في الثانية، وصوت بأدنى جودة، للاتصالات البطيئة أو المحجوبة أو المكلفة. على بيانات الجوال لا يُنزَّل شيء دون سؤال.
-نحو %1$s'''
+نحو %1$s
+اتصال
+تحتاج المكالمات إلى الميكروفون. يمكنك السماح به من إعدادات أندرويد للتطبيق.
+جارٍ الاتصال…
+يرنّ…
+مكالمة واردة
+ردّ
+رفض
+إنهاء
+كتم
+مكبّر الصوت
+عبر %1$s
+شبكة Wi-Fi المحلية
+الإنترنت
+انتهت المكالمة
+مرفوضة
+مشغول
+لا رد
+غير متاح الآن
+انقطع الاتصال
+مكالمة فائتة'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -5306,7 +5507,27 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 روی ناحیه‌ای که باید واضح بماند بکشید. باقی همه محو می‌شود و چهره‌های داخل آن همچنان پوشیده می‌مانند.
 کوچک‌ترین
 عکس‌ها تا ۸۰۰ پیکسل، ویدیو با کیفیت 240p و ۱۲ فریم در ثانیه، صدا با کمترین کیفیت، برای اتصال‌های کند، مسدود یا گران. با داده تلفن همراه، هیچ چیز بدون پرسش دانلود نمی‌شود.
-حدود %1$s'''
+حدود %1$s
+تماس
+تماس‌ها به میکروفون نیاز دارند. می‌توانید آن را در تنظیمات اندروید برای برنامه مجاز کنید.
+در حال تماس…
+در حال زنگ خوردن…
+تماس ورودی
+پاسخ
+رد
+قطع
+بی‌صدا
+بلندگو
+از طریق %1$s
+وای‌فای محلی
+اینترنت
+تماس تمام شد
+رد شد
+مشغول
+پاسخی نیامد
+اکنون در دسترس نیست
+ارتباط قطع شد
+تماس از دست رفته'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

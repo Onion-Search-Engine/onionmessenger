@@ -81,7 +81,11 @@ fun ChatScreen(
     val replying = replyingId?.let { id -> messages.find { it.id == id } }
     Scaffold(topBar = {
         val details = stringResource(R.string.contact_details)
-        BackTopBar(onBack, actions = { IconButton(onDetails) { SmallIcon(R.drawable.ic_info, details) } }) {
+        val call = rememberWithMicrophone { messenger.call(contact.id) }
+        BackTopBar(onBack, actions = {
+            IconButton(call) { SmallIcon(R.drawable.ic_call, stringResource(R.string.call)) }
+            IconButton(onDetails) { SmallIcon(R.drawable.ic_info, details) }
+        }) {
             Row(
                 Modifier.fillMaxWidth().clickable(onClickLabel = details, onClick = onDetails),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),

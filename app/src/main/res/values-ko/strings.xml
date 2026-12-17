@@ -480,4 +480,24 @@
     <string name="send_minimum">가장 작게</string>
     <string name="send_minimum_body">사진은 최대 800픽셀, 동영상은 240p에 초당 12프레임, 음성은 가장 낮은 음질로 보냅니다. 느리거나 차단되었거나 비싼 연결에 알맞습니다. 모바일 데이터에서는 묻지 않고 아무것도 내려받지 않습니다.</string>
     <string name="send_about">약 %1$s</string>
+    <string name="call">전화</string>
+    <string name="call_microphone">통화에는 마이크가 필요합니다. Android 앱 설정에서 허용할 수 있습니다.</string>
+    <string name="call_calling">거는 중…</string>
+    <string name="call_ringing">신호 가는 중…</string>
+    <string name="call_incoming">수신 전화</string>
+    <string name="call_answer">받기</string>
+    <string name="call_decline">거절</string>
+    <string name="call_hang_up">끊기</string>
+    <string name="call_mute">음소거</string>
+    <string name="call_speaker">스피커</string>
+    <string name="call_over">%1$s 경유</string>
+    <string name="call_route_wifi">로컬 Wi-Fi</string>
+    <string name="call_route_internet">인터넷</string>
+    <string name="call_ended">통화 종료</string>
+    <string name="call_declined">거절됨</string>
+    <string name="call_busy">통화 중</string>
+    <string name="call_no_answer">응답 없음</string>
+    <string name="call_unreachable">지금은 연결할 수 없음</string>
+    <string name="call_lost">연결 끊김</string>
+    <string name="call_missed">부재중 전화</string>
 </resources>

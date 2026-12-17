@@ -480,4 +480,24 @@
     <string name="send_minimum">最小</string>
     <string name="send_minimum_body">图片最大 800 像素，视频为 240p、每秒 12 帧，语音为最低音质，适合缓慢、受封锁或昂贵的连接。使用移动数据时，不经询问不会下载任何内容。</string>
     <string name="send_about">约 %1$s</string>
+    <string name="call">通话</string>
+    <string name="call_microphone">通话需要麦克风。你可以在 Android 的应用设置中允许。</string>
+    <string name="call_calling">正在呼叫…</string>
+    <string name="call_ringing">正在响铃…</string>
+    <string name="call_incoming">来电</string>
+    <string name="call_answer">接听</string>
+    <string name="call_decline">拒绝</string>
+    <string name="call_hang_up">挂断</string>
+    <string name="call_mute">静音</string>
+    <string name="call_speaker">扬声器</string>
+    <string name="call_over">通过 %1$s</string>
+    <string name="call_route_wifi">本地 Wi-Fi</string>
+    <string name="call_route_internet">互联网</string>
+    <string name="call_ended">通话已结束</string>
+    <string name="call_declined">已拒绝</string>
+    <string name="call_busy">忙线</string>
+    <string name="call_no_answer">无人接听</string>
+    <string name="call_unreachable">暂时无法联系</string>
+    <string name="call_lost">连接已断开</string>
+    <string name="call_missed">未接来电</string>
 </resources>
