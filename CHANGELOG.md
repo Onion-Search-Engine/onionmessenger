@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.16.0-beta
+
+Emergencies. Still an **experimental beta that nobody has independently audited**.
+
+- A *Quick lock* tile for the quick settings, and support for panic apps that follow PanicKit, such as
+  Ripple. Either closes and locks the app at once, or, as chosen, also disguises it or erases everything.
+  The tile asks before erasing. Only the panic app the user connected may hide or erase; any other app
+  can only make it close and lock.
+- If the app is not opened for 3, 7, 14 or 30 days, as chosen: a reminder a day before, then a message
+  written in advance to chosen contacts, and erasing everything if chosen, a day after the message.
+- A cover profile: a second, separate profile with its own name, address and contacts, opened by a cover
+  password typed instead of the real one. In it, the settings about passwords and erasing do not appear.
+- A disguised app with a password now opens as a working calculator, notes or weather app. The
+  password, the cover password or the emergency PIN typed there (as a number and = in the calculator,
+  as a search in the notes, as the city in the weather) does what it does on the lock screen; a wrong
+  code shows nothing. The weather is made up and marked as offline: asking a weather service would tell
+  it where the phone is.
+
 ## 0.15.0-beta
 
 Pictures. Still an **experimental beta that nobody has independently audited**.

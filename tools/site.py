@@ -64,6 +64,7 @@ SHOTS = [
         ("background", "Running in the background", "Why the app has to stay awake, and how to allow it."),
         ("backup", "Backup", "Export your profile to a file protected by a password, and import it on another phone."),
         ("share-app", "Share the app", "Pass on the installation file without internet, or show the way to this website."),
+        ("calculator", "A calculator that works", "Disguised, the app opens as a real calculator. The right code, then “=”, opens your chats."),
         ("cover", "Cover faces", "Faces are found on the phone and blurred; drag over anything else to cover it."),
         ("updates", "New versions", "If you wish, the app looks for them over Tor once a day. Nothing is downloaded."),
         ("chats-arabic", "Eleven languages", "Arabic and Persian read from right to left."),
@@ -277,6 +278,9 @@ SECURITY = f"""
       <li>Files and pictures from contacts you have not verified are never downloaded or shown unless you ask.</li>
       <li>Keys, contacts, pictures, settings and messages are encrypted on the phone twice: under a key held by the Android Keystore, and under a data key that an optional app password protects with Argon2id. After “Lock now” or a restart, nothing can be read without the password.</li>
       <li>An optional emergency PIN, typed instead of the password, erases everything in the app at once and leaves it looking newly installed. So can too many wrong passwords in a row, if you choose a limit.</li>
+      <li>A panic tile in the quick settings, and panic apps such as Ripple, close and lock the app at once, or, if you choose, disguise it or erase everything. So can not opening the app for the days you choose, after sending a message you wrote in advance to chosen contacts.</li>
+      <li>A cover profile, with its own contacts, opens with a second password, for when you are made to open the app.</li>
+      <li>Disguised as a calculator, notes or weather app, the app works as one, and opens only for the right code typed in the right place.</li>
       <li>The keyboard is asked not to learn from what you type in the app, so that your words do not end up in its dictionary or its maker's cloud.</li>
       <li>Screenshots and the preview in recent apps are blocked, and the app can appear on the home screen as a calculator, notes or weather app.</li>
       <li>Messages can disappear from both phones after a time agreed for each chat, and chats can be hidden under a code. The app never tells whether a code is right.</li>
@@ -328,6 +332,7 @@ ROADMAP = """
       <li>Passing the app on without internet, with the fingerprints to compare</li>
       <li>Cleaned videos, an incognito keyboard, erasing after wrong passwords, passing on bridges, and an optional notice of new versions over Tor</li>
       <li>A camera inside the app, and covering faces and other parts of pictures before sending</li>
+      <li>A panic tile and panic apps, erasing after days unopened, a cover profile, and disguises that work as a calculator, notes or weather app</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -376,7 +381,7 @@ PRIVACY = """
     <p class="lead">The app has no server of ours and no account, and it sends us nothing. There are no statistics, advertisements, trackers or automatic crash reports.</p>
     <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 17 December 2026.</p>
     <h2>What stays on your phone</h2>
-    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it, as do too many wrong passwords in a row if you choose so. Messages set to disappear are deleted from your phone when their time is up, and from your contact's phone by their app.</p>
+    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it, as do too many wrong passwords in a row, the panic button or not opening the app for the days you chose, if you choose so. A cover profile is stored the same way, apart from your own. Notes in the disguised notes app and the city of the disguised weather app are encrypted with the phone's Keystore only, as they are shown before the password; the weather app asks no one, and its values are made up. Messages set to disappear are deleted from your phone when their time is up, and from your contact's phone by their app.</p>
     <p>Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything. Profiles you exported and files you saved elsewhere stay where you put them.</p>
     <h2>What others receive</h2>
     <ul>
@@ -395,6 +400,7 @@ PRIVACY = """
       <li><strong>Camera:</strong> to scan contact codes, and to take pictures in a chat when you ask. They stay in memory until you send them, are then stored encrypted like any file you send, and never go to the gallery.</li>
       <li><strong>Bluetooth</strong>, and on Android 11 and older <strong>location</strong>, which those versions require for finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.</li>
       <li><strong>Notifications:</strong> to tell you about new messages.</li>
+      <li><strong>Starting with the phone:</strong> only to keep checking whether the app has gone unopened for the days you chose. Without that choice it does nothing.</li>
       <li><strong>Network and background use:</strong> to send and receive messages. The app asks before it is exempted from battery optimisation, and works without that, though messages may then arrive late.</li>
     </ul>
     <h2>The website</h2>

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.OnionMessenger" parent="@android:style/Theme.Material.Light.NoActionBar" />
+    <!-- For requests from panic apps: nothing shows but the question when connecting one. -->
+    <style name="Theme.OnionMessenger.Translucent" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
 </resources>

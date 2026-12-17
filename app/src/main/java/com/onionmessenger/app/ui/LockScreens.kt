@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -19,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,7 +37,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.onionmessenger.app.messenger.Messenger
+import com.onionmessenger.app.AppState
 import com.onionmessenger.app.Disguise
+import com.onionmessenger.app.contacts.Contact
+import com.onionmessenger.app.settings.Farewell
 import com.onionmessenger.app.OnionMessengerApp
 import com.onionmessenger.app.OnionMessengerApp.LockChange
 import com.onionmessenger.app.R
@@ -103,15 +109,26 @@ fun LockScreen(unlock: suspend (String) -> AppLock.Attempt) = MessagePage {
     }
 }
 
-private enum class Editing { SET_PASSWORD, CHANGE_PASSWORD, REMOVE_PASSWORD, SET_PIN }
+private enum class Editing { SET_PASSWORD, CHANGE_PASSWORD, REMOVE_PASSWORD, SET_PIN, SET_COVER }
 
+/**
+ * In the cover profile, everything about passwords, erasing and the cover itself is left out: someone
+ * made to open it should find a plain app.
+ */
 @Composable
-fun PrivacyScreen(app: OnionMessengerApp, onShowChats: () -> Unit, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.privacy), onBack) {
+fun PrivacyScreen(
+    app: OnionMessengerApp,
+    running: AppState.Running,
+    contacts: List<Contact>,
+    onShowChats: () -> Unit,
+    onBack: () -> Unit,
+) = ScrollingPage(stringResource(R.string.privacy), onBack) {
     val options by app.lock.options.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf<Editing?>(null) }
+    val cover = app.isCover
 
-    Section(stringResource(R.string.app_password)) {
+    if (!cover) Section(stringResource(R.string.app_password)) {
         Text(stringResource(R.string.app_password_body))
         when (val form = editing) {
             Editing.SET_PASSWORD, Editing.CHANGE_PASSWORD, Editing.REMOVE_PASSWORD -> PasswordForm(app, form) { editing = null }
@@ -139,7 +156,7 @@ fun PrivacyScreen(app: OnionMessengerApp, onShowChats: () -> Unit, onBack: () ->
             Text(stringResource(R.string.lock_now_body))
             OutlinedButton(app::lockNow) { Text(stringResource(R.string.lock_now)) }
         }
-        Section(stringResource(R.string.emergency_pin)) {
+        if (!cover) Section(stringResource(R.string.emergency_pin)) {
             Text(stringResource(R.string.emergency_pin_body))
             if (editing == Editing.SET_PIN) {
                 PinForm(app) { editing = null }
@@ -152,13 +169,31 @@ fun PrivacyScreen(app: OnionMessengerApp, onShowChats: () -> Unit, onBack: () ->
                 Button({ editing = Editing.SET_PIN }) { Text(stringResource(R.string.pin_set)) }
             }
         }
-        Section(stringResource(R.string.wipe_after)) {
+        if (!cover) Section(stringResource(R.string.wipe_after)) {
             Text(stringResource(R.string.wipe_after_body))
             for (attempts in listOf(null, 5, 10, 20)) {
                 Choice(
                     attempts?.let { stringResource(R.string.wipe_after_attempts, it) } ?: stringResource(R.string.wipe_after_never),
                     options.wipeAfter == attempts,
                 ) { scope.launch { app.setWipeAfter(attempts) } }
+            }
+        }
+    }
+
+    if (!cover) {
+        PanicSection(app, options)
+        IdleSection(app, running, contacts, options)
+        if (options.hasPassword) Section(stringResource(R.string.cover)) {
+            Text(stringResource(R.string.cover_body))
+            if (editing == Editing.SET_COVER) {
+                CoverForm(app) { editing = null }
+            } else if (options.hasCover) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton({ editing = Editing.SET_COVER }) { Text(stringResource(R.string.cover_change)) }
+                    TextButton({ scope.launch { app.removeCover() } }) { Text(stringResource(R.string.cover_remove)) }
+                }
+            } else {
+                Button({ editing = Editing.SET_COVER }) { Text(stringResource(R.string.cover_set)) }
             }
         }
     }
@@ -193,6 +228,7 @@ fun PrivacyScreen(app: OnionMessengerApp, onShowChats: () -> Unit, onBack: () ->
     var disguise by remember { mutableStateOf(Disguise.current(context)) }
     Section(stringResource(R.string.disguise)) {
         Text(stringResource(R.string.disguise_body))
+        if (!app.isCover) Text(stringResource(if (options.hasPassword) R.string.disguise_screens else R.string.disguise_needs_password))
         for (choice in Disguise.entries) {
             Choice(stringResource(choice.label), disguise == choice) {
                 Disguise.choose(context, choice)
@@ -261,6 +297,119 @@ private fun PasswordForm(app: OnionMessengerApp, editing: Editing, onDone: () ->
             },
             enabled = ready && !busy,
         ) { Text(stringResource(if (editing == Editing.REMOVE_PASSWORD) R.string.password_remove else R.string.save)) }
+        TextButton(onDone, enabled = !busy) { Text(stringResource(R.string.cancel)) }
+    }
+}
+
+@Composable
+private fun PanicSection(app: OnionMessengerApp, options: AppLock.Options) {
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    Section(stringResource(R.string.panic)) {
+        Text(stringResource(R.string.panic_body))
+        for (action in AppLock.PanicAction.entries) {
+            Choice(
+                stringResource(
+                    when (action) {
+                        AppLock.PanicAction.LOCK -> R.string.panic_lock
+                        AppLock.PanicAction.HIDE -> R.string.panic_hide
+                        AppLock.PanicAction.ERASE -> R.string.panic_erase_all
+                    },
+                ),
+                options.panicAction == action,
+            ) { scope.launch { app.setPanicAction(action) } }
+        }
+        if (!options.hasPassword && options.panicAction != AppLock.PanicAction.ERASE) Text(stringResource(R.string.panic_no_password))
+        val trigger = options.panicTrigger
+        if (trigger == null) {
+            Text(stringResource(R.string.panic_no_app))
+        } else {
+            val name = remember(trigger) {
+                runCatching { context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(trigger, 0)).toString() }.getOrDefault(trigger)
+            }
+            Text(stringResource(R.string.panic_app, name))
+            TextButton({ scope.launch { app.setPanicTrigger(null) } }) { Text(stringResource(R.string.panic_disconnect)) }
+        }
+    }
+}
+
+@Composable
+private fun IdleSection(app: OnionMessengerApp, running: AppState.Running, contacts: List<Contact>, options: AppLock.Options) {
+    val scope = rememberCoroutineScope()
+    val settings by running.settings.settings.collectAsStateWithLifecycle()
+    Section(stringResource(R.string.idle)) {
+        Text(stringResource(R.string.idle_body))
+        for (days in listOf(null, 3, 7, 14, 30)) {
+            Choice(
+                days?.let { stringResource(R.string.idle_days, it) } ?: stringResource(R.string.idle_never),
+                options.idleDays == days,
+            ) { scope.launch { app.setIdle(days, options.idleErase) } }
+        }
+        if (options.idleDays != null) {
+            SwitchRow(stringResource(R.string.idle_erase), stringResource(R.string.idle_erase_body), checked = options.idleErase) {
+                scope.launch { app.setIdle(options.idleDays, it) }
+            }
+            val saved = settings.farewell
+            var text by remember(saved) { mutableStateOf(saved?.text.orEmpty()) }
+            val chosen = remember(saved) { mutableStateListOf<String>().apply { addAll(saved?.contacts.orEmpty()) } }
+            Text(stringResource(R.string.farewell), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.farewell_body))
+            OutlinedTextField(
+                text, { text = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.farewell_text)) },
+                minLines = 2, shape = MaterialTheme.shapes.medium,
+            )
+            if (contacts.isEmpty()) Text(stringResource(R.string.farewell_no_contacts))
+            for (contact in contacts) {
+                Row(
+                    Modifier.fillMaxWidth().toggleable(contact.id in chosen, role = Role.Checkbox) {
+                        if (it) chosen.add(contact.id) else chosen.remove(contact.id)
+                    }.padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(contact.id in chosen, onCheckedChange = null)
+                    Text(contact.displayName, Modifier.padding(start = 12.dp))
+                }
+            }
+            val changed = text.trim() != saved?.text.orEmpty() || chosen.toSet() != saved?.contacts.orEmpty().toSet()
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    { scope.launch { app.setFarewell(Farewell(text.trim(), chosen.toList())) } },
+                    enabled = changed && text.isNotBlank() && chosen.isNotEmpty(),
+                ) { Text(stringResource(R.string.save)) }
+                if (saved != null) TextButton({ scope.launch { app.setFarewell(null) } }) { Text(stringResource(R.string.farewell_remove)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CoverForm(app: OnionMessengerApp, onDone: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var password by remember { mutableStateOf("") }
+    var repeat by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var taken by remember { mutableStateOf(false) }
+    val min = AppLock.MIN_PIN_LENGTH
+    PasswordField(
+        password, { password = it; taken = false }, stringResource(R.string.cover_password),
+        if (taken) stringResource(R.string.cover_taken) else stringResource(R.string.password_help, min.toString()),
+        taken,
+    )
+    val mismatch = repeat.isNotEmpty() && repeat != password
+    PasswordField(repeat, { repeat = it }, stringResource(R.string.password_repeat), if (mismatch) stringResource(R.string.password_mismatch) else null, mismatch)
+    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(
+            {
+                busy = true
+                scope.launch {
+                    val result = app.setCover(password)
+                    busy = false
+                    if (result == LockChange.DONE) onDone() else taken = true
+                }
+            },
+            enabled = password.length >= min && password == repeat && !busy,
+        ) { Text(stringResource(R.string.save)) }
         TextButton(onDone, enabled = !busy) { Text(stringResource(R.string.cancel)) }
     }
 }

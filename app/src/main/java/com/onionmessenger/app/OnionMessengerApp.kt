@@ -24,6 +24,7 @@ import com.onionmessenger.app.messenger.Messenger
 import com.onionmessenger.app.messenger.Profile
 import com.onionmessenger.app.messenger.RequestStore
 import com.onionmessenger.app.messenger.SessionStore
+import com.onionmessenger.app.settings.Farewell
 import com.onionmessenger.app.settings.SettingsStore
 import com.onionmessenger.app.storage.AppLock
 import com.onionmessenger.app.storage.KeystoreVault
@@ -93,6 +94,14 @@ class OnionMessengerApp : Application() {
     private val outerVault by lazy { KeystoreVault(File(filesDir, "vault")) }
     val lock by lazy { AppLock(outerVault) }
 
+    /**
+     * Whether the cover profile is open instead of the user's own. It lives in a directory of its own,
+     * with its own Tor address; one process opens only one of the two, chosen when unlocking.
+     */
+    @Volatile var isCover = false
+        private set
+    private val profileRoot: File get() = if (isCover) File(filesDir, COVER_DIRECTORY) else filesDir
+
     /** Readable only once the data key is known: after start without a password, or after unlocking. */
     @Volatile private var sealedVault: SealedVault? = null
     @Volatile private var dataKey: ByteArray? = null
@@ -102,8 +111,8 @@ class OnionMessengerApp : Application() {
     private val _screenLocked = MutableStateFlow(false)
     val screenLocked: StateFlow<Boolean> = _screenLocked.asStateFlow()
     private var backgroundSince = 0L
-    internal val files by lazy { FileStore(File(filesDir, "files")) }
-    private val torEnvironment by lazy { androidTorEnvironment() }
+    internal val files by lazy { FileStore(File(profileRoot, "files")) }
+    private val torEnvironment by lazy { androidTorEnvironment(if (isCover) COVER_TOR_DIRECTORY else null) }
     private val onionDirectory get() = TorTransport.serviceDirectory(torEnvironment)
 
     private val _state = MutableStateFlow<AppState>(AppState.Loading)
@@ -135,17 +144,30 @@ class OnionMessengerApp : Application() {
                 _state.value = AppState.StorageError
                 return@launch
             }
-            if (key == null) _state.value = AppState.Locked else open(key)
+            // A switch to the cover profile from behind the lock screen, which needs a new process.
+            val handedOver = try {
+                outerVault.read(COVER_HANDOVER)?.also { outerVault.delete(COVER_HANDOVER) }
+            } catch (e: Exception) {
+                null
+            }
+            when {
+                handedOver != null -> open(handedOver, cover = true)
+                key == null -> _state.value = AppState.Locked
+                else -> open(key, cover = false)
+            }
+            scheduleIdleCheck()
         }
     }
 
-    private fun open(key: ByteArray) {
+    private fun open(key: ByteArray, cover: Boolean) {
+        isCover = cover
         dataKey = key
-        val sealed = SealedVault(outerVault, key)
+        if (!cover) lock.opened()
+        val sealed = SealedVault(if (cover) KeystoreVault(File(profileRoot, "vault")) else outerVault, key)
         sealedVault = sealed
         openStorage {
-            if (lock.needsMigration) {
-                outerVault.names().filter { it != AppLock.ENTRY }.forEach(sealed::migrate)
+            if (!cover && lock.needsMigration) {
+                outerVault.names().filter { it != AppLock.ENTRY && !it.startsWith(DISGUISE_PREFIX) && it != COVER_HANDOVER }.forEach(sealed::migrate)
                 lock.migrated()
             }
             finishImport()
@@ -157,10 +179,24 @@ class OnionMessengerApp : Application() {
      * Checks [secret] on the lock screen. The emergency PIN wipes everything and starts afresh, looking
      * like a new installation; the caller learns nothing about it, as the process ends.
      */
-    suspend fun unlock(secret: String): AppLock.Attempt = withContext(Dispatchers.IO) {
-        val attempt = lock.attempt(secret)
+    suspend fun unlock(secret: String, counted: Boolean = true): AppLock.Attempt = withContext(Dispatchers.IO) {
+        val attempt = lock.attempt(secret, counted)
         when (attempt) {
-            is AppLock.Attempt.Opened -> if (state.value == AppState.Locked) open(attempt.key) else _screenLocked.value = false
+            is AppLock.Attempt.Opened -> when {
+                state.value == AppState.Locked -> open(attempt.key, attempt.cover)
+                attempt.cover == isCover -> {
+                    if (!isCover) lock.opened()
+                    _screenLocked.value = false
+                }
+                // The other profile: only a new process can open it. The cover's key is handed over in
+                // the Keystore vault for that moment; the user's own key never is, so its password is
+                // asked again.
+                attempt.cover -> {
+                    outerVault.write(COVER_HANDOVER, attempt.key)
+                    stopAndRestart()
+                }
+                else -> stopAndRestart()
+            }
             AppLock.Attempt.Emergency -> wipe()
             else -> Unit
         }
@@ -174,7 +210,7 @@ class OnionMessengerApp : Application() {
         val key = dataKey ?: return@withContext LockChange.WRONG_PASSWORD
         when {
             lock.options.value.hasPassword && (current == null || !lock.isPassword(current)) -> LockChange.WRONG_PASSWORD
-            lock.isEmergencyPin(new) -> LockChange.SAME_AS_PIN
+            lock.isEmergencyPin(new) || lock.isCoverPassword(new) -> LockChange.SAME_AS_PIN
             else -> {
                 lock.setPassword(key, new)
                 LockChange.DONE
@@ -187,11 +223,109 @@ class OnionMessengerApp : Application() {
         val key = dataKey
         if (key == null || !lock.isPassword(current)) return@withContext LockChange.WRONG_PASSWORD
         lock.removePassword(key)
+        File(filesDir, COVER_DIRECTORY).deleteRecursively()
         LockChange.DONE
     }
 
+    /**
+     * Sets up an empty cover profile, opened by [password] on the lock screen instead of the user's
+     * own. An earlier one is deleted. The caller makes sure the cover profile is not open.
+     */
+    suspend fun setCover(password: String): LockChange = withContext(Dispatchers.IO) {
+        when {
+            lock.isPassword(password) -> LockChange.SAME_AS_PASSWORD
+            lock.isEmergencyPin(password) -> LockChange.SAME_AS_PIN
+            else -> {
+                removeCoverData()
+                lock.setCover(password)
+                LockChange.DONE
+            }
+        }
+    }
+
+    suspend fun removeCover() = withContext(Dispatchers.IO) {
+        lock.removeCover()
+        removeCoverData()
+    }
+
+    private fun removeCoverData() {
+        File(filesDir, COVER_DIRECTORY).deleteRecursively()
+        // kmp-tor keeps its directories next to the app's files.
+        File(dataDir, "app_$COVER_TOR_DIRECTORY").deleteRecursively()
+        filesDir.parentFile?.listFiles().orEmpty().filter { it.name.contains(COVER_TOR_DIRECTORY) }.forEach { it.deleteRecursively() }
+        cacheDir.listFiles().orEmpty().filter { it.name.contains(COVER_TOR_DIRECTORY) }.forEach { it.deleteRecursively() }
+    }
+
+    suspend fun setPanicAction(action: AppLock.PanicAction) = withContext(Dispatchers.IO) { lock.setPanicAction(action) }
+
+    suspend fun setPanicTrigger(packageName: String?) = withContext(Dispatchers.IO) { lock.setPanicTrigger(packageName) }
+
+    /**
+     * The panic tile or a panic app. Only the panic app the user connected may erase or hide: any other
+     * app could send the same request, and then the app only locks. Ends the process without showing anything.
+     */
+    suspend fun panic(trusted: Boolean): Nothing = withContext(Dispatchers.IO) {
+        val action = lock.options.value.panicAction.takeIf { trusted } ?: AppLock.PanicAction.LOCK
+        when (action) {
+            AppLock.PanicAction.ERASE -> wipe(show = false)
+            AppLock.PanicAction.HIDE -> {
+                if (Disguise.current(this@OnionMessengerApp) == Disguise.NONE) Disguise.choose(this@OnionMessengerApp, Disguise.CALCULATOR)
+                quit()
+            }
+            AppLock.PanicAction.LOCK -> quit()
+        }
+    }
+
+    /** Ends the process at once, which locks the app if it has a password. */
+    private fun quit(): Nothing {
+        disconnect()
+        getSystemService(android.app.NotificationManager::class.java).cancelAll()
+        exitProcess(0)
+    }
+
+    suspend fun setIdle(days: Int?, erase: Boolean) = withContext(Dispatchers.IO) {
+        lock.setIdle(days, erase)
+        scheduleIdleCheck()
+    }
+
+    /**
+     * When the user has not opened their own profile for the chosen number of days: a reminder a day
+     * before, then the farewell message to the chosen contacts if their profile is open, and erasing
+     * if chosen, a day later if there is a message, so that it can go out first.
+     */
+    suspend fun checkIdle(now: Long = System.currentTimeMillis()) = withContext(Dispatchers.IO) {
+        val deadline = lock.idleDeadline() ?: return@withContext
+        // Woken by the alarm, the profile may still be opening.
+        withTimeoutOrNull(STOP_TIMEOUT) { state.first { it != AppState.Loading } }
+        val options = lock.options.value
+        val running = state.value as? AppState.Running
+        val farewell = running?.takeIf { !isCover }?.settings?.settings?.value?.farewell
+        if (now >= deadline - AppLock.DAY && now < deadline && lock.remindedFor() != deadline) {
+            notifier.remindToOpen()
+            lock.reminded(deadline)
+        }
+        if (now >= deadline && running != null && !isCover && farewell != null && farewell.sentFor != deadline) {
+            running.settings.update { it.copy(farewell = farewell.copy(sentFor = deadline)) }
+            farewell.contacts.forEach { contact -> runCatching { running.messenger.send(contact, farewell.text) } }
+            // From the background Android may refuse; the messages then wait until the app is online.
+            runCatching { connect() }
+        }
+        val erasingAt = deadline + if (lock.hasFarewell()) AppLock.DAY else 0
+        if (options.idleErase && now >= erasingAt) wipe(show = false)
+        scheduleIdleCheck()
+    }
+
+    private fun scheduleIdleCheck() = IdleCheck.schedule(this, lock.idleDeadline())
+
+    /** The chosen contacts and text of the farewell message. The lock only learns whether there is one. */
+    suspend fun setFarewell(farewell: Farewell?) {
+        val running = state.value as? AppState.Running ?: return
+        running.settings.update { it.copy(farewell = farewell) }
+        withContext(Dispatchers.IO) { lock.setHasFarewell(farewell != null) }
+    }
+
     suspend fun setEmergencyPin(pin: String): LockChange = withContext(Dispatchers.IO) {
-        if (lock.isPassword(pin)) return@withContext LockChange.SAME_AS_PASSWORD
+        if (lock.isPassword(pin) || lock.isCoverPassword(pin)) return@withContext LockChange.SAME_AS_PASSWORD
         lock.setEmergencyPin(pin)
         LockChange.DONE
     }
@@ -203,6 +337,14 @@ class OnionMessengerApp : Application() {
     suspend fun setAutoLock(seconds: Int) = withContext(Dispatchers.IO) { lock.setAutoLock(seconds) }
 
     suspend fun setBlockScreenshots(block: Boolean) = withContext(Dispatchers.IO) { lock.setBlockScreenshots(block) }
+
+    /**
+     * What the disguise screens keep: the notes of the notes app and the city of the weather app.
+     * Readable before unlocking, in the Keystore vault, apart from everything else.
+     */
+    internal fun disguiseData(name: String): ByteArray? = runCatching { outerVault.read("$DISGUISE_PREFIX$name") }.getOrNull()
+
+    internal fun writeDisguiseData(name: String, data: ByteArray) = outerVault.write("$DISGUISE_PREFIX$name", data)
 
     /** The key in memory, for changing the password. Null while locked. */
     internal fun currentKey(): ByteArray? = dataKey
@@ -222,6 +364,7 @@ class OnionMessengerApp : Application() {
 
     fun onScreenShown() {
         val options = lock.options.value
+        if (!isCover && dataKey != null && !_screenLocked.value) scope.launch(Dispatchers.IO) { lock.opened() }
         if (options.hasPassword && backgroundSince != 0L &&
             System.currentTimeMillis() - backgroundSince >= options.autoLockSeconds * 1000L
         ) _screenLocked.value = true
@@ -240,11 +383,21 @@ class OnionMessengerApp : Application() {
         restart()
     }
 
+    /** Before a new process: Tor runs in a process of its own and must let go of its files first. */
+    private suspend fun stopAndRestart(): Nothing {
+        val running = state.value as? AppState.Running
+        disconnect()
+        withTimeoutOrNull(STOP_TIMEOUT) {
+            running?.transports?.forEach { transport -> transport.state.first { it == TransportState.Stopped } }
+        }
+        restart()
+    }
+
     /**
      * Destroys all data at once by deleting the key of the vault, then everything the app has written,
      * Tor's onion service keys included, so that what follows looks like a new installation.
      */
-    private suspend fun wipe(): Nothing {
+    private suspend fun wipe(show: Boolean = true): Nothing {
         val running = state.value as? AppState.Running
         disconnect()
         getSystemService(android.app.NotificationManager::class.java).cancelAll()
@@ -259,7 +412,7 @@ class OnionMessengerApp : Application() {
         }
         (listOf(torEnvironment.workDirectory, torEnvironment.cacheDirectory) +
             dataDir.listFiles().orEmpty().filter { it.name != "lib" }).forEach { it.deleteRecursively() }
-        restart()
+        if (show) restart() else exitProcess(0)
     }
 
     fun createProfile(name: String) {
@@ -365,7 +518,7 @@ class OnionMessengerApp : Application() {
             override fun write(key: ByteArray) = vault.write(Backup.I2P_ENTRY, key)
         }
         val i2p = I2pTransport(
-            File(filesDir, "i2p"), i2pKeys, scope,
+            File(profileRoot, "i2p"), i2pKeys, scope,
             installCertificates = { copyAssets("i2p/certificates", File(it, "certificates")) },
             onError = report("I2P"),
         )
@@ -480,6 +633,11 @@ class OnionMessengerApp : Application() {
     private companion object {
         const val TAG = "OnionMessenger"
         const val IMPORT_ENTRY = "import"
+        /** Neutral names: a look at the app's files should not spell out what they are. */
+        const val COVER_DIRECTORY = "p2"
+        const val COVER_TOR_DIRECTORY = "ts2"
+        const val COVER_HANDOVER = "handover"
+        const val DISGUISE_PREFIX = "d-"
         const val STOP_TIMEOUT = 10_000L
 
         /** Hidden chats stay on show for this long once the app is left. */

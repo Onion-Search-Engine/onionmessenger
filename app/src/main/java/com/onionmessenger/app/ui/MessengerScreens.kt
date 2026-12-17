@@ -165,7 +165,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen == LANGUAGE -> LanguageScreen(back)
         screen == UPDATES -> UpdatesScreen(running, back)
         screen == SHARE_APP -> ShareAppScreen(running, conversations.contacts, back)
-        screen == PRIVACY -> PrivacyScreen(app, onShowChats = { screen = CHATS }, onBack = back)
+        screen == PRIVACY -> PrivacyScreen(app, running, stored.contacts.filter { it.hidden == null }, onShowChats = { screen = CHATS }, onBack = back)
         screen == DOWNLOADS -> DownloadsScreen(running, back)
         screen == BACKGROUND -> BackgroundScreen(back)
         screen == BACKGROUND_GUIDE -> {

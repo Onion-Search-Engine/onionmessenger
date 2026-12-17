@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026, for version 0.15.
+17 December 2026, for version 0.16.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
@@ -12,7 +12,11 @@ Your name, picture, keys, contacts, messages, files and settings are stored on y
 app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen
 language, which other apps cannot read. If you set an app password, the encryption also depends on
 it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all
-of it, as do too many wrong passwords in a row if you choose so. Messages set to disappear are deleted from your phone when their time is up, and from your
+of it, as do too many wrong passwords in a row, the panic button or a connected panic app, or not
+opening the app for the days you chose, if you choose so. A cover profile, if you set one up, is stored
+the same way, apart from your own. Notes typed into the disguised notes app and the city of the
+disguised weather app are encrypted with the phone's Keystore only, so that they can be shown before
+the password is entered. The weather app asks no one: its values are made up. Messages set to disappear are deleted from your phone when their time is up, and from your
 contact's phone by their app.
 
 Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
@@ -48,6 +52,8 @@ Profiles you exported and files you saved elsewhere stay where you put them.
 - **Bluetooth**, and on Android 11 and older **location**, which those versions require for
   finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.
 - **Notifications:** to tell you about new messages.
+- **Starting with the phone:** only to keep checking whether the app has gone unopened for the days
+  you chose. Without that choice it does nothing.
 - **Network and background use:** to send and receive messages. The app asks before it is exempted from
   battery optimisation, and works without that, though messages may then arrive late.
 

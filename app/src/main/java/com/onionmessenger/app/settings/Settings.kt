@@ -35,7 +35,13 @@ data class Settings(
     val autoDownloadLimit: Long = 10_000_000,
     /** Whether to ask GitHub, over Tor, about new versions once a day. */
     val checkUpdates: Boolean = false,
+    /** Sent when the app has not been opened for the chosen number of days. */
+    val farewell: Farewell? = null,
 )
+
+/** A message written in advance for [contacts], by id. [sentFor] is the deadline it went out for. */
+@Serializable
+data class Farewell(val text: String, val contacts: List<String>, val sentFor: Long = 0)
 
 class SettingsStore(private val vault: Vault) {
     private val mutex = Mutex()

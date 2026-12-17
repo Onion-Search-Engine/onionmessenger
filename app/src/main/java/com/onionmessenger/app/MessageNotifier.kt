@@ -132,6 +132,30 @@ class MessageNotifier(private val context: Context) {
         )
     }
 
+    /** A day before the app counts as not opened for too long. Says no more than that, also undisguised. */
+    fun remindToOpen() {
+        val texts = AppLanguage.wrap(context)
+        manager.createNotificationChannel(
+            NotificationChannel(REMINDER_CHANNEL_ID, texts.getString(R.string.idle_reminders), NotificationManager.IMPORTANCE_DEFAULT),
+        )
+        val disguise = Disguise.current(context)
+        val tap = PendingIntent.getActivity(
+            context, REMINDER_ID, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        manager.notify(
+            REMINDER_ID,
+            Notification.Builder(context, REMINDER_CHANNEL_ID)
+                .setSmallIcon(disguise.notificationIcon)
+                .setColor(context.getColor(R.color.brand))
+                .setContentTitle(texts.getString(disguise.label))
+                .setContentText(texts.getString(R.string.idle_reminder))
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
+                .setContentIntent(tap)
+                .setAutoCancel(true)
+                .build(),
+        )
+    }
+
     /** Other apps may see the tag, so it must not be the contact's fingerprint. */
     private fun tagOf(contact: Contact) = "chat-${contact.id.hashCode()}"
 
@@ -149,6 +173,8 @@ class MessageNotifier(private val context: Context) {
         private const val CHANNEL_ID = "messages"
         private const val UPDATE_CHANNEL_ID = "updates"
         private const val UPDATE_ID = 4
+        private const val REMINDER_CHANNEL_ID = "reminders"
+        private const val REMINDER_ID = 5
         private const val MESSAGE_ID = 2
         private const val REQUEST_ID = 3
     }

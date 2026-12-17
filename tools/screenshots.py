@@ -320,7 +320,6 @@ def main():
     scroll_to(alice, "Calculator")
     alice.tap("Calculator")
     alice.shot("disguise")
-    alice.tap("Onion Messenger")
     while "Lock now" not in alice.texts():
         alice.sh("input swipe 500 700 500 1700")
         time.sleep(1)
@@ -329,11 +328,24 @@ def main():
     # Started again the same way, so that screenshots stay allowed on the lock screen.
     alice.sh(f"am force-stop {APP}")
     start(alice)
+    # Disguised, the app opens as a working calculator. Holding "=" asks for a password with letters.
+    alice.wait("÷")
+    for key in ("1", "2", "×", "7", "="):
+        alice.tap(key, last=True)
+    alice.shot("calculator")
+    equals = [box for text, _, box in alice.nodes() if text == "="][-1]
+    x, y = (equals[0] + equals[2]) // 2, (equals[1] + equals[3]) // 2
+    alice.sh(f"input swipe {x} {y} {x} {y} 1200")
     alice.wait("Enter your password")
     alice.shot("lock")
     alice.type(password)
     alice.tap("Unlock")
     alice.wait("Chats", 60)
+    alice.tab("Settings")
+    scroll_to(alice, "Lock and privacy")
+    alice.tap("Lock and privacy")
+    scroll_to(alice, "Onion Messenger")
+    alice.tap("Onion Messenger")
 
     alice.tab("Chats")
     alice.sh(f"cmd locale set-app-locales {APP} --locales ar")

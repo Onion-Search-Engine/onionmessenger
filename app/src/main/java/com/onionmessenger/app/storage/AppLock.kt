@@ -28,7 +28,18 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         val blockScreenshots: Boolean = true,
         /** Wrong passwords in a row after which everything is erased, as with the emergency PIN. Null: never. */
         val wipeAfter: Int? = null,
+        /** What the panic tile and panic apps do. */
+        val panicAction: PanicAction = PanicAction.LOCK,
+        /** The panic app the user connected, which alone may ask for more than locking. */
+        val panicTrigger: String? = null,
+        /** Days without opening the app after which [idleErase] or the farewell message applies. Null: never. */
+        val idleDays: Int? = null,
+        val idleErase: Boolean = false,
+        /** Whether a cover password opens a second, separate profile. */
+        val hasCover: Boolean = false,
     )
+
+    enum class PanicAction { LOCK, HIDE, ERASE }
 
     @Serializable
     private data class Stored(
@@ -42,12 +53,24 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         val failures: Int = 0,
         val lastFailure: Long = 0,
         val wipeAfter: Int? = null,
+        val panicAction: PanicAction = PanicAction.LOCK,
+        val panicTrigger: String? = null,
+        val idleDays: Int? = null,
+        val idleErase: Boolean = false,
+        val lastOpened: Long = 0,
+        val coverSealedKey: String? = null,
+        val remindedFor: Long = 0,
+        val hasFarewell: Boolean = false,
     ) {
-        val options get() = Options(sealedKey != null, pinHash != null, autoLockSeconds, blockScreenshots, wipeAfter)
+        val options get() = Options(
+            sealedKey != null, pinHash != null, autoLockSeconds, blockScreenshots, wipeAfter,
+            panicAction, panicTrigger, idleDays, idleErase, coverSealedKey != null,
+        )
     }
 
     sealed interface Attempt {
-        class Opened(val key: ByteArray) : Attempt
+        /** [cover]: the key is that of the cover profile. */
+        class Opened(val key: ByteArray, val cover: Boolean = false) : Attempt
         data object Emergency : Attempt
         data object Wrong : Attempt
         /** Too many wrong attempts: no check is made before then. */
@@ -74,10 +97,14 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         return key
     }
 
-    /** Checks [secret] against the password and the emergency PIN, taking the same time for either. */
-    fun attempt(secret: String): Attempt {
+    /**
+     * Checks [secret] against the password, the cover password and the emergency PIN, taking the same
+     * time for each. [counted] false is for the disguise screens, where most of what is typed is no
+     * attempt at all: there, wrong guesses neither wait nor erase.
+     */
+    fun attempt(secret: String, counted: Boolean = true): Attempt {
         val current = synchronized(this) { stored }
-        waitUntil(current)?.let { return Attempt.Wait(it) }
+        if (counted) waitUntil(current)?.let { return Attempt.Wait(it) }
         val opened = current.sealedKey?.let {
             try {
                 PasswordBox.open(secret, decode(it))
@@ -85,15 +112,28 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
                 null
             }
         }
+        // Always a second box of the same cost, so that the time taken does not tell whether there is a cover.
+        val cover = (current.coverSealedKey ?: current.sealedKey)?.let {
+            try {
+                PasswordBox.open(secret, decode(it)).takeIf { current.coverSealedKey != null }
+            } catch (_: GeneralSecurityException) {
+                null
+            }
+        }
         val emergency = isEmergencyPin(secret)
         return synchronized(this) {
             when {
-                // The PIN cannot be the password, so at most one of these holds.
+                // The PIN, the password and the cover password all differ, so at most one of these holds.
                 emergency -> Attempt.Emergency
+                cover != null -> {
+                    if (stored.failures != 0) save(stored.copy(failures = 0, lastFailure = 0))
+                    Attempt.Opened(cover, cover = true)
+                }
                 opened != null -> {
                     if (stored.failures != 0) save(stored.copy(failures = 0, lastFailure = 0))
                     Attempt.Opened(opened)
                 }
+                !counted -> Attempt.Wrong
                 else -> {
                     save(stored.copy(failures = stored.failures + 1, lastFailure = clock()))
                     val limit = stored.wipeAfter
@@ -129,7 +169,7 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
     @Synchronized
     fun removePassword(key: ByteArray) {
         // Without a password an emergency PIN could not be asked for.
-        save(stored.copy(key = encode(key), sealedKey = null, pinSalt = null, pinHash = null, wipeAfter = null))
+        save(stored.copy(key = encode(key), sealedKey = null, pinSalt = null, pinHash = null, wipeAfter = null, coverSealedKey = null))
     }
 
     /** The PIN must differ from the password, which the caller checks with [isPassword]. */
@@ -149,6 +189,60 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         require(attempts == null || (attempts >= MIN_WIPE_AFTER && stored.sealedKey != null))
         save(stored.copy(wipeAfter = attempts))
     }
+
+    /** Whether [secret] is the cover password. Takes about a second. */
+    fun isCoverPassword(secret: String): Boolean = stored.coverSealedKey?.let {
+        try {
+            PasswordBox.open(secret, decode(it))
+            true
+        } catch (_: GeneralSecurityException) {
+            false
+        }
+    } ?: false
+
+    /** A new, empty cover profile under [password], which the caller checked to be neither the password nor the PIN. Returns its key. */
+    @Synchronized
+    fun setCover(password: String): ByteArray {
+        require(password.length >= MIN_PIN_LENGTH && stored.sealedKey != null)
+        val key = ByteArray(KEY_SIZE).also(random::nextBytes)
+        save(stored.copy(coverSealedKey = encode(PasswordBox.sealAny(password, key, random))))
+        return key
+    }
+
+    @Synchronized
+    fun removeCover() = save(stored.copy(coverSealedKey = null))
+
+    @Synchronized
+    fun setPanicAction(action: PanicAction) = save(stored.copy(panicAction = action))
+
+    @Synchronized
+    fun setPanicTrigger(packageName: String?) = save(stored.copy(panicTrigger = packageName))
+
+    /** [days] null switches it off. */
+    @Synchronized
+    fun setIdle(days: Int?, erase: Boolean) {
+        require(days == null || days >= MIN_IDLE_DAYS)
+        save(stored.copy(idleDays = days, idleErase = erase, lastOpened = clock()))
+    }
+
+    /** The user has opened their own profile. Written at most once an hour. */
+    @Synchronized
+    fun opened() {
+        if (clock() - stored.lastOpened >= OPENED_EVERY) save(stored.copy(lastOpened = clock()))
+    }
+
+    fun remindedFor() = stored.remindedFor
+
+    @Synchronized
+    fun reminded(deadline: Long) = save(stored.copy(remindedFor = deadline))
+
+    fun hasFarewell() = stored.hasFarewell
+
+    @Synchronized
+    fun setHasFarewell(has: Boolean) = save(stored.copy(hasFarewell = has))
+
+    /** When the app counts as not opened for too long, or null if that is switched off. */
+    fun idleDeadline(): Long? = stored.idleDays?.let { stored.lastOpened + it * DAY }
 
     @Synchronized
     fun setAutoLock(seconds: Int) = save(stored.copy(autoLockSeconds = seconds))
@@ -181,6 +275,9 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         /** Fewer would erase everything after a few slips of the finger. */
         const val MIN_WIPE_AFTER = 3
         const val KEY_SIZE = 32
+        const val MIN_IDLE_DAYS = 2
+        const val DAY = 24 * 60 * 60_000L
+        private const val OPENED_EVERY = 60 * 60_000L
         private const val FREE_ATTEMPTS = 5
         private const val BASE_DELAY = 30_000L
 

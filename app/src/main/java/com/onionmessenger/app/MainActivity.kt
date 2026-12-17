@@ -21,7 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.onionmessenger.app.ui.IncognitoKeyboard
 import com.onionmessenger.app.ui.LoadingScreen
-import com.onionmessenger.app.ui.LockScreen
+import com.onionmessenger.app.ui.LockedScreen
 import com.onionmessenger.app.ui.MessengerScreens
 import com.onionmessenger.app.ui.OnionTheme
 import com.onionmessenger.app.ui.StorageErrorScreen
@@ -81,12 +81,12 @@ class MainActivity : ComponentActivity() {
                 val state by app.state.collectAsStateWithLifecycle()
                 val screenLocked by app.screenLocked.collectAsStateWithLifecycle()
                 if (screenLocked && state is AppState.Running) {
-                    LockScreen(app::unlock)
+                    LockedScreen(app)
                     return@OnionTheme
                 }
                 when (val current = state) {
                     AppState.Loading -> LoadingScreen()
-                    AppState.Locked -> LockScreen(app::unlock)
+                    AppState.Locked -> LockedScreen(app)
                     AppState.NeedsProfile -> WelcomeScreen(app::createProfile, app::importProfile)
                     AppState.StorageError -> StorageErrorScreen()
                     is AppState.Running -> {

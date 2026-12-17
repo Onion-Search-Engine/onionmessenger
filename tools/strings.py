@@ -15,7 +15,9 @@ session_renewed understood expiry expiry_body expiry_off expiry_minutes expiry_h
 share_app share_app_body share_offline share_offline_body share_send share_receiver share_receiver_body share_certificate share_file_hash share_hashing share_online share_online_body share_link
 send_file_video video_not_cleaned video_not_cleaned_body video_send_anyway
 wipe_after wipe_after_body wipe_after_attempts wipe_after_never bridges_share bridges_share_body bridges_share_none bridges_share_qr bridges_share_lines bridges_send_contact bridges_sent bridges_use bridges_use_body bridges_use_confirm bridges_scan updates updates_on update_available updates_body updates_check updates_check_body updates_not_yet updates_checked update_install_body update_other_certificate update_download_page update_notes
-camera camera_take camera_switch picture_edit picture_cover picture_finding_faces picture_no_faces picture_faces picture_edit_help picture_blur picture_black'''.split()
+camera camera_take camera_switch picture_edit picture_cover picture_finding_faces picture_no_faces picture_faces picture_edit_help picture_blur picture_black
+panic_tile panic_erase_confirm panic_erase panic_connect_title panic_connect_body panic_connect panic panic_body panic_lock panic_hide panic_erase_all panic_no_password panic_no_app panic_app panic_disconnect idle idle_body idle_never idle_days idle_erase idle_erase_body farewell farewell_body farewell_text farewell_no_contacts farewell_remove idle_reminders idle_reminder cover cover_body cover_set cover_change cover_remove cover_password cover_taken disguise_screens calculator_error notes_done notes_delete notes_title notes_text notes_search notes_none notes_not_found notes_new weather_sunny weather_partly_cloudy weather_cloudy weather_rain weather_showers weather_choose_city weather_offline weather_city weather_set
+disguise_needs_password'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -327,7 +329,62 @@ No faces found. Faces in profile or far away may be missed.
 Faces covered: %1$d. Faces in profile or far away may be missed.
 Drag over anything else to cover it; tap a frame to uncover it. The picture is sent as you see it, without hidden details, and is not saved in the gallery.
 Blur
-Black'''
+Black
+Quick lock
+Erase everything in the app now? This cannot be undone.
+Erase
+Connect a panic app?
+%1$s asks to be allowed to start the panic action chosen in this app’s settings. Other apps can only make it close and lock.
+Connect
+Panic button
+Add the “Quick lock” tile to the quick settings, or connect a panic app such as Ripple. Either then does this at once, without opening the app:
+Close and lock
+Close, lock and disguise as a calculator, unless already disguised
+Erase everything (the tile asks first)
+Without an app password, closing locks nothing.
+No panic app is connected. A panic app connects from its own settings.
+Connected panic app: %1$s
+Disconnect
+If the app is not opened
+If you do not open the app for this many days, it can send a message you write now, and erase everything. A notification reminds you a day before. Opening the cover profile does not count.
+Never
+After %1$d days
+Then erase everything
+A day after the message, or at once without one. Erasing works also while the app is locked; the message goes out only if your profile was open, without a password or unlocked.
+Message to send
+Sent to the contacts you choose, as soon as the app is online.
+Message
+No contacts yet.
+Remove message
+Reminders
+Time to open the app again.
+Cover profile
+A second, separate profile with its own name, address and contacts, for when you are made to open the app. Typing the cover password instead of yours opens it, and there these settings about passwords and erasing do not appear. While it is open, nothing arrives for your own profile. Someone who knows this app may guess that a cover profile exists.
+Set up a cover profile
+Start a new one
+Delete cover profile
+Cover password
+Must differ from your password and the emergency PIN
+With an app password, the disguised app opens as a working calculator, notes or weather app. To reach your chats, in the calculator type the password as a number and press = (hold = for a password with letters); in the notes, search for it; in the weather, hold the city name and enter it as the city. The emergency PIN and the cover password work there too. A wrong code shows nothing.
+Error
+Done
+Delete
+Title
+Note
+Search notes
+No notes
+No notes found
+New note
+Sunny
+Partly cloudy
+Cloudy
+Rain
+Showers
+Choose a city
+Offline · last updated %1$s
+City
+Set
+Set an app password above to make the disguised app open as a working calculator, notes or weather app, rather than straight into your chats.'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -638,7 +695,62 @@ Keine Gesichter gefunden. Gesichter im Profil oder in der Ferne können überseh
 Verdeckte Gesichter: %1$d. Gesichter im Profil oder in der Ferne können übersehen werden.
 Ziehe über alles andere, um es zu verdecken; tippe auf einen Rahmen, um ihn aufzuheben. Das Foto wird gesendet, wie du es siehst, ohne versteckte Angaben, und nicht in der Galerie gespeichert.
 Unscharf
-Schwarz'''
+Schwarz
+Schnellsperre
+Jetzt alles in der App löschen? Das lässt sich nicht rückgängig machen.
+Löschen
+Panik-App verbinden?
+%1$s möchte die in den Einstellungen dieser App gewählte Panik-Aktion auslösen dürfen. Andere Apps können sie nur schließen und sperren.
+Verbinden
+Panikknopf
+Füge die Kachel „Schnellsperre“ zu den Schnelleinstellungen hinzu oder verbinde eine Panik-App wie Ripple. Beide tun dann sofort Folgendes, ohne die App zu öffnen:
+Schließen und sperren
+Schließen, sperren und als Rechner tarnen, falls noch nicht getarnt
+Alles löschen (die Kachel fragt vorher)
+Ohne App-Passwort sperrt das Schließen nichts.
+Keine Panik-App verbunden. Eine Panik-App verbindet sich über ihre eigenen Einstellungen.
+Verbundene Panik-App: %1$s
+Trennen
+Wenn die App nicht geöffnet wird
+Öffnest du die App so viele Tage nicht, kann sie eine Nachricht senden, die du jetzt schreibst, und alles löschen. Einen Tag vorher erinnert dich eine Benachrichtigung. Das Öffnen des Tarnprofils zählt nicht.
+Nie
+Nach %1$d Tagen
+Dann alles löschen
+Einen Tag nach der Nachricht, oder sofort ohne Nachricht. Löschen geht auch bei gesperrter App; die Nachricht geht nur hinaus, wenn dein Profil offen war, ohne Passwort oder entsperrt.
+Zu sendende Nachricht
+Wird an die gewählten Kontakte gesendet, sobald die App online ist.
+Nachricht
+Noch keine Kontakte.
+Nachricht entfernen
+Erinnerungen
+Zeit, die App wieder zu öffnen.
+Tarnprofil
+Ein zweites, getrenntes Profil mit eigenem Namen, eigener Adresse und eigenen Kontakten, für den Fall, dass du gezwungen wirst, die App zu öffnen. Das Tarnpasswort statt deines öffnet es, und dort erscheinen diese Einstellungen zu Passwörtern und Löschen nicht. Solange es offen ist, kommt für dein eigenes Profil nichts an. Wer diese App kennt, kann vermuten, dass es ein Tarnprofil gibt.
+Tarnprofil einrichten
+Neu anfangen
+Tarnprofil löschen
+Tarnpasswort
+Muss sich von deinem Passwort und der Notfall-PIN unterscheiden
+Mit App-Passwort öffnet sich die getarnte App als funktionierender Rechner, Notizen oder Wetter. Zu deinen Chats: im Rechner das Passwort als Zahl eingeben und = drücken (= halten für ein Passwort mit Buchstaben); in den Notizen danach suchen; beim Wetter den Stadtnamen halten und es als Stadt eingeben. Notfall-PIN und Tarnpasswort funktionieren dort auch. Ein falscher Code zeigt nichts.
+Fehler
+Fertig
+Löschen
+Titel
+Notiz
+Notizen durchsuchen
+Keine Notizen
+Keine Notizen gefunden
+Neue Notiz
+Sonnig
+Teilweise bewölkt
+Bewölkt
+Regen
+Schauer
+Stadt wählen
+Offline · zuletzt aktualisiert %1$s
+Stadt
+Übernehmen
+Lege oben ein App-Passwort fest, damit sich die getarnte App als funktionierender Rechner, Notizen oder Wetter öffnet statt direkt mit deinen Chats.'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -949,7 +1061,62 @@ Aucun visage trouvé. Les visages de profil ou lointains peuvent échapper.
 Visages masqués : %1$d. Les visages de profil ou lointains peuvent échapper.
 Faites glisser sur autre chose pour le masquer ; touchez un cadre pour l’enlever. La photo est envoyée telle que vous la voyez, sans détails cachés, et n’est pas enregistrée dans la galerie.
 Flou
-Noir'''
+Noir
+Verrouillage rapide
+Tout effacer dans l’app maintenant ? C’est irréversible.
+Effacer
+Connecter une app de panique ?
+%1$s demande à pouvoir déclencher l’action de panique choisie dans les réglages de cette app. Les autres apps peuvent seulement la fermer et la verrouiller.
+Connecter
+Bouton de panique
+Ajoutez la tuile « Verrouillage rapide » aux réglages rapides, ou connectez une app de panique comme Ripple. L’une ou l’autre fait alors ceci aussitôt, sans ouvrir l’app :
+Fermer et verrouiller
+Fermer, verrouiller et déguiser en calculatrice, si ce n’est déjà fait
+Tout effacer (la tuile demande d’abord)
+Sans mot de passe de l’app, fermer ne verrouille rien.
+Aucune app de panique connectée. Une app de panique se connecte depuis ses propres réglages.
+App de panique connectée : %1$s
+Déconnecter
+Si l’app n’est pas ouverte
+Si vous n’ouvrez pas l’app pendant ce nombre de jours, elle peut envoyer un message que vous écrivez maintenant, et tout effacer. Une notification vous le rappelle la veille. Ouvrir le profil de couverture ne compte pas.
+Jamais
+Après %1$d jours
+Puis tout effacer
+Un jour après le message, ou aussitôt sans message. L’effacement fonctionne même app verrouillée ; le message ne part que si votre profil était ouvert, sans mot de passe ou déverrouillé.
+Message à envoyer
+Envoyé aux contacts choisis, dès que l’app est en ligne.
+Message
+Pas encore de contacts.
+Retirer le message
+Rappels
+Il est temps de rouvrir l’app.
+Profil de couverture
+Un second profil séparé, avec son propre nom, sa propre adresse et ses contacts, pour le cas où l’on vous force à ouvrir l’app. Le mot de passe de couverture, tapé à la place du vôtre, l’ouvre, et ces réglages sur les mots de passe et l’effacement n’y apparaissent pas. Tant qu’il est ouvert, rien n’arrive pour votre propre profil. Quelqu’un qui connaît cette app peut deviner qu’un profil de couverture existe.
+Créer un profil de couverture
+En créer un nouveau
+Supprimer le profil de couverture
+Mot de passe de couverture
+Doit différer de votre mot de passe et du code d’urgence
+Avec un mot de passe, l’app déguisée s’ouvre comme une vraie calculatrice, des notes ou une météo. Pour retrouver vos discussions : dans la calculatrice, tapez le mot de passe comme un nombre puis = (maintenez = pour un mot de passe avec des lettres) ; dans les notes, recherchez-le ; dans la météo, maintenez le nom de la ville et saisissez-le comme ville. Le code d’urgence et le mot de passe de couverture y fonctionnent aussi. Un code erroné n’affiche rien.
+Erreur
+OK
+Supprimer
+Titre
+Note
+Rechercher dans les notes
+Aucune note
+Aucune note trouvée
+Nouvelle note
+Ensoleillé
+Partiellement nuageux
+Nuageux
+Pluie
+Averses
+Choisir une ville
+Hors ligne · mis à jour à %1$s
+Ville
+Valider
+Définissez un mot de passe ci-dessus pour que l’app déguisée s’ouvre comme une vraie calculatrice, des notes ou une météo, et non directement sur vos discussions.'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1260,7 +1427,62 @@ No se han encontrado caras. Las caras de perfil o lejanas pueden pasarse por alt
 Caras tapadas: %1$d. Las caras de perfil o lejanas pueden pasarse por alto.
 Arrastra sobre cualquier otra cosa para taparla; toca un marco para quitarlo. La foto se envía tal como la ves, sin detalles ocultos, y no se guarda en la galería.
 Desenfoque
-Negro'''
+Negro
+Bloqueo rápido
+¿Borrar ahora todo lo de la app? No se puede deshacer.
+Borrar
+¿Conectar una app de pánico?
+%1$s pide poder iniciar la acción de pánico elegida en los ajustes de esta app. Las demás apps solo pueden cerrarla y bloquearla.
+Conectar
+Botón de pánico
+Añade el mosaico «Bloqueo rápido» a los ajustes rápidos, o conecta una app de pánico como Ripple. Cualquiera de los dos hace esto al instante, sin abrir la app:
+Cerrar y bloquear
+Cerrar, bloquear y disfrazar de calculadora, si aún no está disfrazada
+Borrar todo (el mosaico pregunta antes)
+Sin contraseña de la app, cerrar no bloquea nada.
+No hay ninguna app de pánico conectada. Una app de pánico se conecta desde sus propios ajustes.
+App de pánico conectada: %1$s
+Desconectar
+Si no se abre la app
+Si no abres la app durante estos días, puede enviar un mensaje que escribes ahora, y borrarlo todo. Una notificación te lo recuerda el día antes. Abrir el perfil de tapadera no cuenta.
+Nunca
+Tras %1$d días
+Después, borrarlo todo
+Un día después del mensaje, o al instante si no hay. Borrar funciona también con la app bloqueada; el mensaje solo sale si tu perfil estaba abierto, sin contraseña o desbloqueado.
+Mensaje que enviar
+Se envía a los contactos que elijas, en cuanto la app esté en línea.
+Mensaje
+Aún no hay contactos.
+Quitar el mensaje
+Recordatorios
+Es hora de volver a abrir la app.
+Perfil de tapadera
+Un segundo perfil aparte, con su propio nombre, dirección y contactos, para cuando te obliguen a abrir la app. La contraseña de tapadera, escrita en lugar de la tuya, lo abre, y allí no aparecen estos ajustes de contraseñas y borrado. Mientras está abierto, no llega nada para tu propio perfil. Quien conozca esta app puede sospechar que existe un perfil de tapadera.
+Crear un perfil de tapadera
+Empezar uno nuevo
+Eliminar el perfil de tapadera
+Contraseña de tapadera
+Debe ser distinta de tu contraseña y del PIN de emergencia
+Con una contraseña, la app disfrazada se abre como una calculadora, notas o tiempo que funcionan. Para llegar a tus chats: en la calculadora, escribe la contraseña como número y pulsa = (mantén = si tiene letras); en las notas, búscala; en el tiempo, mantén pulsado el nombre de la ciudad y escríbela como ciudad. El PIN de emergencia y la contraseña de tapadera también funcionan allí. Un código incorrecto no muestra nada.
+Error
+Listo
+Eliminar
+Título
+Nota
+Buscar notas
+No hay notas
+No se han encontrado notas
+Nueva nota
+Soleado
+Parcialmente nublado
+Nublado
+Lluvia
+Chubascos
+Elegir una ciudad
+Sin conexión · actualizado a las %1$s
+Ciudad
+Aceptar
+Pon una contraseña arriba para que la app disfrazada se abra como una calculadora, notas o tiempo que funcionan, en vez de directamente en tus chats.'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -1571,7 +1793,62 @@ Nenhum rosto encontrado. Rostos de perfil ou distantes podem escapar.
 Rostos cobertos: %1$d. Rostos de perfil ou distantes podem escapar.
 Arraste sobre qualquer outra coisa para cobri-la; toque em um quadro para removê-lo. A foto é enviada como você a vê, sem detalhes ocultos, e não é salva na galeria.
 Desfoque
-Preto'''
+Preto
+Bloqueio rápido
+Apagar tudo no app agora? Não é possível desfazer.
+Apagar
+Conectar um app de pânico?
+%1$s pede permissão para acionar a ação de pânico escolhida nas configurações deste app. Outros apps só podem fechá-lo e bloqueá-lo.
+Conectar
+Botão de pânico
+Adicione o bloco “Bloqueio rápido” às configurações rápidas, ou conecte um app de pânico como o Ripple. Qualquer um deles faz isto na hora, sem abrir o app:
+Fechar e bloquear
+Fechar, bloquear e disfarçar de calculadora, se ainda não estiver disfarçado
+Apagar tudo (o bloco pergunta antes)
+Sem senha do app, fechar não bloqueia nada.
+Nenhum app de pânico conectado. Um app de pânico se conecta pelas próprias configurações.
+App de pânico conectado: %1$s
+Desconectar
+Se o app não for aberto
+Se você não abrir o app por estes dias, ele pode enviar uma mensagem que você escreve agora, e apagar tudo. Uma notificação lembra você um dia antes. Abrir o perfil de fachada não conta.
+Nunca
+Após %1$d dias
+Depois, apagar tudo
+Um dia após a mensagem, ou na hora sem mensagem. Apagar funciona mesmo com o app bloqueado; a mensagem só sai se o seu perfil estava aberto, sem senha ou desbloqueado.
+Mensagem a enviar
+Enviada aos contatos escolhidos, assim que o app estiver online.
+Mensagem
+Ainda não há contatos.
+Remover mensagem
+Lembretes
+Hora de abrir o app de novo.
+Perfil de fachada
+Um segundo perfil separado, com nome, endereço e contatos próprios, para quando obrigarem você a abrir o app. A senha de fachada, digitada no lugar da sua, abre esse perfil, e lá estas configurações de senhas e apagamento não aparecem. Enquanto ele está aberto, nada chega para o seu próprio perfil. Quem conhece este app pode supor que existe um perfil de fachada.
+Criar um perfil de fachada
+Começar um novo
+Excluir perfil de fachada
+Senha de fachada
+Deve ser diferente da sua senha e do PIN de emergência
+Com uma senha, o app disfarçado abre como uma calculadora, notas ou previsão do tempo que funcionam. Para chegar às suas conversas: na calculadora, digite a senha como número e toque em = (segure = para senha com letras); nas notas, pesquise-a; no tempo, segure o nome da cidade e digite-a como cidade. O PIN de emergência e a senha de fachada também funcionam ali. Um código errado não mostra nada.
+Erro
+Concluído
+Excluir
+Título
+Nota
+Pesquisar notas
+Nenhuma nota
+Nenhuma nota encontrada
+Nova nota
+Ensolarado
+Parcialmente nublado
+Nublado
+Chuva
+Pancadas de chuva
+Escolher uma cidade
+Offline · atualizado às %1$s
+Cidade
+Definir
+Defina uma senha acima para que o app disfarçado abra como uma calculadora, notas ou previsão do tempo que funcionam, e não direto nas suas conversas.'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -1882,7 +2159,62 @@ Tor перезапустится с этими мостами вместо те�
 Скрыто лиц: %1$d. Лица в профиль или вдалеке могут быть пропущены.
 Проведите пальцем по чему-то ещё, чтобы скрыть это; коснитесь рамки, чтобы убрать её. Снимок отправляется таким, каким вы его видите, без скрытых данных, и не сохраняется в галерее.
 Размытие
-Чёрный'''
+Чёрный
+Быстрая блокировка
+Стереть сейчас всё в приложении? Это необратимо.
+Стереть
+Подключить приложение тревоги?
+%1$s просит разрешения запускать действие тревоги, выбранное в настройках этого приложения. Другие приложения могут только закрыть и заблокировать его.
+Подключить
+Кнопка тревоги
+Добавьте плитку «Быстрая блокировка» в быстрые настройки или подключите приложение тревоги, например Ripple. Любое из них сразу сделает следующее, не открывая приложение:
+Закрыть и заблокировать
+Закрыть, заблокировать и замаскировать под калькулятор, если маскировки ещё нет
+Стереть всё (плитка сначала спросит)
+Без пароля приложения закрытие ничего не блокирует.
+Приложение тревоги не подключено. Оно подключается из своих собственных настроек.
+Подключённое приложение тревоги: %1$s
+Отключить
+Если приложение не открывают
+Если вы не откроете приложение столько дней, оно может отправить сообщение, написанное сейчас, и стереть всё. За день до этого придёт уведомление-напоминание. Открытие прикрывающего профиля не считается.
+Никогда
+Через %1$d дн.
+Затем стереть всё
+Через день после сообщения или сразу, если его нет. Стирание работает и при заблокированном приложении; сообщение уйдёт, только если ваш профиль был открыт — без пароля или после разблокировки.
+Сообщение для отправки
+Отправляется выбранным контактам, как только приложение будет в сети.
+Сообщение
+Контактов пока нет.
+Удалить сообщение
+Напоминания
+Пора снова открыть приложение.
+Прикрывающий профиль
+Второй, отдельный профиль со своим именем, адресом и контактами — на случай, если вас заставят открыть приложение. Его открывает прикрывающий пароль, введённый вместо вашего, и в нём нет этих настроек паролей и стирания. Пока он открыт, для вашего настоящего профиля ничего не приходит. Тот, кто знает это приложение, может догадаться, что прикрывающий профиль существует.
+Создать прикрывающий профиль
+Создать заново
+Удалить прикрывающий профиль
+Прикрывающий пароль
+Должен отличаться от вашего пароля и экстренного PIN-кода
+С паролем замаскированное приложение открывается как работающий калькулятор, заметки или погода. Чтобы попасть в чаты: в калькуляторе введите пароль как число и нажмите = (удерживайте = для пароля с буквами); в заметках найдите его поиском; в погоде удерживайте название города и введите пароль как город. Экстренный PIN и прикрывающий пароль там тоже работают. Неверный код ничего не показывает.
+Ошибка
+Готово
+Удалить
+Заголовок
+Заметка
+Поиск заметок
+Заметок нет
+Заметки не найдены
+Новая заметка
+Солнечно
+Переменная облачность
+Облачно
+Дождь
+Ливни
+Выберите город
+Нет сети · обновлено в %1$s
+Город
+Готово
+Задайте выше пароль приложения, чтобы замаскированное приложение открывалось как работающий калькулятор, заметки или погода, а не сразу в чатах.'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -2193,7 +2525,62 @@ Tor 将用这些网桥代替你当前的选择重新启动。只有信任发送�
 已遮挡人脸：%1$d。侧脸或远处的人脸可能会被遗漏。
 在其他任何内容上拖动即可遮挡；点按方框可取消遮挡。照片将按你所见发送，不含隐藏信息，也不会保存到图库。
 模糊
-黑色'''
+黑色
+快速锁定
+现在清除应用中的所有内容？此操作无法撤销。
+清除
+连接紧急应用？
+%1$s 请求允许触发本应用设置中选择的紧急操作。其他应用只能让它关闭并锁定。
+连接
+紧急按钮
+将“快速锁定”图块添加到快捷设置，或连接 Ripple 等紧急应用。两者都会立即执行以下操作，无需打开应用：
+关闭并锁定
+关闭、锁定并伪装成计算器（若尚未伪装）
+清除所有内容（图块会先询问）
+没有应用密码时，关闭不会锁定任何内容。
+未连接紧急应用。紧急应用需在其自身设置中连接。
+已连接的紧急应用：%1$s
+断开连接
+如果长时间未打开应用
+如果你这么多天没有打开应用，它可以发送你现在写好的消息，并清除所有内容。前一天会有通知提醒你。打开掩护资料不计算在内。
+从不
+%1$d 天后
+然后清除所有内容
+在消息发送一天后；如果没有消息则立即清除。应用锁定时也能清除；只有在你的资料处于打开状态（无密码或已解锁）时消息才会发出。
+要发送的消息
+在应用联网后立即发送给你选择的联系人。
+消息
+还没有联系人。
+移除消息
+提醒
+该再次打开应用了。
+掩护资料
+第二个独立的资料，有自己的名称、地址和联系人，用于你被迫打开应用的情况。输入掩护密码（而不是你的密码）即可打开它，其中不会出现这些关于密码和清除的设置。打开期间，你自己的资料收不到任何内容。了解本应用的人可能会猜到存在掩护资料。
+设置掩护资料
+重新创建
+删除掩护资料
+掩护密码
+必须与你的密码和紧急 PIN 不同
+设置应用密码后，伪装的应用会以可用的计算器、便签或天气应用打开。要进入聊天：在计算器中把密码作为数字输入并按 =（密码含字母时长按 =）；在便签中搜索它；在天气中长按城市名称，并把它作为城市输入。紧急 PIN 和掩护密码在那里同样有效。错误的代码不会显示任何内容。
+错误
+完成
+删除
+标题
+便签
+搜索便签
+没有便签
+未找到便签
+新便签
+晴
+局部多云
+多云
+雨
+阵雨
+选择城市
+离线 · 更新于 %1$s
+城市
+设置
+请在上方设置应用密码，这样伪装的应用会以可用的计算器、便签或天气应用打开，而不是直接进入聊天。'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -2504,7 +2891,62 @@ Tor가 현재 선택 대신 이 브리지로 다시 시작합니다. 보낸 사�
 가린 얼굴: %1$d. 옆모습이나 멀리 있는 얼굴은 놓칠 수 있습니다.
 다른 부분을 드래그하면 가려지고, 테두리를 탭하면 가림이 해제됩니다. 사진은 보이는 그대로 숨은 정보 없이 전송되며 갤러리에 저장되지 않습니다.
 흐림
-검정'''
+검정
+빠른 잠금
+지금 앱의 모든 내용을 지울까요? 되돌릴 수 없습니다.
+지우기
+긴급 앱을 연결할까요?
+%1$s에서 이 앱 설정에서 선택한 긴급 동작을 실행할 수 있도록 허용을 요청합니다. 다른 앱은 앱을 닫고 잠그는 것만 할 수 있습니다.
+연결
+긴급 버튼
+빠른 설정에 ‘빠른 잠금’ 타일을 추가하거나 Ripple 같은 긴급 앱을 연결하세요. 어느 쪽이든 앱을 열지 않고 즉시 다음을 실행합니다.
+닫고 잠그기
+닫고 잠근 뒤 계산기로 위장(아직 위장하지 않은 경우)
+모두 지우기(타일은 먼저 확인)
+앱 비밀번호가 없으면 닫아도 아무것도 잠기지 않습니다.
+연결된 긴급 앱이 없습니다. 긴급 앱은 그 앱의 설정에서 연결합니다.
+연결된 긴급 앱: %1$s
+연결 해제
+앱을 열지 않으면
+이 기간 동안 앱을 열지 않으면 지금 작성한 메시지를 보내고 모든 내용을 지울 수 있습니다. 하루 전에 알림으로 알려 드립니다. 위장 프로필을 여는 것은 포함되지 않습니다.
+안 함
+%1$d일 후
+그다음 모두 지우기
+메시지를 보내고 하루 뒤, 메시지가 없으면 즉시. 앱이 잠겨 있어도 지울 수 있지만, 메시지는 내 프로필이 열려 있을 때(비밀번호 없음 또는 잠금 해제)만 전송됩니다.
+보낼 메시지
+앱이 온라인이 되는 즉시 선택한 연락처로 보냅니다.
+메시지
+아직 연락처가 없습니다.
+메시지 삭제
+알림
+앱을 다시 열 때가 되었습니다.
+위장 프로필
+앱을 억지로 열어야 할 때를 위한, 이름·주소·연락처가 따로 있는 두 번째 프로필입니다. 내 비밀번호 대신 위장 비밀번호를 입력하면 열리며, 그 안에는 비밀번호와 삭제에 관한 이 설정이 나타나지 않습니다. 열려 있는 동안 내 프로필로는 아무것도 도착하지 않습니다. 이 앱을 아는 사람은 위장 프로필이 있다고 짐작할 수 있습니다.
+위장 프로필 만들기
+새로 만들기
+위장 프로필 삭제
+위장 비밀번호
+내 비밀번호 및 긴급 PIN과 달라야 합니다
+앱 비밀번호가 있으면 위장한 앱이 실제로 작동하는 계산기, 메모, 날씨 앱으로 열립니다. 채팅으로 가려면: 계산기에서는 비밀번호를 숫자로 입력하고 =를 누르세요(문자가 있는 비밀번호는 =를 길게 누름). 메모에서는 비밀번호를 검색하고, 날씨에서는 도시 이름을 길게 눌러 도시로 입력하세요. 긴급 PIN과 위장 비밀번호도 그곳에서 작동합니다. 잘못된 코드는 아무것도 보여 주지 않습니다.
+오류
+완료
+삭제
+제목
+메모
+메모 검색
+메모 없음
+메모를 찾을 수 없음
+새 메모
+맑음
+구름 조금
+흐림
+비
+소나기
+도시 선택
+오프라인 · %1$s 업데이트
+도시
+설정
+위에서 앱 비밀번호를 설정하면 위장한 앱이 채팅 대신 실제로 작동하는 계산기, 메모, 날씨 앱으로 열립니다.'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -2815,7 +3257,62 @@ Tor は現在の選択の代わりにこれらのブリッジで再起動しま�
 隠した顔：%1$d。横顔や遠くの顔は見逃されることがあります。
 ほかの部分はドラッグで隠せます。枠をタップすると元に戻ります。写真は見たとおりに、隠れた情報なしで送信され、ギャラリーには保存されません。
 ぼかし
-黒'''
+黒
+クイックロック
+アプリ内のすべてを今すぐ消去しますか？元に戻せません。
+消去
+緊急アプリを接続しますか？
+%1$s が、このアプリの設定で選んだ緊急動作の実行を許可するよう求めています。他のアプリはアプリを閉じてロックすることしかできません。
+接続
+緊急ボタン
+クイック設定に「クイックロック」タイルを追加するか、Ripple などの緊急アプリを接続してください。どちらも、アプリを開かずにすぐ次の動作をします：
+閉じてロック
+閉じてロックし、まだなら電卓に偽装
+すべて消去（タイルは先に確認）
+アプリのパスワードがない場合、閉じても何もロックされません。
+緊急アプリは接続されていません。緊急アプリはそのアプリ自身の設定から接続します。
+接続中の緊急アプリ：%1$s
+接続を解除
+アプリが開かれない場合
+この日数アプリを開かないと、今書いておくメッセージを送り、すべてを消去できます。前日に通知でお知らせします。カバープロフィールを開いても数えません。
+しない
+%1$d 日後
+その後すべて消去
+メッセージの 1 日後、メッセージがなければすぐに。アプリがロックされていても消去できますが、メッセージが送られるのは自分のプロフィールが開いている（パスワードなし、またはロック解除済み）場合のみです。
+送るメッセージ
+アプリがオンラインになりしだい、選んだ連絡先に送ります。
+メッセージ
+まだ連絡先がありません。
+メッセージを削除
+リマインダー
+そろそろアプリを開いてください。
+カバープロフィール
+アプリを開くよう強いられたときのための、名前・アドレス・連絡先が別の 2 つ目のプロフィールです。自分のパスワードの代わりにカバーパスワードを入力すると開き、そこにはパスワードや消去に関するこれらの設定は表示されません。開いている間、自分のプロフィールには何も届きません。このアプリを知っている人には、カバープロフィールの存在を推測されるかもしれません。
+カバープロフィールを作成
+新しく作り直す
+カバープロフィールを削除
+カバーパスワード
+自分のパスワードや緊急 PIN とは別のものにしてください
+アプリのパスワードがあると、偽装したアプリは実際に使える電卓・メモ・天気アプリとして開きます。チャットへ進むには：電卓ではパスワードを数字として入力して = を押します（文字を含むパスワードは = を長押し）。メモではそれを検索し、天気では都市名を長押しして都市として入力します。緊急 PIN とカバーパスワードもそこで使えます。間違ったコードでは何も表示されません。
+エラー
+完了
+削除
+タイトル
+メモ
+メモを検索
+メモはありません
+メモが見つかりません
+新しいメモ
+晴れ
+晴れ時々曇り
+曇り
+雨
+にわか雨
+都市を選択
+オフライン · %1$s に更新
+都市
+設定
+上でアプリのパスワードを設定すると、偽装したアプリはチャットではなく、実際に使える電卓・メモ・天気アプリとして開きます。'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -3126,7 +3623,62 @@ Onion Messenger قيد التشغيل
 الوجوه المخفاة: %1$d. قد تفوت الوجوه الجانبية أو البعيدة.
 اسحب فوق أي شيء آخر لإخفائه، واضغط على إطار لإلغاء إخفائه. تُرسل الصورة كما تراها، دون تفاصيل مخفية، ولا تُحفظ في المعرض.
 تمويه
-أسود'''
+أسود
+قفل سريع
+هل تريد محو كل ما في التطبيق الآن؟ لا يمكن التراجع عن ذلك.
+محو
+هل تريد ربط تطبيق طوارئ؟
+يطلب %1$s السماح له بتشغيل إجراء الطوارئ المختار في إعدادات هذا التطبيق. التطبيقات الأخرى يمكنها فقط إغلاقه وقفله.
+ربط
+زر الطوارئ
+أضف مربع «قفل سريع» إلى الإعدادات السريعة، أو اربط تطبيق طوارئ مثل Ripple. أيٌّ منهما يقوم فورًا بما يلي دون فتح التطبيق:
+الإغلاق والقفل
+الإغلاق والقفل والتمويه كآلة حاسبة، إن لم يكن مموّهًا
+محو كل شيء (المربع يسأل أولًا)
+بدون كلمة مرور للتطبيق، لا يقفل الإغلاق أي شيء.
+لا يوجد تطبيق طوارئ مرتبط. يرتبط تطبيق الطوارئ من إعداداته الخاصة.
+تطبيق الطوارئ المرتبط: %1$s
+فصل
+إذا لم يُفتح التطبيق
+إذا لم تفتح التطبيق طوال هذه الأيام، يمكنه إرسال رسالة تكتبها الآن، ومحو كل شيء. يذكّرك إشعار قبل ذلك بيوم. فتح الملف الشخصي البديل لا يُحتسب.
+أبدًا
+بعد %1$d أيام
+ثم محو كل شيء
+بعد الرسالة بيوم، أو فورًا إن لم تكن هناك رسالة. يعمل المحو حتى والتطبيق مقفل؛ أما الرسالة فلا تُرسل إلا إذا كان ملفك مفتوحًا، دون كلمة مرور أو بعد فتح القفل.
+الرسالة المراد إرسالها
+تُرسل إلى جهات الاتصال التي تختارها، فور اتصال التطبيق بالشبكة.
+الرسالة
+لا توجد جهات اتصال بعد.
+إزالة الرسالة
+تذكيرات
+حان وقت فتح التطبيق مرة أخرى.
+ملف شخصي بديل
+ملف شخصي ثانٍ منفصل، باسمه وعنوانه وجهات اتصاله، لحالات إجبارك على فتح التطبيق. تفتحه كلمة المرور البديلة عند كتابتها بدل كلمتك، ولا تظهر فيه إعدادات كلمات المرور والمحو هذه. أثناء فتحه لا يصل شيء إلى ملفك الحقيقي. من يعرف هذا التطبيق قد يخمّن وجود ملف بديل.
+إعداد ملف شخصي بديل
+إنشاء ملف جديد
+حذف الملف البديل
+كلمة المرور البديلة
+يجب أن تختلف عن كلمة مرورك ورمز PIN للطوارئ
+مع كلمة مرور للتطبيق، يُفتح التطبيق المموّه كآلة حاسبة أو ملاحظات أو طقس تعمل فعلًا. للوصول إلى محادثاتك: في الآلة الحاسبة اكتب كلمة المرور كرقم واضغط = (اضغط مطولًا على = لكلمة مرور فيها حروف)؛ في الملاحظات ابحث عنها؛ في الطقس اضغط مطولًا على اسم المدينة واكتبها كمدينة. يعمل رمز PIN للطوارئ وكلمة المرور البديلة هناك أيضًا. الرمز الخاطئ لا يُظهر شيئًا.
+خطأ
+تم
+حذف
+العنوان
+ملاحظة
+البحث في الملاحظات
+لا توجد ملاحظات
+لم يُعثر على ملاحظات
+ملاحظة جديدة
+مشمس
+غائم جزئيًا
+غائم
+مطر
+زخات
+اختر مدينة
+غير متصل · آخر تحديث %1$s
+المدينة
+تعيين
+عيّن كلمة مرور للتطبيق أعلاه ليُفتح التطبيق المموّه كآلة حاسبة أو ملاحظات أو طقس تعمل فعلًا، بدل فتح محادثاتك مباشرة.'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -3437,7 +3989,62 @@ Tor با این پل‌ها به جای انتخاب فعلی شما دوبار�
 چهره‌های پوشانده: %1$d. چهره‌های نیم‌رخ یا دور ممکن است از قلم بیفتند.
 برای پوشاندن هر چیز دیگر روی آن بکشید؛ برای برداشتن پوشش روی کادر ضربه بزنید. عکس همان‌طور که می‌بینید، بدون جزئیات پنهان، فرستاده می‌شود و در گالری ذخیره نمی‌شود.
 محو
-سیاه'''
+سیاه
+قفل سریع
+همه‌چیز در برنامه همین حالا پاک شود؟ این کار برگشت‌پذیر نیست.
+پاک کردن
+برنامهٔ اضطراری وصل شود؟
+%1$s اجازه می‌خواهد کار اضطراری انتخاب‌شده در تنظیمات این برنامه را اجرا کند. برنامه‌های دیگر فقط می‌توانند آن را ببندند و قفل کنند.
+وصل کردن
+دکمهٔ اضطراری
+کاشی «قفل سریع» را به تنظیمات سریع اضافه کنید، یا یک برنامهٔ اضطراری مثل Ripple را وصل کنید. هر کدام بی‌درنگ و بدون باز کردن برنامه این کار را می‌کند:
+بستن و قفل کردن
+بستن، قفل کردن و پنهان کردن به شکل ماشین‌حساب، اگر هنوز پنهان نشده
+پاک کردن همه‌چیز (کاشی اول می‌پرسد)
+بدون گذرواژهٔ برنامه، بستن چیزی را قفل نمی‌کند.
+هیچ برنامهٔ اضطراری وصل نیست. برنامهٔ اضطراری از تنظیمات خودش وصل می‌شود.
+برنامهٔ اضطراری وصل‌شده: %1$s
+قطع اتصال
+اگر برنامه باز نشود
+اگر این تعداد روز برنامه را باز نکنید، می‌تواند پیامی را که حالا می‌نویسید بفرستد و همه‌چیز را پاک کند. یک روز قبل، اعلانی یادآوری می‌کند. باز کردن نمایهٔ پوششی حساب نمی‌شود.
+هرگز
+پس از %1$d روز
+سپس پاک کردن همه‌چیز
+یک روز پس از پیام، یا بی‌درنگ اگر پیامی نباشد. پاک کردن حتی وقتی برنامه قفل است کار می‌کند؛ پیام فقط وقتی فرستاده می‌شود که نمایهٔ شما باز بوده، بدون گذرواژه یا پس از باز کردن قفل.
+پیام برای فرستادن
+به مخاطبانی که انتخاب می‌کنید فرستاده می‌شود، به محض آنلاین شدن برنامه.
+پیام
+هنوز مخاطبی نیست.
+حذف پیام
+یادآوری‌ها
+وقت آن است که برنامه را دوباره باز کنید.
+نمایهٔ پوششی
+نمایهٔ دوم و جداگانه با نام، نشانی و مخاطبان خودش، برای وقتی که مجبورتان می‌کنند برنامه را باز کنید. گذرواژهٔ پوششی، اگر به جای گذرواژهٔ خودتان وارد شود، آن را باز می‌کند و در آن این تنظیمات گذرواژه و پاک‌سازی دیده نمی‌شود. تا وقتی باز است، چیزی برای نمایهٔ واقعی شما نمی‌رسد. کسی که این برنامه را می‌شناسد ممکن است حدس بزند نمایهٔ پوششی وجود دارد.
+ساختن نمایهٔ پوششی
+ساختن یکی تازه
+حذف نمایهٔ پوششی
+گذرواژهٔ پوششی
+باید با گذرواژهٔ شما و پین اضطراری فرق داشته باشد
+با گذرواژهٔ برنامه، برنامهٔ پنهان‌شده به شکل ماشین‌حساب، یادداشت یا آب‌وهوای واقعاً کارا باز می‌شود. برای رسیدن به گفتگوها: در ماشین‌حساب گذرواژه را به شکل عدد وارد کنید و = را بزنید (برای گذرواژهٔ حرف‌دار = را نگه دارید)؛ در یادداشت‌ها آن را جستجو کنید؛ در آب‌وهوا نام شهر را نگه دارید و آن را به‌عنوان شهر وارد کنید. پین اضطراری و گذرواژهٔ پوششی هم آنجا کار می‌کنند. کد نادرست چیزی نشان نمی‌دهد.
+خطا
+تمام
+حذف
+عنوان
+یادداشت
+جستجو در یادداشت‌ها
+یادداشتی نیست
+یادداشتی پیدا نشد
+یادداشت تازه
+آفتابی
+نیمه‌ابری
+ابری
+باران
+رگبار
+انتخاب شهر
+آفلاین · آخرین به‌روزرسانی %1$s
+شهر
+تنظیم
+بالا یک گذرواژه برای برنامه بگذارید تا برنامهٔ پنهان‌شده به شکل ماشین‌حساب، یادداشت یا آب‌وهوای کارا باز شود، نه مستقیم در گفتگوهایتان.'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

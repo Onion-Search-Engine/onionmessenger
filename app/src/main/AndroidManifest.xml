@@ -30,6 +30,9 @@
     <uses-feature
         android:name="android.hardware.bluetooth_le"
         android:required="false" />
+    <!-- Only if the user chooses what happens when the app is not opened for some days: the check has
+         to go on after the phone restarts. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Scanning contact codes. Requested only when the user taps "Scan". -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature
@@ -121,6 +124,46 @@
             android:authorities="${applicationId}.app"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <!-- The panic tile, which the user can add to the quick settings. -->
+        <service
+            android:name=".PanicTile"
+            android:exported="true"
+            android:icon="@drawable/ic_lock"
+            android:label="@string/panic_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Requests from panic apps that follow PanicKit, such as Ripple. -->
+        <activity
+            android:name=".PanicActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.OnionMessenger.Translucent">
+            <intent-filter>
+                <action android:name="info.guardianproject.panic.action.TRIGGER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="info.guardianproject.panic.action.CONNECT" />
+                <action android:name="info.guardianproject.panic.action.DISCONNECT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Looks whether the app has gone unopened for too long. Does nothing unless that is chosen. -->
+        <receiver
+            android:name=".IdleCheck$Receiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <service
             android:name=".ConnectionService"

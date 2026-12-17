@@ -116,7 +116,8 @@ have to add you again.
 |------|--------|
 | Private keys, ratchet sessions, the key of your I2P address, name, picture, contacts, requests, invitations, messages, settings | Encrypted twice with AES-256-GCM: under a random data key, and under an Android Keystore key |
 | The data key | Without an app password, encrypted under the Keystore key only. With one, also under a key derived from the password with Argon2id (64 MiB, 3 passes) |
-| Whether there is a password, the emergency PIN as an Argon2id hash, the lock options | Encrypted under the Keystore key, as they are needed before the password is entered |
+| Whether there is a password, the emergency PIN as an Argon2id hash, the cover profile's data key under the cover password, the lock, panic and not-opening options | Encrypted under the Keystore key, as they are needed before the password is entered |
+| Notes and city of the disguise screens | Encrypted under the Keystore key only, as they are shown before the password is entered |
 | Sent and received files | Encrypted with AES-256-GCM, each under its own random key, which is stored with the message |
 | Key and name of your Tor address | Readable by the app only, but not encrypted by it, because Tor needs the files |
 | Cache and state of Tor and of the I2P router, chosen language | Readable by the app only, not encrypted by it |
@@ -149,6 +150,35 @@ These settings are for a phone that someone else may take or look at.
   plain icon. Notifications then carry that name and say nothing about messages or names. The real name
   still appears in the phone's list of apps in the system settings, and inside the app, after the lock
   screen, which shows neither name nor logo. Some launchers take a moment to show the change.
+- **Disguise screens.** With an app password, a disguised app opens as a working calculator, notes or
+  weather app instead of the lock screen. The password, the cover password or the emergency PIN does
+  there what it does on the lock screen when typed as a number followed by = in the calculator (holding
+  = shows the plain lock screen, for passwords with letters), searched for in the notes, or entered as
+  the city in the weather app, after holding the city's name. A wrong code shows nothing, and tries made
+  there are neither counted nor slowed down, as most of what is typed is no try at all: the password
+  should be long. Notes and the city are kept apart, encrypted under the Keystore key only, and a code
+  is never stored as the city. The weather is made up from the city and the date, and marked as
+  offline: asking a weather service would tell it where the phone is.
+- **Panic button.** A *Quick lock* tile, which the user adds to the quick settings, and panic apps that
+  follow PanicKit, such as Ripple, close the app at once without showing it, which locks it if it has a
+  password. As chosen, they also disguise it as a calculator, or erase everything as the emergency PIN
+  does; the tile asks before erasing. Any app can send a panic request, so only the one panic app that
+  the user connected may hide or erase: Android names the sender of a request that expects an answer,
+  as PanicKit's do, and connecting is confirmed on screen. Other requests only close and lock.
+- **If the app is not opened.** Optionally, after 3, 7, 14 or 30 days without the user opening their
+  own profile: a plain reminder a day before, then a message written in advance to chosen contacts, then,
+  if chosen, erasing everything, a day after the message so that it can go out, or at once without
+  one. An alarm and the phone's start-up wake the app to check, so it also works while the app is not
+  running; Android may deliver such alarms an hour or so late. Erasing needs no password; the message
+  can only be sent while the user's profile is open, without a password or unlocked.
+- **Cover profile.** With an app password, a cover password opens a second, separate profile instead
+  of the user's own: its own name, keys, Tor address, contacts and files, in a directory of its own and
+  under its own data key. It is set up empty, by typing the cover password on the lock screen. In it,
+  the settings about passwords, the emergency PIN, panic, not opening and the cover itself do not
+  appear. One process opens one profile, so while the cover is open, the user's own receives nothing.
+  Checking the lock takes the same time with or without a cover profile. Opening the cover does not
+  count as opening the app. This is not a strong denial: someone who knows the app, or looks at its
+  files with the phone's keys, can tell that a second profile exists.
 
 ## Contact requests
 
@@ -447,6 +477,18 @@ appeared for sharing; the look for new versions reached GitHub over Tor, and a b
 0.12.0-beta found 0.13.0-beta, showed a notification and, being signed with a debug certificate, the
 warning about another certificate; and five wrong passwords erased the app. Bridges received in a
 message are covered by automated tests only.
+
+For 0.15.0-beta, on two emulators, a picture chosen with the paper clip was covered by hand, blurred and
+black, and one was taken with the in-app camera; both arrived, and the gallery stayed empty. Finding
+faces was not tried on a real face.
+
+For 0.16.0-beta, on an emulator: the calculator computed 12+30 and opened the chats for the password
+typed as a number; the cover password opened a new, empty profile, whose privacy settings showed no
+password, PIN, panic or cover sections, and the real password then opened the real profile; the tile
+closed the app; a panic request from an app that was not connected, with erasing chosen, only closed it
+and erased nothing; the notes and the weather app opened the chats for the password, and the city was
+not stored as the password; and with 3 days chosen and erasing on, a debug build told to pretend that
+time had passed showed the reminder at two and a half days and erased everything at three.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

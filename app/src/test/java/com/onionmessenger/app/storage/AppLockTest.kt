@@ -112,4 +112,65 @@ class AppLockTest {
         outer.write("other", outer.read("profile")!!)
         assertThrows(GeneralSecurityException::class.java) { sealed.read("other") }
     }
+
+    @Test
+    fun `the cover password opens a key of its own, and goes with the password`() {
+        val lock = lock()
+        val key = lock.keyWithoutPassword()!!
+        lock.setPassword(key, "correct horse")
+        val coverKey = lock.setCover("1357")
+        assertFalse(coverKey.contentEquals(key))
+        val later = lock()
+        assertTrue(later.options.value.hasCover)
+        val cover = later.attempt("1357") as AppLock.Attempt.Opened
+        assertTrue(cover.cover)
+        assertArrayEquals(coverKey, cover.key)
+        val own = later.attempt("correct horse") as AppLock.Attempt.Opened
+        assertFalse(own.cover)
+        assertTrue(later.isCoverPassword("1357"))
+        later.removePassword(key)
+        assertFalse(lock().options.value.hasCover)
+    }
+
+    @Test
+    fun `tries from the disguise screens are neither counted nor slowed down`() {
+        val lock = lock()
+        val key = lock.keyWithoutPassword()!!
+        lock.setPassword(key, "correct horse")
+        lock.setWipeAfter(5)
+        repeat(20) { assertEquals(AppLock.Attempt.Wrong, lock.attempt("12345$it", counted = false)) }
+        assertTrue(lock.attempt("correct horse", counted = false) is AppLock.Attempt.Opened)
+        lock.setEmergencyPin("2468")
+        assertEquals(AppLock.Attempt.Emergency, lock.attempt("2468", counted = false))
+        // Counted ones still are.
+        repeat(4) { assertEquals(AppLock.Attempt.Wrong, lock.attempt("nope$it")) }
+    }
+
+    @Test
+    fun `the deadline for not opening follows the last opening`() {
+        val lock = lock()
+        assertNull(lock.idleDeadline())
+        lock.setIdle(7, erase = true)
+        assertEquals(now + 7 * AppLock.DAY, lock.idleDeadline())
+        now += 30 * 60_000L
+        lock.opened()
+        // Not written more than once an hour.
+        assertEquals(now - 30 * 60_000L + 7 * AppLock.DAY, lock().idleDeadline())
+        now += 2 * 60 * 60_000L
+        lock.opened()
+        assertEquals(now + 7 * AppLock.DAY, lock().idleDeadline())
+        assertTrue(lock().options.value.idleErase)
+        lock.setIdle(null, erase = false)
+        assertNull(lock().idleDeadline())
+    }
+
+    @Test
+    fun `the panic action and the connected panic app are kept`() {
+        val lock = lock()
+        assertEquals(AppLock.PanicAction.LOCK, lock.options.value.panicAction)
+        lock.setPanicAction(AppLock.PanicAction.ERASE)
+        lock.setPanicTrigger("info.guardianproject.ripple")
+        assertEquals(AppLock.PanicAction.ERASE, lock().options.value.panicAction)
+        assertEquals("info.guardianproject.ripple", lock().options.value.panicTrigger)
+    }
 }
