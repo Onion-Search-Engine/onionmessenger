@@ -185,6 +185,13 @@ class TorTransport(
             if (input.readUnsignedByte() != 5 || input.readUnsignedByte() != 0) {
                 throw IOException("SOCKS handshake refused")
             }
+            socksRequest(socket, host, port)
+        }
+
+        /** The CONNECT request of SOCKS5, once the handshake is done. */
+        internal fun socksRequest(socket: Socket, host: String, port: Int) {
+            val input = DataInputStream(socket.getInputStream())
+            val output = socket.getOutputStream()
             val name = host.toByteArray(Charsets.US_ASCII)
             output.write(
                 byteArrayOf(5, 1, 0, 3, name.size.toByte()) + name +

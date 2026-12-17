@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-16 December 2026.
+17 December 2026.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
@@ -24,6 +24,11 @@ Profiles you exported and files you saved elsewhere stay where you put them.
 - **The networks you use** carry encrypted data. Over Tor or I2P, your internet provider can see that
   you use that network, but not who you talk to. The volunteers who run these networks and the bridges
   are independent of us. On its first start, I2P downloads a list of routers from its public servers.
+- **With automatic bridges**, the app asks the Tor Project's bridge service which bridges work in your
+  country, every few days or when none connects, and with any bridge it fetches a fresh copy of the
+  public bridges once a week. The request goes through a content delivery network, which sees your IP
+  address but not the content. The Tor Project sees your IP address and the kinds of bridge the app can
+  use, and nothing about you or your contacts.
 - **On Wi-Fi and Bluetooth**, people nearby can see that someone uses the app.
 - **With direct connections**, which are off until you allow them for a contact, that contact and the
   networks in between see your IP address.

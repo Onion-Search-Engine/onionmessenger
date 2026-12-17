@@ -109,6 +109,7 @@ private fun Settings.isEnabled(scheme: String) = when (scheme) {
 private val BridgeMode.label
     get() = when (this) {
         BridgeMode.NONE -> R.string.bridge_none
+        BridgeMode.AUTO -> R.string.bridge_auto
         BridgeMode.OBFS4 -> R.string.bridge_obfs4
         BridgeMode.SNOWFLAKE -> R.string.bridge_snowflake
         BridgeMode.CUSTOM -> R.string.bridge_custom
@@ -242,6 +243,7 @@ private fun BridgeOptions(settings: Settings, change: ((Settings) -> Settings) -
             }
         }
     }
+    if (selected == BridgeMode.AUTO) Text(stringResource(R.string.bridge_auto_body), style = MaterialTheme.typography.bodyMedium)
     if (selected == BridgeMode.CUSTOM) {
         val valid = runCatching { BridgeLine.parseAll(lines) }.getOrNull()?.isNotEmpty() == true
         val showError = lines.isNotBlank() && !valid

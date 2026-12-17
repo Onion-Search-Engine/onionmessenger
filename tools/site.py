@@ -161,7 +161,7 @@ INDEX = f"""
       <div class="faq">
         <details open><summary>Do both phones have to be online?</summary><p>Yes, at the same time, because no server keeps the message. Connecting through Tor can take from a few seconds to a couple of minutes. The app stays connected in the background, which uses some battery.</p></details>
         <details><summary>Why do messages arrive late when the screen is off?</summary><p>Your phone has probably put the app to sleep to save battery. Open Settings, “Running in the background”, and allow the app to stay awake. On Samsung phones, also add it to the apps that never sleep, under the background usage limits in the battery settings.</p></details>
-        <details><summary>Do I need another app for Tor or I2P?</summary><p>No. Both are built in. Where Tor is blocked, choose an obfs4 or Snowflake bridge in the settings, or enter your own.</p></details>
+        <details><summary>Do I need another app for Tor or I2P?</summary><p>No. Both are built in. Where Tor is blocked, choose automatic bridges in the settings: the app asks the Tor Project which ones work in your country, and tells you on the chat list when Tor cannot connect. You can also pick obfs4 or Snowflake, or enter your own.</p></details>
         <details><summary>Can I download it?</summary><p>Yes, as an experimental beta for Android 8.0 or later. The <a href="download.html">download page</a> explains how to install it, and the <a href="roadmap.html">roadmap</a> lists what is missing. The app is free software under the GNU General Public License, version 3.</p></details>
         <details><summary>Can I rely on it if secrecy is vital?</summary><p>No. Nobody independent has reviewed it so far. The <a href="security.html">security page</a> says what is protected and what is not.</p></details>
       </div>
@@ -222,7 +222,7 @@ ARCHITECTURE = """
         <tr><td>I2P</td><td>Anywhere with internet</td><td>Your network and the I2P routers you connect to see that you use I2P</td></tr>
       </tbody>
     </table></div>
-    <p>Where Tor is blocked, the app can use obfs4 or Snowflake bridges, either built in or your own. If no bridge answers it waits, and never connects to Tor without one.</p>
+    <p>Where Tor is blocked, the app can use bridges. With automatic bridges it asks the Tor Project's Moat service, as Tor Browser does, which bridges work in your country: obfs4, Snowflake, WebTunnel or meek. The request is disguised as a visit to a site on a content delivery network, and encrypted all the way to the Tor Project. If a kind of bridge does not connect within a few minutes, the app tries the next. Built-in obfs4 and Snowflake bridges and your own bridge lines work too. If no bridge answers it waits, and never connects to Tor without one.</p>
     <p>I2P needs no other app: its router runs inside this one. It does not publish your IP address in the I2P directory, and carries no traffic for others.</p>
     <h2>Contact codes</h2>
     <p>A contact code holds a name, a list of typed addresses such as <code>tor:….onion</code>, and a SHA-256 fingerprint of both public keys. The ML-KEM key alone is over a kilobyte, which makes for an awkward QR code, so the keys are downloaded on first contact and checked against the fingerprint before use.</p>
@@ -300,7 +300,7 @@ ROADMAP = """
       <li>Small previews of received pictures in the chat</li>
       <li>A Double Ratchet with X25519 and ML-KEM-768</li>
       <li>Connections over Tor, I2P, local Wi-Fi, Bluetooth and, if allowed, direct IP. All but direct IP have worked between two real phones</li>
-      <li>Tor bridges: obfs4, Snowflake and your own</li>
+      <li>Tor bridges: automatic from the Tor Project, obfs4, Snowflake, WebTunnel, meek and your own, with a hint when Tor cannot connect</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -345,7 +345,7 @@ CONTACT = """
 PRIVACY = """
     <h1>Privacy policy</h1>
     <p class="lead">The app has no server of ours and no account, and it sends us nothing. There are no statistics, advertisements, trackers or automatic crash reports.</p>
-    <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 16 December 2026.</p>
+    <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 17 December 2026.</p>
     <h2>What stays on your phone</h2>
     <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. Android's own backup is switched off for this app.</p>
     <p>Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything. Profiles you exported and files you saved elsewhere stay where you put them.</p>
@@ -354,6 +354,7 @@ PRIVACY = """
       <li><strong>Your contacts</strong> receive your name, your picture if you chose one, your addresses, your public keys and what you send them. They keep their copy. Neither you nor we can delete it.</li>
       <li><strong>Someone whose code you add</strong> receives a request with your name, addresses, public keys and the message you write with it, even if they do not accept. You only learn if they accept.</li>
       <li><strong>The networks you use</strong> carry encrypted data. Over Tor or I2P, your internet provider can see that you use that network, but not who you talk to. The volunteers who run these networks and the bridges are independent of us. On its first start, I2P downloads a list of routers from its public servers.</li>
+      <li><strong>With automatic bridges</strong>, the app asks the Tor Project's bridge service which bridges work in your country, every few days or when none connects, and with any bridge it fetches a fresh copy of the public bridges once a week. The request goes through a content delivery network, which sees your IP address but not the content. The Tor Project sees your IP address and the kinds of bridge the app can use, and nothing about you or your contacts.</li>
       <li><strong>On Wi-Fi and Bluetooth</strong>, people nearby can see that someone uses the app.</li>
       <li><strong>With direct connections</strong>, which are off until you allow them for a contact, that contact and the networks in between see your IP address.</li>
       <li><strong>Apps you open a file with</strong> receive that file.</li>

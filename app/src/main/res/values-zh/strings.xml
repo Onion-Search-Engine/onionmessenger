@@ -189,4 +189,11 @@
     <string name="mark_unverified">取消验证</string>
     <string name="in_person">我们在一起</string>
     <string name="in_person_body">我是直接从对方手机上扫描此代码的。该联系人将标记为已验证。</string>
+    <string name="bridge_auto">自动（推荐）</string>
+    <string name="bridge_auto_body">应用会向 Tor Project 询问哪些网桥在您的国家可用，如果某种网桥无法连接，就换另一种。该请求看起来像访问一个普通网站。Tor Project 和传输它的网络能看到您的 IP 地址，但永远看不到您的消息。</string>
+    <string name="bridge_use_auto">自动查找网桥</string>
+    <string name="tor_stalled">Tor 无法连接</string>
+    <string name="tor_stalled_none">您所在地区可能封锁了 Tor。网桥可以绕过封锁。</string>
+    <string name="tor_stalled_auto">正在尝试其他网桥，可能需要几分钟。您也可以自己选择网桥。</string>
+    <string name="tor_stalled_other">此网桥在您所在地区可能被封锁。请尝试自动网桥或其他类型。</string>
 </resources>

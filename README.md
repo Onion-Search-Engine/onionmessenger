@@ -161,10 +161,19 @@ app does not ask any outside server for your address, so behind a router you nee
 port shown in the settings and enter your public address there. Many mobile networks allow no
 incoming connections at all.
 
-**Tor bridges** help where Tor is blocked: built-in obfs4 and Snowflake, or your own bridge lines. If
-no bridge answers, the app keeps waiting; it does not fall back to connecting to Tor directly. The
-built-in list is a copy of the Tor Project's and has to be refreshed with app updates. Bridges are
-not available on 32-bit x86 devices.
+**Tor bridges** help where Tor is blocked: automatic, built-in obfs4 and Snowflake, or your own bridge
+lines (obfs4, Snowflake, WebTunnel or meek). With **automatic bridges** the app asks the Tor Project's
+Moat service, as Tor Browser does, which bridges work in the user's country. The request is hidden
+inside meek, so it looks like a visit to a site on a content delivery network, and TLS runs through
+it to bridges.torproject.org, so nothing in between can read or change the answer. The answer is kept
+encrypted for three days. If Tor has not connected after two and a half minutes, the app moves on to
+the next kind of bridge, and asks Moat again after the last; if Moat cannot be reached, it tries the
+built-in Snowflake, obfs4 and meek bridges. With any kind of bridge, the app also fetches a fresh copy
+of the public built-in bridges once a week, so they do not depend on app updates alone.
+
+When Tor keeps connecting without success, the chat list says so, explains that Tor may be blocked
+and offers automatic bridges with one tap. If no bridge answers, the app keeps waiting; it never falls
+back to connecting to Tor directly. Bridges are not available on 32-bit x86 devices.
 
 **I2P** is a second anonymous network, independent of Tor, for when Tor does not work. The complete
 router runs inside the app, so nothing else has to be installed. It runs in hidden mode: your IP
@@ -304,6 +313,14 @@ The release build of 0.9.0-beta, shrunk by R8, was tried the same way between tw
 document and a picture over Tor, and text over I2P alone and through an obfs4 bridge. So were contact
 requests over Tor: accepting, verifying by safety number, blocking, and an invitation while open requests
 were off. Limits, replays and forged requests are covered by automated tests only.
+
+For 0.10.0-beta, the Moat client was tried against the real service from a Mac, through the meek client
+of Tor Browser, and in the app on an emulator, debug and release builds: automatic bridges fetched an
+answer through the content delivery network and Tor connected in 10 to 60 seconds. Tor also connected
+through two WebTunnel bridges entered by hand. With an unreachable bridge, the chat list showed that Tor
+could not connect after two and a half minutes, and one tap on automatic bridges connected it. Moving on
+to the next kind of bridge after a stall is covered by automated tests only, as no real block was
+available to try it against.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

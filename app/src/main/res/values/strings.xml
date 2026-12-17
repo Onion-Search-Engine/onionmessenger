@@ -192,4 +192,11 @@
     <string name="mark_unverified">Remove verification</string>
     <string name="in_person">We are together</string>
     <string name="in_person_body">I scanned this code from their own phone. The contact is marked as verified.</string>
+    <string name="bridge_auto">Automatic (recommended)</string>
+    <string name="bridge_auto_body">The app asks the Tor Project which bridges work in your country and tries another kind if one does not connect. The request looks like a visit to an ordinary website. The Tor Project and the network that carries it see your IP address, never your messages.</string>
+    <string name="bridge_use_auto">Find bridges automatically</string>
+    <string name="tor_stalled">Tor cannot connect</string>
+    <string name="tor_stalled_none">Tor may be blocked where you are. A bridge can get around the block.</string>
+    <string name="tor_stalled_auto">Trying other bridges. This can take a few minutes. You can also choose a bridge yourself.</string>
+    <string name="tor_stalled_other">This bridge may be blocked where you are. Try automatic bridges or another kind.</string>
 </resources>

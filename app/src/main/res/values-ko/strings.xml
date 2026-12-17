@@ -189,4 +189,11 @@
     <string name="mark_unverified">확인 표시 제거</string>
     <string name="in_person">함께 있습니다</string>
     <string name="in_person_body">상대방의 휴대전화에서 직접 이 코드를 스캔했습니다. 연락처가 확인됨으로 표시됩니다.</string>
+    <string name="bridge_auto">자동(권장)</string>
+    <string name="bridge_auto_body">앱이 Tor Project에 내 국가에서 작동하는 브리지를 묻고, 연결되지 않으면 다른 종류를 시도합니다. 이 요청은 일반 웹사이트 방문처럼 보입니다. Tor Project와 요청을 전달하는 네트워크는 IP 주소를 볼 수 있지만 메시지는 절대 볼 수 없습니다.</string>
+    <string name="bridge_use_auto">브리지 자동으로 찾기</string>
+    <string name="tor_stalled">Tor에 연결할 수 없습니다</string>
+    <string name="tor_stalled_none">이곳에서 Tor가 차단되었을 수 있습니다. 브리지로 차단을 우회할 수 있습니다.</string>
+    <string name="tor_stalled_auto">다른 브리지를 시도하는 중입니다. 몇 분 걸릴 수 있습니다. 브리지를 직접 선택할 수도 있습니다.</string>
+    <string name="tor_stalled_other">이곳에서 이 브리지가 차단되었을 수 있습니다. 자동 브리지나 다른 종류를 시도하세요.</string>
 </resources>

@@ -19,8 +19,8 @@ android {
         applicationId = "com.onionmessenger.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.9.0-beta"
+        versionCode = 2
+        versionName = "0.10.0-beta"
     }
 
     signingConfigs {
@@ -100,4 +100,6 @@ tasks.withType<Test>().configureEach {
     systemProperty("liveTor", providers.gradleProperty("liveTor").getOrElse("false"))
     // The same for I2P, with -PliveI2p=true.
     systemProperty("liveI2p", providers.gradleProperty("liveI2p").getOrElse("false"))
+    // Moat through meek, with -PliveMoat=<path of a lyrebird binary>, such as the one in Tor Browser.
+    systemProperty("liveMoat", providers.gradleProperty("liveMoat").getOrElse(""))
 }

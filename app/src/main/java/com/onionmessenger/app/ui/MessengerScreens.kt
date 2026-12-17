@@ -58,6 +58,7 @@ import com.onionmessenger.app.messenger.Conversations
 import com.onionmessenger.app.messenger.Message
 import com.onionmessenger.app.transport.Transport
 import com.onionmessenger.app.transport.TransportState
+import com.onionmessenger.app.settings.BridgeMode
 import kotlinx.coroutines.launch
 
 // Tabs
@@ -71,6 +72,7 @@ internal const val PROFILE = "profile"
 private const val BACKUP = "backup"
 internal const val CONNECTIONS = "connections"
 internal const val BRIDGES = "bridges"
+private const val BRIDGES_FROM_CHATS = "bridges-chats"
 internal const val LANGUAGE = "language"
 internal const val DOWNLOADS = "downloads"
 internal const val BACKGROUND = "background"
@@ -140,7 +142,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen == PROFILE -> ProfileScreen(running.profile, onBackup = { screen = BACKUP }, onBack = back)
         screen == BACKUP -> BackupScreen(app, back)
         screen == CONNECTIONS -> ConnectionsScreen(running, back)
-        screen == BRIDGES -> BridgesScreen(running, back)
+        screen == BRIDGES || screen == BRIDGES_FROM_CHATS -> BridgesScreen(running, back)
         screen == LANGUAGE -> LanguageScreen(back)
         screen == DOWNLOADS -> DownloadsScreen(running, back)
         screen == BACKGROUND -> BackgroundScreen(back)
@@ -162,6 +164,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
                 onConnect = app::connect,
                 onAddContact = { screen = ADD_CONTACT },
                 onOpenChat = { screen = CHAT + it },
+                onBridges = { screen = BRIDGES_FROM_CHATS },
             )
         }
     }
@@ -208,6 +211,7 @@ private fun ChatsScreen(
     onConnect: () -> Unit,
     onAddContact: () -> Unit,
     onOpenChat: (String) -> Unit,
+    onBridges: () -> Unit,
 ) = Scaffold(
     topBar = {
         BackTopBar(onBack = null) {
@@ -231,6 +235,7 @@ private fun ChatsScreen(
 ) { padding ->
     Column(Modifier.padding(padding)) {
         ConnectionStatus(app.transports, online, onConnect)
+        if (online) TorHint(app, onBridges)
         if (requests > 0) RequestsRow(requests, onRequests)
         if (conversations.contacts.isEmpty()) {
             Column(
@@ -303,6 +308,43 @@ private fun shortTime(time: Long): String = DateUtils.formatDateTime(
     LocalContext.current, time,
     if (DateUtils.isToday(time)) DateUtils.FORMAT_SHOW_TIME else DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_ALL,
 )
+
+/** Shown when Tor keeps connecting without success, as where it is blocked: points to bridges. */
+@Composable
+private fun TorHint(app: AppState.Running, onBridges: () -> Unit) {
+    val stalled by app.torStalled.collectAsStateWithLifecycle()
+    val settings by app.settings.settings.collectAsStateWithLifecycle()
+    if (!stalled || !settings.tor) return
+    val scope = rememberCoroutineScope()
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+    ) {
+        Column(Modifier.padding(16.dp, 12.dp, 16.dp, 4.dp)) {
+            Text(stringResource(R.string.tor_stalled), style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(
+                    when (settings.bridgeMode) {
+                        BridgeMode.NONE -> R.string.tor_stalled_none
+                        BridgeMode.AUTO -> R.string.tor_stalled_auto
+                        else -> R.string.tor_stalled_other
+                    },
+                ),
+                Modifier.padding(top = 4.dp),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (settings.bridgeMode != BridgeMode.AUTO) {
+                    TextButton({ scope.launch { app.settings.update { it.copy(bridgeMode = BridgeMode.AUTO) } } }) {
+                        Text(stringResource(R.string.bridge_use_auto))
+                    }
+                }
+                TextButton(onBridges) { Text(stringResource(R.string.bridges)) }
+            }
+        }
+    }
+}
 
 /** A chip for each transport that is switched on, or a way back online. */
 @Composable

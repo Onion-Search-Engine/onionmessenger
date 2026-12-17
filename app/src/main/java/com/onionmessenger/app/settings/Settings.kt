@@ -11,7 +11,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-enum class BridgeMode { NONE, OBFS4, SNOWFLAKE, CUSTOM }
+/** In the order the settings show them. AUTO asks the Tor Project which bridges work. */
+enum class BridgeMode { NONE, AUTO, OBFS4, SNOWFLAKE, CUSTOM }
 
 /** Connection settings. Only Tor is on by default: everything else gives away some information. */
 @Serializable

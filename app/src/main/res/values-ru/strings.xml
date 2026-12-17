@@ -189,4 +189,11 @@
     <string name="mark_unverified">Снять отметку о проверке</string>
     <string name="in_person">Мы рядом</string>
     <string name="in_person_body">Код отсканирован прямо с телефона этого человека. Контакт будет отмечен как проверенный.</string>
+    <string name="bridge_auto">Автоматически (рекомендуется)</string>
+    <string name="bridge_auto_body">Приложение спрашивает у Tor Project, какие мосты работают в вашей стране, и пробует другой тип, если один не подключается. Запрос выглядит как посещение обычного сайта. Tor Project и сеть, которая его передаёт, видят ваш IP-адрес, но никогда не видят сообщения.</string>
+    <string name="bridge_use_auto">Найти мосты автоматически</string>
+    <string name="tor_stalled">Tor не может подключиться</string>
+    <string name="tor_stalled_none">Возможно, Tor у вас заблокирован. Мост может обойти блокировку.</string>
+    <string name="tor_stalled_auto">Пробуем другие мосты. Это может занять несколько минут. Можно также выбрать мост самостоятельно.</string>
+    <string name="tor_stalled_other">Возможно, этот мост у вас заблокирован. Попробуйте автоматические мосты или другой тип.</string>
 </resources>

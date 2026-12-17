@@ -189,4 +189,11 @@
     <string name="mark_unverified">Remover a verificação</string>
     <string name="in_person">Estamos juntos</string>
     <string name="in_person_body">Li este código no próprio telemóvel da pessoa. O contacto fica marcado como verificado.</string>
+    <string name="bridge_auto">Automático (recomendado)</string>
+    <string name="bridge_auto_body">A app pergunta ao Tor Project que pontes funcionam no seu país e experimenta outro tipo se uma não ligar. O pedido parece a visita a um site comum. O Tor Project e a rede que o transporta veem o seu endereço IP, nunca as suas mensagens.</string>
+    <string name="bridge_use_auto">Encontrar pontes automaticamente</string>
+    <string name="tor_stalled">O Tor não consegue ligar</string>
+    <string name="tor_stalled_none">O Tor pode estar bloqueado onde está. Uma ponte pode contornar o bloqueio.</string>
+    <string name="tor_stalled_auto">A experimentar outras pontes. Pode demorar alguns minutos. Também pode escolher uma ponte.</string>
+    <string name="tor_stalled_other">Esta ponte pode estar bloqueada onde está. Experimente as pontes automáticas ou outro tipo.</string>
 </resources>

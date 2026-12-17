@@ -189,4 +189,11 @@
     <string name="mark_unverified">برداشتن تأیید</string>
     <string name="in_person">کنار هم هستیم</string>
     <string name="in_person_body">این کد را از تلفن خود او اسکن کردم. مخاطب تأییدشده نشان‌گذاری می‌شود.</string>
+    <string name="bridge_auto">خودکار (توصیه می‌شود)</string>
+    <string name="bridge_auto_body">برنامه از پروژهٔ Tor می‌پرسد کدام پل‌ها در کشور شما کار می‌کنند و اگر یکی وصل نشد نوع دیگری را امتحان می‌کند. این درخواست شبیه بازدید از یک وب‌سایت معمولی است. پروژهٔ Tor و شبکه‌ای که آن را می‌رساند نشانی IP شما را می‌بینند، اما هرگز پیام‌هایتان را نمی‌بینند.</string>
+    <string name="bridge_use_auto">یافتن خودکار پل</string>
+    <string name="tor_stalled">Tor نمی‌تواند وصل شود</string>
+    <string name="tor_stalled_none">شاید Tor در محل شما مسدود باشد. پل می‌تواند از مسدودسازی عبور کند.</string>
+    <string name="tor_stalled_auto">در حال امتحان پل‌های دیگر. ممکن است چند دقیقه طول بکشد. می‌توانید خودتان هم پلی انتخاب کنید.</string>
+    <string name="tor_stalled_other">شاید این پل در محل شما مسدود باشد. پل‌های خودکار یا نوع دیگری را امتحان کنید.</string>
 </resources>

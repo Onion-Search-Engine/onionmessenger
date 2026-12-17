@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.10.0-beta
+
+Getting through where Tor is blocked. Still an **experimental beta that nobody has independently
+audited**.
+
+- Automatic bridges, now recommended: the app asks the Tor Project's Moat service, hidden inside meek,
+  which bridges work in your country, including WebTunnel, and moves on to another kind if one does not
+  connect.
+- WebTunnel and meek bridges can also be entered by hand.
+- The public built-in bridges are refreshed once a week while bridges are in use, besides with each
+  update.
+- When Tor keeps connecting without success, the chat list says that it may be blocked and offers
+  automatic bridges with one tap.
+- The privacy policy explains what the Tor Project and the content delivery network see when bridges
+  are fetched.
+
 ## 0.9.0-beta
 
 The first public version. It is an **experimental beta that nobody has independently audited**: do not

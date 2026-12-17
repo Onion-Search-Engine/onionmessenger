@@ -189,4 +189,11 @@
     <string name="mark_unverified">Verifizierung entfernen</string>
     <string name="in_person">Wir sind zusammen</string>
     <string name="in_person_body">Ich habe diesen Code direkt vom Telefon der Person gescannt. Der Kontakt wird als verifiziert markiert.</string>
+    <string name="bridge_auto">Automatisch (empfohlen)</string>
+    <string name="bridge_auto_body">Die App fragt das Tor-Projekt, welche Brücken in deinem Land funktionieren, und versucht eine andere Art, wenn eine keine Verbindung bekommt. Die Anfrage sieht aus wie der Besuch einer gewöhnlichen Website. Das Tor-Projekt und das Netz, das sie überträgt, sehen deine IP-Adresse, nie deine Nachrichten.</string>
+    <string name="bridge_use_auto">Brücken automatisch finden</string>
+    <string name="tor_stalled">Tor kann keine Verbindung herstellen</string>
+    <string name="tor_stalled_none">Tor wird bei dir vielleicht blockiert. Eine Brücke kann die Sperre umgehen.</string>
+    <string name="tor_stalled_auto">Andere Brücken werden versucht. Das kann einige Minuten dauern. Du kannst auch selbst eine Brücke wählen.</string>
+    <string name="tor_stalled_other">Diese Brücke wird bei dir vielleicht blockiert. Versuche automatische Brücken oder eine andere Art.</string>
 </resources>

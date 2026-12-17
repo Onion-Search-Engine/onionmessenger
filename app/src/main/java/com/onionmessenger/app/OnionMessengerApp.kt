@@ -23,7 +23,9 @@ import com.onionmessenger.app.transport.DirectTransport
 import com.onionmessenger.app.transport.I2pKeyStore
 import com.onionmessenger.app.transport.I2pTransport
 import com.onionmessenger.app.transport.LanTransport
+import com.onionmessenger.app.transport.AutoBridgesStore
 import com.onionmessenger.app.transport.PluggableTransports
+import com.onionmessenger.app.transport.StallWatch
 import com.onionmessenger.app.transport.TorTransport
 import com.onionmessenger.app.transport.Transport
 import com.onionmessenger.app.transport.TransportState
@@ -60,6 +62,8 @@ sealed interface AppState {
         val requests: RequestStore,
         /** Whether to begin with the explanation about running in the background. */
         val showBackgroundGuide: Boolean,
+        /** True while Tor has been trying to connect for too long: it may be blocked. */
+        val torStalled: StateFlow<Boolean>,
     ) : AppState
 }
 
@@ -188,9 +192,12 @@ class OnionMessengerApp : Application() {
             settings = { DirectTransport.Endpoint(current().directHost, current().directPort) },
             onError = report("Direct"),
         )
-        val tor = TorTransport(
-            torEnvironment, scope, PluggableTransports(this, current), onError = report("Tor"),
-        )
+        val bridges = PluggableTransports(this, current, AutoBridgesStore(vault))
+        val tor = TorTransport(torEnvironment, scope, bridges, onError = report("Tor"))
+        // Where Tor is blocked, it keeps connecting: then automatic bridges move on to another kind.
+        val torStall = StallWatch(STALL_AFTER)
+        val torRetries = MutableStateFlow(0)
+        scope.launch { torStall.watch(tor.state) { if (bridges.stalled()) torRetries.value++ } }
         val i2pKeys = object : I2pKeyStore {
             override fun read() = vault.read(Backup.I2P_ENTRY)
             override fun write(key: ByteArray) = vault.write(Backup.I2P_ENTRY, key)
@@ -213,11 +220,15 @@ class OnionMessengerApp : Application() {
         follow(lan, settings.settings.map { Wish(it.lan) })
         follow(bluetooth, settings.settings.map { Wish(it.bluetooth) })
         follow(direct, settings.settings.map { Wish(it.direct, it.directHost to it.directPort) })
-        follow(tor, settings.settings.map { Wish(it.tor, it.bridgeMode to it.customBridges) })
+        val torWishes = settings.settings.map { Wish(it.tor, it.bridgeMode to it.customBridges) }.distinctUntilChanged()
+        scope.launch { torWishes.collect { torStall.reset() } }
+        follow(tor, combine(torWishes, torRetries) { wish, retry -> wish.copy(configuration = wish.configuration to retry) })
         follow(i2p, settings.settings.map { Wish(it.i2p) })
         scope.launch { notifier.run(store, requests, settings, visibleChat) }
         onNetworkChange(direct::refreshAddresses)
-        return AppState.Running(profile, store, settings, messenger, transports, requests, backgroundGuide.isDue())
+        return AppState.Running(
+            profile, store, settings, messenger, transports, requests, backgroundGuide.isDue(), torStall.stalled,
+        )
     }
 
     /** Replaces [target], so that certificates withdrawn by an update do not stay behind. */
@@ -273,5 +284,8 @@ class OnionMessengerApp : Application() {
         const val TAG = "OnionMessenger"
         const val IMPORT_ENTRY = "import"
         const val STOP_TIMEOUT = 10_000L
+
+        /** Snowflake can need a couple of minutes on a slow network. */
+        const val STALL_AFTER = 150_000L
     }
 }

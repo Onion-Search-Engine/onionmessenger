@@ -189,4 +189,11 @@
     <string name="mark_unverified">إزالة التوثيق</string>
     <string name="in_person">نحن معًا</string>
     <string name="in_person_body">مسحتُ هذا الرمز من هاتف الشخص نفسه. ستُوضع على جهة الاتصال علامة موثّق.</string>
+    <string name="bridge_auto">تلقائي (موصى به)</string>
+    <string name="bridge_auto_body">يسأل التطبيق مشروع Tor عن الجسور التي تعمل في بلدك، ويجرّب نوعًا آخر إن لم يتصل أحدها. يبدو الطلب كزيارة لموقع ويب عادي. يرى مشروع Tor والشبكة التي تنقل الطلب عنوان IP الخاص بك، ولا يريان رسائلك أبدًا.</string>
+    <string name="bridge_use_auto">البحث عن جسور تلقائيًا</string>
+    <string name="tor_stalled">تعذّر اتصال Tor</string>
+    <string name="tor_stalled_none">قد يكون Tor محجوبًا في مكانك. يمكن للجسر تجاوز الحجب.</string>
+    <string name="tor_stalled_auto">جارٍ تجربة جسور أخرى. قد يستغرق ذلك بضع دقائق. يمكنك أيضًا اختيار جسر بنفسك.</string>
+    <string name="tor_stalled_other">قد يكون هذا الجسر محجوبًا في مكانك. جرّب الجسور التلقائية أو نوعًا آخر.</string>
 </resources>

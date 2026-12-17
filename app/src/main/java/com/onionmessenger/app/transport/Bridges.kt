@@ -43,6 +43,9 @@ interface BridgeProvider {
     fun open(): ActiveBridges?
     fun close()
 
+    /** Tor did not connect with the current bridges. Returns true if others will be used at the next start. */
+    fun stalled(): Boolean = false
+
     object None : BridgeProvider {
         override fun open(): ActiveBridges? = null
         override fun close() = Unit

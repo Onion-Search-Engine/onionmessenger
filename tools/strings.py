@@ -8,7 +8,8 @@ scan scan_prompt code_label code_invalid code_own code_unreachable verify_finger
 message_label send status_queued status_delivered chat_empty issue_unreachable issue_rejected issue_key_mismatch message_too_long
 contact_details addresses no_addresses allow_direct allow_direct_body connections tor_body lan_body bt_body ip_body ip_port ip_host ip_host_help save
 bridges bridges_body bridge_none bridge_obfs4 bridge_snowflake bridge_custom bridge_lines bridge_lines_help bridge_invalid
-language language_system notification_title notification_text channel_name channel_description chats profile profile_body choose_picture remove_picture picture_body name_body background background_body background_allowed background_restricted background_allow background_samsung background_samsung_body background_open background_continue backup backup_body export_title export_body import_title import_body choose_backup password password_help password_repeat password_mismatch include_messages include_messages_body export_done import_wrong import_invalid file_error one_device replace_title replace_body replace cancel i2p_body preview preview_body new_message messages rename rename_body contact_name original_name remove_contact remove_title remove_body issue_no_space attach send_file_title send_file_picture send_file_other file_preparing file_too_large file_waiting file_progress file_gone download open save_copy save_copy_note delete_file file_received_body no_app auto_download auto_download_body never up_to requests requests_body requests_empty requests_open requests_open_body request_new request_accept request_decline request_decline_all request_block request_same_name request_waiting request_note invited unverified verified unverified_body key_alert invites invites_body invite_create invite_until invite_revoke invite_over blocked unblock verify_title verify_body safety_number verify_scan mark_verified mark_unverified in_person in_person_body'''.split()
+language language_system notification_title notification_text channel_name channel_description chats profile profile_body choose_picture remove_picture picture_body name_body background background_body background_allowed background_restricted background_allow background_samsung background_samsung_body background_open background_continue backup backup_body export_title export_body import_title import_body choose_backup password password_help password_repeat password_mismatch include_messages include_messages_body export_done import_wrong import_invalid file_error one_device replace_title replace_body replace cancel i2p_body preview preview_body new_message messages rename rename_body contact_name original_name remove_contact remove_title remove_body issue_no_space attach send_file_title send_file_picture send_file_other file_preparing file_too_large file_waiting file_progress file_gone download open save_copy save_copy_note delete_file file_received_body no_app auto_download auto_download_body never up_to requests requests_body requests_empty requests_open requests_open_body request_new request_accept request_decline request_decline_all request_block request_same_name request_waiting request_note invited unverified verified unverified_body key_alert invites invites_body invite_create invite_until invite_revoke invite_over blocked unblock verify_title verify_body safety_number verify_scan mark_verified mark_unverified in_person in_person_body
+bridge_auto bridge_auto_body bridge_use_auto tor_stalled tor_stalled_none tor_stalled_auto tor_stalled_other'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -198,7 +199,14 @@ Scan their code instead
 Mark as verified
 Remove verification
 We are together
-I scanned this code from their own phone. The contact is marked as verified.'''
+I scanned this code from their own phone. The contact is marked as verified.
+Automatic (recommended)
+The app asks the Tor Project which bridges work in your country and tries another kind if one does not connect. The request looks like a visit to an ordinary website. The Tor Project and the network that carries it see your IP address, never your messages.
+Find bridges automatically
+Tor cannot connect
+Tor may be blocked where you are. A bridge can get around the block.
+Trying other bridges. This can take a few minutes. You can also choose a bridge yourself.
+This bridge may be blocked where you are. Try automatic bridges or another kind.'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -387,7 +395,14 @@ Stattdessen Code scannen
 Als verifiziert markieren
 Verifizierung entfernen
 Wir sind zusammen
-Ich habe diesen Code direkt vom Telefon der Person gescannt. Der Kontakt wird als verifiziert markiert.'''
+Ich habe diesen Code direkt vom Telefon der Person gescannt. Der Kontakt wird als verifiziert markiert.
+Automatisch (empfohlen)
+Die App fragt das Tor-Projekt, welche Brücken in deinem Land funktionieren, und versucht eine andere Art, wenn eine keine Verbindung bekommt. Die Anfrage sieht aus wie der Besuch einer gewöhnlichen Website. Das Tor-Projekt und das Netz, das sie überträgt, sehen deine IP-Adresse, nie deine Nachrichten.
+Brücken automatisch finden
+Tor kann keine Verbindung herstellen
+Tor wird bei dir vielleicht blockiert. Eine Brücke kann die Sperre umgehen.
+Andere Brücken werden versucht. Das kann einige Minuten dauern. Du kannst auch selbst eine Brücke wählen.
+Diese Brücke wird bei dir vielleicht blockiert. Versuche automatische Brücken oder eine andere Art.'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -576,7 +591,14 @@ Scanner plutôt son code
 Marquer comme vérifié
 Retirer la vérification
 Nous sommes ensemble
-J'ai scanné ce code sur son propre téléphone. Le contact est marqué comme vérifié.'''
+J'ai scanné ce code sur son propre téléphone. Le contact est marqué comme vérifié.
+Automatique (recommandé)
+L’application demande au Tor Project quels ponts fonctionnent dans votre pays et essaie un autre type si l’un ne se connecte pas. La demande ressemble à la visite d’un site web ordinaire. Le Tor Project et le réseau qui la transporte voient votre adresse IP, jamais vos messages.
+Trouver des ponts automatiquement
+Tor ne parvient pas à se connecter
+Tor est peut-être bloqué là où vous êtes. Un pont peut contourner le blocage.
+Essai d’autres ponts. Cela peut prendre quelques minutes. Vous pouvez aussi choisir un pont vous-même.
+Ce pont est peut-être bloqué là où vous êtes. Essayez les ponts automatiques ou un autre type.'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -765,7 +787,14 @@ Escanear su código
 Marcar como verificado
 Quitar la verificación
 Estamos juntos
-He escaneado este código desde su propio teléfono. El contacto se marca como verificado.'''
+He escaneado este código desde su propio teléfono. El contacto se marca como verificado.
+Automático (recomendado)
+La app pregunta al Tor Project qué puentes funcionan en tu país y prueba otro tipo si uno no conecta. La solicitud parece la visita a un sitio web corriente. El Tor Project y la red que la transporta ven tu dirección IP, nunca tus mensajes.
+Buscar puentes automáticamente
+Tor no consigue conectarse
+Puede que Tor esté bloqueado donde estás. Un puente puede saltarse el bloqueo.
+Probando otros puentes. Puede tardar unos minutos. También puedes elegir un puente tú mismo.
+Puede que este puente esté bloqueado donde estás. Prueba los puentes automáticos u otro tipo.'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -954,7 +983,14 @@ Ler antes o código
 Marcar como verificado
 Remover a verificação
 Estamos juntos
-Li este código no próprio telemóvel da pessoa. O contacto fica marcado como verificado.'''
+Li este código no próprio telemóvel da pessoa. O contacto fica marcado como verificado.
+Automático (recomendado)
+A app pergunta ao Tor Project que pontes funcionam no seu país e experimenta outro tipo se uma não ligar. O pedido parece a visita a um site comum. O Tor Project e a rede que o transporta veem o seu endereço IP, nunca as suas mensagens.
+Encontrar pontes automaticamente
+O Tor não consegue ligar
+O Tor pode estar bloqueado onde está. Uma ponte pode contornar o bloqueio.
+A experimentar outras pontes. Pode demorar alguns minutos. Também pode escolher uma ponte.
+Esta ponte pode estar bloqueada onde está. Experimente as pontes automáticas ou outro tipo.'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -1143,7 +1179,14 @@ Samsung также усыпляет приложения по собственн
 Отметить как проверенный
 Снять отметку о проверке
 Мы рядом
-Код отсканирован прямо с телефона этого человека. Контакт будет отмечен как проверенный.'''
+Код отсканирован прямо с телефона этого человека. Контакт будет отмечен как проверенный.
+Автоматически (рекомендуется)
+Приложение спрашивает у Tor Project, какие мосты работают в вашей стране, и пробует другой тип, если один не подключается. Запрос выглядит как посещение обычного сайта. Tor Project и сеть, которая его передаёт, видят ваш IP-адрес, но никогда не видят сообщения.
+Найти мосты автоматически
+Tor не может подключиться
+Возможно, Tor у вас заблокирован. Мост может обойти блокировку.
+Пробуем другие мосты. Это может занять несколько минут. Можно также выбрать мост самостоятельно.
+Возможно, этот мост у вас заблокирован. Попробуйте автоматические мосты или другой тип.'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -1332,7 +1375,14 @@ Android 可能会让应用休眠
 标记为已验证
 取消验证
 我们在一起
-我是直接从对方手机上扫描此代码的。该联系人将标记为已验证。'''
+我是直接从对方手机上扫描此代码的。该联系人将标记为已验证。
+自动（推荐）
+应用会向 Tor Project 询问哪些网桥在您的国家可用，如果某种网桥无法连接，就换另一种。该请求看起来像访问一个普通网站。Tor Project 和传输它的网络能看到您的 IP 地址，但永远看不到您的消息。
+自动查找网桥
+Tor 无法连接
+您所在地区可能封锁了 Tor。网桥可以绕过封锁。
+正在尝试其他网桥，可能需要几分钟。您也可以自己选择网桥。
+此网桥在您所在地区可能被封锁。请尝试自动网桥或其他类型。'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -1521,7 +1571,14 @@ Tor처럼 누구와 대화하는지 숨깁니다. 연결에 몇 분이 걸릴 �
 확인됨으로 표시
 확인 표시 제거
 함께 있습니다
-상대방의 휴대전화에서 직접 이 코드를 스캔했습니다. 연락처가 확인됨으로 표시됩니다.'''
+상대방의 휴대전화에서 직접 이 코드를 스캔했습니다. 연락처가 확인됨으로 표시됩니다.
+자동(권장)
+앱이 Tor Project에 내 국가에서 작동하는 브리지를 묻고, 연결되지 않으면 다른 종류를 시도합니다. 이 요청은 일반 웹사이트 방문처럼 보입니다. Tor Project와 요청을 전달하는 네트워크는 IP 주소를 볼 수 있지만 메시지는 절대 볼 수 없습니다.
+브리지 자동으로 찾기
+Tor에 연결할 수 없습니다
+이곳에서 Tor가 차단되었을 수 있습니다. 브리지로 차단을 우회할 수 있습니다.
+다른 브리지를 시도하는 중입니다. 몇 분 걸릴 수 있습니다. 브리지를 직접 선택할 수도 있습니다.
+이곳에서 이 브리지가 차단되었을 수 있습니다. 자동 브리지나 다른 종류를 시도하세요.'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -1710,7 +1767,14 @@ Tor と同じく、誰と話しているかを隠します。接続に数分か�
 確認済みにする
 確認済みを取り消す
 一緒にいます
-相手の端末から直接このコードをスキャンしました。連絡先は確認済みになります。'''
+相手の端末から直接このコードをスキャンしました。連絡先は確認済みになります。
+自動（推奨）
+アプリが Tor Project にあなたの国で使えるブリッジを問い合わせ、つながらない場合は別の種類を試します。この問い合わせは普通のウェブサイトへのアクセスのように見えます。Tor Project とそれを運ぶネットワークには IP アドレスが見えますが、メッセージは決して見えません。
+ブリッジを自動で探す
+Tor に接続できません
+この場所では Tor がブロックされている可能性があります。ブリッジでブロックを回避できます。
+別のブリッジを試しています。数分かかることがあります。ブリッジを自分で選ぶこともできます。
+この場所ではこのブリッジがブロックされている可能性があります。自動ブリッジか別の種類を試してください。'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -1899,7 +1963,14 @@ Onion Messenger قيد التشغيل
 وضع علامة موثّق
 إزالة التوثيق
 نحن معًا
-مسحتُ هذا الرمز من هاتف الشخص نفسه. ستُوضع على جهة الاتصال علامة موثّق.'''
+مسحتُ هذا الرمز من هاتف الشخص نفسه. ستُوضع على جهة الاتصال علامة موثّق.
+تلقائي (موصى به)
+يسأل التطبيق مشروع Tor عن الجسور التي تعمل في بلدك، ويجرّب نوعًا آخر إن لم يتصل أحدها. يبدو الطلب كزيارة لموقع ويب عادي. يرى مشروع Tor والشبكة التي تنقل الطلب عنوان IP الخاص بك، ولا يريان رسائلك أبدًا.
+البحث عن جسور تلقائيًا
+تعذّر اتصال Tor
+قد يكون Tor محجوبًا في مكانك. يمكن للجسر تجاوز الحجب.
+جارٍ تجربة جسور أخرى. قد يستغرق ذلك بضع دقائق. يمكنك أيضًا اختيار جسر بنفسك.
+قد يكون هذا الجسر محجوبًا في مكانك. جرّب الجسور التلقائية أو نوعًا آخر.'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -2088,7 +2159,14 @@ Samsung نیز برنامه‌ها را طبق قواعد خودش به خواب
 نشان‌گذاری به‌عنوان تأییدشده
 برداشتن تأیید
 کنار هم هستیم
-این کد را از تلفن خود او اسکن کردم. مخاطب تأییدشده نشان‌گذاری می‌شود.'''
+این کد را از تلفن خود او اسکن کردم. مخاطب تأییدشده نشان‌گذاری می‌شود.
+خودکار (توصیه می‌شود)
+برنامه از پروژهٔ Tor می‌پرسد کدام پل‌ها در کشور شما کار می‌کنند و اگر یکی وصل نشد نوع دیگری را امتحان می‌کند. این درخواست شبیه بازدید از یک وب‌سایت معمولی است. پروژهٔ Tor و شبکه‌ای که آن را می‌رساند نشانی IP شما را می‌بینند، اما هرگز پیام‌هایتان را نمی‌بینند.
+یافتن خودکار پل
+Tor نمی‌تواند وصل شود
+شاید Tor در محل شما مسدود باشد. پل می‌تواند از مسدودسازی عبور کند.
+در حال امتحان پل‌های دیگر. ممکن است چند دقیقه طول بکشد. می‌توانید خودتان هم پلی انتخاب کنید.
+شاید این پل در محل شما مسدود باشد. پل‌های خودکار یا نوع دیگری را امتحان کنید.'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))
