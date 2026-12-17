@@ -543,6 +543,7 @@ class OnionMessengerApp : Application() {
             profile, store, SessionStore(vault, profile.identity), requests, files, transports, scope,
             autoDownloadLimit = { if (current().dataSaver && isMetered()) 0 else current().autoDownloadLimit },
             openRequests = { current().openRequests },
+            debuggable = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0,
         ).also { it.start() }
 
         // Besides its switch, each transport restarts when a setting it read at start changes.

@@ -75,6 +75,8 @@ class Messenger internal constructor(
     private val openRequests: () -> Boolean = { true },
     private val retryDelaysMillis: List<Long> = DEFAULT_RETRY_DELAYS,
     private val now: () -> Long = System::currentTimeMillis,
+    /** Debug builds answer [FrameType.ECHO], for [probeLatency]. */
+    private val debuggable: Boolean = false,
 ) {
     private class Outbox(val wake: Channel<Unit>, val job: Job) {
         /** Set whenever something got through. */
@@ -508,6 +510,56 @@ class Messenger internal constructor(
         throw DeliveryException(DeliveryIssue.UNREACHABLE)
     }
 
+    /**
+     * For a prototype of calls: for each way to reach [contactId], how long small packets sent every
+     * 20 ms take there and back during [seconds]. Debug builds only.
+     */
+    internal suspend fun probeLatency(contactId: String, seconds: Int): List<LatencyProbe.Result> = withContext(Dispatchers.IO) {
+        check(debuggable)
+        val contact = store.conversations.value.contacts.first { it.id == contactId }
+        // Right after starting, Tor and I2P need a while.
+        withTimeoutOrNull(300_000) { while (routesTo(contact).none { it.first.scheme == "tor" }) delay(2_000) }
+        routesTo(contact).map { (transport, address) ->
+            val route = "${transport.scheme} ${address.value.take(12)}…"
+            val rtt = java.util.Collections.synchronizedList(mutableListOf<Double>())
+            var sent = 0
+            try {
+                transport.dial(address).use { connection ->
+                    val channel = FrameChannel.dial(connection, contact.fingerprint)
+                    channel.authenticate(contact.keys ?: fetchKeys(contact, channel))
+                    val reader = launch {
+                        while (true) {
+                            val frame = channel.receive() ?: break
+                            if (frame.type != FrameType.ECHO) break
+                            val at = java.nio.ByteBuffer.wrap(frame.body).long
+                            rtt += (System.nanoTime() - at) / 1e6
+                            if (rtt.size >= sent && sent >= seconds * 1000 / LatencyProbe.INTERVAL_MS) break
+                        }
+                    }
+                    val count = (seconds * 1000 / LatencyProbe.INTERVAL_MS).toInt()
+                    val start = System.nanoTime()
+                    repeat(count) { i ->
+                        val body = java.nio.ByteBuffer.allocate(LatencyProbe.PAYLOAD).putLong(System.nanoTime()).array()
+                        channel.send(Frame(FrameType.ECHO, body))
+                        sent++
+                        // On a fixed clock, as a microphone delivers, however long sending took.
+                        val next = start + (i + 1) * LatencyProbe.INTERVAL_MS * 1_000_000
+                        val wait = (next - System.nanoTime()) / 1_000_000
+                        if (wait > 0) delay(wait)
+                    }
+                    withTimeoutOrNull(10_000) { reader.join() }
+                    reader.cancel()
+                }
+            } catch (e: IOException) {
+                android.util.Log.i("LatencyProbe", "$route failed: $e")
+            }
+            LatencyProbe.Result(route, sent, rtt.toList()).also { android.util.Log.i("LatencyProbe", it.toString()) }
+        }
+    }
+
+    /** The contact called [name], for [probeLatency]. */
+    internal fun probeTarget(name: String) = store.conversations.value.contacts.first { it.name == name }
+
     private fun routesTo(contact: Contact): List<Pair<Transport, TransportAddress>> = transports
         .filter { it.state.value == TransportState.Ready }
         .flatMap { transport ->
@@ -699,6 +751,7 @@ class Messenger internal constructor(
         val channel = FrameChannel.accept(connection, profile.identity.fingerprint)
         var authenticated = false
         var offer: RatchetKeys? = null
+        var echoes = 0
         while (true) {
             val frame = channel.receive() ?: break
             // Diallers must make sure who we are before they tell us who they are.
@@ -732,6 +785,13 @@ class Messenger internal constructor(
                     // Answered at once, so that not even the time it takes tells them anything.
                     scope.launch { receiveRequest(request, invite) }
                     Frame(FrameType.ACK)
+                }
+                FrameType.ECHO -> {
+                    if (!debuggable || frame.body.size > LatencyProbe.PAYLOAD || ++echoes > LatencyProbe.MAX_ECHOES) {
+                        throw IOException("Unexpected frame type ${frame.type}")
+                    }
+                    extend()
+                    Frame(FrameType.ECHO, frame.body)
                 }
                 FrameType.FILE_REQUEST -> {
                     if (sendBlocks(BlockRequest.decode(frame.body), channel, extend)) continue

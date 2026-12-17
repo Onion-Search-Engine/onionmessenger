@@ -53,6 +53,9 @@ internal object FrameType {
 
     /** Always confirmed if well-formed: whether it was kept, ignored or blocked is not the sender's business. */
     const val REQUEST = 11
+
+    /** Sent straight back, for [LatencyProbe]. Answered by debug builds only, and only once authenticated. */
+    const val ECHO = 12
 }
 
 internal class Frame(val type: Int, val body: ByteArray = ByteArray(0))

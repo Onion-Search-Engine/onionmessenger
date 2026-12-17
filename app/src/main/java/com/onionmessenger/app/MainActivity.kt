@@ -10,6 +10,7 @@ import android.view.WindowManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -75,6 +76,17 @@ class MainActivity : ComponentActivity() {
         if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0 && intent.getBooleanExtra(EXTRA_SCREENSHOTS, false)) {
             screenshotsForWebsite = true
         }
+        // A prototype of calls measures delays to a contact named in the intent. Debug builds only.
+        val probe = intent.getStringExtra(EXTRA_PROBE)
+        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0 && probe != null && savedInstanceState == null) {
+            lifecycleScope.launch {
+                val running = app.state.first { it is AppState.Running } as AppState.Running
+                val contact = running.messenger.probeTarget(probe)
+                val seconds = intent.getIntExtra(EXTRA_PROBE_SECONDS, 20)
+                running.messenger.probeLatency(contact.id, seconds)
+                android.util.Log.i("LatencyProbe", "done")
+            }
+        }
         // Keeps screenshots, screen recording and the preview in recent apps from showing anything.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
@@ -119,6 +131,8 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val EXTRA_SCREENSHOTS = "screenshots"
+        const val EXTRA_PROBE = "probe"
+        const val EXTRA_PROBE_SECONDS = "probe_seconds"
 
         /** Until the process ends. */
         @Volatile var screenshotsForWebsite = false
