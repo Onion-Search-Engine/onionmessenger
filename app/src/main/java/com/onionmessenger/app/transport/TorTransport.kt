@@ -120,6 +120,9 @@ class TorTransport(
         _state.value = TransportState.Stopped
     }
 
+    /** Tor's SOCKS port, while it runs. */
+    fun socksAddress(): InetSocketAddress? = socks?.let { InetSocketAddress(it.address.value, it.port.value) }
+
     override suspend fun dial(address: TransportAddress): Connection {
         require(isValid(address)) { "Not a v3 onion address" }
         val proxy = socks ?: throw IOException("Tor is not ready")

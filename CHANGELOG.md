@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.14.0-beta
+
+Quick protection. Still an **experimental beta that nobody has independently audited**.
+
+- Videos in the MP4 family (MP4, MOV, 3GP) lose the place, the device, the dates and other details
+  before they are sent, and tracks other than picture and sound, such as a GPS track, are removed.
+  Picture and sound are not touched. If a video cannot be understood, the app says so and asks before
+  sending it as it is.
+- The keyboard is asked not to learn from anything typed in the app; Gboard, for one, then works in its
+  incognito mode.
+- An option to erase everything after 5, 10 or 20 wrong passwords in a row, as the emergency PIN does.
+- Bridges that work can be passed on: to a contact, as a QR code, or to another app, from the bridge
+  settings and from *Share the app*. A message with bridges gets a button to use them, and bridges can be
+  scanned from a QR code.
+- An option to look for new versions once a day, over Tor, with a notification. Nothing is downloaded;
+  the screen shows the SHA-256 to compare and warns if the notes name another certificate.
+
 ## 0.13.0-beta
 
 Passing the app on. Still an **experimental beta that nobody has independently audited**.

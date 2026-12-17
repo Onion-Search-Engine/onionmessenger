@@ -26,6 +26,8 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         /** Seconds in the background before the password is asked again. */
         val autoLockSeconds: Int = 60,
         val blockScreenshots: Boolean = true,
+        /** Wrong passwords in a row after which everything is erased, as with the emergency PIN. Null: never. */
+        val wipeAfter: Int? = null,
     )
 
     @Serializable
@@ -39,8 +41,9 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         val blockScreenshots: Boolean = true,
         val failures: Int = 0,
         val lastFailure: Long = 0,
+        val wipeAfter: Int? = null,
     ) {
-        val options get() = Options(sealedKey != null, pinHash != null, autoLockSeconds, blockScreenshots)
+        val options get() = Options(sealedKey != null, pinHash != null, autoLockSeconds, blockScreenshots, wipeAfter)
     }
 
     sealed interface Attempt {
@@ -93,6 +96,8 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
                 }
                 else -> {
                     save(stored.copy(failures = stored.failures + 1, lastFailure = clock()))
+                    val limit = stored.wipeAfter
+                    if (limit != null && stored.failures >= limit) return@synchronized Attempt.Emergency
                     waitUntil(stored)?.let { Attempt.Wait(it) } ?: Attempt.Wrong
                 }
             }
@@ -124,7 +129,7 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
     @Synchronized
     fun removePassword(key: ByteArray) {
         // Without a password an emergency PIN could not be asked for.
-        save(stored.copy(key = encode(key), sealedKey = null, pinSalt = null, pinHash = null))
+        save(stored.copy(key = encode(key), sealedKey = null, pinSalt = null, pinHash = null, wipeAfter = null))
     }
 
     /** The PIN must differ from the password, which the caller checks with [isPassword]. */
@@ -137,6 +142,13 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
 
     @Synchronized
     fun removeEmergencyPin() = save(stored.copy(pinSalt = null, pinHash = null))
+
+    /** Only with a password, which is what can be guessed wrong. */
+    @Synchronized
+    fun setWipeAfter(attempts: Int?) {
+        require(attempts == null || (attempts >= MIN_WIPE_AFTER && stored.sealedKey != null))
+        save(stored.copy(wipeAfter = attempts))
+    }
 
     @Synchronized
     fun setAutoLock(seconds: Int) = save(stored.copy(autoLockSeconds = seconds))
@@ -166,6 +178,8 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
         const val ENTRY = "lock"
         const val MIN_PASSWORD_LENGTH = 6
         const val MIN_PIN_LENGTH = 4
+        /** Fewer would erase everything after a few slips of the finger. */
+        const val MIN_WIPE_AFTER = 3
         const val KEY_SIZE = 32
         private const val FREE_ATTEMPTS = 5
         private const val BASE_DELAY = 30_000L

@@ -78,6 +78,7 @@ internal const val DOWNLOADS = "downloads"
 internal const val BACKGROUND = "background"
 internal const val PRIVACY = "privacy"
 internal const val SHARE_APP = "share-app"
+internal const val UPDATES = "updates"
 private const val BACKGROUND_GUIDE = "background-guide"
 internal const val REQUESTS = "requests"
 private const val REQUESTS_FROM_CHATS = "new-requests"
@@ -99,7 +100,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen.startsWith(VERIFY) -> DETAILS + screen.removePrefix(VERIFY)
         screen.startsWith(INVITE) -> REQUESTS
         screen == BACKUP -> PROFILE
-        screen in listOf(PROFILE, CONNECTIONS, BRIDGES, LANGUAGE, DOWNLOADS, BACKGROUND, REQUESTS, PRIVACY, SHARE_APP) -> SETTINGS
+        screen in listOf(PROFILE, CONNECTIONS, BRIDGES, LANGUAGE, DOWNLOADS, BACKGROUND, REQUESTS, PRIVACY, SHARE_APP, UPDATES) -> SETTINGS
         else -> CHATS
     }
     val back = { screen = parent }
@@ -107,7 +108,8 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
     val requested by app.requestedChat.collectAsStateWithLifecycle()
     LaunchedEffect(requested) {
         requested?.let {
-            if (conversations.contact(it) != null) screen = CHAT + it
+            if (it == MessageNotifier.UPDATES_SCREEN) screen = UPDATES
+            else if (conversations.contact(it) != null) screen = CHAT + it
             app.requestedChat.value = null
         }
     }
@@ -130,6 +132,10 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
             ChatScreen(
                 running.messenger, chatContact, conversations.messagesWith(chatContact.id),
                 onDetails = { screen = DETAILS + chatContact.id }, onBack = back,
+                onUseBridges = { lines ->
+                    scope.launch { running.settings.update { it.copy(bridgeMode = BridgeMode.CUSTOM, customBridges = lines) } }
+                    screen = BRIDGES
+                },
             )
         }
         detailsContact != null -> ContactScreen(
@@ -155,9 +161,10 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen == PROFILE -> ProfileScreen(running.profile, onBackup = { screen = BACKUP }, onBack = back)
         screen == BACKUP -> BackupScreen(app, back)
         screen == CONNECTIONS -> ConnectionsScreen(running, back)
-        screen == BRIDGES || screen == BRIDGES_FROM_CHATS -> BridgesScreen(running, back)
+        screen == BRIDGES || screen == BRIDGES_FROM_CHATS -> BridgesScreen(running, conversations.contacts, back)
         screen == LANGUAGE -> LanguageScreen(back)
-        screen == SHARE_APP -> ShareAppScreen(back)
+        screen == UPDATES -> UpdatesScreen(running, back)
+        screen == SHARE_APP -> ShareAppScreen(running, conversations.contacts, back)
         screen == PRIVACY -> PrivacyScreen(app, onShowChats = { screen = CHATS }, onBack = back)
         screen == DOWNLOADS -> DownloadsScreen(running, back)
         screen == BACKGROUND -> BackgroundScreen(back)

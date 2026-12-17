@@ -64,6 +64,7 @@ SHOTS = [
         ("background", "Running in the background", "Why the app has to stay awake, and how to allow it."),
         ("backup", "Backup", "Export your profile to a file protected by a password, and import it on another phone."),
         ("share-app", "Share the app", "Pass on the installation file without internet, or show the way to this website."),
+        ("updates", "New versions", "If you wish, the app looks for them over Tor once a day. Nothing is downloaded."),
         ("chats-arabic", "Eleven languages", "Arabic and Persian read from right to left."),
     ]),
 ]
@@ -196,7 +197,7 @@ DOWNLOAD = f"""
       <li><strong>Open Onion Messenger and create a profile.</strong> Follow the screen about running in the background, or messages will arrive late. On Samsung phones, also add the app to those that never sleep.</li>
     </ol>
     <h2>Keep it up to date</h2>
-    <p>The app does not update itself and does not tell you about new versions. Look at the <a href="{REPOSITORY}/releases">releases page</a> now and then. A new version installs over the old one and keeps your data. Export your profile from time to time all the same.</p>
+    <p>The app does not update itself. In Settings, “New versions” can look for them once a day over Tor and tell you, without downloading anything; otherwise look at the <a href="{REPOSITORY}/releases">releases page</a> now and then. A new version installs over the old one and keeps your data. Export your profile from time to time all the same.</p>
     <h2>Check the file</h2>
     <p>The SHA-256 of the file you downloaded should be:</p>
     <p><code class="hash">{APK_SHA256}</code></p>
@@ -274,11 +275,13 @@ SECURITY = f"""
       <li>A stranger who has your code can only send a request, and learns nothing until you accept it. They cannot pass for one of your contacts, whose keys they do not have.</li>
       <li>Files and pictures from contacts you have not verified are never downloaded or shown unless you ask.</li>
       <li>Keys, contacts, pictures, settings and messages are encrypted on the phone twice: under a key held by the Android Keystore, and under a data key that an optional app password protects with Argon2id. After “Lock now” or a restart, nothing can be read without the password.</li>
-      <li>An optional emergency PIN, typed instead of the password, erases everything in the app at once and leaves it looking newly installed.</li>
+      <li>An optional emergency PIN, typed instead of the password, erases everything in the app at once and leaves it looking newly installed. So can too many wrong passwords in a row, if you choose a limit.</li>
+      <li>The keyboard is asked not to learn from what you type in the app, so that your words do not end up in its dictionary or its maker's cloud.</li>
       <li>Screenshots and the preview in recent apps are blocked, and the app can appear on the home screen as a calculator, notes or weather app.</li>
       <li>Messages can disappear from both phones after a time agreed for each chat, and chats can be hidden under a code. The app never tells whether a code is right.</li>
       <li>The app warns when a contact starts a new session while the old one was still in use, which can mean that someone else has their keys.</li>
       <li>The place, the time, the device and other hidden details are removed from pictures before they are sent. If that fails, the picture is not sent.</li>
+      <li>Videos as phones record them (MP4, MOV, 3GP) lose the place, the device and the dates too, and tracks such as GPS are dropped. If a video cannot be cleaned, the app asks before sending it as it is.</li>
       <li>Received files are never opened in another app by themselves. Only pictures are shown, small, in the chat.</li>
       <li>Notifications only say that a message has arrived, unless you choose to show names and text.</li>
       <li>An exported profile is encrypted with AES-256-GCM under a key derived from your password with Argon2id, which makes guessing slow.</li>
@@ -286,7 +289,7 @@ SECURITY = f"""
     <h2>What is not protected yet</h2>
     <ul>
       <li><strong>Stolen long-term keys.</strong> The ratchet recovers from a copied session, not from this: whoever has a phone's long-term keys can start new sessions in its owner's name until the profile is replaced. The app warns when that happens while an old session was in use, but cannot tell a thief from a new installation.</li>
-      <li><strong>Hidden details in other files.</strong> Videos, PDFs, GIFs and documents are sent as they are. The app says so before sending.</li>
+      <li><strong>Hidden details in other files.</strong> Other videos, PDFs, GIFs and documents are sent as they are. The app says so before sending.</li>
       <li><strong>Files you open or save.</strong> The app you open a file with can keep it, and a saved copy is not encrypted.</li>
       <li><strong>Requests can be flooded.</strong> Someone with your code can make up any number of senders and use up the limits, which keeps others from asking. Switch open requests off and give out invitations if that happens.</li>
       <li><strong>Pictures from verified contacts are decoded when they arrive.</strong> A flaw in Android's picture decoder could be used against you by a contact. Setting automatic downloads to “Never” lets you decide for each file.</li>
@@ -321,6 +324,7 @@ ROADMAP = """
       <li>App password, emergency PIN, blocked screenshots and a disguised app icon</li>
       <li>Disappearing messages, hidden chats and emoji</li>
       <li>Passing the app on without internet, with the fingerprints to compare</li>
+      <li>Cleaned videos, an incognito keyboard, erasing after wrong passwords, passing on bridges, and an optional notice of new versions over Tor</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -369,7 +373,7 @@ PRIVACY = """
     <p class="lead">The app has no server of ours and no account, and it sends us nothing. There are no statistics, advertisements, trackers or automatic crash reports.</p>
     <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 17 December 2026.</p>
     <h2>What stays on your phone</h2>
-    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it. Messages set to disappear are deleted from your phone when their time is up, and from your contact's phone by their app.</p>
+    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it, as do too many wrong passwords in a row if you choose so. Messages set to disappear are deleted from your phone when their time is up, and from your contact's phone by their app.</p>
     <p>Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything. Profiles you exported and files you saved elsewhere stay where you put them.</p>
     <h2>What others receive</h2>
     <ul>
@@ -377,6 +381,8 @@ PRIVACY = """
       <li><strong>Someone whose code you add</strong> receives a request with your name, addresses, public keys and the message you write with it, even if they do not accept. You only learn if they accept.</li>
       <li><strong>The networks you use</strong> carry encrypted data. Over Tor or I2P, your internet provider can see that you use that network, but not who you talk to. The volunteers who run these networks and the bridges are independent of us. On its first start, I2P downloads a list of routers from its public servers.</li>
       <li><strong>With automatic bridges</strong>, the app asks the Tor Project's bridge service which bridges work in your country, every few days or when none connects, and with any bridge it fetches a fresh copy of the public bridges once a week. The request goes through a content delivery network, which sees your IP address but not the content. The Tor Project sees your IP address and the kinds of bridge the app can use, and nothing about you or your contacts.</li>
+      <li><strong>If you switch on the look for new versions</strong>, which is off at first, the app asks GitHub once a day through Tor which versions have been published. GitHub sees a request from the Tor network, not your IP address. Nothing is downloaded.</li>
+      <li><strong>If you pass on your bridges</strong>, the person or app you give them to receives the bridge lines.</li>
       <li><strong>On Wi-Fi and Bluetooth</strong>, people nearby can see that someone uses the app.</li>
       <li><strong>With direct connections</strong>, which are off until you allow them for a contact, that contact and the networks in between see your IP address.</li>
       <li><strong>Apps you open a file with</strong> receive that file.</li>

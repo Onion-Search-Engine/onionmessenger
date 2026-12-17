@@ -21,16 +21,23 @@ class PickedFile private constructor(
     val size: Long?,
     private val format: PictureCleaner.Format?,
     private val convert: Boolean,
+    private val video: Boolean,
 ) {
-    /** Hidden details are removed from pictures only: there is no such way for all kinds of files. */
-    val isCleaned: Boolean get() = format != null || convert
+    /** Hidden details are removed from pictures and videos only: there is no such way for all kinds of files. */
+    val isCleaned: Boolean get() = format != null || convert || video
+
+    val isVideo: Boolean get() = video
 
     /** Blocking. @throws IOException also if a picture cannot be cleaned: it is not sent then. */
     fun copyTo(output: OutputStream) = when {
         format != null -> open(context, uri).use { PictureCleaner.clean(format, it, output) }
         convert -> redraw(output)
+        video -> VideoCleaner.clean({ open(context, uri) }, output)
         else -> open(context, uri).use { it.copyTo(output) }
     }
+
+    /** Only after the user has been told that the details could not be removed. Blocking. */
+    fun copyAsItIs(output: OutputStream) = open(context, uri).use { it.copyTo(output) }
 
     /** Drawn anew as a JPEG, in which nothing but the image gets through. */
     private fun redraw(output: OutputStream) {
@@ -66,10 +73,12 @@ class PickedFile private constructor(
                 val convert = header.size == PictureCleaner.HEADER_SIZE &&
                     String(header, 4, 4, Charsets.ISO_8859_1) == "ftyp" && String(header, 8, 4, Charsets.ISO_8859_1) in HEIF_BRANDS
                 val safeName = FileStore.safeName(name ?: uri.lastPathSegment.orEmpty())
+                val format = PictureCleaner.formatOf(header)
                 PickedFile(
                     context.applicationContext, uri,
                     if (convert) safeName.substringBeforeLast('.') + ".jpg" else safeName,
-                    size, PictureCleaner.formatOf(header), convert,
+                    size, format, convert,
+                    video = format == null && !convert && header.size == PictureCleaner.HEADER_SIZE && VideoCleaner.recognises(header),
                 )
             } catch (e: RuntimeException) {
                 // Other apps answer here, and some do so badly. The permission may also have expired.

@@ -152,6 +152,15 @@ fun PrivacyScreen(app: OnionMessengerApp, onShowChats: () -> Unit, onBack: () ->
                 Button({ editing = Editing.SET_PIN }) { Text(stringResource(R.string.pin_set)) }
             }
         }
+        Section(stringResource(R.string.wipe_after)) {
+            Text(stringResource(R.string.wipe_after_body))
+            for (attempts in listOf(null, 5, 10, 20)) {
+                Choice(
+                    attempts?.let { stringResource(R.string.wipe_after_attempts, it) } ?: stringResource(R.string.wipe_after_never),
+                    options.wipeAfter == attempts,
+                ) { scope.launch { app.setWipeAfter(attempts) } }
+            }
+        }
     }
 
     Section(stringResource(R.string.hidden_chats)) {

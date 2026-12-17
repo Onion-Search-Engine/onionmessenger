@@ -12,7 +12,9 @@ language language_system notification_title notification_text channel_name chann
 bridge_auto bridge_auto_body bridge_use_auto tor_stalled tor_stalled_none tor_stalled_auto tor_stalled_other
 lock_title lock_unlock lock_wrong lock_wait privacy privacy_on privacy_off app_password app_password_body password_set password_change password_remove password_current password_new password_same_as_pin auto_lock auto_lock_now auto_lock_after lock_now lock_now_body emergency_pin emergency_pin_body pin_set pin_change pin_remove pin_label pin_repeat pin_same_as_password screenshots screenshots_body disguise disguise_body disguise_calculator disguise_notes disguise_weather disguise_notification disguise_running
 session_renewed understood expiry expiry_body expiry_off expiry_minutes expiry_hour expiry_day expiry_week expiry_label hide_chat hide_chat_body hide_code hide_repeat hide_confirm unhide_chat hidden_chats hidden_chats_body hidden_show hidden_shown hidden_hide_again emoji keyboard
-share_app share_app_body share_offline share_offline_body share_send share_receiver share_receiver_body share_certificate share_file_hash share_hashing share_online share_online_body share_link'''.split()
+share_app share_app_body share_offline share_offline_body share_send share_receiver share_receiver_body share_certificate share_file_hash share_hashing share_online share_online_body share_link
+send_file_video video_not_cleaned video_not_cleaned_body video_send_anyway
+wipe_after wipe_after_body wipe_after_attempts wipe_after_never bridges_share bridges_share_body bridges_share_none bridges_share_qr bridges_share_lines bridges_send_contact bridges_sent bridges_use bridges_use_body bridges_use_confirm bridges_scan updates updates_on update_available updates_body updates_check updates_check_body updates_not_yet updates_checked update_install_body update_other_certificate update_download_page update_notes'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -282,7 +284,38 @@ Installation file %1$s, SHA-256
 Calculating…
 With internet
 The other person scans this code or opens the link, and downloads the app from the website.
-Link'''
+Link
+The place, the device, the dates and other hidden details are removed from the video before it is sent. The picture and sound are not changed.
+Hidden details not removed
+The app could not understand this video well enough to remove the place, the device and the dates. It may contain them. Send it only if that does not put anyone at risk.
+Send as it is
+Erase after wrong passwords
+After this many wrong passwords in a row, everything in the app is erased, as with the emergency PIN. The lock screen does not say so, and a slip of the finger counts too.
+After %1$d wrong passwords
+Never
+Pass on your bridges
+Where Tor is blocked, the bridges that work for you may work for a friend too. Give them only to people you trust: whoever has them can report them to be blocked.
+They appear here once Tor has connected through bridges.
+QR code of the bridges
+Bridges in use: %1$d
+Send to a contact
+Sent to %1$s
+Use these bridges
+Tor will start again with these bridges in place of your current choice. Use them only if you trust the person who sent them: a bridge can see that you use Tor, though not what you do.
+Use them
+Scan a QR code of bridges
+New versions
+On
+Version %1$s is available
+This is version %1$s. The app does not update itself: new versions are installed by hand, as the first time.
+Look for new versions
+Once a day, the app asks GitHub over Tor which versions are out. GitHub sees a Tor user, not you. Nothing is downloaded.
+Not looked yet: waiting for Tor.
+Last looked %1$s
+Download it from the website or GitHub, or ask someone who has it. Before installing, compare the file and certificate with these numbers. It installs over this version and keeps your data.
+The release notes name another signing certificate. Do not install this version: it may not come from us. Android would refuse it as an update anyway.
+Download page
+Release notes'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -551,7 +584,38 @@ Installationsdatei %1$s, SHA-256
 Wird berechnet…
 Mit Internet
 Die andere Person scannt diesen Code oder öffnet den Link und lädt die App von der Website.
-Link'''
+Link
+Ort, Gerät, Daten und andere versteckte Angaben werden vor dem Senden aus dem Video entfernt. Bild und Ton bleiben unverändert.
+Versteckte Angaben nicht entfernt
+Die App konnte dieses Video nicht gut genug lesen, um Ort, Gerät und Daten zu entfernen. Es kann sie enthalten. Senden Sie es nur, wenn das niemanden gefährdet.
+So senden, wie es ist
+Nach falschen Passwörtern löschen
+Nach so vielen falschen Passwörtern in Folge wird alles in der App gelöscht, wie mit dem Notfall-PIN. Der Sperrbildschirm sagt das nicht, und auch ein Vertipper zählt.
+Nach %1$d falschen Passwörtern
+Nie
+Brücken weitergeben
+Wo Tor gesperrt ist, funktionieren Ihre Brücken vielleicht auch für Freunde. Geben Sie sie nur Menschen, denen Sie vertrauen: Wer sie hat, kann sie zum Sperren melden.
+Sie erscheinen hier, sobald Tor über Brücken verbunden ist.
+QR-Code der Brücken
+Brücken in Verwendung: %1$d
+An einen Kontakt senden
+An %1$s gesendet
+Diese Brücken verwenden
+Tor startet neu mit diesen Brücken anstelle Ihrer bisherigen Wahl. Verwenden Sie sie nur, wenn Sie dem Absender vertrauen: Eine Brücke sieht, dass Sie Tor nutzen, aber nicht, was Sie tun.
+Verwenden
+QR-Code mit Brücken scannen
+Neue Versionen
+Ein
+Version %1$s ist verfügbar
+Dies ist Version %1$s. Die App aktualisiert sich nicht selbst: Neue Versionen werden von Hand installiert, wie beim ersten Mal.
+Nach neuen Versionen suchen
+Einmal am Tag fragt die App GitHub über Tor, welche Versionen erschienen sind. GitHub sieht einen Tor-Nutzer, nicht Sie. Nichts wird heruntergeladen.
+Noch nicht gesucht: Warten auf Tor.
+Zuletzt gesucht %1$s
+Laden Sie sie von der Website oder GitHub, oder fragen Sie jemanden, der sie hat. Vergleichen Sie vor der Installation Datei und Zertifikat mit diesen Zahlen. Sie wird über diese Version installiert und behält Ihre Daten.
+Die Versionshinweise nennen ein anderes Signaturzertifikat. Installieren Sie diese Version nicht: Sie stammt vielleicht nicht von uns. Android würde sie als Update ohnehin ablehnen.
+Download-Seite
+Versionshinweise'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -820,7 +884,38 @@ Fichier d'installation %1$s, SHA-256
 Calcul en cours…
 Avec internet
 L'autre personne scanne ce code ou ouvre le lien, et télécharge l'application depuis le site.
-Lien'''
+Lien
+Le lieu, l'appareil, les dates et d'autres détails cachés sont retirés de la vidéo avant l'envoi. L'image et le son ne changent pas.
+Détails cachés non retirés
+L'application n'a pas assez bien compris cette vidéo pour en retirer le lieu, l'appareil et les dates. Elle peut les contenir. Ne l'envoyez que si cela ne met personne en danger.
+Envoyer telle quelle
+Effacer après des mots de passe erronés
+Après autant de mots de passe erronés d'affilée, tout est effacé dans l'application, comme avec le code d'urgence. L'écran de verrouillage ne le dit pas, et une faute de frappe compte aussi.
+Après %1$d mots de passe erronés
+Jamais
+Transmettre vos ponts
+Là où Tor est bloqué, les ponts qui marchent pour vous peuvent marcher pour un ami. Ne les donnez qu'à des personnes de confiance : qui les a peut les signaler pour qu'ils soient bloqués.
+Ils apparaissent ici une fois Tor connecté par des ponts.
+Code QR des ponts
+Ponts utilisés : %1$d
+Envoyer à un contact
+Envoyés à %1$s
+Utiliser ces ponts
+Tor redémarrera avec ces ponts à la place de votre choix actuel. Ne les utilisez que si vous faites confiance à l'expéditeur : un pont voit que vous utilisez Tor, pas ce que vous faites.
+Les utiliser
+Scanner un code QR de ponts
+Nouvelles versions
+Activé
+La version %1$s est disponible
+Ceci est la version %1$s. L'application ne se met pas à jour seule : les nouvelles versions s'installent à la main, comme la première fois.
+Chercher de nouvelles versions
+Une fois par jour, l'application demande à GitHub par Tor quelles versions sont sorties. GitHub voit un utilisateur de Tor, pas vous. Rien n'est téléchargé.
+Pas encore cherché : en attente de Tor.
+Dernière recherche %1$s
+Téléchargez-la sur le site ou GitHub, ou demandez-la à quelqu'un qui l'a. Avant l'installation, comparez le fichier et le certificat avec ces nombres. Elle s'installe par-dessus cette version et garde vos données.
+Les notes de version indiquent un autre certificat de signature. N'installez pas cette version : elle ne vient peut-être pas de nous. Android la refuserait de toute façon comme mise à jour.
+Page de téléchargement
+Notes de version'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1089,7 +1184,38 @@ Archivo de instalación %1$s, SHA-256
 Calculando…
 Con internet
 La otra persona escanea este código o abre el enlace, y descarga la aplicación del sitio web.
-Enlace'''
+Enlace
+El lugar, el dispositivo, las fechas y otros detalles ocultos se quitan del vídeo antes de enviarlo. La imagen y el sonido no cambian.
+Detalles ocultos no quitados
+La aplicación no pudo entender este vídeo lo bastante para quitar el lugar, el dispositivo y las fechas. Puede contenerlos. Envíelo solo si eso no pone a nadie en peligro.
+Enviar tal cual
+Borrar tras contraseñas erróneas
+Tras tantas contraseñas erróneas seguidas, se borra todo en la aplicación, como con el PIN de emergencia. La pantalla de bloqueo no lo dice, y un error al teclear también cuenta.
+Tras %1$d contraseñas erróneas
+Nunca
+Pasar sus puentes
+Donde Tor está bloqueado, los puentes que le funcionan pueden funcionarle a un amigo. Déselos solo a personas de confianza: quien los tenga puede denunciarlos para que los bloqueen.
+Aparecen aquí cuando Tor se ha conectado mediante puentes.
+Código QR de los puentes
+Puentes en uso: %1$d
+Enviar a un contacto
+Enviados a %1$s
+Usar estos puentes
+Tor se reiniciará con estos puentes en lugar de su elección actual. Úselos solo si confía en quien los envió: un puente ve que usa Tor, pero no lo que hace.
+Usarlos
+Escanear un código QR de puentes
+Nuevas versiones
+Activado
+La versión %1$s está disponible
+Esta es la versión %1$s. La aplicación no se actualiza sola: las versiones nuevas se instalan a mano, como la primera vez.
+Buscar versiones nuevas
+Una vez al día, la aplicación pregunta a GitHub por Tor qué versiones han salido. GitHub ve a un usuario de Tor, no a usted. No se descarga nada.
+Aún no se ha buscado: esperando a Tor.
+Última búsqueda %1$s
+Descárguela del sitio web o de GitHub, o pídasela a alguien que la tenga. Antes de instalarla, compare el archivo y el certificado con estos números. Se instala sobre esta versión y conserva sus datos.
+Las notas de la versión indican otro certificado de firma. No instale esta versión: puede que no venga de nosotros. Android la rechazaría de todos modos como actualización.
+Página de descarga
+Notas de la versión'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -1358,7 +1484,38 @@ Arquivo de instalação %1$s, SHA-256
 Calculando…
 Com internet
 A outra pessoa escaneia este código ou abre o link e baixa o aplicativo do site.
-Link'''
+Link
+O local, o dispositivo, as datas e outros detalhes ocultos são removidos do vídeo antes do envio. A imagem e o som não mudam.
+Detalhes ocultos não removidos
+O aplicativo não conseguiu entender este vídeo o suficiente para remover o local, o dispositivo e as datas. Ele pode contê-los. Envie só se isso não puser ninguém em risco.
+Enviar como está
+Apagar após senhas erradas
+Após tantas senhas erradas seguidas, tudo no aplicativo é apagado, como com o PIN de emergência. A tela de bloqueio não avisa, e um erro de digitação também conta.
+Após %1$d senhas erradas
+Nunca
+Passar suas pontes
+Onde o Tor está bloqueado, as pontes que funcionam para você podem funcionar para um amigo. Dê-as só a pessoas de confiança: quem as tiver pode denunciá-las para serem bloqueadas.
+Elas aparecem aqui quando o Tor se conecta por pontes.
+Código QR das pontes
+Pontes em uso: %1$d
+Enviar a um contato
+Enviadas para %1$s
+Usar estas pontes
+O Tor reiniciará com estas pontes no lugar da sua escolha atual. Use-as só se confiar em quem as enviou: uma ponte vê que você usa o Tor, mas não o que faz.
+Usar
+Escanear um código QR de pontes
+Novas versões
+Ativado
+A versão %1$s está disponível
+Esta é a versão %1$s. O aplicativo não se atualiza sozinho: as novas versões são instaladas à mão, como da primeira vez.
+Procurar novas versões
+Uma vez por dia, o aplicativo pergunta ao GitHub pelo Tor quais versões saíram. O GitHub vê um usuário do Tor, não você. Nada é baixado.
+Ainda não procurado: aguardando o Tor.
+Última procura %1$s
+Baixe-a do site ou do GitHub, ou peça a alguém que a tenha. Antes de instalar, compare o arquivo e o certificado com estes números. Ela é instalada sobre esta versão e mantém seus dados.
+As notas da versão indicam outro certificado de assinatura. Não instale esta versão: talvez não venha de nós. O Android a recusaria como atualização de qualquer forma.
+Página de download
+Notas da versão'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -1627,7 +1784,38 @@ PIN-код должен отличаться от пароля
 Вычисляется…
 С интернетом
 Другой человек сканирует этот код или открывает ссылку и скачивает приложение с сайта.
-Ссылка'''
+Ссылка
+Место, устройство, даты и другие скрытые сведения удаляются из видео перед отправкой. Изображение и звук не меняются.
+Скрытые сведения не удалены
+Приложение не смогло разобрать это видео настолько, чтобы удалить место, устройство и даты. Они могут в нём остаться. Отправляйте его, только если это никого не подвергнет опасности.
+Отправить как есть
+Стирать после неверных паролей
+После стольких неверных паролей подряд всё в приложении стирается, как при экстренном PIN-коде. Экран блокировки об этом не сообщает, и опечатка тоже считается.
+После %1$d неверных паролей
+Никогда
+Передать свои мосты
+Там, где Tor заблокирован, мосты, которые работают у вас, могут сработать и у друга. Давайте их только тем, кому доверяете: у кого они есть, может сообщить о них для блокировки.
+Они появятся здесь, когда Tor подключится через мосты.
+QR-код мостов
+Используется мостов: %1$d
+Отправить контакту
+Отправлено: %1$s
+Использовать эти мосты
+Tor перезапустится с этими мостами вместо текущего выбора. Используйте их, только если доверяете отправителю: мост видит, что вы пользуетесь Tor, но не что вы делаете.
+Использовать
+Сканировать QR-код с мостами
+Новые версии
+Вкл.
+Доступна версия %1$s
+Это версия %1$s. Приложение не обновляется само: новые версии устанавливаются вручную, как в первый раз.
+Искать новые версии
+Раз в день приложение спрашивает у GitHub через Tor, какие версии вышли. GitHub видит пользователя Tor, а не вас. Ничего не скачивается.
+Ещё не проверялось: ожидание Tor.
+Последняя проверка %1$s
+Скачайте её с сайта или GitHub или попросите у того, у кого она есть. Перед установкой сравните файл и сертификат с этими числами. Она устанавливается поверх этой версии и сохраняет ваши данные.
+В примечаниях к выпуску указан другой сертификат подписи. Не устанавливайте эту версию: возможно, она не от нас. Android всё равно отклонил бы её как обновление.
+Страница загрузки
+Примечания к выпуску'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -1896,7 +2084,38 @@ PIN 码必须与密码不同
 正在计算…
 联网时
 对方扫描此二维码或打开链接，从网站下载应用。
-链接'''
+链接
+发送前会从视频中移除地点、设备、日期和其他隐藏信息。画面和声音不会改变。
+未能移除隐藏信息
+应用无法充分解析此视频，因而无法移除地点、设备和日期，视频中可能仍含有这些信息。只有在不会危及任何人时才发送。
+按原样发送
+密码错误多次后清除
+连续输错这么多次密码后，应用中的一切都会被清除，与紧急 PIN 相同。锁屏界面不会提示这一点，手误输错也会计入。
+输错 %1$d 次后
+从不
+转交你的网桥
+在 Tor 被封锁的地方，对你有效的网桥也可能对朋友有效。只交给你信任的人：拿到网桥的人可以举报它们，使其被封锁。
+Tor 通过网桥连接后，网桥会显示在这里。
+网桥二维码
+正在使用 %1$d 个网桥
+发送给联系人
+已发送给 %1$s
+使用这些网桥
+Tor 将用这些网桥代替你当前的选择重新启动。只有信任发送者时才使用：网桥能看到你在使用 Tor，但看不到你在做什么。
+使用
+扫描网桥二维码
+新版本
+开
+版本 %1$s 已发布
+当前是版本 %1$s。应用不会自动更新：新版本需要像第一次那样手动安装。
+查找新版本
+应用每天一次通过 Tor 向 GitHub 询问已发布的版本。GitHub 看到的是一个 Tor 用户，而不是你。不会下载任何内容。
+尚未查找：正在等待 Tor。
+上次查找：%1$s
+从网站或 GitHub 下载，或向已有的人索取。安装前，请将文件和证书与这些数字对比。新版本会覆盖安装在当前版本上，并保留你的数据。
+发布说明中给出的签名证书不同。不要安装这个版本：它可能不是我们发布的。无论如何，Android 也会拒绝将其作为更新安装。
+下载页面
+发布说明'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -2165,7 +2384,38 @@ PIN은 비밀번호와 달라야 합니다
 계산 중…
 인터넷이 있을 때
 상대가 이 코드를 스캔하거나 링크를 열어 웹사이트에서 앱을 내려받습니다.
-링크'''
+링크
+보내기 전에 동영상에서 장소, 기기, 날짜 및 기타 숨겨진 정보를 제거합니다. 화면과 소리는 바뀌지 않습니다.
+숨겨진 정보를 제거하지 못함
+앱이 이 동영상을 충분히 해석하지 못해 장소, 기기, 날짜를 제거할 수 없었습니다. 이 정보가 남아 있을 수 있습니다. 누구도 위험해지지 않을 때만 보내세요.
+그대로 보내기
+비밀번호를 여러 번 틀리면 삭제
+이 횟수만큼 연속으로 비밀번호를 틀리면 긴급 PIN처럼 앱의 모든 것이 삭제됩니다. 잠금 화면은 이를 알려 주지 않으며, 실수로 잘못 누른 것도 셉니다.
+%1$d번 틀리면
+안 함
+브리지 전달하기
+Tor가 차단된 곳에서는 나에게 되는 브리지가 친구에게도 될 수 있습니다. 신뢰하는 사람에게만 주세요. 가진 사람은 브리지를 신고해 차단되게 할 수 있습니다.
+Tor가 브리지로 연결되면 여기에 표시됩니다.
+브리지 QR 코드
+사용 중인 브리지 %1$d개
+연락처에 보내기
+%1$s님에게 보냄
+이 브리지 사용
+Tor가 현재 선택 대신 이 브리지로 다시 시작합니다. 보낸 사람을 신뢰할 때만 사용하세요. 브리지는 Tor를 쓴다는 것은 보지만 무엇을 하는지는 보지 못합니다.
+사용
+브리지 QR 코드 스캔
+새 버전
+켬
+버전 %1$s 사용 가능
+현재 버전은 %1$s입니다. 앱은 스스로 업데이트하지 않습니다. 새 버전은 처음처럼 직접 설치합니다.
+새 버전 찾기
+하루에 한 번 앱이 Tor를 통해 GitHub에 어떤 버전이 나왔는지 묻습니다. GitHub는 당신이 아닌 Tor 사용자를 봅니다. 아무것도 내려받지 않습니다.
+아직 찾지 않음: Tor를 기다리는 중.
+마지막 확인 %1$s
+웹사이트나 GitHub에서 내려받거나, 가진 사람에게 부탁하세요. 설치 전에 파일과 인증서를 이 숫자와 비교하세요. 이 버전 위에 설치되며 데이터는 유지됩니다.
+릴리스 노트에 다른 서명 인증서가 적혀 있습니다. 이 버전을 설치하지 마세요. 저희가 만든 것이 아닐 수 있습니다. 어차피 Android도 업데이트로 받아들이지 않습니다.
+다운로드 페이지
+릴리스 노트'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -2434,7 +2684,38 @@ OK
 計算中…
 インターネットあり
 相手がこのコードを読み取るかリンクを開き、ウェブサイトからアプリをダウンロードします。
-リンク'''
+リンク
+送信前に、動画から場所、端末、日付などの隠れた情報を取り除きます。映像と音声は変わりません。
+隠れた情報を取り除けませんでした
+この動画を十分に解析できず、場所、端末、日付を取り除けませんでした。それらが含まれている可能性があります。誰も危険にさらさない場合にのみ送信してください。
+そのまま送信
+パスワードを何度も間違えたら消去
+この回数だけ続けてパスワードを間違えると、緊急 PIN と同じくアプリ内のすべてが消去されます。ロック画面はそれを知らせず、打ち間違いも数えられます。
+%1$d 回間違えたら
+しない
+ブリッジを渡す
+Tor がブロックされている場所では、あなたに使えるブリッジが友人にも使えるかもしれません。信頼できる人にだけ渡してください。持っている人はブリッジを通報してブロックさせることができます。
+Tor がブリッジ経由で接続すると、ここに表示されます。
+ブリッジの QR コード
+使用中のブリッジ %1$d 個
+連絡先に送る
+%1$s に送信しました
+このブリッジを使う
+Tor は現在の選択の代わりにこれらのブリッジで再起動します。送り主を信頼できる場合にだけ使ってください。ブリッジはあなたが Tor を使っていることは分かりますが、何をしているかは分かりません。
+使う
+ブリッジの QR コードを読み取る
+新しいバージョン
+オン
+バージョン %1$s が公開されています
+これはバージョン %1$s です。アプリは自動では更新されません。新しいバージョンは最初と同じく手動でインストールします。
+新しいバージョンを確認
+1 日に 1 回、アプリが Tor 経由で GitHub に公開済みのバージョンを問い合わせます。GitHub に見えるのはあなたではなく Tor の利用者です。何もダウンロードしません。
+まだ確認していません: Tor を待っています。
+最終確認 %1$s
+ウェブサイトか GitHub からダウンロードするか、持っている人に頼んでください。インストール前に、ファイルと証明書をこれらの数値と照合してください。このバージョンに上書きインストールされ、データは保たれます。
+リリースノートに別の署名証明書が記載されています。このバージョンはインストールしないでください。私たちが公開したものではない可能性があります。いずれにせよ Android は更新として受け付けません。
+ダウンロードページ
+リリースノート'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -2703,7 +2984,38 @@ Onion Messenger قيد التشغيل
 جارٍ الحساب…
 مع الإنترنت
 يمسح الشخص الآخر هذا الرمز أو يفتح الرابط، وينزّل التطبيق من الموقع.
-الرابط'''
+الرابط
+يُزال المكان والجهاز والتواريخ وتفاصيل مخفية أخرى من الفيديو قبل إرساله. لا تتغير الصورة والصوت.
+لم تُزَل التفاصيل المخفية
+لم يتمكن التطبيق من فهم هذا الفيديو بما يكفي لإزالة المكان والجهاز والتواريخ. قد تكون ما زالت فيه. لا ترسله إلا إذا كان ذلك لا يعرّض أحدًا للخطر.
+إرساله كما هو
+المسح بعد كلمات مرور خاطئة
+بعد هذا العدد من كلمات المرور الخاطئة المتتالية، يُمسح كل ما في التطبيق كما مع رمز PIN للطوارئ. لا تذكر شاشة القفل ذلك، وزلّة الإصبع تُحسب أيضًا.
+بعد %1$d كلمات مرور خاطئة
+أبدًا
+مرّر جسورك
+حيث يُحجب Tor، قد تعمل الجسور التي تعمل لديك عند صديق أيضًا. لا تعطها إلا لمن تثق بهم: من يملكها يمكنه الإبلاغ عنها لتُحجب.
+تظهر هنا بعد أن يتصل Tor عبر الجسور.
+رمز QR للجسور
+%1$d جسور قيد الاستخدام
+إرسال إلى جهة اتصال
+أُرسلت إلى %1$s
+استخدام هذه الجسور
+سيُعاد تشغيل Tor بهذه الجسور بدل اختيارك الحالي. لا تستخدمها إلا إذا كنت تثق بمن أرسلها: يرى الجسر أنك تستخدم Tor، لكن لا يرى ما تفعله.
+استخدامها
+مسح رمز QR للجسور
+الإصدارات الجديدة
+مفعّل
+الإصدار %1$s متاح
+هذا هو الإصدار %1$s. لا يحدّث التطبيق نفسه: تُثبَّت الإصدارات الجديدة يدويًا كما في المرة الأولى.
+البحث عن إصدارات جديدة
+مرة في اليوم يسأل التطبيق GitHub عبر Tor عن الإصدارات المنشورة. يرى GitHub مستخدمًا لـ Tor لا أنت. لا يُنزَّل شيء.
+لم يُبحث بعد: بانتظار Tor.
+آخر بحث %1$s
+نزّله من الموقع أو من GitHub، أو اطلبه ممن لديه. قبل التثبيت، قارن الملف والشهادة بهذه الأرقام. يُثبَّت فوق هذا الإصدار ويحتفظ ببياناتك.
+تذكر ملاحظات الإصدار شهادة توقيع أخرى. لا تثبّت هذا الإصدار: قد لا يكون منا. وسيرفضه أندرويد كتحديث على أي حال.
+صفحة التنزيل
+ملاحظات الإصدار'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -2972,7 +3284,38 @@ PIN باید با رمز عبور فرق داشته باشد
 در حال محاسبه…
 با اینترنت
 فرد دیگر این کد را اسکن می‌کند یا پیوند را باز می‌کند و برنامه را از وب‌سایت می‌گیرد.
-پیوند'''
+پیوند
+پیش از فرستادن، مکان، دستگاه، تاریخ‌ها و دیگر جزئیات پنهان از ویدیو پاک می‌شوند. تصویر و صدا تغییر نمی‌کنند.
+جزئیات پنهان پاک نشد
+برنامه نتوانست این ویدیو را آن‌قدر بفهمد که مکان، دستگاه و تاریخ‌ها را پاک کند. ممکن است هنوز در آن باشند. فقط وقتی بفرستید که کسی را به خطر نیندازد.
+فرستادن همان‌طور که هست
+پاک کردن پس از رمزهای اشتباه
+پس از این تعداد رمز اشتباه پشت سر هم، همه‌چیز در برنامه پاک می‌شود، مانند پین اضطراری. صفحهٔ قفل این را نمی‌گوید و اشتباه تایپی هم شمرده می‌شود.
+پس از %1$d رمز اشتباه
+هرگز
+پل‌هایتان را بدهید
+جایی که Tor مسدود است، پل‌هایی که برای شما کار می‌کنند شاید برای دوستتان هم کار کنند. فقط به کسانی بدهید که به آن‌ها اعتماد دارید: هر که آن‌ها را داشته باشد می‌تواند گزارششان کند تا مسدود شوند.
+وقتی Tor از راه پل وصل شد، اینجا نمایش داده می‌شوند.
+کد QR پل‌ها
+%1$d پل در حال استفاده
+فرستادن به یک مخاطب
+به %1$s فرستاده شد
+استفاده از این پل‌ها
+Tor با این پل‌ها به جای انتخاب فعلی شما دوباره راه می‌افتد. فقط اگر به فرستنده اعتماد دارید از آن‌ها استفاده کنید: پل می‌بیند که از Tor استفاده می‌کنید، اما نه این‌که چه می‌کنید.
+استفاده
+اسکن کد QR پل‌ها
+نسخه‌های جدید
+روشن
+نسخهٔ %1$s آمده است
+این نسخهٔ %1$s است. برنامه خودش به‌روز نمی‌شود: نسخه‌های جدید مثل بار اول دستی نصب می‌شوند.
+جست‌وجوی نسخه‌های جدید
+روزی یک بار، برنامه از راه Tor از GitHub می‌پرسد چه نسخه‌هایی منتشر شده است. GitHub یک کاربر Tor را می‌بیند، نه شما را. چیزی دانلود نمی‌شود.
+هنوز جست‌وجو نشده: در انتظار Tor.
+آخرین جست‌وجو %1$s
+آن را از وب‌سایت یا GitHub دانلود کنید، یا از کسی که دارد بخواهید. پیش از نصب، پرونده و گواهی را با این عددها مقایسه کنید. روی همین نسخه نصب می‌شود و داده‌هایتان می‌ماند.
+یادداشت‌های انتشار گواهی امضای دیگری را نام می‌برند. این نسخه را نصب نکنید: شاید از ما نباشد. اندروید هم به‌هرحال آن را به‌عنوان به‌روزرسانی نمی‌پذیرد.
+صفحهٔ دانلود
+یادداشت‌های انتشار'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

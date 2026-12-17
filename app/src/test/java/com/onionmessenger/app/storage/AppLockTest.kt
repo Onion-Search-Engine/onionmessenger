@@ -76,6 +76,28 @@ class AppLockTest {
     }
 
     @Test
+    fun `too many wrong passwords in a row erase, if chosen`() {
+        val lock = lock()
+        val key = lock.keyWithoutPassword()!!
+        assertThrows(IllegalArgumentException::class.java) { lock.setWipeAfter(5) }
+        lock.setPassword(key, "correct horse")
+        lock.setWipeAfter(5)
+        assertEquals(5, lock().options.value.wipeAfter)
+        repeat(3) { assertEquals(AppLock.Attempt.Wrong, lock.attempt("nope$it")) }
+        // The right password starts the count again.
+        assertTrue(lock.attempt("correct horse") is AppLock.Attempt.Opened)
+        repeat(4) { assertEquals(AppLock.Attempt.Wrong, lock().attempt("nope$it")) }
+        assertEquals(AppLock.Attempt.Emergency, lock().attempt("nope"))
+        // Removing the password removes the limit too.
+        val other = AppLock(MemoryVault()) { now }
+        val otherKey = other.keyWithoutPassword()!!
+        other.setPassword(otherKey, "correct horse")
+        other.setWipeAfter(10)
+        other.removePassword(otherKey)
+        assertNull(other.options.value.wipeAfter)
+    }
+
+    @Test
     fun `sealed entries need the key, and old ones are moved over`() {
         outer.write("profile", "old data".toByteArray())
         val key = ByteArray(32) { it.toByte() }

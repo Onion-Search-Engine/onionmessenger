@@ -108,6 +108,30 @@ class MessageNotifier(private val context: Context) {
             .build()
     }
 
+    /** Says that a new version is out. A disguised app says only that something happened. */
+    fun announceUpdate(version: String) {
+        val texts = AppLanguage.wrap(context)
+        manager.createNotificationChannel(
+            NotificationChannel(UPDATE_CHANNEL_ID, texts.getString(R.string.updates), NotificationManager.IMPORTANCE_DEFAULT),
+        )
+        val disguise = Disguise.current(context)
+        val text = if (disguise == Disguise.NONE) texts.getString(R.string.update_available, version) else texts.getString(R.string.disguise_notification)
+        val open = Intent(context, MainActivity::class.java).putExtra(EXTRA_UPDATES, true)
+        val tap = PendingIntent.getActivity(context, UPDATE_ID, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        manager.notify(
+            UPDATE_ID,
+            Notification.Builder(context, UPDATE_CHANNEL_ID)
+                .setSmallIcon(disguise.notificationIcon)
+                .setColor(context.getColor(R.color.brand))
+                .setContentTitle(texts.getString(disguise.label))
+                .setContentText(text)
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
+                .setContentIntent(tap)
+                .setAutoCancel(true)
+                .build(),
+        )
+    }
+
     /** Other apps may see the tag, so it must not be the contact's fingerprint. */
     private fun tagOf(contact: Contact) = "chat-${contact.id.hashCode()}"
 
@@ -118,7 +142,13 @@ class MessageNotifier(private val context: Context) {
         /** Stands for the list of contact requests. */
         const val REQUESTS = "requests"
         const val EXTRA_CONTACT = "contact"
+        const val EXTRA_UPDATES = "updates"
+
+        /** Asked for in place of a chat, to open the screen about new versions. Not a contact id, which is hex. */
+        const val UPDATES_SCREEN = ":updates"
         private const val CHANNEL_ID = "messages"
+        private const val UPDATE_CHANNEL_ID = "updates"
+        private const val UPDATE_ID = 4
         private const val MESSAGE_ID = 2
         private const val REQUEST_ID = 3
     }

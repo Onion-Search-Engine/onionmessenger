@@ -297,6 +297,10 @@ def main():
     scroll_to(alice, "Share the app")
     alice.tap("Share the app")
     alice.shot("share-app")
+    alice.tab("Settings")
+    scroll_to(alice, "New versions")
+    alice.tap("New versions")
+    alice.shot("updates")
 
     # If the phone is taken.
     password = "screenshots"

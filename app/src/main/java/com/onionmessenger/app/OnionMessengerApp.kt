@@ -1,5 +1,11 @@
 package com.onionmessenger.app
 
+import android.content.pm.ApplicationInfo
+import com.onionmessenger.app.update.UpdateState
+import com.onionmessenger.app.update.UpdateCheck
+import com.onionmessenger.app.files.AppPackage
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.delay
 import androidx.emoji2.bundled.BundledEmojiCompatConfig
 import androidx.emoji2.text.EmojiCompat
 import kotlinx.coroutines.asExecutor
@@ -42,12 +48,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -72,6 +80,10 @@ sealed interface AppState {
         val showBackgroundGuide: Boolean,
         /** True while Tor has been trying to connect for too long: it may be blocked. */
         val torStalled: StateFlow<Boolean>,
+        /** The bridges Tor is connected through, to pass on to others. Empty without bridges or connection. */
+        val workingBridges: StateFlow<List<String>>,
+        /** What the last look for new versions found. */
+        val updates: StateFlow<UpdateState>,
     ) : AppState
 }
 
@@ -185,6 +197,8 @@ class OnionMessengerApp : Application() {
     }
 
     suspend fun removeEmergencyPin() = withContext(Dispatchers.IO) { lock.removeEmergencyPin() }
+
+    suspend fun setWipeAfter(attempts: Int?) = withContext(Dispatchers.IO) { lock.setWipeAfter(attempts) }
 
     suspend fun setAutoLock(seconds: Int) = withContext(Dispatchers.IO) { lock.setAutoLock(seconds) }
 
@@ -373,10 +387,45 @@ class OnionMessengerApp : Application() {
         follow(tor, combine(torWishes, torRetries) { wish, retry -> wish.copy(configuration = wish.configuration to retry) })
         follow(i2p, settings.settings.map { Wish(it.i2p) })
         scope.launch { notifier.run(store, requests, settings, visibleChat) }
+        val updates = MutableStateFlow(UpdateState.load(vault))
+        scope.launch { watchUpdates(settings, tor, updates) }
         onNetworkChange(direct::refreshAddresses)
         return AppState.Running(
             profile, store, settings, messenger, transports, requests, backgroundGuide.isDue(), torStall.stalled,
+            combine(tor.state, bridges.inUse) { state, lines -> if (state == TransportState.Ready) lines else emptyList() }
+                .stateIn(scope, SharingStarted.Eagerly, emptyList()),
+            updates.asStateFlow(),
         )
+    }
+
+    /** Once a day while Tor is connected, if the user asked for it. Failures are tried again an hour later. */
+    private suspend fun watchUpdates(settings: SettingsStore, tor: TorTransport, updates: MutableStateFlow<UpdateState>) {
+        val version = AppPackage.version(this)
+        combine(settings.settings.map { it.checkUpdates }, tor.state) { wanted, state -> wanted && state == TransportState.Ready }
+            .distinctUntilChanged()
+            .collectLatest { ready ->
+                while (ready) {
+                    val wait = updates.value.checkedAt + UPDATE_EVERY - System.currentTimeMillis()
+                    if (wait > 0) delay(wait)
+                    val socks = tor.socksAddress() ?: return@collectLatest
+                    val found = try {
+                        withContext(Dispatchers.IO) { UpdateCheck.newer(socks, version) }
+                    } catch (e: Exception) {
+                        // Also an answer that is not what was expected: GitHub may have changed it.
+                        if (e is CancellationException) throw e
+                        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) Log.d("OnionMessenger", "Update check failed", e)
+                        delay(UPDATE_RETRY)
+                        continue
+                    }
+                    var state = updates.value.copy(checkedAt = System.currentTimeMillis(), available = found)
+                    if (found != null && state.announced != found.version) {
+                        notifier.announceUpdate(found.version)
+                        state = state.copy(announced = found.version)
+                    }
+                    withContext(Dispatchers.IO) { UpdateState.save(vault, state) }
+                    updates.value = state
+                }
+            }
     }
 
     /** Replaces [target], so that certificates withdrawn by an update do not stay behind. */
@@ -438,5 +487,7 @@ class OnionMessengerApp : Application() {
 
         /** Snowflake can need a couple of minutes on a slow network. */
         const val STALL_AFTER = 150_000L
+        private const val UPDATE_EVERY = 24 * 60 * 60_000L
+        private const val UPDATE_RETRY = 60 * 60_000L
     }
 }

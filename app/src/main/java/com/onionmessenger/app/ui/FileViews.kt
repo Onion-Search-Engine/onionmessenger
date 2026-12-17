@@ -75,6 +75,8 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     var uri by rememberSaveable { mutableStateOf<Uri?>(null) }
     var picked by remember { mutableStateOf<PickedFile?>(null) }
     var preparing by remember { mutableStateOf(false) }
+    // A video whose details could not be removed, kept until the user decides.
+    var uncleaned by remember { mutableStateOf<PickedFile?>(null) }
     val tooLarge = stringResource(R.string.file_too_large, fileSize(FileStore.MAX_SIZE))
     val unreadable = stringResource(R.string.file_error)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri = it }
@@ -107,7 +109,7 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(listOfNotNull(file.name, file.size?.let { fileSize(it) }).joinToString(" · "), fontWeight = FontWeight.Medium)
-                    Text(stringResource(if (file.isCleaned) R.string.send_file_picture else R.string.send_file_other))
+                    Text(stringResource(if (file.isVideo) R.string.send_file_video else if (file.isCleaned) R.string.send_file_picture else R.string.send_file_other))
                 }
             },
             confirmButton = {
@@ -118,7 +120,7 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                         try {
                             messenger.sendFile(contact.id, file.name, file::copyTo)
                         } catch (e: IOException) {
-                            failed(e)
+                            if (file.isVideo && e !is FileTooLargeException) uncleaned = file else failed(e)
                         } finally {
                             preparing = false
                         }
@@ -126,6 +128,29 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                 }) { Text(stringResource(R.string.send)) }
             },
             dismissButton = { TextButton({ uri = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+    uncleaned?.let { file ->
+        AlertDialog(
+            onDismissRequest = { uncleaned = null },
+            title = { Text(stringResource(R.string.video_not_cleaned)) },
+            text = { Text(stringResource(R.string.video_not_cleaned_body)) },
+            confirmButton = {
+                TextButton({
+                    uncleaned = null
+                    preparing = true
+                    scope.launch {
+                        try {
+                            messenger.sendFile(contact.id, file.name, file::copyAsItIs)
+                        } catch (e: IOException) {
+                            failed(e)
+                        } finally {
+                            preparing = false
+                        }
+                    }
+                }) { Text(stringResource(R.string.video_send_anyway)) }
+            },
+            dismissButton = { TextButton({ uncleaned = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

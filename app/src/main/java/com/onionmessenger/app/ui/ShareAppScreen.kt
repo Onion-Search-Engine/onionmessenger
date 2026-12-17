@@ -28,7 +28,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.onionmessenger.app.AppState
 import com.onionmessenger.app.R
+import com.onionmessenger.app.contacts.Contact
 import com.onionmessenger.app.files.AppPackage
 
 /** The page of the website where the app can be downloaded. */
@@ -36,7 +38,7 @@ internal const val DOWNLOAD_PAGE = "https://onionmessenger.org/download.html"
 
 /** Gives the app to someone else: its own installation file, or the way to the website. */
 @Composable
-fun ShareAppScreen(onBack: () -> Unit) = ScrollingPage(stringResource(R.string.share_app), onBack) {
+fun ShareAppScreen(app: AppState.Running, contacts: List<Contact>, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.share_app), onBack) {
     val context = LocalContext.current
     val size = remember { Formatter.formatShortFileSize(context, AppPackage.file(context).length()) }
     val version = remember { AppPackage.version(context) }
@@ -83,4 +85,5 @@ fun ShareAppScreen(onBack: () -> Unit) = ScrollingPage(stringResource(R.string.s
             OutlinedButton({ context.copy(DOWNLOAD_PAGE) }, Modifier.weight(1f)) { Text(stringResource(R.string.copy)) }
         }
     }
+    Section(stringResource(R.string.bridges_share)) { ShareBridges(app, contacts) }
 }

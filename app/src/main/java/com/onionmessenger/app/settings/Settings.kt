@@ -33,6 +33,8 @@ data class Settings(
     val openRequests: Boolean = true,
     /** Files up to this many bytes are downloaded without asking. */
     val autoDownloadLimit: Long = 10_000_000,
+    /** Whether to ask GitHub, over Tor, about new versions once a day. */
+    val checkUpdates: Boolean = false,
 )
 
 class SettingsStore(private val vault: Vault) {

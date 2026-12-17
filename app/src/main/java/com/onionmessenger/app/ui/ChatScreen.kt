@@ -63,6 +63,7 @@ fun ChatScreen(
     messages: List<Message>,
     onDetails: () -> Unit,
     onBack: () -> Unit,
+    onUseBridges: (String) -> Unit,
 ) {
     val issues by messenger.deliveryIssues.collectAsStateWithLifecycle()
     Scaffold(topBar = {
@@ -122,7 +123,10 @@ fun ChatScreen(
                         val previous = newestFirst.getOrNull(index + 1)
                         if (previous == null || dayOf(previous.sentAt) != day) DayLabel(day)
                         MessageBubble(message) {
-                            message.file?.let { FileCard(messenger, contact, message, it) } ?: Text(message.text, Modifier.padding(12.dp, 8.dp))
+                            message.file?.let { FileCard(messenger, contact, message, it) } ?: Column {
+                                Text(message.text, Modifier.padding(12.dp, 8.dp))
+                                if (!message.isOutgoing) bridgesIn(message.text)?.let { UseBridgesButton(it, onUseBridges) }
+                            }
                         }
                     }
                 }

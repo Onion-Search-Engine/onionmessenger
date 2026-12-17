@@ -19,6 +19,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.onionmessenger.app.ui.IncognitoKeyboard
 import com.onionmessenger.app.ui.LoadingScreen
 import com.onionmessenger.app.ui.LockScreen
 import com.onionmessenger.app.ui.MessengerScreens
@@ -35,6 +36,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openChatFrom(intent: Intent) {
+        if (intent.getBooleanExtra(MessageNotifier.EXTRA_UPDATES, false)) {
+            (application as OnionMessengerApp).requestedChat.value = MessageNotifier.UPDATES_SCREEN
+            return
+        }
         val contact = intent.getStringExtra(MessageNotifier.EXTRA_CONTACT) ?: return
         (application as OnionMessengerApp).requestedChat.value = contact
     }
@@ -72,7 +77,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            OnionTheme {
+            IncognitoKeyboard { OnionTheme {
                 val state by app.state.collectAsStateWithLifecycle()
                 val screenLocked by app.screenLocked.collectAsStateWithLifecycle()
                 if (screenLocked && state is AppState.Running) {
@@ -97,7 +102,7 @@ class MainActivity : ComponentActivity() {
                         MessengerScreens(app, current, online)
                     }
                 }
-            }
+            } }
         }
     }
 

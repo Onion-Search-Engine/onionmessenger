@@ -190,7 +190,7 @@ fun AddContactScreen(
 
 /** Opens the camera and hands over what it read, whatever that is. */
 @Composable
-private fun rememberTextScanner(onScanned: (String) -> Unit): () -> Unit {
+internal fun rememberTextScanner(onScanned: (String) -> Unit): () -> Unit {
     val prompt = stringResource(R.string.scan_prompt)
     val scanner = rememberLauncherForActivityResult(ScanContract()) { result -> result.contents?.let(onScanned) }
     return {

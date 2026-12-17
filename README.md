@@ -28,6 +28,11 @@ fingerprint above and the file's SHA-256 for the receiver to compare. The same s
 the website's download page. Accept the file only from someone you trust; Android refuses later updates
 signed with another certificate.
 
+*Settings → New versions* can look for new versions once a day, if switched on. The app then asks the
+GitHub API through Tor for the list of releases, with a generic user agent, and shows a notification
+when there is a newer one. Nothing is downloaded or installed: the screen shows the file's SHA-256 from
+the release notes and warns if the notes name another signing certificate than the app's own.
+
 ## How it works
 
 1. Creating a profile generates an X25519 and an ML-KEM-768 key pair, encrypted on disk under an
@@ -59,8 +64,16 @@ stopped, and text messages are delivered between its parts.
 - **Pictures are cleaned first.** Place, time, device, previews and comments are removed from JPEG,
   PNG and WebP files without touching the image. HEIC and AVIF pictures are converted to JPEG, which
   needs Android 9. A picture that cannot be cleaned is not sent.
-- **Everything else is sent as it is**, including videos, PDFs, GIFs and office documents, which may
-  contain your name or a place. The app says so before sending.
+- **Videos are cleaned too**, if they are MP4, MOV, 3GP or M4V, as phones record them. Such a file is a
+  series of boxes, with an index that points into the picture and sound by position. Boxes holding the
+  place, the device, titles and other details are turned into empty boxes of the same size, the dates
+  in the headers are set to zero, tracks other than picture and sound (a GPS track, for example) are
+  dropped from the index and their data overwritten with zeros, and anything appended after the last
+  box is left out. Nothing moves, so picture and sound are untouched. If a video cannot be understood,
+  the app says so and asks before sending it as it is. Details an encoder might write inside the
+  picture data itself are not looked for.
+- **Everything else is sent as it is**, including other videos, PDFs, GIFs and office documents, which
+  may contain your name or a place. The app says so before sending.
 - Files are stored encrypted. To open one, the app decrypts it piece by piece for the app you choose,
   without writing it to disk. That app may keep it, and *Save a copy* writes an unencrypted copy.
 - **Pictures from verified contacts are shown in the chat** once they are downloaded, if they are JPEG, PNG or WebP.
@@ -117,6 +130,12 @@ These settings are for a phone that someone else may take or look at.
   copies, then all files of the app, Tor's onion service keys included, after stopping Tor. The app
   then shows the welcome screen, as after a new installation. Contacts are not told. The PIN must
   differ from the password, and removing the password removes it too.
+- **Erase after wrong passwords.** Optionally, 5, 10 or 20 wrong passwords in a row erase everything
+  as the emergency PIN does. The lock screen does not say so, the waits between attempts still apply,
+  and the right password starts the count again.
+- **Incognito keyboard.** Every text field asks the keyboard not to learn from what is typed, so that
+  words do not end up in its dictionary or in its maker's cloud. The common keyboards respect this, and
+  Gboard shows its incognito sign; a keyboard may ignore it.
 - **Screenshots** are blocked by default, which also hides the app in the list of recent apps.
 - **App icon.** The app can appear on the home screen as *Calculator*, *Notes* or *Weather*, with a
   plain icon. Notifications then carry that name and say nothing about messages or names. The real name
@@ -234,6 +253,12 @@ of the public built-in bridges once a week, so they do not depend on app updates
 When Tor keeps connecting without success, the chat list says so, explains that Tor may be blocked
 and offers automatic bridges with one tap. If no bridge answers, the app keeps waiting; it never falls
 back to connecting to Tor directly. Bridges are not available on 32-bit x86 devices.
+
+Once Tor has connected through bridges, the bridge settings and *Share the app* offer to pass them on:
+to a contact as a message, to another app, or as a QR code. A received message that consists of bridge
+lines gets a *Use these bridges* button, which asks first and then saves them as the user's own bridges;
+the field for one's own bridges can also scan such a QR code. Whoever has a bridge can report it to be
+blocked, so the app says to give them only to people one trusts.
 
 **I2P** is a second anonymous network, independent of Tor, for when Tor does not work. The complete
 router runs inside the app, so nothing else has to be installed. It runs in hidden mode: your IP
@@ -405,6 +430,15 @@ complete messengers; no second phone was used.
 
 For 0.13.0-beta, *Share the app* was tried on an emulator: the file name and the share menu with Quick
 Share, the certificate fingerprint and file hash, and the QR code of the download page.
+
+For 0.14.0-beta, a screen recording made on an emulator was given a place, a make, a model and a date
+with Apple's tools, then cleaned: none of them was left, the Android version written by the phone was
+gone too, the size was unchanged and macOS still decoded and converted the video. On an emulator, the
+keyboard received the no-learning flag; Tor connected through the built-in Snowflake bridges, which then
+appeared for sharing; the look for new versions reached GitHub over Tor, and a build calling itself
+0.12.0-beta found 0.13.0-beta, showed a notification and, being signed with a debug certificate, the
+warning about another certificate; and five wrong passwords erased the app. Bridges received in a
+message are covered by automated tests only.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

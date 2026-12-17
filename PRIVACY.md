@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026.
+17 December 2026, for version 0.14.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
@@ -12,7 +12,7 @@ Your name, picture, keys, contacts, messages, files and settings are stored on y
 app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen
 language, which other apps cannot read. If you set an app password, the encryption also depends on
 it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all
-of it. Messages set to disappear are deleted from your phone when their time is up, and from your
+of it, as do too many wrong passwords in a row if you choose so. Messages set to disappear are deleted from your phone when their time is up, and from your
 contact's phone by their app.
 
 Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
@@ -32,6 +32,10 @@ Profiles you exported and files you saved elsewhere stay where you put them.
   public bridges once a week. The request goes through a content delivery network, which sees your IP
   address but not the content. The Tor Project sees your IP address and the kinds of bridge the app can
   use, and nothing about you or your contacts.
+- **If you switch on the look for new versions**, which is off at first, the app asks GitHub once a day
+  through Tor which versions have been published. GitHub sees a request from the Tor network, not your
+  IP address. Nothing is downloaded.
+- **If you pass on your bridges**, the person or app you give them to receives the bridge lines.
 - **On Wi-Fi and Bluetooth**, people nearby can see that someone uses the app.
 - **With direct connections**, which are off until you allow them for a contact, that contact and the
   networks in between see your IP address.

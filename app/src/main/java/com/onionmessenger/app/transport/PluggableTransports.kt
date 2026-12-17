@@ -7,6 +7,9 @@ import android.content.pm.ApplicationInfo
 import android.util.Log
 import com.onionmessenger.app.settings.BridgeMode
 import com.onionmessenger.app.settings.Settings
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.IOException
@@ -26,6 +29,10 @@ class PluggableTransports(
     private val clock: () -> Long = System::currentTimeMillis,
 ) : BridgeProvider {
     private var running = emptySet<String>()
+    private val _inUse = MutableStateFlow<List<String>>(emptyList())
+
+    /** The bridge lines Tor was last started with: those that work, once it has connected. */
+    val inUse: StateFlow<List<String>> = _inUse.asStateFlow()
 
     // The library allows a single instance per process.
     private val controller by lazy {
@@ -39,6 +46,7 @@ class PluggableTransports(
 
     override fun open(): ActiveBridges? {
         close()
+        _inUse.value = emptyList()
         val current = settings()
         val bridges = try {
             when (current.bridgeMode) {
@@ -53,6 +61,7 @@ class PluggableTransports(
         }
         if (bridges.isEmpty()) throw IOException("No bridges configured")
         val plugins = bridges.mapNotNull { it.transport }.distinct().map { name -> "$name socks5 127.0.0.1:${launch(name)}" }
+        _inUse.value = bridges.map { it.text }
         return ActiveBridges(bridges.map { it.text }, plugins)
     }
 

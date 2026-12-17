@@ -1,5 +1,7 @@
 package com.onionmessenger.app.ui
 
+import androidx.compose.material3.IconButton
+import com.onionmessenger.app.contacts.Contact
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -92,6 +94,15 @@ fun SettingsScreen(app: AppState.Running, lock: AppLock, tabs: @Composable () ->
             stringResource(if (requests.pending.isEmpty()) R.string.requests_empty else R.string.request_new),
         ) { onOpen(REQUESTS) }
         MenuRow(R.drawable.ic_share, stringResource(R.string.share_app), stringResource(R.string.share_app_body)) { onOpen(SHARE_APP) }
+        val updates by app.updates.collectAsStateWithLifecycle()
+        MenuRow(
+            R.drawable.ic_download, stringResource(R.string.updates),
+            when {
+                updates.newerThan(LocalContext.current) != null -> stringResource(R.string.update_available, updates.available!!.version)
+                settings.checkUpdates -> stringResource(R.string.updates_on)
+                else -> stringResource(R.string.status_off)
+            },
+        ) { onOpen(UPDATES) }
         MenuRow(
             R.drawable.ic_battery, stringResource(R.string.background),
             stringResource(if (rememberExempt()) R.string.background_allowed else R.string.background_restricted),
@@ -122,7 +133,7 @@ private val BridgeMode.label
     }
 
 @Composable
-private fun AppState.Running.rememberChange(): ((Settings) -> Settings) -> Unit {
+internal fun AppState.Running.rememberChange(): ((Settings) -> Settings) -> Unit {
     val scope = rememberCoroutineScope()
     return { edit -> scope.launch { settings.update(edit) } }
 }
@@ -170,9 +181,10 @@ fun ConnectionsScreen(app: AppState.Running, onBack: () -> Unit) = ScrollingPage
 }
 
 @Composable
-fun BridgesScreen(app: AppState.Running, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.bridges), onBack) {
+fun BridgesScreen(app: AppState.Running, contacts: List<Contact>, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.bridges), onBack) {
     val settings by app.settings.settings.collectAsStateWithLifecycle()
     BridgeOptions(settings, app.rememberChange())
+    Section(stringResource(R.string.bridges_share)) { ShareBridges(app, contacts) }
 }
 
 @Composable
@@ -257,6 +269,10 @@ private fun BridgeOptions(settings: Settings, change: ((Settings) -> Settings) -
             lines, { lines = it },
             label = { Text(stringResource(R.string.bridge_lines)) },
             supportingText = { Text(stringResource(if (showError) R.string.bridge_invalid else R.string.bridge_lines_help)) },
+            trailingIcon = {
+                val scan = rememberTextScanner { scanned -> bridgesIn(scanned)?.let { lines = it } }
+                IconButton(scan) { SmallIcon(R.drawable.ic_qr, stringResource(R.string.bridges_scan)) }
+            },
             isError = showError,
             maxLines = 8,
             keyboardOptions = CodeKeyboard,
