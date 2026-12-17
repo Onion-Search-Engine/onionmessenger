@@ -462,4 +462,12 @@
     <string name="send_original">Отправить оригинал</string>
     <string name="video_not_shrunk">Не удалось уменьшить видео</string>
     <string name="video_not_shrunk_body">Этот телефон не смог перекодировать его. Можно отправить как есть, по-прежнему без скрытых сведений, но это расходует больше данных.</string>
+    <string name="camera_photo">Фото</string>
+    <string name="camera_video">Видео</string>
+    <string name="camera_sound_on">Со звуком</string>
+    <string name="camera_sound_off">Без звука</string>
+    <string name="camera_record">Начать запись</string>
+    <string name="camera_stop_recording">Остановить запись</string>
+    <string name="video_send_title">Отправить это видео?</string>
+    <string name="video_recorded_body">Снято в приложении и не сохраняется в галерее. Место, устройство и даты удаляются перед отправкой.</string>
 </resources>

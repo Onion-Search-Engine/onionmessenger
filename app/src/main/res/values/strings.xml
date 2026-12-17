@@ -465,4 +465,12 @@
     <string name="send_original">Send original</string>
     <string name="video_not_shrunk">The video could not be made smaller</string>
     <string name="video_not_shrunk_body">This phone could not encode it anew. It can be sent as it is, still without hidden details, but it uses more data.</string>
+    <string name="camera_photo">Photo</string>
+    <string name="camera_video">Video</string>
+    <string name="camera_sound_on">Sound on</string>
+    <string name="camera_sound_off">Sound off</string>
+    <string name="camera_record">Start recording</string>
+    <string name="camera_stop_recording">Stop recording</string>
+    <string name="video_send_title">Send this video?</string>
+    <string name="video_recorded_body">Recorded in the app and never saved to the gallery. Place, device and dates are removed before it is sent.</string>
 </resources>

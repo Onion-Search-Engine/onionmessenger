@@ -462,4 +462,12 @@
     <string name="send_original">发送原始文件</string>
     <string name="video_not_shrunk">无法压缩视频</string>
     <string name="video_not_shrunk_body">这部手机无法重新编码它。可以按原样发送，仍会去掉隐藏信息，但会用更多流量。</string>
+    <string name="camera_photo">照片</string>
+    <string name="camera_video">视频</string>
+    <string name="camera_sound_on">有声音</string>
+    <string name="camera_sound_off">无声音</string>
+    <string name="camera_record">开始录制</string>
+    <string name="camera_stop_recording">停止录制</string>
+    <string name="video_send_title">发送这段视频？</string>
+    <string name="video_recorded_body">在应用内录制，从不保存到相册。发送前会去掉地点、设备和日期。</string>
 </resources>

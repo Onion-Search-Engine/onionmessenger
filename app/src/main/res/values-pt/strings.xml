@@ -462,4 +462,12 @@
     <string name="send_original">Enviar original</string>
     <string name="video_not_shrunk">Não foi possível reduzir o vídeo</string>
     <string name="video_not_shrunk_body">Este telefone não conseguiu codificá-lo de novo. Ele pode ser enviado como está, ainda sem dados ocultos, mas usa mais dados.</string>
+    <string name="camera_photo">Foto</string>
+    <string name="camera_video">Vídeo</string>
+    <string name="camera_sound_on">Com som</string>
+    <string name="camera_sound_off">Sem som</string>
+    <string name="camera_record">Começar a gravar</string>
+    <string name="camera_stop_recording">Parar de gravar</string>
+    <string name="video_send_title">Enviar este vídeo?</string>
+    <string name="video_recorded_body">Gravado no aplicativo e nunca salvo na galeria. Local, aparelho e datas são removidos antes do envio.</string>
 </resources>

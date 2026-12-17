@@ -462,4 +462,12 @@
     <string name="send_original">Envoyer l’original</string>
     <string name="video_not_shrunk">La vidéo n’a pas pu être réduite</string>
     <string name="video_not_shrunk_body">Ce téléphone n’a pas pu la réencoder. Elle peut être envoyée telle quelle, toujours sans informations cachées, mais elle utilise plus de données.</string>
+    <string name="camera_photo">Photo</string>
+    <string name="camera_video">Vidéo</string>
+    <string name="camera_sound_on">Son activé</string>
+    <string name="camera_sound_off">Son coupé</string>
+    <string name="camera_record">Lancer l’enregistrement</string>
+    <string name="camera_stop_recording">Arrêter l’enregistrement</string>
+    <string name="video_send_title">Envoyer cette vidéo ?</string>
+    <string name="video_recorded_body">Enregistrée dans l’application et jamais dans la galerie. Le lieu, l’appareil et les dates sont retirés avant l’envoi.</string>
 </resources>

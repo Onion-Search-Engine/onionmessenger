@@ -69,6 +69,9 @@ import com.onionmessenger.app.messenger.SharedFile
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.CancellationException
+import com.onionmessenger.app.files.VideoShrinker
+import java.io.File
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -77,6 +80,7 @@ internal fun fileSize(bytes: Long): String = Formatter.formatShortFileSize(Local
 
 /** Pictures taken or edited in the app have no name of their own, nor a date in it. */
 private const val PICTURE_NAME = "picture"
+private const val VIDEO_NAME = "video.mp4"
 
 /** Chooses a file, says what will be sent, and sends it once the user agrees. */
 @Composable
@@ -94,8 +98,10 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     var voice by remember { mutableStateOf(false) }
     // A video being made smaller, in percent.
     var shrinking by remember { mutableStateOf<Int?>(null) }
-    // A video that could not be made smaller, kept until the user decides.
-    var notShrunk by remember { mutableStateOf<PickedFile?>(null) }
+    // A video that could not be made smaller: how to send it as it is, kept until the user decides.
+    var notShrunk by remember { mutableStateOf<(() -> Unit)?>(null) }
+    // A video recorded in the app, waiting to be sent or dropped.
+    var recorded by remember { mutableStateOf<File?>(null) }
     val tooLarge = stringResource(R.string.file_too_large, fileSize(FileStore.MAX_SIZE))
     val unreadable = stringResource(R.string.file_error)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri = it }
@@ -116,6 +122,51 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         }
     }
 
+    fun dropRecording(file: File) {
+        scope.launch(NonCancellable + Dispatchers.IO) { file.parentFile?.deleteRecursively() }
+    }
+
+    fun sendRecording(file: File, at: SendSize) {
+        preparing = true
+        scope.launch {
+            var done = true
+            try {
+                if (at.shrinks) {
+                    shrinking = 0
+                    val shrunk = try {
+                        VideoShrinker.shrink(context, Uri.fromFile(file), at) { shrinking = it }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: RuntimeException) {
+                        throw IOException("Cannot make the video smaller", e)
+                    }
+                    try {
+                        if (shrunk.length() > FileStore.MAX_SIZE) throw FileTooLargeException()
+                        messenger.sendFile(contact.id, VIDEO_NAME) { out -> VideoCleaner.clean({ shrunk.inputStream() }, out) }
+                    } finally {
+                        withContext(NonCancellable + Dispatchers.IO) { shrunk.parentFile?.deleteRecursively() }
+                    }
+                } else {
+                    if (file.length() > FileStore.MAX_SIZE) throw FileTooLargeException()
+                    messenger.sendFile(contact.id, VIDEO_NAME) { out -> VideoCleaner.clean({ file.inputStream() }, out) }
+                }
+            } catch (e: IOException) {
+                if (at.shrinks && e !is FileTooLargeException) {
+                    done = false
+                    // Kept so that cancelling deletes it; its own dialog waits behind this one.
+                    recorded = file
+                    notShrunk = { sendRecording(file, SendSize.ORIGINAL) }
+                } else {
+                    failed(e)
+                }
+            } finally {
+                preparing = false
+                shrinking = null
+                if (done) dropRecording(file)
+            }
+        }
+    }
+
     fun send(file: PickedFile, at: SendSize) {
         preparing = true
         scope.launch {
@@ -128,7 +179,7 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             } catch (e: IOException) {
                 when {
                     e is FileTooLargeException -> failed(e)
-                    file.isVideo && file.shrinksAt(at) -> notShrunk = file
+                    file.isVideo && file.shrinksAt(at) -> notShrunk = { send(file, SendSize.ORIGINAL) }
                     file.isVideo -> uncleaned = file
                     else -> failed(e)
                 }
@@ -195,6 +246,7 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         PictureDialog(
             start = editing,
             size = size,
+            onVideo = { file -> camera = false; recorded = file },
             onSend = { picture ->
                 camera = false
                 editing = null
@@ -255,18 +307,43 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             },
         )
     }
-    notShrunk?.let { file ->
+    if (notShrunk == null) recorded?.let { file ->
         AlertDialog(
-            onDismissRequest = { notShrunk = null },
+            onDismissRequest = {},
+            title = { Text(stringResource(R.string.video_send_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(fileSize(file.length()), fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.video_recorded_body))
+                    if (size.shrinks) Text(stringResource(R.string.send_smaller_video))
+                }
+            },
+            confirmButton = {
+                TextButton({ recorded = null; sendRecording(file, size) }) { Text(stringResource(R.string.send)) }
+            },
+            dismissButton = {
+                Row {
+                    if (size.shrinks) TextButton({ recorded = null; sendRecording(file, SendSize.ORIGINAL) }) { Text(stringResource(R.string.send_original)) }
+                    TextButton({ recorded = null; dropRecording(file) }) { Text(stringResource(R.string.cancel)) }
+                }
+            },
+        )
+    }
+    notShrunk?.let { sendAsItIs ->
+        AlertDialog(
+            onDismissRequest = { notShrunk = null; recorded?.let(::dropRecording); recorded = null },
             title = { Text(stringResource(R.string.video_not_shrunk)) },
             text = { Text(stringResource(R.string.video_not_shrunk_body)) },
             confirmButton = {
                 TextButton({
                     notShrunk = null
-                    send(file, SendSize.ORIGINAL)
+                    recorded = null
+                    sendAsItIs()
                 }) { Text(stringResource(R.string.send_original)) }
             },
-            dismissButton = { TextButton({ notShrunk = null }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = {
+                TextButton({ notShrunk = null; recorded?.let(::dropRecording); recorded = null }) { Text(stringResource(R.string.cancel)) }
+            },
         )
     }
     uncleaned?.let { file ->

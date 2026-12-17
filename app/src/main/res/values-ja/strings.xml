@@ -462,4 +462,12 @@
     <string name="send_original">オリジナルを送信</string>
     <string name="video_not_shrunk">動画を小さくできませんでした</string>
     <string name="video_not_shrunk_body">このスマートフォンでは再エンコードできませんでした。隠れた情報は取り除いたまま送れますが、データを多く使います。</string>
+    <string name="camera_photo">写真</string>
+    <string name="camera_video">動画</string>
+    <string name="camera_sound_on">音声あり</string>
+    <string name="camera_sound_off">音声なし</string>
+    <string name="camera_record">録画を開始</string>
+    <string name="camera_stop_recording">録画を停止</string>
+    <string name="video_send_title">この動画を送信しますか？</string>
+    <string name="video_recorded_body">アプリ内で録画し、ギャラリーには保存しません。送信前に場所・機器・日時を取り除きます。</string>
 </resources>

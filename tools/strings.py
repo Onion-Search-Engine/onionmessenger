@@ -22,7 +22,8 @@ voice_title voice_choose voice_own voice_woman voice_man voice_child voice_deep 
 reply reply_you reply_cancel delete_here delete_everyone delete_everyone_title delete_everyone_body message_actions
 notes_self notes_self_body notes_self_write notes_self_add picture_emoji
 data_saver data_saver_body check check_menu check_body check_phone check_no_network check_no_network_body check_not_validated check_not_validated_body check_network check_restricted check_restricted_body check_battery check_battery_body check_clock check_clock_manual check_clock_body check_tor_blocked check_tor_blocked_bridges check_none_on check_contacts check_contacts_fine check_contacts_unreachable check_contacts_unreachable_body check_data check_data_used check_data_saver_on check_data_saver_off check_kind_vpn check_kind_wifi check_kind_mobile guide guide_menu guide_body guide_limits_title guide_limits guide_verify_title guide_verify guide_lock_title guide_lock guide_taken_title guide_taken guide_media_title guide_media guide_located_title guide_located guide_censored_title guide_censored guide_install_title guide_install guide_phone_title guide_phone
-data_downloads send_size send_normal send_normal_body send_original_level send_original_body send_smaller_picture send_smaller_video send_original video_not_shrunk video_not_shrunk_body'''.split()
+data_downloads send_size send_normal send_normal_body send_original_level send_original_body send_smaller_picture send_smaller_video send_original video_not_shrunk video_not_shrunk_body
+camera_photo camera_video camera_sound_on camera_sound_off camera_record camera_stop_recording video_send_title video_recorded_body'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -485,7 +486,15 @@ It is sent smaller, as set under Data and downloads.
 It is made smaller first, which can take a minute. Keep the chat open meanwhile.
 Send original
 The video could not be made smaller
-This phone could not encode it anew. It can be sent as it is, still without hidden details, but it uses more data.'''
+This phone could not encode it anew. It can be sent as it is, still without hidden details, but it uses more data.
+Photo
+Video
+Sound on
+Sound off
+Start recording
+Stop recording
+Send this video?
+Recorded in the app and never saved to the gallery. Place, device and dates are removed before it is sent.'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -947,7 +956,15 @@ Es wird kleiner gesendet, wie unter Daten und Downloads eingestellt.
 Es wird erst verkleinert, was eine Minute dauern kann. Lass den Chat so lange offen.
 Original senden
 Das Video ließ sich nicht verkleinern
-Dieses Telefon konnte es nicht neu kodieren. Es lässt sich so senden, wie es ist, weiterhin ohne versteckte Angaben, verbraucht aber mehr Daten.'''
+Dieses Telefon konnte es nicht neu kodieren. Es lässt sich so senden, wie es ist, weiterhin ohne versteckte Angaben, verbraucht aber mehr Daten.
+Foto
+Video
+Ton an
+Ton aus
+Aufnahme starten
+Aufnahme beenden
+Dieses Video senden?
+Im App aufgenommen und nie in der Galerie gespeichert. Ort, Gerät und Daten werden vor dem Senden entfernt.'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1409,7 +1426,15 @@ Elle est envoyée plus petite, comme réglé dans Données et téléchargements.
 Elle est d’abord réduite, ce qui peut prendre une minute. Gardez la discussion ouverte pendant ce temps.
 Envoyer l’original
 La vidéo n’a pas pu être réduite
-Ce téléphone n’a pas pu la réencoder. Elle peut être envoyée telle quelle, toujours sans informations cachées, mais elle utilise plus de données.'''
+Ce téléphone n’a pas pu la réencoder. Elle peut être envoyée telle quelle, toujours sans informations cachées, mais elle utilise plus de données.
+Photo
+Vidéo
+Son activé
+Son coupé
+Lancer l’enregistrement
+Arrêter l’enregistrement
+Envoyer cette vidéo ?
+Enregistrée dans l’application et jamais dans la galerie. Le lieu, l’appareil et les dates sont retirés avant l’envoi.'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1871,7 +1896,15 @@ Se envía más pequeño, según lo elegido en Datos y descargas.
 Primero se hace más pequeño, lo que puede tardar un minuto. Mantén el chat abierto mientras tanto.
 Enviar original
 No se pudo hacer más pequeño el vídeo
-Este teléfono no pudo codificarlo de nuevo. Se puede enviar tal como es, igualmente sin datos ocultos, pero usa más datos.'''
+Este teléfono no pudo codificarlo de nuevo. Se puede enviar tal como es, igualmente sin datos ocultos, pero usa más datos.
+Foto
+Vídeo
+Con sonido
+Sin sonido
+Empezar a grabar
+Dejar de grabar
+¿Enviar este vídeo?
+Grabado en la aplicación y nunca guardado en la galería. El lugar, el dispositivo y las fechas se quitan antes de enviarlo.'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2333,7 +2366,15 @@ Fotos e vídeos como estão, só sem os dados ocultos. Usa mais dados.
 Primeiro é reduzido, o que pode levar um minuto. Mantenha a conversa aberta enquanto isso.
 Enviar original
 Não foi possível reduzir o vídeo
-Este telefone não conseguiu codificá-lo de novo. Ele pode ser enviado como está, ainda sem dados ocultos, mas usa mais dados.'''
+Este telefone não conseguiu codificá-lo de novo. Ele pode ser enviado como está, ainda sem dados ocultos, mas usa mais dados.
+Foto
+Vídeo
+Com som
+Sem som
+Começar a gravar
+Parar de gravar
+Enviar este vídeo?
+Gravado no aplicativo e nunca salvo na galeria. Local, aparelho e datas são removidos antes do envio.'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -2795,7 +2836,15 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Сначала видео будет уменьшено, это может занять минуту. Не закрывайте пока чат.
 Отправить оригинал
 Не удалось уменьшить видео
-Этот телефон не смог перекодировать его. Можно отправить как есть, по-прежнему без скрытых сведений, но это расходует больше данных.'''
+Этот телефон не смог перекодировать его. Можно отправить как есть, по-прежнему без скрытых сведений, но это расходует больше данных.
+Фото
+Видео
+Со звуком
+Без звука
+Начать запись
+Остановить запись
+Отправить это видео?
+Снято в приложении и не сохраняется в галерее. Место, устройство и даты удаляются перед отправкой.'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -3257,7 +3306,15 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 会先压缩视频，可能需要一分钟。期间请保持聊天打开。
 发送原始文件
 无法压缩视频
-这部手机无法重新编码它。可以按原样发送，仍会去掉隐藏信息，但会用更多流量。'''
+这部手机无法重新编码它。可以按原样发送，仍会去掉隐藏信息，但会用更多流量。
+照片
+视频
+有声音
+无声音
+开始录制
+停止录制
+发送这段视频？
+在应用内录制，从不保存到相册。发送前会去掉地点、设备和日期。'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -3719,7 +3776,15 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 먼저 크기를 줄이며, 1분 정도 걸릴 수 있습니다. 그동안 채팅을 열어 두세요.
 원본 보내기
 동영상 크기를 줄이지 못했습니다
-이 휴대폰에서 다시 인코딩하지 못했습니다. 숨겨진 정보는 여전히 빼고 그대로 보낼 수 있지만, 데이터를 더 씁니다.'''
+이 휴대폰에서 다시 인코딩하지 못했습니다. 숨겨진 정보는 여전히 빼고 그대로 보낼 수 있지만, 데이터를 더 씁니다.
+사진
+동영상
+소리 켬
+소리 끔
+녹화 시작
+녹화 중지
+이 동영상을 보낼까요?
+앱에서 녹화되며 갤러리에 저장되지 않습니다. 보내기 전에 장소, 기기, 날짜를 지웁니다.'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -4181,7 +4246,15 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 まず小さくするので、1 分ほどかかることがあります。その間チャットを開いたままにしてください。
 オリジナルを送信
 動画を小さくできませんでした
-このスマートフォンでは再エンコードできませんでした。隠れた情報は取り除いたまま送れますが、データを多く使います。'''
+このスマートフォンでは再エンコードできませんでした。隠れた情報は取り除いたまま送れますが、データを多く使います。
+写真
+動画
+音声あり
+音声なし
+録画を開始
+録画を停止
+この動画を送信しますか？
+アプリ内で録画し、ギャラリーには保存しません。送信前に場所・機器・日時を取り除きます。'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -4643,7 +4716,15 @@ Wi-Fi
 يُصغَّر أولًا، وقد يستغرق ذلك دقيقة. أبقِ المحادثة مفتوحة في الأثناء.
 إرسال الأصلي
 تعذّر تصغير الفيديو
-لم يتمكن هذا الهاتف من ترميزه من جديد. يمكن إرساله كما هو، ودائمًا دون التفاصيل المخفية، لكنه يستهلك بيانات أكثر.'''
+لم يتمكن هذا الهاتف من ترميزه من جديد. يمكن إرساله كما هو، ودائمًا دون التفاصيل المخفية، لكنه يستهلك بيانات أكثر.
+صورة
+فيديو
+الصوت مفعّل
+الصوت مكتوم
+بدء التسجيل
+إيقاف التسجيل
+إرسال هذا الفيديو؟
+سُجّل في التطبيق ولم يُحفظ في المعرض أبدًا. يُزال المكان والجهاز والتواريخ قبل الإرسال.'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -5105,7 +5186,15 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 اول کوچک می‌شود که ممکن است یک دقیقه طول بکشد. در این مدت گفتگو را باز نگه دارید.
 فرستادن اصلی
 ویدیو کوچک نشد
-این گوشی نتوانست آن را دوباره رمزگذاری کند. می‌توان آن را همان‌طور که هست فرستاد، باز هم بدون جزئیات پنهان، اما دادهٔ بیشتری مصرف می‌کند.'''
+این گوشی نتوانست آن را دوباره رمزگذاری کند. می‌توان آن را همان‌طور که هست فرستاد، باز هم بدون جزئیات پنهان، اما دادهٔ بیشتری مصرف می‌کند.
+عکس
+ویدیو
+با صدا
+بی‌صدا
+شروع ضبط
+توقف ضبط
+این ویدیو فرستاده شود؟
+در برنامه ضبط شده و هرگز در گالری ذخیره نمی‌شود. مکان، دستگاه و تاریخ‌ها پیش از ارسال حذف می‌شوند.'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

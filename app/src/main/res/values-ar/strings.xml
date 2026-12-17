@@ -462,4 +462,12 @@
     <string name="send_original">إرسال الأصلي</string>
     <string name="video_not_shrunk">تعذّر تصغير الفيديو</string>
     <string name="video_not_shrunk_body">لم يتمكن هذا الهاتف من ترميزه من جديد. يمكن إرساله كما هو، ودائمًا دون التفاصيل المخفية، لكنه يستهلك بيانات أكثر.</string>
+    <string name="camera_photo">صورة</string>
+    <string name="camera_video">فيديو</string>
+    <string name="camera_sound_on">الصوت مفعّل</string>
+    <string name="camera_sound_off">الصوت مكتوم</string>
+    <string name="camera_record">بدء التسجيل</string>
+    <string name="camera_stop_recording">إيقاف التسجيل</string>
+    <string name="video_send_title">إرسال هذا الفيديو؟</string>
+    <string name="video_recorded_body">سُجّل في التطبيق ولم يُحفظ في المعرض أبدًا. يُزال المكان والجهاز والتواريخ قبل الإرسال.</string>
 </resources>

@@ -462,4 +462,12 @@
     <string name="send_original">Original senden</string>
     <string name="video_not_shrunk">Das Video ließ sich nicht verkleinern</string>
     <string name="video_not_shrunk_body">Dieses Telefon konnte es nicht neu kodieren. Es lässt sich so senden, wie es ist, weiterhin ohne versteckte Angaben, verbraucht aber mehr Daten.</string>
+    <string name="camera_photo">Foto</string>
+    <string name="camera_video">Video</string>
+    <string name="camera_sound_on">Ton an</string>
+    <string name="camera_sound_off">Ton aus</string>
+    <string name="camera_record">Aufnahme starten</string>
+    <string name="camera_stop_recording">Aufnahme beenden</string>
+    <string name="video_send_title">Dieses Video senden?</string>
+    <string name="video_recorded_body">Im App aufgenommen und nie in der Galerie gespeichert. Ort, Gerät und Daten werden vor dem Senden entfernt.</string>
 </resources>

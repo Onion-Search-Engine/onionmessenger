@@ -462,4 +462,12 @@
     <string name="send_original">원본 보내기</string>
     <string name="video_not_shrunk">동영상 크기를 줄이지 못했습니다</string>
     <string name="video_not_shrunk_body">이 휴대폰에서 다시 인코딩하지 못했습니다. 숨겨진 정보는 여전히 빼고 그대로 보낼 수 있지만, 데이터를 더 씁니다.</string>
+    <string name="camera_photo">사진</string>
+    <string name="camera_video">동영상</string>
+    <string name="camera_sound_on">소리 켬</string>
+    <string name="camera_sound_off">소리 끔</string>
+    <string name="camera_record">녹화 시작</string>
+    <string name="camera_stop_recording">녹화 중지</string>
+    <string name="video_send_title">이 동영상을 보낼까요?</string>
+    <string name="video_recorded_body">앱에서 녹화되며 갤러리에 저장되지 않습니다. 보내기 전에 장소, 기기, 날짜를 지웁니다.</string>
 </resources>

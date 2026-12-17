@@ -42,10 +42,21 @@ import kotlinx.coroutines.withContext
 @OptIn(UnstableApi::class)
 object VideoShrinker {
     private const val FOLDER = "shrinking"
+    private const val RECORDING = "recording"
+    const val MAX_RECORDING_SECONDS = 300
 
-    /** Left over if the app was stopped while encoding. */
+    /** Left over if the app was stopped while recording or encoding. */
     fun clear(context: Context) {
         File(context.noBackupFilesDir, FOLDER).deleteRecursively()
+        File(context.noBackupFilesDir, RECORDING).deleteRecursively()
+    }
+
+    /** Where the in-app camera records a video: readable by the app only, and never more than one. */
+    fun newRecording(context: Context): File {
+        val folder = File(context.noBackupFilesDir, RECORDING)
+        folder.deleteRecursively()
+        folder.mkdirs()
+        return File(folder, "video.mp4")
     }
 
     /** @throws IOException if the phone cannot do it; the caller may offer to send it as it is. */

@@ -462,4 +462,12 @@
     <string name="send_original">فرستادن اصلی</string>
     <string name="video_not_shrunk">ویدیو کوچک نشد</string>
     <string name="video_not_shrunk_body">این گوشی نتوانست آن را دوباره رمزگذاری کند. می‌توان آن را همان‌طور که هست فرستاد، باز هم بدون جزئیات پنهان، اما دادهٔ بیشتری مصرف می‌کند.</string>
+    <string name="camera_photo">عکس</string>
+    <string name="camera_video">ویدیو</string>
+    <string name="camera_sound_on">با صدا</string>
+    <string name="camera_sound_off">بی‌صدا</string>
+    <string name="camera_record">شروع ضبط</string>
+    <string name="camera_stop_recording">توقف ضبط</string>
+    <string name="video_send_title">این ویدیو فرستاده شود؟</string>
+    <string name="video_recorded_body">در برنامه ضبط شده و هرگز در گالری ذخیره نمی‌شود. مکان، دستگاه و تاریخ‌ها پیش از ارسال حذف می‌شوند.</string>
 </resources>
