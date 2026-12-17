@@ -507,4 +507,14 @@
     <string name="call_voice">Stimme: %1$s</string>
     <string name="call_outgoing">Ausgehender Anruf</string>
     <string name="call_cancelled">Abgebrochen</string>
+    <string name="call_your_picture">Was die andere Person sieht</string>
+    <string name="call_camera_starting">Gesichter werden gesucht …</string>
+    <string name="call_camera_denied">Ohne Kamera hört dich die andere Person nur.</string>
+    <string name="call_camera_on">Kamera einschalten</string>
+    <string name="call_camera_off">Kamera ausschalten</string>
+    <string name="call_switch_camera">Kamera wechseln</string>
+    <string name="call_faces">Gesichter: %1$s</string>
+    <string name="call_blur_rest">Alles außer der Mitte verwischen</string>
+    <string name="call_faces_note">Abgewandte oder weit entfernte Gesichter können übersehen werden. Dein Bild in der Ecke ist genau das, was gesendet wird.</string>
+    <string name="call_faces_shown">Nicht verdeckt</string>
 </resources>

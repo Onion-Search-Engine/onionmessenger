@@ -85,6 +85,8 @@ class Messenger internal constructor(
     private val media: CallMedia? = null,
     /** Whether calls go at the lowest quality, to save data. */
     private val compactCalls: () -> Boolean = { false },
+    /** Pictures for calls; none means calls stay voice only, as with phones before 0.20. */
+    private val video: CallVideoMedia? = null,
 ) {
     private class Outbox(val wake: Channel<Unit>, val job: Job) {
         /** Set whenever something got through. */
@@ -572,8 +574,15 @@ class Messenger internal constructor(
     /** The call going on or just ended, if any. */
     val call: StateFlow<CallState?> = callState.asStateFlow()
 
-    /** Calls announced in a message, by id, with the caller and when, waiting for their CALL frame. */
-    private val announcedCalls = ConcurrentHashMap<UUID, Pair<String, Long>>()
+    private class Announced(val contactId: String, val at: Long, val features: Int)
+
+    /** Calls announced in a message, by id, waiting for their CALL frame. */
+    private val announcedCalls = ConcurrentHashMap<UUID, Announced>()
+
+    private val videoSession = MutableStateFlow<VideoSession?>(null)
+
+    /** The video of the call going on, once both phones have video; the camera stays off until the user turns it on. */
+    val callVideo: StateFlow<VideoSession?> = videoSession.asStateFlow()
 
     /** What the user decided about the call ringing here: true to answer. */
     @Volatile private var decision: CompletableDeferred<Boolean>? = null
@@ -621,7 +630,8 @@ class Messenger internal constructor(
                                 val keys = contact.keys ?: fetchKeys(contact, channel)
                                 channel.authenticate(keys)
                                 val id = UUID.randomUUID()
-                                deliver(MessagePayload(id, now(), id.toString(), MessagePayload.Kind.CALL), keys, channel)
+                                val features = if (video != null) CallFeatures.VIDEO else 0
+                                deliver(MessagePayload(id, now(), id.toString(), MessagePayload.Kind.CALL, features = features), keys, channel)
                                 channel.send(Frame(FrameType.CALL, uuidBytes(id)))
                                 runCall(channel, connection, contactId, transport.scheme, outgoing = true, extend)
                             }
@@ -655,8 +665,9 @@ class Messenger internal constructor(
     /** On a connection that has just announced a call: rings, and carries the call if answered. */
     private suspend fun serveCall(channel: FrameChannel, connection: Connection, body: ByteArray, extend: () -> Unit) {
         val id = if (body.size == 16) uuidFrom(body) else throw IOException("Invalid call")
-        val (contactId, at) = announcedCalls.remove(id) ?: throw IOException("Unknown call")
-        if (System.nanoTime() - at > CALL_ANNOUNCED_NANOS) throw IOException("Unknown call")
+        val announced = announcedCalls.remove(id) ?: throw IOException("Unknown call")
+        val contactId = announced.contactId
+        if (System.nanoTime() - announced.at > CALL_ANNOUNCED_NANOS) throw IOException("Unknown call")
         // Not a stranger: the call was announced in a message only a contact could have sealed.
         if (media == null || !callBusy.compareAndSet(false, true)) {
             channel.send(Frame(FrameType.CALL_STATE, byteArrayOf(CallSignal.BUSY.toByte())))
@@ -668,7 +679,8 @@ class Messenger internal constructor(
         var reason = EndReason.LOST
         var talked = 0L
         try {
-            val result = runCall(channel, connection, contactId, scheme = "", outgoing = false, extend)
+            val callerVideo = announced.features and CallFeatures.VIDEO != 0
+            val result = runCall(channel, connection, contactId, scheme = "", outgoing = false, extend, callerVideo)
             reason = result.first
             talked = result.second
         } finally {
@@ -711,8 +723,11 @@ class Messenger internal constructor(
         scheme: String,
         outgoing: Boolean,
         extend: () -> Unit,
+        callerVideo: Boolean = false,
     ): Pair<EndReason, Long> = coroutineScope {
         val sending = Any()
+        // Set by the reader when the phone called says it has video too.
+        val calledVideo = java.util.concurrent.atomic.AtomicBoolean(false)
         fun send(frame: Frame) = synchronized(sending) { channel.send(frame) }
         fun signal(value: Int) = send(Frame(FrameType.CALL_STATE, byteArrayOf(value.toByte())))
         val signals = Channel<Int>(Channel.UNLIMITED)
@@ -723,7 +738,16 @@ class Messenger internal constructor(
                     extend()
                     when (frame.type) {
                         FrameType.AUDIO -> session?.play(frame.body)
-                        FrameType.CALL_STATE -> if (frame.body.size == 1) signals.send(frame.body[0].toInt())
+                        FrameType.CALL_STATE -> if (frame.body.size == 1) {
+                            val value = frame.body[0].toInt()
+                            if (value == CallSignal.VIDEO) {
+                                if (outgoing && video != null) calledVideo.set(true)
+                            } else {
+                                signals.send(value)
+                            }
+                        }
+                        FrameType.VIDEO -> videoSession.value?.receive(frame.body)
+                        FrameType.VIDEO_ACK -> videoSession.value?.acknowledged(frame.body)
                         else -> break
                     }
                 }
@@ -757,6 +781,7 @@ class Messenger internal constructor(
                 if (!answered.second) return@coroutineScope answered.first to 0L
             } else {
                 signal(CallSignal.RINGING)
+                if (callerVideo && video != null) signal(CallSignal.VIDEO)
                 val asked = checkNotNull(decision)
                 val outcome = withTimeoutOrNull(RING_MILLIS) {
                     select {
@@ -781,12 +806,25 @@ class Messenger internal constructor(
                     // The reader sees it too and ends the call.
                 }
             }
+            val both = video != null && if (outgoing) calledVideo.get() else callerVideo
+            if (both) {
+                fun sendQuietly(type: Int, body: ByteArray) = try {
+                    send(Frame(type, body))
+                } catch (_: IOException) {
+                    // As for the sound.
+                }
+                videoSession.value = checkNotNull(video).start(
+                    compactCalls(), { sendQuietly(FrameType.VIDEO, it) }, { sendQuietly(FrameType.VIDEO_ACK, it) },
+                )
+            }
             val reason = select {
                 signals.onReceiveCatching { if (it.getOrNull() == CallSignal.HANG_UP) EndReason.HUNG_UP else EndReason.LOST }
                 local.onAwait { runCatching { signal(CallSignal.HANG_UP) }; EndReason.HUNG_UP }
             }
             reason to (System.nanoTime() - started) / 1_000_000_000
         } finally {
+            videoSession.value?.stop()
+            videoSession.value = null
             session?.stop()
             session = null
             // Blocking reads end only when the connection closes.
@@ -1165,7 +1203,7 @@ class Messenger internal constructor(
             MessagePayload.Kind.CALL -> {
                 val id = uuidOrNull(payload.text) ?: return false
                 // Only the connection the call comes on may use it, and only soon.
-                announcedCalls[id] = contact.id to System.nanoTime()
+                announcedCalls[id] = Announced(contact.id, System.nanoTime(), payload.features)
                 return true
             }
             // From a later version: nothing to do with it, but no reason to refuse it either.

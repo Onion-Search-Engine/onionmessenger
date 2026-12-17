@@ -507,4 +507,14 @@
     <string name="call_voice">声音：%1$s</string>
     <string name="call_outgoing">呼出通话</string>
     <string name="call_cancelled">已取消</string>
+    <string name="call_your_picture">对方看到的画面</string>
+    <string name="call_camera_starting">正在寻找人脸…</string>
+    <string name="call_camera_denied">不开摄像头，对方只能听到你的声音。</string>
+    <string name="call_camera_on">打开摄像头</string>
+    <string name="call_camera_off">关闭摄像头</string>
+    <string name="call_switch_camera">切换摄像头</string>
+    <string name="call_faces">人脸：%1$s</string>
+    <string name="call_blur_rest">除中间外全部模糊</string>
+    <string name="call_faces_note">侧脸或远处的人脸可能会漏掉。角落里的画面正是发送出去的内容。</string>
+    <string name="call_faces_shown">不遮挡</string>
 </resources>

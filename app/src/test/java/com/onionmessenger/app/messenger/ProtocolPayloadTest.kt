@@ -41,4 +41,19 @@ class ProtocolPayloadTest {
         val laterNew = MessagePayload(id, 5, "x", MessagePayload.Kind.DELETE).encode().also { it[2 + 16 + 8 + 4 + 1 + 1] = 77 }
         assertEquals(MessagePayload.Kind.UNKNOWN, MessagePayload.decode(laterNew).kind)
     }
+
+    @Test
+    fun `a call's features reach later versions and leave earlier ones alone`() {
+        val call = MessagePayload(id, 5, id.toString(), MessagePayload.Kind.CALL, features = CallFeatures.VIDEO).encode()
+        val read = MessagePayload.decode(call)
+        assertEquals(MessagePayload.Kind.CALL, read.kind)
+        assertEquals(id.toString(), read.text)
+        assertEquals(CallFeatures.VIDEO, read.features)
+        // A 0.19 caller sent none: the padding after its extra is zeros.
+        assertEquals(0, MessagePayload.decode(MessagePayload(id, 5, id.toString(), MessagePayload.Kind.CALL).encode()).features)
+        val quoted = UUID.randomUUID()
+        val both = MessagePayload.decode(MessagePayload(id, 5, "x", replyTo = quoted, features = 3).encode())
+        assertEquals(quoted, both.replyTo)
+        assertEquals(3, both.features)
+    }
 }

@@ -39,6 +39,8 @@ class MessengerTest {
         val vault: MemoryVault = MemoryVault(),
         val directory: File = folder.newFolder(),
         autoDownloadLimit: Long = FileStore.MAX_SIZE,
+        media: CallMedia? = null,
+        video: CallVideoMedia? = null,
     ) {
         val profile = Profile.load(vault) ?: Profile.create(vault, name)
         val store = ConversationStore.open(vault)
@@ -54,6 +56,7 @@ class MessengerTest {
             profile, store, sessions, requests, files, listOf(direct, transport), scope,
             autoDownloadLimit = { autoDownloadLimit }, openRequests = { openRequests }, retryDelaysMillis = listOf(50L),
             now = { System.currentTimeMillis() + later },
+            media = media, video = video,
         ).also { it.start() }
         val id = profile.identity.fingerprint.hex
 
@@ -782,5 +785,92 @@ class MessengerTest {
         alice.messenger.addContact(impostor.code().copy(addresses = bob.code().addresses))
         alice.store.conversations.value.contact(bob.id)!!.let { assertTrue(!it.verified && it.keyAlert) }
         assertEquals(false, alice.store.conversations.value.contact(impostor.id)!!.keyAlert)
+    }
+
+    // --- Calls ------------------------------------------------------------------------------------
+
+    private class QuietMedia : CallMedia {
+        override fun start(compact: Boolean, voice: com.onionmessenger.app.voice.VoiceDisguise.Preset, onPacket: (ByteArray) -> Unit) =
+            object : CallMedia.Session {
+                override fun play(packet: ByteArray) = Unit
+                override var muted = false
+                override var speaker = false
+                override var voice = voice
+                override fun stop() = Unit
+            }
+    }
+
+    private class RecordingVideo : CallVideoMedia {
+        val received = java.util.concurrent.CopyOnWriteArrayList<ByteArray>()
+        val acks = java.util.concurrent.CopyOnWriteArrayList<ByteArray>()
+        @Volatile var send: ((ByteArray) -> Unit)? = null
+        @Volatile var acknowledge: ((ByteArray) -> Unit)? = null
+
+        override fun start(compact: Boolean, send: (ByteArray) -> Unit, acknowledge: (ByteArray) -> Unit): VideoSession {
+            this.send = send
+            this.acknowledge = acknowledge
+            return object : VideoSession {
+                override fun receive(packet: ByteArray) { received += packet }
+                override fun acknowledged(ack: ByteArray) { acks += ack }
+                override fun stop() = Unit
+            }
+        }
+    }
+
+    private suspend fun connectedCall(caller: Peer, called: Peer) {
+        caller.transport.start()
+        called.transport.start()
+        caller.messenger.addContact(called.code())
+        called.messenger.addContact(caller.code())
+        caller.messenger.call(called.id)
+        withTimeout(20_000) { called.messenger.call.first { it is CallState.Incoming } }
+        called.messenger.answer()
+        withTimeout(10_000) { caller.messenger.call.first { it is CallState.Active } }
+        withTimeout(10_000) { called.messenger.call.first { it is CallState.Active } }
+    }
+
+    @Test
+    fun `two phones with video exchange pictures and confirmations during a call`() = runBlocking<Unit> {
+        val aliceVideo = RecordingVideo()
+        val bobVideo = RecordingVideo()
+        val alice = Peer("Alice", media = QuietMedia(), video = aliceVideo)
+        val bob = Peer("Bob", media = QuietMedia(), video = bobVideo)
+        try {
+            connectedCall(alice, bob)
+            withTimeout(5_000) { alice.messenger.callVideo.first { it != null } }
+            withTimeout(5_000) { bob.messenger.callVideo.first { it != null } }
+            aliceVideo.send!!(byteArrayOf(2, 0, 1, 9, 9))
+            bobVideo.acknowledge!!(byteArrayOf(0, 1, 0))
+            withTimeout(5_000) { while (bobVideo.received.isEmpty() || aliceVideo.acks.isEmpty()) kotlinx.coroutines.delay(20) }
+            assertArrayEquals(byteArrayOf(2, 0, 1, 9, 9), bobVideo.received.single())
+            assertArrayEquals(byteArrayOf(0, 1, 0), aliceVideo.acks.single())
+            alice.messenger.hangUp()
+            withTimeout(10_000) { bob.messenger.call.first { it is CallState.Ended } }
+            assertNull(bob.messenger.callVideo.value)
+        } finally {
+            alice.transport.stop()
+            bob.transport.stop()
+        }
+    }
+
+    @Test
+    fun `a call with a phone without video stays a voice call, both ways`() = runBlocking<Unit> {
+        for (videoOnCaller in listOf(true, false)) {
+            val caller = Peer("Caller", media = QuietMedia(), video = if (videoOnCaller) RecordingVideo() else null)
+            val called = Peer("Called", media = QuietMedia(), video = if (videoOnCaller) null else RecordingVideo())
+            try {
+                connectedCall(caller, called)
+                // Long enough for any video setup to have happened.
+                kotlinx.coroutines.delay(500)
+                assertNull(caller.messenger.callVideo.value)
+                assertNull(called.messenger.callVideo.value)
+                assertTrue(caller.messenger.call.value is CallState.Active)
+                caller.messenger.hangUp()
+                withTimeout(10_000) { called.messenger.call.first { it is CallState.Ended } }
+            } finally {
+                caller.transport.stop()
+                called.transport.stop()
+            }
+        }
     }
 }

@@ -507,4 +507,14 @@
     <string name="call_voice">صدا: %1$s</string>
     <string name="call_outgoing">تماس خروجی</string>
     <string name="call_cancelled">لغو شد</string>
+    <string name="call_your_picture">آنچه طرف مقابل می‌بیند</string>
+    <string name="call_camera_starting">در حال یافتن چهره‌ها…</string>
+    <string name="call_camera_denied">بدون دوربین، طرف مقابل فقط صدای شما را می‌شنود.</string>
+    <string name="call_camera_on">روشن کردن دوربین</string>
+    <string name="call_camera_off">خاموش کردن دوربین</string>
+    <string name="call_switch_camera">تعویض دوربین</string>
+    <string name="call_faces">چهره‌ها: %1$s</string>
+    <string name="call_blur_rest">تار کردن همه‌چیز جز وسط</string>
+    <string name="call_faces_note">چهره‌های رو برگردانده یا دور ممکن است دیده نشوند. تصویر شما در گوشه دقیقاً همان چیزی است که فرستاده می‌شود.</string>
+    <string name="call_faces_shown">بدون پوشش</string>
 </resources>

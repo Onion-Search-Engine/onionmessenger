@@ -65,6 +65,15 @@ internal object FrameType {
     const val CALL = 13
     const val CALL_STATE = 14
     const val AUDIO = 15
+
+    /**
+     * Since 0.20, during a call, and only once both phones said they have video (see [CallSignal.VIDEO]):
+     * `flags (1) | sequence (2) | [width (2) | height (2), with CONFIG] | encoded picture`, see [VideoPacket].
+     */
+    const val VIDEO = 16
+
+    /** Since 0.20: `sequence (2) | wants a full picture (1)`, the last VIDEO received, so that the sender can pace itself. */
+    const val VIDEO_ACK = 17
 }
 
 internal class Frame(val type: Int, val body: ByteArray = ByteArray(0))
@@ -191,6 +200,8 @@ internal data class MessagePayload(
     val kind: Kind = Kind.TEXT,
     /** The message this one answers, in the same chat. */
     val replyTo: UUID? = null,
+    /** Since 0.20, for [Kind.CALL]: what the caller's app can do, see [CallFeatures]. Older versions ignore it. */
+    val features: Int = 0,
 ) {
     enum class Kind {
         TEXT,
@@ -235,12 +246,15 @@ internal data class MessagePayload(
         require(kind != Kind.UNKNOWN)
         val bytes = text.toByteArray()
         require(bytes.size <= MAX_TEXT_BYTES) { "Message too long" }
-        val extra = if (kind.isNew || replyTo != null) {
-            ByteBuffer.allocate(3 + if (replyTo != null) 16 else 0).apply {
+        require(features in 0..255)
+        val extra = if (kind.isNew || replyTo != null || features != 0) {
+            ByteBuffer.allocate(3 + (if (replyTo != null) 16 else 0) + (if (features != 0) 1 else 0)).apply {
                 put(EXTRA)
                 put(if (kind.isNew) kind.ordinal.toByte() else 0)
                 put(if (replyTo != null) 1 else 0)
                 if (replyTo != null) putLong(replyTo.mostSignificantBits).putLong(replyTo.leastSignificantBits)
+                // Padding is zeros, which older senders leave there: no features.
+                if (features != 0) put(features.toByte())
             }.array()
         } else {
             ByteArray(0)
@@ -280,6 +294,7 @@ internal data class MessagePayload(
             val text = bytes.decodeToString(HEADER_SIZE, HEADER_SIZE + length)
             buffer.position(HEADER_SIZE + length)
             var replyTo: UUID? = null
+            var features = 0
             if (buffer.remaining() >= 3 && buffer.get() == EXTRA) {
                 val real = buffer.get().toInt()
                 if (real != 0) kind = Kind.entries.getOrNull(real)?.takeIf { it.isNew } ?: Kind.UNKNOWN
@@ -287,8 +302,9 @@ internal data class MessagePayload(
                     if (buffer.remaining() < 16) throw IOException("Invalid quote")
                     replyTo = UUID(buffer.getLong(), buffer.getLong())
                 }
+                if (buffer.hasRemaining()) features = buffer.get().toInt() and 0xFF
             }
-            return MessagePayload(id, sentAt, text, kind, replyTo)
+            return MessagePayload(id, sentAt, text, kind, replyTo, features)
         }
     }
 }

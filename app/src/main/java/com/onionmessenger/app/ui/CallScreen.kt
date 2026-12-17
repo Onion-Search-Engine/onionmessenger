@@ -83,33 +83,60 @@ fun CallOverlay(messenger: Messenger, contacts: List<Contact>) {
         onDismissRequest = {},
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = false, dismissOnClickOutside = false),
     ) {
-        KeepAwake(current is CallState.Active || current is CallState.Calling || current is CallState.Ringing)
+        val video by messenger.callVideo.collectAsStateWithLifecycle()
+        val pictures = video as? com.onionmessenger.app.calls.CallVideo.Running
+        val remoteOn = pictures?.remoteOn?.collectAsStateWithLifecycle()?.value == true
+        // The camera is off at the start of every call.
+        DisposableEffect(pictures) { onDispose { CallCamera.on = false } }
+        KeepAwake(
+            current is CallState.Active || current is CallState.Calling || current is CallState.Ringing,
+            // Looking at the screen, not holding the phone to the ear.
+            proximity = !CallCamera.on && !remoteOn,
+        )
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-            CallView(messenger, contact, current)
+            CallView(messenger, contact, current, pictures.takeIf { current is CallState.Active })
         }
     }
 }
 
 @Composable
-private fun CallView(messenger: Messenger, contact: Contact, call: CallState) {
+private fun CallView(messenger: Messenger, contact: Contact, call: CallState, video: com.onionmessenger.app.calls.CallVideo.Running?) {
     val answer = rememberWithMicrophone { messenger.answer() }
     Column(
         Modifier.fillMaxSize().systemBarsPadding().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height(64.dp))
-        AvatarImage(contact.shownAvatar, contact.displayName, contact.id, 120.dp)
-        Spacer(Modifier.height(24.dp))
-        Text(contact.displayName, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        @Composable
+        fun Who(avatar: androidx.compose.ui.unit.Dp) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                AvatarImage(contact.shownAvatar, contact.displayName, contact.id, avatar)
+                Spacer(Modifier.height(24.dp))
+                Text(contact.displayName, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+            }
+        }
+        if (video == null) {
+            Spacer(Modifier.height(64.dp))
+            Who(120.dp)
+        } else {
+            Text(contact.displayName, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        }
         Spacer(Modifier.height(8.dp))
         Text(status(call), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (call is CallState.Active && call.route.isNotEmpty()) {
             Text(stringResource(R.string.call_over, routeName(call.route)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Spacer(Modifier.weight(1f))
+        if (video == null) {
+            Spacer(Modifier.weight(1f))
+        } else {
+            CallPictures(video, Modifier.weight(1f).fillMaxWidth().padding(vertical = 12.dp)) {
+                AvatarImage(contact.shownAvatar, contact.displayName, contact.id, 120.dp)
+            }
+            CameraControls(video)
+            Spacer(Modifier.height(12.dp))
+        }
         if (call !is CallState.Ended) {
             VoiceChoice(messenger)
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(if (video == null) 32.dp else 16.dp))
         }
         when (call) {
             is CallState.Incoming -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -117,7 +144,7 @@ private fun CallView(messenger: Messenger, contact: Contact, call: CallState) {
                 RoundButton(R.drawable.ic_call, stringResource(R.string.call_answer), ANSWER_GREEN, onClick = answer)
             }
             is CallState.Ended -> Unit
-            else -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(32.dp)) {
+            else -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (video == null) 32.dp else 16.dp)) {
                 if (call is CallState.Active) {
                     var muted by remember { mutableStateOf(messenger.muted) }
                     var speaker by remember { mutableStateOf(messenger.speaker) }
@@ -129,7 +156,7 @@ private fun CallView(messenger: Messenger, contact: Contact, call: CallState) {
                 RoundButton(R.drawable.ic_call_end, stringResource(R.string.call_hang_up), MaterialTheme.colorScheme.error) { messenger.hangUp() }
             }
         }
-        Spacer(Modifier.height(48.dp))
+        Spacer(Modifier.height(if (video == null) 48.dp else 8.dp))
     }
 }
 
@@ -221,14 +248,14 @@ private fun Toggle(icon: Int, label: String, checked: Boolean, onChange: (Boolea
 
 /** The screen stays on, and turns off when the phone is held to the ear. */
 @Composable
-private fun KeepAwake(on: Boolean) {
+private fun KeepAwake(on: Boolean, proximity: Boolean) {
     val view = LocalView.current
     val context = LocalContext.current
-    DisposableEffect(on) {
+    DisposableEffect(on, proximity) {
         if (!on) return@DisposableEffect onDispose {}
         view.keepScreenOn = true
         val power = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-        val near = if (power.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) {
+        val near = if (proximity && power.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) {
             power.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "onionmessenger:call").apply { acquire(MAX_CALL_MILLIS) }
         } else {
             null

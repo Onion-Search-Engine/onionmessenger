@@ -507,4 +507,14 @@
     <string name="call_voice">الصوت: %1$s</string>
     <string name="call_outgoing">مكالمة صادرة</string>
     <string name="call_cancelled">أُلغيت</string>
+    <string name="call_your_picture">ما يراه الطرف الآخر</string>
+    <string name="call_camera_starting">جارٍ البحث عن الوجوه…</string>
+    <string name="call_camera_denied">بدون الكاميرا، يسمعك الطرف الآخر فقط.</string>
+    <string name="call_camera_on">تشغيل الكاميرا</string>
+    <string name="call_camera_off">إيقاف الكاميرا</string>
+    <string name="call_switch_camera">تبديل الكاميرا</string>
+    <string name="call_faces">الوجوه: %1$s</string>
+    <string name="call_blur_rest">تمويه كل شيء عدا الوسط</string>
+    <string name="call_faces_note">قد تفوت الوجوه المائلة أو البعيدة. صورتك في الزاوية هي بالضبط ما يُرسل.</string>
+    <string name="call_faces_shown">بلا تغطية</string>
 </resources>

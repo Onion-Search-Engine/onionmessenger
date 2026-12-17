@@ -548,6 +548,7 @@ class OnionMessengerApp : Application() {
             openRequests = { current().openRequests },
             debuggable = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0,
             media = com.onionmessenger.app.calls.CallAudio(this),
+            video = com.onionmessenger.app.calls.CallVideo(),
             compactCalls = { com.onionmessenger.app.files.SendSize.of(current().sendSize) == com.onionmessenger.app.files.SendSize.MINIMUM },
         ).also { it.start() }
         // Calls start in the voice last chosen for voice messages: someone who hides their voice there

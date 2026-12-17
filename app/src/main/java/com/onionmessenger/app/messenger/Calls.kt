@@ -55,4 +55,41 @@ internal object CallSignal {
     const val DECLINE = 3
     const val HANG_UP = 4
     const val BUSY = 5
+
+    /**
+     * Since 0.20: the phone called has video too. Sent right after RINGING, and only to a caller whose
+     * announcement said it has video: a 0.19 phone would take an unknown signal for the end of the call.
+     */
+    const val VIDEO = 6
 }
+
+/** Bits in [MessagePayload.features] of a call's announcement. */
+internal object CallFeatures {
+    /** The caller can send and show video (0.20 and later). */
+    const val VIDEO = 1
+}
+
+/**
+ * Encodes and decodes the pictures of a call, and paces them to what the connection carries. Kept
+ * apart from the messenger, like [CallMedia], so that tests can run without a camera.
+ */
+interface CallVideoMedia {
+    /**
+     * Starts once both phones have video. Nothing is sent until the user turns the camera on.
+     * [send] is called on a thread of its own with each VIDEO body; [acknowledge] with each VIDEO_ACK body.
+     * @param compact the lowest quality, to save data.
+     */
+    fun start(compact: Boolean, send: (ByteArray) -> Unit, acknowledge: (ByteArray) -> Unit): VideoSession
+
+    interface Session {
+        /** The body of a VIDEO frame from the other phone. Returns at once. */
+        fun receive(packet: ByteArray)
+
+        /** The body of a VIDEO_ACK frame from the other phone. */
+        fun acknowledged(ack: ByteArray)
+        fun stop()
+    }
+}
+
+/** What the UI needs of a call's video; the implementation adds the camera and the screen. */
+typealias VideoSession = CallVideoMedia.Session

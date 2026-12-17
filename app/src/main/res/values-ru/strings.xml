@@ -507,4 +507,14 @@
     <string name="call_voice">Голос: %1$s</string>
     <string name="call_outgoing">Исходящий звонок</string>
     <string name="call_cancelled">Отменён</string>
+    <string name="call_your_picture">Что видит собеседник</string>
+    <string name="call_camera_starting">Поиск лиц…</string>
+    <string name="call_camera_denied">Без камеры собеседник только слышит вас.</string>
+    <string name="call_camera_on">Включить камеру</string>
+    <string name="call_camera_off">Выключить камеру</string>
+    <string name="call_switch_camera">Сменить камеру</string>
+    <string name="call_faces">Лица: %1$s</string>
+    <string name="call_blur_rest">Размыть всё, кроме середины</string>
+    <string name="call_faces_note">Отвёрнутые или далёкие лица могут быть пропущены. Ваше изображение в углу — именно то, что отправляется.</string>
+    <string name="call_faces_shown">Не закрыты</string>
 </resources>

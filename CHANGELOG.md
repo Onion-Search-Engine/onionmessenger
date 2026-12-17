@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.20.0-beta
+
+Video calls. Still an **experimental beta that nobody has independently audited**.
+
+- During a call, *Turn camera on* sends a small picture, 240 by 320 pixels at 12 frames a second, made
+  with the phone's own H.264 encoder. With *Smallest* it is 144 by 192 at 8 frames a second. The camera
+  is off at the start of every call, and turns off by itself when the app leaves the screen: it is
+  never used in the background. The sound goes on without it.
+- Faces are covered as they are filmed, with the same detector and the same choices as videos sent in
+  the chat: an emoji, blurred, or black, or not covered. A face the detector loses for a moment stays
+  covered for a little more than a second, and nothing is sent until the first look for faces is done.
+  *Blur all but the middle* blurs everything outside the middle of the picture as well. The small
+  picture in the corner is exactly what the other person sees.
+- The quality follows the connection: the other phone confirms each picture as it arrives, and while
+  too many are still on their way pictures are skipped and the bit rate lowered, from 160 kbit/s down
+  to 48 kbit/s over a slow Tor circuit, and up to 450 kbit/s where the connection allows. The sound
+  keeps its place.
+- The front and back cameras can be switched during the call.
+- Video needs 0.20 or later on both phones. A call with a phone on 0.19 stays a voice call, as before.
+
 ## 0.19.0-beta
 
 Voice calls. Still an **experimental beta that nobody has independently audited**.

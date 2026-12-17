@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026, for version 0.19.0.
+17 December 2026, for version 0.20.0.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
@@ -61,7 +61,9 @@ what Android already knows about the network, the battery settings and the clock
   when the call was and how long it lasted. During a call Android shows that the microphone is in use,
   so that it keeps working with the screen off.
 - **Camera:** to scan contact codes, and to take pictures in a chat when you ask. Those are kept in memory
-  until you send them, then stored encrypted like any file you send; they never go to the gallery.
+  until you send them, then stored encrypted like any file you send; they never go to the gallery. In a
+  call, only after you turn the camera on, and only while the app is on the screen: the pictures are
+  covered as you chose, sent as they are filmed, encrypted, and never stored.
 - **Bluetooth**, and on Android 11 and older **location**, which those versions require for
   finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.
 - **Notifications:** to tell you about new messages and calls. A ringing call may be shown over the lock

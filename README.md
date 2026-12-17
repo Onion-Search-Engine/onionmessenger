@@ -344,6 +344,30 @@ disappears with the chat's other messages.
 Both sides need 0.19 or later. With direct connections the contact sees your IP address, as for
 messages.
 
+**Video** can be added to a call between two phones on 0.20 or later. The caller's announcement says
+that its app has video (one byte after the call id, which 0.19 ignores), and the phone called answers
+with a signal of its own right after it starts ringing; a 0.19 phone gets neither and the call stays a
+voice call. The camera is off at the start of every call and only the user turns it on; it stops when
+the app leaves the screen, and the other phone then shows the contact's picture again.
+
+Pictures from the camera are turned upright, cut to 3:4 and **covered** before anything else sees them:
+the faces Android's detector finds, looked for on the newest picture about as often as the phone
+manages, are covered in each frame wherever a face was seen in the last 1.2 seconds, with a wide margin
+for movement, so that a face the detector misses for a moment stays covered. Nothing is shown or sent
+until the first look is done. The choices are those of videos in the chat (emoji, blurred, black, or
+not covered), and *Blur all but the middle* also blurs everything outside the middle of the picture.
+The small picture in the corner is what is sent, after covering.
+
+The covered pictures are encoded with the phone's own H.264 encoder (Baseline profile, no B-frames, a
+full picture every 3 seconds), 240 by 320 at 12 frames a second, or 144 by 192 at 8 with *Smallest*.
+Each encoded picture goes in a frame of its own on the call's connection, after the encoder's setup
+before each full picture, so the other phone can start at any of them. The other phone confirms each
+picture it receives; the sender lets at most a third of a second more than the shortest round trip be
+on its way and skips pictures beyond that, and lowers the bit rate by a quarter whenever round trips
+grow by half a second, raising it again after three calm seconds. Pictures start at 160 kbit/s and stay
+between 48 and 450 kbit/s; with *Smallest* between 24 and 64. The receiving phone shows each picture as
+soon as it is decoded, and asks for a full picture when it has to start again.
+
 ## Contacts and notifications
 
 **Your own name** can be changed under Settings, your profile. Contacts get the new one encrypted, as
@@ -549,8 +573,8 @@ the network sees only roughly how large a file is.
   give a contact yourself stays.
 - A verified contact can fill your storage with files below the download limit. Lower it or remove them.
 - Both sides need a current version: one from before the Double Ratchet cannot connect to this one.
-- Calls over Tor have a delay of about a third of a second each way, more on a slow circuit. The sound
-  of a call is not padded: someone watching the traffic can tell that a call is going on, and roughly
+- Calls over Tor have a delay of about a third of a second each way, more on a slow circuit. Video
+  makes the sound's delay a little longer. The sound and the pictures of a call are not padded: someone watching the traffic can tell that a call is going on, and roughly
   when someone speaks.
 
 ### What has been tried
@@ -655,6 +679,14 @@ call kept the microphone service running. *Robot* was chosen during a call witho
 emulator's microphone records silence, so the changed voice was checked in tests. The release was then
 used on both real phones, the Galaxy A72 and the Galaxy Z Fold5, where voice calls between them worked
 well.
+
+For 0.20.0-beta, two emulators called each other over Tor and turned their cameras on in turn. The
+pictures arrived sharp and moving on the other side, from the front and the back camera, while the
+sound kept about 200 to 340 ms in hand. Turning a camera off, or leaving the app, brought back the
+contact's picture on the other side within two seconds, and coming back to the app started the
+pictures again; the sound went on throughout. A call between a 0.20 phone and one without video stayed
+a voice call, in tests in both directions. The emulators' cameras show no faces: covering faces live
+uses the detector that covered a face in a video on the Galaxy Z Fold5 for 0.18.1.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

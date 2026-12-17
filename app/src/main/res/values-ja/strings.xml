@@ -507,4 +507,14 @@
     <string name="call_voice">声: %1$s</string>
     <string name="call_outgoing">発信</string>
     <string name="call_cancelled">キャンセル</string>
+    <string name="call_your_picture">相手に見える映像</string>
+    <string name="call_camera_starting">顔を探しています…</string>
+    <string name="call_camera_denied">カメラをオフにすると、相手には声だけが届きます。</string>
+    <string name="call_camera_on">カメラをオン</string>
+    <string name="call_camera_off">カメラをオフ</string>
+    <string name="call_switch_camera">カメラを切り替え</string>
+    <string name="call_faces">顔：%1$s</string>
+    <string name="call_blur_rest">中央以外をぼかす</string>
+    <string name="call_faces_note">横向きや遠くの顔は見逃すことがあります。隅の映像がそのまま送られます。</string>
+    <string name="call_faces_shown">隠さない</string>
 </resources>

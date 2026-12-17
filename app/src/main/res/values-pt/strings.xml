@@ -507,4 +507,14 @@
     <string name="call_voice">Voz: %1$s</string>
     <string name="call_outgoing">Chamada efetuada</string>
     <string name="call_cancelled">Cancelada</string>
+    <string name="call_your_picture">O que a outra pessoa vê</string>
+    <string name="call_camera_starting">Procurando rostos…</string>
+    <string name="call_camera_denied">Sem a câmera, a outra pessoa só ouve você.</string>
+    <string name="call_camera_on">Ligar câmera</string>
+    <string name="call_camera_off">Desligar câmera</string>
+    <string name="call_switch_camera">Trocar câmera</string>
+    <string name="call_faces">Rostos: %1$s</string>
+    <string name="call_blur_rest">Desfocar tudo menos o centro</string>
+    <string name="call_faces_note">Rostos virados ou distantes podem escapar. Sua imagem no canto é exatamente o que é enviado.</string>
+    <string name="call_faces_shown">Sem cobrir</string>
 </resources>

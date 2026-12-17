@@ -507,4 +507,14 @@
     <string name="call_voice">목소리: %1$s</string>
     <string name="call_outgoing">발신 통화</string>
     <string name="call_cancelled">취소됨</string>
+    <string name="call_your_picture">상대방이 보는 화면</string>
+    <string name="call_camera_starting">얼굴을 찾는 중…</string>
+    <string name="call_camera_denied">카메라를 켜지 않으면 상대방은 목소리만 듣습니다.</string>
+    <string name="call_camera_on">카메라 켜기</string>
+    <string name="call_camera_off">카메라 끄기</string>
+    <string name="call_switch_camera">카메라 전환</string>
+    <string name="call_faces">얼굴: %1$s</string>
+    <string name="call_blur_rest">가운데 말고 모두 흐리게</string>
+    <string name="call_faces_note">옆을 보거나 멀리 있는 얼굴은 놓칠 수 있습니다. 모서리의 화면이 그대로 전송됩니다.</string>
+    <string name="call_faces_shown">가리지 않음</string>
 </resources>

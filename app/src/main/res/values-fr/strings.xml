@@ -507,4 +507,14 @@
     <string name="call_voice">Voix : %1$s</string>
     <string name="call_outgoing">Appel sortant</string>
     <string name="call_cancelled">Annulé</string>
+    <string name="call_your_picture">Ce que voit l\'autre personne</string>
+    <string name="call_camera_starting">Recherche des visages…</string>
+    <string name="call_camera_denied">Sans la caméra, l\'autre personne vous entend seulement.</string>
+    <string name="call_camera_on">Activer la caméra</string>
+    <string name="call_camera_off">Couper la caméra</string>
+    <string name="call_switch_camera">Changer de caméra</string>
+    <string name="call_faces">Visages : %1$s</string>
+    <string name="call_blur_rest">Flouter tout sauf le centre</string>
+    <string name="call_faces_note">Les visages détournés ou lointains peuvent être manqués. Votre image dans le coin est exactement ce qui est envoyé.</string>
+    <string name="call_faces_shown">Non masqués</string>
 </resources>

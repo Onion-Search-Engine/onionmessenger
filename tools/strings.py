@@ -27,7 +27,10 @@ camera_photo camera_video camera_sound_on camera_sound_off camera_record camera_
 video_cover video_finding_faces video_faces video_no_faces video_cover_help video_keep video_keep_help
 send_minimum send_minimum_body send_about
 call call_microphone call_calling call_ringing call_incoming call_answer call_decline call_hang_up call_mute call_speaker call_over call_route_wifi call_route_internet call_ended call_declined call_busy call_no_answer call_unreachable call_lost call_missed
-calls call_ongoing_channel call_ongoing call_incoming_body'''.split()
+calls call_ongoing_channel call_ongoing call_incoming_body
+call_voice
+call_outgoing call_cancelled
+call_your_picture call_camera_starting call_camera_denied call_camera_on call_camera_off call_switch_camera call_faces call_blur_rest call_faces_note call_faces_shown'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -532,7 +535,20 @@ Missed call
 Calls
 Call in progress
 Call in progress
-Who is calling shows in the app.'''
+Who is calling shows in the app.
+Voice: %1$s
+Outgoing call
+Cancelled
+What the other person sees
+Looking for faces…
+Without the camera, the other person only hears you.
+Turn camera on
+Turn camera off
+Switch camera
+Faces: %1$s
+Blur all but the middle
+Faces turned away or far off may be missed. Your picture in the corner is exactly what is sent.
+Not covered'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -1036,7 +1052,20 @@ Verpasster Anruf
 Anrufe
 Laufender Anruf
 Anruf läuft
-Wer anruft, siehst du in der App.'''
+Wer anruft, siehst du in der App.
+Stimme: %1$s
+Ausgehender Anruf
+Abgebrochen
+Was die andere Person sieht
+Gesichter werden gesucht …
+Ohne Kamera hört dich die andere Person nur.
+Kamera einschalten
+Kamera ausschalten
+Kamera wechseln
+Gesichter: %1$s
+Alles außer der Mitte verwischen
+Abgewandte oder weit entfernte Gesichter können übersehen werden. Dein Bild in der Ecke ist genau das, was gesendet wird.
+Nicht verdeckt'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1540,7 +1569,20 @@ Appel manqué
 Appels
 Appel en cours
 Appel en cours
-L’app indique qui appelle.'''
+L’app indique qui appelle.
+Voix : %1$s
+Appel sortant
+Annulé
+Ce que voit l'autre personne
+Recherche des visages…
+Sans la caméra, l'autre personne vous entend seulement.
+Activer la caméra
+Couper la caméra
+Changer de caméra
+Visages : %1$s
+Flouter tout sauf le centre
+Les visages détournés ou lointains peuvent être manqués. Votre image dans le coin est exactement ce qui est envoyé.
+Non masqués'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -2044,7 +2086,20 @@ Llamada perdida
 Llamadas
 Llamada en curso
 Llamada en curso
-Quién llama se ve en la app.'''
+Quién llama se ve en la app.
+Voz: %1$s
+Llamada saliente
+Cancelada
+Lo que ve la otra persona
+Buscando caras…
+Sin la cámara, la otra persona solo te oye.
+Activar cámara
+Desactivar cámara
+Cambiar de cámara
+Caras: %1$s
+Difuminar todo menos el centro
+Las caras de perfil o lejanas pueden pasarse por alto. Tu imagen en la esquina es exactamente lo que se envía.
+Sin tapar'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2548,7 +2603,20 @@ Chamada perdida
 Chamadas
 Chamada em andamento
 Chamada em andamento
-Quem está ligando aparece no app.'''
+Quem está ligando aparece no app.
+Voz: %1$s
+Chamada efetuada
+Cancelada
+O que a outra pessoa vê
+Procurando rostos…
+Sem a câmera, a outra pessoa só ouve você.
+Ligar câmera
+Desligar câmera
+Trocar câmera
+Rostos: %1$s
+Desfocar tudo menos o centro
+Rostos virados ou distantes podem escapar. Sua imagem no canto é exatamente o que é enviado.
+Sem cobrir'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -3052,7 +3120,20 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Звонки
 Текущий звонок
 Идёт звонок
-Кто звонит, видно в приложении.'''
+Кто звонит, видно в приложении.
+Голос: %1$s
+Исходящий звонок
+Отменён
+Что видит собеседник
+Поиск лиц…
+Без камеры собеседник только слышит вас.
+Включить камеру
+Выключить камеру
+Сменить камеру
+Лица: %1$s
+Размыть всё, кроме середины
+Отвёрнутые или далёкие лица могут быть пропущены. Ваше изображение в углу — именно то, что отправляется.
+Не закрыты'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -3556,7 +3637,20 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 通话
 进行中的通话
 通话中
-在应用中查看来电者。'''
+在应用中查看来电者。
+声音：%1$s
+呼出通话
+已取消
+对方看到的画面
+正在寻找人脸…
+不开摄像头，对方只能听到你的声音。
+打开摄像头
+关闭摄像头
+切换摄像头
+人脸：%1$s
+除中间外全部模糊
+侧脸或远处的人脸可能会漏掉。角落里的画面正是发送出去的内容。
+不遮挡'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -4060,7 +4154,20 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 통화
 진행 중인 통화
 통화 중
-누가 전화했는지는 앱에서 볼 수 있습니다.'''
+누가 전화했는지는 앱에서 볼 수 있습니다.
+목소리: %1$s
+발신 통화
+취소됨
+상대방이 보는 화면
+얼굴을 찾는 중…
+카메라를 켜지 않으면 상대방은 목소리만 듣습니다.
+카메라 켜기
+카메라 끄기
+카메라 전환
+얼굴: %1$s
+가운데 말고 모두 흐리게
+옆을 보거나 멀리 있는 얼굴은 놓칠 수 있습니다. 모서리의 화면이 그대로 전송됩니다.
+가리지 않음'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -4564,7 +4671,20 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 通話
 通話中
 通話中
-発信者はアプリで表示されます。'''
+発信者はアプリで表示されます。
+声: %1$s
+発信
+キャンセル
+相手に見える映像
+顔を探しています…
+カメラをオフにすると、相手には声だけが届きます。
+カメラをオン
+カメラをオフ
+カメラを切り替え
+顔：%1$s
+中央以外をぼかす
+横向きや遠くの顔は見逃すことがあります。隅の映像がそのまま送られます。
+隠さない'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -5068,7 +5188,20 @@ Wi-Fi
 المكالمات
 مكالمة جارية
 مكالمة جارية
-يظهر المتصل داخل التطبيق.'''
+يظهر المتصل داخل التطبيق.
+الصوت: %1$s
+مكالمة صادرة
+أُلغيت
+ما يراه الطرف الآخر
+جارٍ البحث عن الوجوه…
+بدون الكاميرا، يسمعك الطرف الآخر فقط.
+تشغيل الكاميرا
+إيقاف الكاميرا
+تبديل الكاميرا
+الوجوه: %1$s
+تمويه كل شيء عدا الوسط
+قد تفوت الوجوه المائلة أو البعيدة. صورتك في الزاوية هي بالضبط ما يُرسل.
+بلا تغطية'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -5572,7 +5705,20 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 تماس‌ها
 تماس در جریان
 تماس در جریان است
-تماس‌گیرنده در برنامه نشان داده می‌شود.'''
+تماس‌گیرنده در برنامه نشان داده می‌شود.
+صدا: %1$s
+تماس خروجی
+لغو شد
+آنچه طرف مقابل می‌بیند
+در حال یافتن چهره‌ها…
+بدون دوربین، طرف مقابل فقط صدای شما را می‌شنود.
+روشن کردن دوربین
+خاموش کردن دوربین
+تعویض دوربین
+چهره‌ها: %1$s
+تار کردن همه‌چیز جز وسط
+چهره‌های رو برگردانده یا دور ممکن است دیده نشوند. تصویر شما در گوشه دقیقاً همان چیزی است که فرستاده می‌شود.
+بدون پوشش'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

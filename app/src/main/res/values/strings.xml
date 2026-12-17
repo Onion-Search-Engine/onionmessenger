@@ -510,4 +510,14 @@
     <string name="call_voice">Voice: %1$s</string>
     <string name="call_outgoing">Outgoing call</string>
     <string name="call_cancelled">Cancelled</string>
+    <string name="call_your_picture">What the other person sees</string>
+    <string name="call_camera_starting">Looking for faces…</string>
+    <string name="call_camera_denied">Without the camera, the other person only hears you.</string>
+    <string name="call_camera_on">Turn camera on</string>
+    <string name="call_camera_off">Turn camera off</string>
+    <string name="call_switch_camera">Switch camera</string>
+    <string name="call_faces">Faces: %1$s</string>
+    <string name="call_blur_rest">Blur all but the middle</string>
+    <string name="call_faces_note">Faces turned away or far off may be missed. Your picture in the corner is exactly what is sent.</string>
+    <string name="call_faces_shown">Not covered</string>
 </resources>
