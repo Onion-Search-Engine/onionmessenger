@@ -54,8 +54,9 @@ import kotlinx.coroutines.delay
 @Composable
 internal fun rememberWithMicrophone(then: () -> Unit): () -> Unit {
     val context = LocalContext.current
+    val denied = stringResource(R.string.call_microphone)
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) then() else context.say(context.getString(R.string.call_microphone))
+        if (granted) then() else context.say(denied)
     }
     return {
         if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {

@@ -500,4 +500,8 @@
     <string name="call_unreachable">暂时无法联系</string>
     <string name="call_lost">连接已断开</string>
     <string name="call_missed">未接来电</string>
+    <string name="calls">通话</string>
+    <string name="call_ongoing_channel">进行中的通话</string>
+    <string name="call_ongoing">通话中</string>
+    <string name="call_incoming_body">在应用中查看来电者。</string>
 </resources>

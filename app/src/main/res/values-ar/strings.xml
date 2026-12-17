@@ -500,4 +500,8 @@
     <string name="call_unreachable">غير متاح الآن</string>
     <string name="call_lost">انقطع الاتصال</string>
     <string name="call_missed">مكالمة فائتة</string>
+    <string name="calls">المكالمات</string>
+    <string name="call_ongoing_channel">مكالمة جارية</string>
+    <string name="call_ongoing">مكالمة جارية</string>
+    <string name="call_incoming_body">يظهر المتصل داخل التطبيق.</string>
 </resources>

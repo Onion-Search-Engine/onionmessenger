@@ -500,4 +500,8 @@
     <string name="call_unreachable">No disponible ahora</string>
     <string name="call_lost">Conexión perdida</string>
     <string name="call_missed">Llamada perdida</string>
+    <string name="calls">Llamadas</string>
+    <string name="call_ongoing_channel">Llamada en curso</string>
+    <string name="call_ongoing">Llamada en curso</string>
+    <string name="call_incoming_body">Quién llama se ve en la app.</string>
 </resources>

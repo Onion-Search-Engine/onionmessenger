@@ -26,7 +26,8 @@ data_downloads send_size send_normal send_normal_body send_original_level send_o
 camera_photo camera_video camera_sound_on camera_sound_off camera_record camera_stop_recording video_send_title video_recorded_body
 video_cover video_finding_faces video_faces video_no_faces video_cover_help video_keep video_keep_help
 send_minimum send_minimum_body send_about
-call call_microphone call_calling call_ringing call_incoming call_answer call_decline call_hang_up call_mute call_speaker call_over call_route_wifi call_route_internet call_ended call_declined call_busy call_no_answer call_unreachable call_lost call_missed'''.split()
+call call_microphone call_calling call_ringing call_incoming call_answer call_decline call_hang_up call_mute call_speaker call_over call_route_wifi call_route_internet call_ended call_declined call_busy call_no_answer call_unreachable call_lost call_missed
+calls call_ongoing_channel call_ongoing call_incoming_body'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -527,7 +528,11 @@ Busy
 No answer
 Not reachable now
 Connection lost
-Missed call'''
+Missed call
+Calls
+Call in progress
+Call in progress
+Who is calling shows in the app.'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -1027,7 +1032,11 @@ Besetzt
 Keine Antwort
 Gerade nicht erreichbar
 Verbindung verloren
-Verpasster Anruf'''
+Verpasster Anruf
+Anrufe
+Laufender Anruf
+Anruf läuft
+Wer anruft, siehst du in der App.'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1527,7 +1536,11 @@ Occupé
 Pas de réponse
 Injoignable pour le moment
 Connexion perdue
-Appel manqué'''
+Appel manqué
+Appels
+Appel en cours
+Appel en cours
+L’app indique qui appelle.'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -2027,7 +2040,11 @@ Ocupado
 Sin respuesta
 No disponible ahora
 Conexión perdida
-Llamada perdida'''
+Llamada perdida
+Llamadas
+Llamada en curso
+Llamada en curso
+Quién llama se ve en la app.'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2527,7 +2544,11 @@ Ocupado
 Sem resposta
 Inacessível agora
 Conexão perdida
-Chamada perdida'''
+Chamada perdida
+Chamadas
+Chamada em andamento
+Chamada em andamento
+Quem está ligando aparece no app.'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -3027,7 +3048,11 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Нет ответа
 Сейчас недоступен
 Связь потеряна
-Пропущенный звонок'''
+Пропущенный звонок
+Звонки
+Текущий звонок
+Идёт звонок
+Кто звонит, видно в приложении.'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -3527,7 +3552,11 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 无人接听
 暂时无法联系
 连接已断开
-未接来电'''
+未接来电
+通话
+进行中的通话
+通话中
+在应用中查看来电者。'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -4027,7 +4056,11 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 응답 없음
 지금은 연결할 수 없음
 연결 끊김
-부재중 전화'''
+부재중 전화
+통화
+진행 중인 통화
+통화 중
+누가 전화했는지는 앱에서 볼 수 있습니다.'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -4527,7 +4560,11 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 応答なし
 現在つながりません
 接続が切れました
-不在着信'''
+不在着信
+通話
+通話中
+通話中
+発信者はアプリで表示されます。'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -5027,7 +5064,11 @@ Wi-Fi
 لا رد
 غير متاح الآن
 انقطع الاتصال
-مكالمة فائتة'''
+مكالمة فائتة
+المكالمات
+مكالمة جارية
+مكالمة جارية
+يظهر المتصل داخل التطبيق.'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -5527,7 +5568,11 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 پاسخی نیامد
 اکنون در دسترس نیست
 ارتباط قطع شد
-تماس از دست رفته'''
+تماس از دست رفته
+تماس‌ها
+تماس در جریان
+تماس در جریان است
+تماس‌گیرنده در برنامه نشان داده می‌شود.'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

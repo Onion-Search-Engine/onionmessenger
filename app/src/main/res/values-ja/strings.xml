@@ -500,4 +500,8 @@
     <string name="call_unreachable">現在つながりません</string>
     <string name="call_lost">接続が切れました</string>
     <string name="call_missed">不在着信</string>
+    <string name="calls">通話</string>
+    <string name="call_ongoing_channel">通話中</string>
+    <string name="call_ongoing">通話中</string>
+    <string name="call_incoming_body">発信者はアプリで表示されます。</string>
 </resources>

@@ -500,4 +500,8 @@
     <string name="call_unreachable">Сейчас недоступен</string>
     <string name="call_lost">Связь потеряна</string>
     <string name="call_missed">Пропущенный звонок</string>
+    <string name="calls">Звонки</string>
+    <string name="call_ongoing_channel">Текущий звонок</string>
+    <string name="call_ongoing">Идёт звонок</string>
+    <string name="call_incoming_body">Кто звонит, видно в приложении.</string>
 </resources>

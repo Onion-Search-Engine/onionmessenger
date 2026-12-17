@@ -4,6 +4,7 @@ import android.content.pm.ApplicationInfo
 import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -34,6 +35,16 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openChatFrom(intent)
+        if (intent.getBooleanExtra(EXTRA_CALL, false)) overLockScreen(true)
+        answerFrom(intent)
+    }
+
+    /** "Answer" in the notification: answered once the app is in front, with the microphone allowed. */
+    private fun answerFrom(intent: Intent) {
+        if (!intent.getBooleanExtra(EXTRA_ANSWER, false)) return
+        intent.removeExtra(EXTRA_ANSWER)
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
+        (application as OnionMessengerApp).runningMessenger()?.answer()
     }
 
     private fun openChatFrom(intent: Intent) {
@@ -75,6 +86,17 @@ class MainActivity : ComponentActivity() {
         // For the website's screenshots, taken from debug builds by tools/screenshots.py. Never in a release.
         if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0 && intent.getBooleanExtra(EXTRA_SCREENSHOTS, false)) {
             screenshotsForWebsite = true
+        }
+        // A call rings, or goes on, while the phone is locked: shown over the lock screen for as long
+        // as the call lasts, and no longer, so that nothing else of the app shows there.
+        if (intent.getBooleanExtra(EXTRA_CALL, false)) overLockScreen(true)
+        answerFrom(intent)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.CREATED) {
+                app.state.collect { state ->
+                    (state as? AppState.Running)?.messenger?.call?.collect { call -> if (call == null) overLockScreen(false) }
+                }
+            }
         }
         // A prototype of calls measures delays to a contact named in the intent. Debug builds only.
         val probe = intent.getStringExtra(EXTRA_PROBE)
@@ -129,12 +151,25 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private companion object {
-        const val EXTRA_SCREENSHOTS = "screenshots"
-        const val EXTRA_PROBE = "probe"
-        const val EXTRA_PROBE_SECONDS = "probe_seconds"
+    private fun overLockScreen(on: Boolean) {
+        if (Build.VERSION.SDK_INT >= 27) {
+            setShowWhenLocked(on)
+            setTurnScreenOn(on)
+        } else {
+            @Suppress("DEPRECATION")
+            val flags = WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+            if (on) window.addFlags(flags) else window.clearFlags(flags)
+        }
+    }
+
+    companion object {
+        const val EXTRA_CALL = "call"
+        const val EXTRA_ANSWER = "answer"
+        private const val EXTRA_SCREENSHOTS = "screenshots"
+        private const val EXTRA_PROBE = "probe"
+        private const val EXTRA_PROBE_SECONDS = "probe_seconds"
 
         /** Until the process ends. */
-        @Volatile var screenshotsForWebsite = false
+        @Volatile private var screenshotsForWebsite = false
     }
 }

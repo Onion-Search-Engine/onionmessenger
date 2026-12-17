@@ -500,4 +500,8 @@
     <string name="call_unreachable">اکنون در دسترس نیست</string>
     <string name="call_lost">ارتباط قطع شد</string>
     <string name="call_missed">تماس از دست رفته</string>
+    <string name="calls">تماس‌ها</string>
+    <string name="call_ongoing_channel">تماس در جریان</string>
+    <string name="call_ongoing">تماس در جریان است</string>
+    <string name="call_incoming_body">تماس‌گیرنده در برنامه نشان داده می‌شود.</string>
 </resources>

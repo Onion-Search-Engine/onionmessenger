@@ -500,4 +500,8 @@
     <string name="call_unreachable">Gerade nicht erreichbar</string>
     <string name="call_lost">Verbindung verloren</string>
     <string name="call_missed">Verpasster Anruf</string>
+    <string name="calls">Anrufe</string>
+    <string name="call_ongoing_channel">Laufender Anruf</string>
+    <string name="call_ongoing">Anruf läuft</string>
+    <string name="call_incoming_body">Wer anruft, siehst du in der App.</string>
 </resources>

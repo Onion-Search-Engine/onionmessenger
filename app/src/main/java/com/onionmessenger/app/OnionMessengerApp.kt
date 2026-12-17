@@ -353,6 +353,9 @@ class OnionMessengerApp : Application() {
     /** The key in memory, for changing the password. Null while locked. */
     internal fun currentKey(): ByteArray? = dataKey
 
+    /** The messenger, if the app is unlocked and running. */
+    internal fun runningMessenger(): com.onionmessenger.app.messenger.Messenger? = (state.value as? AppState.Running)?.messenger
+
     /** The key of the hidden chats on show, until the user leaves the app for a while. */
     val revealedChats = MutableStateFlow<String?>(null)
 
@@ -557,6 +560,7 @@ class OnionMessengerApp : Application() {
         follow(tor, combine(torWishes, torRetries) { wish, retry -> wish.copy(configuration = wish.configuration to retry) })
         follow(i2p, settings.settings.map { Wish(it.i2p) })
         scope.launch { notifier.run(store, requests, settings, visibleChat) }
+        scope.launch { CallService.follow(this@OnionMessengerApp, messenger) }
         val updates = MutableStateFlow(UpdateState.load(vault))
         scope.launch { watchUpdates(settings, tor, updates) }
         onNetworkChange(direct::refreshAddresses)
