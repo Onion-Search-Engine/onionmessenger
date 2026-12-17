@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">録画を停止</string>
     <string name="video_send_title">この動画を送信しますか？</string>
     <string name="video_recorded_body">アプリ内で録画し、ギャラリーには保存しません。送信前に場所・機器・日時を取り除きます。</string>
+    <string name="video_cover">動画の顔を隠す</string>
+    <string name="video_finding_faces">顔を探しています… %1$d%%</string>
+    <string name="video_faces">%2$d か所中 %1$d か所で顔が見つかりました。横顔、後ろ向き、遠くの顔は見落とすことがあるので、手で指定してください。</string>
+    <string name="video_no_faces">顔は見つかりませんでした。横顔、後ろ向き、遠くの顔は見落とすことがあるので、手で指定してください。</string>
+    <string name="video_cover_help">スライダーで、送信される状態のままどの場面でも確認できます。ドラッグすると動画全体でその範囲を隠し、枠をタップすると解除します。</string>
+    <string name="video_keep">1 か所以外をすべてぼかす</string>
+    <string name="video_keep_help">はっきり残す範囲をドラッグしてください。それ以外はすべてぼかされ、範囲内の顔も隠されたままです。</string>
 </resources>

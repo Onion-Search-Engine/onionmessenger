@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">Parar de gravar</string>
     <string name="video_send_title">Enviar este vídeo?</string>
     <string name="video_recorded_body">Gravado no aplicativo e nunca salvo na galeria. Local, aparelho e datas são removidos antes do envio.</string>
+    <string name="video_cover">Cobrir rostos no vídeo</string>
+    <string name="video_finding_faces">Procurando rostos… %1$d%%</string>
+    <string name="video_faces">Rostos encontrados em %1$d de %2$d momentos. Rostos de perfil, virados ou distantes podem escapar: marque-os à mão.</string>
+    <string name="video_no_faces">Nenhum rosto encontrado. Rostos de perfil, virados ou distantes podem escapar: marque-os à mão.</string>
+    <string name="video_cover_help">Deslize para conferir qualquer momento como será enviado. Arraste para cobrir uma área no vídeo inteiro; toque num quadro para descobri-la.</string>
+    <string name="video_keep">Desfocar tudo menos uma área</string>
+    <string name="video_keep_help">Arraste sobre a área que deve ficar nítida. Todo o resto é desfocado, e os rostos nela continuam cobertos.</string>
 </resources>

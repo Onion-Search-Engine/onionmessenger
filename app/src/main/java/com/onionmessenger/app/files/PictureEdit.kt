@@ -160,7 +160,7 @@ object PictureEdit {
     private const val FACE = "\uD83D\uDE42"
     private const val FACE_SCALE = 1.5f
 
-    private fun drawFace(canvas: Canvas, area: RectF) {
+    internal fun drawFace(canvas: Canvas, area: RectF) {
         val size = maxOf(area.width(), area.height()) * FACE_SCALE
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = size; textAlign = Paint.Align.CENTER }
         val bounds = Rect()

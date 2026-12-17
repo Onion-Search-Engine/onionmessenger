@@ -46,6 +46,9 @@ class PickedFile private constructor(
     /** Whether it is sent smaller at [size]: pictures and videos only. */
     fun shrinksAt(size: SendSize) = size.shrinks && (isPicture || video)
 
+    /** Where it is read from, to look at it before sending. */
+    val source: Uri get() = uri
+
     /** The name it is sent under at [size]. */
     fun nameAt(size: SendSize) = when {
         !shrinksAt(size) -> name
@@ -65,8 +68,8 @@ class PickedFile private constructor(
     }
 
     /** A video encoded anew at [size], in a temporary file the caller deletes. */
-    suspend fun shrinkVideo(size: SendSize, onProgress: (Int) -> Unit) = try {
-        VideoShrinker.shrink(context, uri, size, onProgress)
+    suspend fun shrinkVideo(size: SendSize, cover: VideoFaces.Cover? = null, onProgress: (Int) -> Unit) = try {
+        VideoShrinker.shrink(context, uri, size, cover, onProgress)
     } catch (e: CancellationException) {
         throw e
     } catch (e: RuntimeException) {

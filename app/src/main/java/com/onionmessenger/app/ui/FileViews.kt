@@ -71,6 +71,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.CancellationException
 import com.onionmessenger.app.files.VideoShrinker
+import com.onionmessenger.app.files.VideoFaces
 import java.io.File
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -102,6 +103,8 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     var notShrunk by remember { mutableStateOf<(() -> Unit)?>(null) }
     // A video recorded in the app, waiting to be sent or dropped.
     var recorded by remember { mutableStateOf<File?>(null) }
+    // A video whose faces are being covered, and what to do with the result.
+    var covering by remember { mutableStateOf<Pair<Uri, (VideoFaces.Cover) -> Unit>?>(null) }
     val tooLarge = stringResource(R.string.file_too_large, fileSize(FileStore.MAX_SIZE))
     val unreadable = stringResource(R.string.file_error)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri = it }
@@ -111,12 +114,13 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     val size = SendSize.of(settings?.settings?.collectAsStateWithLifecycle()?.value?.sendSize ?: SendSize.NORMAL.name)
     fun sendSize() = size
 
-    suspend fun sendSmallerVideo(file: PickedFile, at: SendSize) {
+    suspend fun sendSmallerVideo(file: PickedFile, at: SendSize, cover: VideoFaces.Cover?) {
         shrinking = 0
-        val shrunk = file.shrinkVideo(at) { shrinking = it }
+        val shrunk = file.shrinkVideo(at, cover) { shrinking = it }
         try {
             if (shrunk.length() > FileStore.MAX_SIZE) throw FileTooLargeException()
-            messenger.sendFile(contact.id, file.nameAt(at)) { out -> VideoCleaner.clean({ shrunk.inputStream() }, out) }
+            // Encoded anew in any case, so always MP4.
+            messenger.sendFile(contact.id, file.nameAt(SendSize.NORMAL)) { out -> VideoCleaner.clean({ shrunk.inputStream() }, out) }
         } finally {
             withContext(NonCancellable + Dispatchers.IO) { shrunk.parentFile?.deleteRecursively() }
         }
@@ -126,15 +130,15 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         scope.launch(NonCancellable + Dispatchers.IO) { file.parentFile?.deleteRecursively() }
     }
 
-    fun sendRecording(file: File, at: SendSize) {
+    fun sendRecording(file: File, at: SendSize, cover: VideoFaces.Cover? = null) {
         preparing = true
         scope.launch {
             var done = true
             try {
-                if (at.shrinks) {
+                if (at.shrinks || cover != null) {
                     shrinking = 0
                     val shrunk = try {
-                        VideoShrinker.shrink(context, Uri.fromFile(file), at) { shrinking = it }
+                        VideoShrinker.shrink(context, Uri.fromFile(file), at, cover) { shrinking = it }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: RuntimeException) {
@@ -151,7 +155,8 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                     messenger.sendFile(contact.id, VIDEO_NAME) { out -> VideoCleaner.clean({ file.inputStream() }, out) }
                 }
             } catch (e: IOException) {
-                if (at.shrinks && e !is FileTooLargeException) {
+                // With faces to cover, it is never sent as it is.
+                if (at.shrinks && cover == null && e !is FileTooLargeException) {
                     done = false
                     // Kept so that cancelling deletes it; its own dialog waits behind this one.
                     recorded = file
@@ -167,18 +172,19 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         }
     }
 
-    fun send(file: PickedFile, at: SendSize) {
+    fun send(file: PickedFile, at: SendSize, cover: VideoFaces.Cover? = null) {
         preparing = true
         scope.launch {
             try {
                 when {
+                    cover != null -> sendSmallerVideo(file, at, cover)
                     !file.shrinksAt(at) -> messenger.sendFile(contact.id, file.name, file::copyTo)
                     file.isPicture -> messenger.sendFile(contact.id, file.nameAt(at)) { file.copySmaller(it, at) }
-                    else -> sendSmallerVideo(file, at)
+                    else -> sendSmallerVideo(file, at, null)
                 }
             } catch (e: IOException) {
                 when {
-                    e is FileTooLargeException -> failed(e)
+                    e is FileTooLargeException || cover != null -> failed(e)
                     file.isVideo && file.shrinksAt(at) -> notShrunk = { send(file, SendSize.ORIGINAL) }
                     file.isVideo -> uncleaned = file
                     else -> failed(e)
@@ -302,12 +308,26 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                             }
                         }) { Text(stringResource(R.string.picture_cover)) }
                     }
+                    if (file.isVideo) {
+                        TextButton({
+                            uri = null
+                            covering = file.source to { cover -> send(file, size, cover) }
+                        }) { Text(stringResource(R.string.picture_cover)) }
+                    }
                     TextButton({ uri = null }) { Text(stringResource(R.string.cancel)) }
                 }
             },
         )
     }
-    if (notShrunk == null) recorded?.let { file ->
+    covering?.let { (source, then) ->
+        VideoCoverDialog(
+            source = source,
+            onSend = { cover -> covering = null; then(cover) },
+            onFailed = { e -> covering = null; failed(e) },
+            onClose = { covering = null },
+        )
+    }
+    if (notShrunk == null && covering == null) recorded?.let { file ->
         AlertDialog(
             onDismissRequest = {},
             title = { Text(stringResource(R.string.video_send_title)) },
@@ -324,6 +344,9 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             dismissButton = {
                 Row {
                     if (size.shrinks) TextButton({ recorded = null; sendRecording(file, SendSize.ORIGINAL) }) { Text(stringResource(R.string.send_original)) }
+                    TextButton({
+                        covering = Uri.fromFile(file) to { cover -> recorded = null; sendRecording(file, size, cover) }
+                    }) { Text(stringResource(R.string.picture_cover)) }
                     TextButton({ recorded = null; dropRecording(file) }) { Text(stringResource(R.string.cancel)) }
                 }
             },

@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">Остановить запись</string>
     <string name="video_send_title">Отправить это видео?</string>
     <string name="video_recorded_body">Снято в приложении и не сохраняется в галерее. Место, устройство и даты удаляются перед отправкой.</string>
+    <string name="video_cover">Скрыть лица на видео</string>
+    <string name="video_finding_faces">Поиск лиц… %1$d%%</string>
+    <string name="video_faces">Лица найдены в %1$d моментах из %2$d. Лица в профиль, отвёрнутые или далёкие могут быть пропущены: отметьте их вручную.</string>
+    <string name="video_no_faces">Лица не найдены. Лица в профиль, отвёрнутые или далёкие могут быть пропущены: отметьте их вручную.</string>
+    <string name="video_cover_help">Двигайте ползунок, чтобы проверить любой момент так, как он будет отправлен. Проведите, чтобы скрыть область на всём видео; нажмите на рамку, чтобы убрать её.</string>
+    <string name="video_keep">Размыть всё, кроме одной области</string>
+    <string name="video_keep_help">Проведите по области, которая останется чёткой. Всё остальное размывается, а лица в ней всё равно скрыты.</string>
 </resources>

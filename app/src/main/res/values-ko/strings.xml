@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">녹화 중지</string>
     <string name="video_send_title">이 동영상을 보낼까요?</string>
     <string name="video_recorded_body">앱에서 녹화되며 갤러리에 저장되지 않습니다. 보내기 전에 장소, 기기, 날짜를 지웁니다.</string>
+    <string name="video_cover">동영상 속 얼굴 가리기</string>
+    <string name="video_finding_faces">얼굴 찾는 중… %1$d%%</string>
+    <string name="video_faces">%2$d개 순간 중 %1$d개에서 얼굴을 찾았습니다. 옆얼굴, 돌린 얼굴, 먼 얼굴은 놓칠 수 있으니 직접 표시하세요.</string>
+    <string name="video_no_faces">얼굴을 찾지 못했습니다. 옆얼굴, 돌린 얼굴, 먼 얼굴은 놓칠 수 있으니 직접 표시하세요.</string>
+    <string name="video_cover_help">슬라이더로 보낼 모습 그대로 아무 순간이나 확인하세요. 드래그하면 동영상 전체에서 그 영역을 가리고, 테두리를 탭하면 해제합니다.</string>
+    <string name="video_keep">한 영역만 빼고 모두 흐리게</string>
+    <string name="video_keep_help">선명하게 둘 영역을 드래그하세요. 나머지는 모두 흐려지고, 그 안의 얼굴은 계속 가려집니다.</string>
 </resources>

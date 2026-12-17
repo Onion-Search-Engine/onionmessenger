@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">إيقاف التسجيل</string>
     <string name="video_send_title">إرسال هذا الفيديو؟</string>
     <string name="video_recorded_body">سُجّل في التطبيق ولم يُحفظ في المعرض أبدًا. يُزال المكان والجهاز والتواريخ قبل الإرسال.</string>
+    <string name="video_cover">تغطية الوجوه في الفيديو</string>
+    <string name="video_finding_faces">جارٍ البحث عن الوجوه… %1$d%%</string>
+    <string name="video_faces">وُجدت وجوه في %1$d من %2$d لحظة. قد تفوت الوجوه الجانبية أو المُدارة أو البعيدة: حدّدها يدويًا.</string>
+    <string name="video_no_faces">لم يُعثر على وجوه. قد تفوت الوجوه الجانبية أو المُدارة أو البعيدة: حدّدها يدويًا.</string>
+    <string name="video_cover_help">اسحب المؤشر لتتحقق من أي لحظة كما ستُرسل. اسحب لتغطية منطقة في الفيديو كله؛ انقر على إطار لإزالته.</string>
+    <string name="video_keep">تمويه كل شيء عدا منطقة واحدة</string>
+    <string name="video_keep_help">اسحب فوق المنطقة التي تبقى واضحة. يُموَّه كل ما سواها، وتبقى الوجوه فيها مغطاة.</string>
 </resources>

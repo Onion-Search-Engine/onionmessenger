@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">停止录制</string>
     <string name="video_send_title">发送这段视频？</string>
     <string name="video_recorded_body">在应用内录制，从不保存到相册。发送前会去掉地点、设备和日期。</string>
+    <string name="video_cover">遮住视频中的人脸</string>
+    <string name="video_finding_faces">正在查找人脸… %1$d%%</string>
+    <string name="video_faces">在 %2$d 个时刻中的 %1$d 个找到人脸。侧脸、背对或远处的人脸可能漏掉：请手动标出。</string>
+    <string name="video_no_faces">没有找到人脸。侧脸、背对或远处的人脸可能漏掉：请手动标出。</string>
+    <string name="video_cover_help">拖动滑块，查看任一时刻发送时的样子。拖画可在整段视频中遮住一个区域；点按框可取消。</string>
+    <string name="video_keep">除一个区域外全部模糊</string>
+    <string name="video_keep_help">拖画要保持清晰的区域。其余部分都会模糊，区域内的人脸仍会被遮住。</string>
 </resources>

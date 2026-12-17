@@ -473,4 +473,11 @@
     <string name="camera_stop_recording">Stop recording</string>
     <string name="video_send_title">Send this video?</string>
     <string name="video_recorded_body">Recorded in the app and never saved to the gallery. Place, device and dates are removed before it is sent.</string>
+    <string name="video_cover">Cover faces in the video</string>
+    <string name="video_finding_faces">Looking for faces… %1$d%%</string>
+    <string name="video_faces">Faces found at %1$d of %2$d moments. Faces in profile, turned away or far off may be missed: mark them by hand.</string>
+    <string name="video_no_faces">No faces found. Faces in profile, turned away or far off may be missed: mark them by hand.</string>
+    <string name="video_cover_help">Slide to check any moment as it will be sent. Drag to cover an area for the whole video; tap a frame to uncover it.</string>
+    <string name="video_keep">Blur all but one area</string>
+    <string name="video_keep_help">Drag over the area to keep clear. Everything else is blurred, and faces in it are still covered.</string>
 </resources>

@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">Arrêter l’enregistrement</string>
     <string name="video_send_title">Envoyer cette vidéo ?</string>
     <string name="video_recorded_body">Enregistrée dans l’application et jamais dans la galerie. Le lieu, l’appareil et les dates sont retirés avant l’envoi.</string>
+    <string name="video_cover">Masquer les visages dans la vidéo</string>
+    <string name="video_finding_faces">Recherche des visages… %1$d %%</string>
+    <string name="video_faces">Visages trouvés à %1$d moments sur %2$d. Les visages de profil, détournés ou lointains peuvent échapper : marquez-les à la main.</string>
+    <string name="video_no_faces">Aucun visage trouvé. Les visages de profil, détournés ou lointains peuvent échapper : marquez-les à la main.</string>
+    <string name="video_cover_help">Faites glisser pour vérifier chaque moment tel qu’il sera envoyé. Tracez une zone pour la masquer dans toute la vidéo ; touchez un cadre pour la démasquer.</string>
+    <string name="video_keep">Flouter tout sauf une zone</string>
+    <string name="video_keep_help">Tracez la zone à garder nette. Tout le reste est flouté, et les visages qui s’y trouvent restent masqués.</string>
 </resources>

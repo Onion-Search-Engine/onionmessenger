@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">توقف ضبط</string>
     <string name="video_send_title">این ویدیو فرستاده شود؟</string>
     <string name="video_recorded_body">در برنامه ضبط شده و هرگز در گالری ذخیره نمی‌شود. مکان، دستگاه و تاریخ‌ها پیش از ارسال حذف می‌شوند.</string>
+    <string name="video_cover">پوشاندن چهره‌ها در ویدیو</string>
+    <string name="video_finding_faces">در حال یافتن چهره‌ها… %1$d%%</string>
+    <string name="video_faces">چهره در %1$d لحظه از %2$d لحظه پیدا شد. چهره‌های نیم‌رخ، برگشته یا دور ممکن است جا بمانند: آن‌ها را دستی علامت بزنید.</string>
+    <string name="video_no_faces">چهره‌ای پیدا نشد. چهره‌های نیم‌رخ، برگشته یا دور ممکن است جا بمانند: آن‌ها را دستی علامت بزنید.</string>
+    <string name="video_cover_help">لغزنده را بکشید تا هر لحظه را همان‌طور که فرستاده می‌شود ببینید. برای پوشاندن یک ناحیه در کل ویدیو بکشید؛ برای برداشتن، روی کادر بزنید.</string>
+    <string name="video_keep">محو کردن همه‌چیز جز یک ناحیه</string>
+    <string name="video_keep_help">روی ناحیه‌ای که باید واضح بماند بکشید. باقی همه محو می‌شود و چهره‌های داخل آن همچنان پوشیده می‌مانند.</string>
 </resources>

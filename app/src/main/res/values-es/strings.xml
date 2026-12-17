@@ -470,4 +470,11 @@
     <string name="camera_stop_recording">Dejar de grabar</string>
     <string name="video_send_title">¿Enviar este vídeo?</string>
     <string name="video_recorded_body">Grabado en la aplicación y nunca guardado en la galería. El lugar, el dispositivo y las fechas se quitan antes de enviarlo.</string>
+    <string name="video_cover">Tapar caras en el vídeo</string>
+    <string name="video_finding_faces">Buscando caras… %1$d %%</string>
+    <string name="video_faces">Caras encontradas en %1$d de %2$d momentos. Las caras de perfil, de espaldas o lejanas pueden escaparse: márcalas a mano.</string>
+    <string name="video_no_faces">No se han encontrado caras. Las caras de perfil, de espaldas o lejanas pueden escaparse: márcalas a mano.</string>
+    <string name="video_cover_help">Desliza para revisar cualquier momento tal como se enviará. Arrastra para tapar una zona en todo el vídeo; toca un marco para destaparla.</string>
+    <string name="video_keep">Desenfocar todo menos una zona</string>
+    <string name="video_keep_help">Arrastra sobre la zona que quieres mantener nítida. Todo lo demás se desenfoca, y las caras dentro siguen tapadas.</string>
 </resources>

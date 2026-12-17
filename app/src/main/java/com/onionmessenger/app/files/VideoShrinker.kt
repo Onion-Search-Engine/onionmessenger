@@ -59,8 +59,12 @@ object VideoShrinker {
         return File(folder, "video.mp4")
     }
 
-    /** @throws IOException if the phone cannot do it; the caller may offer to send it as it is. */
-    suspend fun shrink(context: Context, uri: Uri, size: SendSize, onProgress: (Int) -> Unit): File {
+    /**
+     * Encodes [uri] anew at [size], with [cover] applied if given. At [SendSize.ORIGINAL] only the
+     * cover changes it, and the phone chooses the bit rate.
+     * @throws IOException if the phone cannot do it; the caller may offer to send it as it is.
+     */
+    suspend fun shrink(context: Context, uri: Uri, size: SendSize, cover: VideoFaces.Cover? = null, onProgress: (Int) -> Unit): File {
         val folder = File(context.noBackupFilesDir, FOLDER)
         val output = File(folder, "video.mp4")
         val shortSide = withContext(Dispatchers.IO) {
@@ -69,18 +73,20 @@ object VideoShrinker {
             shortSideOf(context, uri)
         }
         val video = mutableListOf<Effect>()
-        if (shortSide == null || shortSide > size.videoSide) video += Presentation.createForShortSide(size.videoSide)
+        // Covered first, at full size, so that nothing of a face is left in the pixels that remain.
+        if (cover != null) video += FaceCoverEffect.effects(cover)
+        if (size.videoSide > 0 && (shortSide == null || shortSide > size.videoSide)) video += Presentation.createForShortSide(size.videoSide)
         if (size.videoFrameRate > 0) video += FrameDropEffect.createDefaultFrameDropEffect(size.videoFrameRate.toFloat())
         val mono = ChannelMixingAudioProcessor().apply {
             // Media3 knows how to mix only one or two channels by itself.
             for (channels in 1..8) putChannelMixingMatrix(ChannelMixingMatrix(channels, 1, FloatArray(channels) { 1f / channels }))
         }
-        val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(listOf(mono), video))
+        val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(if (size.shrinks) listOf(mono) else emptyList(), video))
             .build()
-        val encoders = DefaultEncoderFactory.Builder(context)
-            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(size.videoBitRate).build())
-            .setRequestedAudioEncoderSettings(AudioEncoderSettings.Builder().setBitrate(size.videoAudioBitRate).build())
-            .build()
+        val encoders = DefaultEncoderFactory.Builder(context).apply {
+            if (size.videoBitRate > 0) setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(size.videoBitRate).build())
+            if (size.videoAudioBitRate > 0) setRequestedAudioEncoderSettings(AudioEncoderSettings.Builder().setBitrate(size.videoAudioBitRate).build())
+        }.build()
         return withContext(Dispatchers.Main) {
             coroutineScope {
                 val done = CompletableResult()
