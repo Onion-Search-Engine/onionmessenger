@@ -11,6 +11,14 @@ import androidx.emoji2.emojipicker.EmojiPickerView
 import androidx.emoji2.emojipicker.RecentEmojiProvider
 import android.text.format.DateUtils
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.runtime.remember
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,6 +74,11 @@ fun ChatScreen(
     onUseBridges: (String) -> Unit,
 ) {
     val issues by messenger.deliveryIssues.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    // The message being answered, and the one whose actions are shown.
+    var replyingId by rememberSaveable(contact.id) { mutableStateOf<String?>(null) }
+    var actingOn by remember { mutableStateOf<Message?>(null) }
+    val replying = replyingId?.let { id -> messages.find { it.id == id } }
     Scaffold(topBar = {
         val details = stringResource(R.string.contact_details)
         BackTopBar(onBack, actions = { IconButton(onDetails) { SmallIcon(R.drawable.ic_info, details) } }) {
@@ -122,19 +135,112 @@ fun ChatScreen(
                         val day = dayOf(message.sentAt)
                         val previous = newestFirst.getOrNull(index + 1)
                         if (previous == null || dayOf(previous.sentAt) != day) DayLabel(day)
-                        MessageBubble(message) {
-                            message.file?.let { FileCard(messenger, contact, message, it) } ?: Column {
-                                Text(message.text, Modifier.padding(12.dp, 8.dp))
-                                if (!message.isOutgoing) bridgesIn(message.text)?.let { UseBridgesButton(it, onUseBridges) }
+                        MessageBubble(message, onActions = { actingOn = message }) {
+                            Column {
+                                message.replyTo?.let { quoted -> messages.find { it.id == quoted } }?.let {
+                                    Quote(it, contact, Modifier.padding(start = 8.dp, top = 8.dp, end = 8.dp))
+                                }
+                                message.file?.let { FileCard(messenger, contact, message, it) }
+                                    ?: Text(message.text, Modifier.padding(12.dp, 8.dp))
+                                if (message.file == null && !message.isOutgoing) bridgesIn(message.text)?.let { UseBridgesButton(it, onUseBridges) }
                             }
                         }
                     }
                 }
             }
-            Composer(attach = { AttachButton(messenger, contact) }) { messenger.send(contact.id, it) }
+            Composer(
+                attach = { AttachButton(messenger, contact) },
+                quote = replying?.let { quoted ->
+                    {
+                        Row(Modifier.padding(start = 12.dp, top = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Quote(quoted, contact, Modifier.weight(1f))
+                            IconButton({ replyingId = null }) { SmallIcon(R.drawable.ic_close, stringResource(R.string.reply_cancel)) }
+                        }
+                    }
+                },
+            ) {
+                messenger.send(contact.id, it, replying)
+                replyingId = null
+            }
         }
     }
+    actingOn?.let { message ->
+        MessageActions(
+            message,
+            onReply = { replyingId = message.id },
+            onDeleteHere = { scope.launch { messenger.deleteMessage(message) } },
+            onDeleteForEveryone = { scope.launch { messenger.deleteForEveryone(message) } },
+            onDismiss = { actingOn = null },
+        )
+    }
 }
+
+/** The message being answered, small. */
+@Composable
+private fun Quote(message: Message, contact: Contact, modifier: Modifier = Modifier) = Surface(
+    color = MaterialTheme.colorScheme.surfaceVariant,
+    shape = RoundedCornerShape(12.dp),
+    modifier = modifier,
+) {
+    Column(Modifier.padding(10.dp, 6.dp)) {
+        Text(
+            if (message.isOutgoing) stringResource(R.string.reply_you) else contact.displayName,
+            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+        Text(message.preview, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun MessageActions(
+    message: Message,
+    onReply: () -> Unit,
+    onDeleteHere: () -> Unit,
+    onDeleteForEveryone: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val clipboard = LocalClipboardManager.current
+    var confirming by remember { mutableStateOf(false) }
+    if (confirming) {
+        AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.delete_everyone_title)) },
+            text = { Text(stringResource(R.string.delete_everyone_body)) },
+            confirmButton = {
+                TextButton(
+                    { onDismiss(); onDeleteForEveryone() },
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.delete_everyone)) }
+            },
+            dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
+        )
+        return
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        text = {
+            Column {
+                ActionRow(stringResource(R.string.reply)) { onDismiss(); onReply() }
+                if (message.file == null) ActionRow(stringResource(R.string.copy)) {
+                    onDismiss()
+                    clipboard.setText(AnnotatedString(message.text))
+                }
+                ActionRow(stringResource(R.string.delete_here)) { onDismiss(); onDeleteHere() }
+                if (message.isOutgoing) ActionRow(stringResource(R.string.delete_everyone), danger = true) { confirming = true }
+            }
+        },
+        confirmButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun ActionRow(label: String, danger: Boolean = false, onClick: () -> Unit) = Text(
+    label,
+    Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 14.dp),
+    style = MaterialTheme.typography.bodyLarge,
+    color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+)
 
 @Composable
 private fun DeliveryIssueBanner(issue: DeliveryIssue, name: String) {
@@ -165,7 +271,7 @@ private fun DayLabel(day: String) = Text(
 )
 
 @Composable
-private fun MessageBubble(message: Message, content: @Composable () -> Unit) = Column(
+private fun MessageBubble(message: Message, onActions: () -> Unit, content: @Composable () -> Unit) = Column(
     Modifier.fillMaxWidth(),
     horizontalAlignment = if (message.isOutgoing) Alignment.End else Alignment.Start,
 ) {
@@ -174,7 +280,9 @@ private fun MessageBubble(message: Message, content: @Composable () -> Unit) = C
         // The flatter corner points at whoever wrote it.
         shape = if (message.isOutgoing) RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp) else RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp),
         color = if (message.isOutgoing) colors.primaryContainer else colors.surfaceContainerHigh,
-        modifier = Modifier.widthIn(max = 320.dp),
+        modifier = Modifier.widthIn(max = 320.dp).combinedClickable(
+            onClickLabel = null, onLongClickLabel = stringResource(R.string.message_actions), onClick = {}, onLongClick = onActions,
+        ),
         content = content,
     )
     val time = DateUtils.formatDateTime(
@@ -211,7 +319,7 @@ private object RecentEmoji : RecentEmojiProvider {
 }
 
 @Composable
-private fun Composer(attach: @Composable () -> Unit, onSend: suspend (String) -> Unit) {
+private fun Composer(attach: @Composable () -> Unit, quote: (@Composable () -> Unit)?, onSend: suspend (String) -> Unit) {
     var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var emoji by rememberSaveable { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
@@ -221,6 +329,7 @@ private fun Composer(attach: @Composable () -> Unit, onSend: suspend (String) ->
     // The picker takes the place of the keyboard, and the back button closes it as it would the keyboard.
     BackHandler(enabled = emoji) { emoji = false }
     Column {
+        quote?.invoke()
         Row(
             Modifier.padding(start = 4.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),

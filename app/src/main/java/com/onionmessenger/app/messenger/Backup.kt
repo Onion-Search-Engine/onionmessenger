@@ -61,6 +61,7 @@ class Backup private constructor(
         ConversationStore.open(vault)
         RequestStore.open(vault)
         SettingsStore(vault)
+        NotesStore.validate(vault)
         onionService.values.forEach { Base64.getDecoder().decode(it) }
     }
 
@@ -68,7 +69,7 @@ class Backup private constructor(
         /** Vault entry with the private key of our I2P address. */
         const val I2P_ENTRY = "i2p"
         private const val VERSION = 1
-        private val ENTRIES = listOf(Profile.ENTRY, Profile.AVATAR_ENTRY, ConversationStore.ENTRY, RequestStore.ENTRY, SettingsStore.ENTRY, I2P_ENTRY)
+        private val ENTRIES = listOf(Profile.ENTRY, Profile.AVATAR_ENTRY, ConversationStore.ENTRY, RequestStore.ENTRY, SettingsStore.ENTRY, I2P_ENTRY, NotesStore.ENTRY)
         private val ONION_FILES = listOf("hs_ed25519_secret_key", "hs_ed25519_public_key", "hostname")
 
         fun create(vault: Vault, store: ConversationStore, onionDirectory: File, includeMessages: Boolean): Backup {
@@ -77,6 +78,7 @@ class Backup private constructor(
                 val data = when (name) {
                     ConversationStore.ENTRY -> store.export(includeMessages)
                     RequestStore.ENTRY -> RequestStore.open(vault).export(includeMessages)
+                    NotesStore.ENTRY -> if (includeMessages) vault.read(name) else null
                     else -> vault.read(name)
                 }
                 data?.let { name to base64.encodeToString(it) }

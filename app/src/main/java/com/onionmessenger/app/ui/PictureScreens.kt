@@ -245,6 +245,7 @@ private fun PictureEditor(picture: Bitmap, onSend: suspend (ByteArray) -> Unit, 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 FilterChip(style == PictureEdit.Style.BLUR, { style = PictureEdit.Style.BLUR }, { Text(stringResource(R.string.picture_blur)) })
                 FilterChip(style == PictureEdit.Style.BLACK, { style = PictureEdit.Style.BLACK }, { Text(stringResource(R.string.picture_black)) })
+                FilterChip(style == PictureEdit.Style.EMOJI, { style = PictureEdit.Style.EMOJI }, { Text(stringResource(R.string.picture_emoji)) })
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onCancel, enabled = !sending) { Text(stringResource(R.string.cancel)) }

@@ -332,10 +332,10 @@ class Messenger internal constructor(
         return matches
     }
 
-    /** Queues [text]. It leaves the queue only when the recipient's device has stored it. */
-    suspend fun send(contactId: String, text: String) {
+    /** Queues [text], perhaps as an answer to [replyTo]. It leaves the queue only when the recipient's device has stored it. */
+    suspend fun send(contactId: String, text: String, replyTo: Message? = null) {
         require(text.isNotBlank() && text.toByteArray().size <= MAX_TEXT_BYTES) { "Invalid message text" }
-        val message = newMessage(contactId, text)
+        val message = newMessage(contactId, text).copy(replyTo = replyTo?.takeIf { it.contactId == contactId }?.id)
         store.update { data ->
             requireNotNull(data.contact(contactId)) { "Unknown contact" }
             data.copy(messages = data.messages + message)
@@ -371,6 +371,32 @@ class Messenger internal constructor(
     suspend fun cancelDownload(message: Message) {
         setFileState(message, FileState.OFFERED, onlyFrom = setOf(FileState.WANTED))
         message.file?.let { discard(it) }
+    }
+
+    /** Removes a message, and its file, from this device only. */
+    suspend fun deleteMessage(message: Message) {
+        store.update { data -> data.copy(messages = data.messages.filterNot { it.isSame(message) }) }
+        message.file?.let { discard(it) }
+    }
+
+    /**
+     * Removes one of the user's own messages here, and asks the contact's device to remove it too. A
+     * message still waiting is simply never sent. What the contact has already read, copied or saved
+     * stays with them, and a changed app could ignore the request.
+     */
+    suspend fun deleteForEveryone(message: Message) {
+        require(message.isOutgoing) { "Only one's own messages" }
+        val sent = message.status != MessageStatus.QUEUED
+        store.update { data ->
+            data.copy(
+                contacts = if (!sent) data.contacts else data.contacts.map {
+                    if (it.id == message.contactId) it.copy(deletions = it.deletions + message.id) else it
+                },
+                messages = data.messages.filterNot { it.isSame(message) },
+            )
+        }
+        message.file?.let { discard(it) }
+        if (sent) openOutbox(message.contactId)
     }
 
     /** Removes the file from this device. If the recipient does not have it yet, they will not get it. */
@@ -453,7 +479,7 @@ class Messenger internal constructor(
         // Nothing but the user's own messages is worth trying again and again until they accept.
         if (contact.awaiting && contact.requestSent) return data.queuedFor(contactId).isNotEmpty()
         return data.queuedFor(contactId).isNotEmpty() || newAddressesFor(contact) != null ||
-            !hasAvatar(contact) || contact.sentName != profile.name.value ||
+            !hasAvatar(contact) || contact.sentName != profile.name.value || contact.deletions.isNotEmpty() ||
             data.incomingFiles(contactId, FileState.WANTED).isNotEmpty() ||
             data.incomingFiles(contactId, FileState.RECEIVED).isNotEmpty() || !contact.expirySent
     }
@@ -543,13 +569,21 @@ class Messenger internal constructor(
             val id = UUID.fromString(message.id)
             deliver(
                 if (message.file == null) {
-                    MessagePayload(id, message.sentAt, message.text)
+                    MessagePayload(id, message.sentAt, message.text, replyTo = message.replyTo?.let(::uuidOrNull))
                 } else {
                     val offer = message.file.run { FileOffer(keyBytes, size, name) }
                     MessagePayload(id, message.sentAt, offer.encode(), MessagePayload.Kind.FILE)
                 },
             )
             markDelivered(message)
+            // Taken back while it was on its way.
+            if (store.conversations.value.messages.none { it.isSame(message) }) {
+                updateContact(contactId) { it.copy(deletions = (it.deletions + message.id).distinct()) }
+            }
+        }
+        for (deleted in store.conversations.value.contact(contactId)?.deletions.orEmpty()) {
+            deliver(MessagePayload(UUID.randomUUID(), now(), deleted, MessagePayload.Kind.DELETE))
+            updateContact(contactId) { it.copy(deletions = it.deletions - deleted) }
         }
         store.conversations.value.contact(contactId)?.let(::newAddressesFor)?.let { addresses ->
             val text = addresses.joinToString("\n")
@@ -806,6 +840,12 @@ class Messenger internal constructor(
                 updateContact(contact.id) { it.copy(expiry = seconds, expirySent = true) }
                 return true
             }
+            MessagePayload.Kind.DELETE -> {
+                removeTheirs(contact, payload.text)
+                return true
+            }
+            // From a later version: nothing to do with it, but no reason to refuse it either.
+            MessagePayload.Kind.UNKNOWN -> return true
             MessagePayload.Kind.TEXT, MessagePayload.Kind.FILE -> Unit
         }
         val message = Message(
@@ -817,6 +857,9 @@ class Messenger internal constructor(
             MessageStatus.RECEIVED,
             file,
             expiresIn = contact.expiry,
+            replyTo = payload.replyTo?.toString()?.takeIf { quoted ->
+                store.conversations.value.messages.any { it.contactId == contact.id && it.id == quoted }
+            },
         )
         store.update { data ->
             // A retry after a lost ACK, or a replay: confirm it again but keep a single copy.
@@ -832,6 +875,22 @@ class Messenger internal constructor(
         // They are clearly online, so anything waiting for them can go now.
         wake(contact.id)
         return true
+    }
+
+    /** Their message [id], which they took back. Only their own, and only in their chat. */
+    private suspend fun removeTheirs(contact: Contact, id: String) {
+        val message = store.conversations.value.messages.find { it.contactId == contact.id && !it.isOutgoing && it.id == id } ?: return
+        store.update { data ->
+            val incoming = data.messagesWith(contact.id).filter { !it.isOutgoing }
+            val unseen = incoming.indexOfFirst { it.isSame(message) } >= incoming.size - (data.contact(contact.id)?.unread ?: 0)
+            data.copy(
+                contacts = data.contacts.map {
+                    if (it.id == contact.id && unseen && it.unread > 0) it.copy(unread = it.unread - 1) else it
+                },
+                messages = data.messages.filterNot { it.isSame(message) },
+            )
+        }
+        message.file?.let { discard(it) }
     }
 
     private suspend fun renewed(contactId: String) = updateContact(contactId) { it.copy(renewed = now()) }
@@ -878,4 +937,10 @@ class Messenger internal constructor(
         private val HIDDEN_SALT = "OnionMessenger/hidden".toByteArray()
         private val DEFAULT_RETRY_DELAYS = listOf(5_000L, 15_000L, 30_000L, 60_000L, 120_000L, 300_000L, 600_000L)
     }
+}
+
+private fun uuidOrNull(text: String): UUID? = try {
+    UUID.fromString(text)
+} catch (_: IllegalArgumentException) {
+    null
 }

@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.17.0-beta
+
+Chats. Still an **experimental beta that nobody has independently audited**.
+
+- Voice messages, up to five minutes, recorded with the microphone button. Before sending, the voice can
+  be changed on the phone: own voice, woman, man, child, deep or robot, with a preview to listen to first.
+  Only the changed voice is encoded and sent, as AAC at 24 kbit/s; the recording stays in memory and is
+  dropped. Each message is changed a little differently. The screen says honestly what this is for:
+  strangers will find it hard to recognise the voice, an expert may partly undo a changed pitch, and
+  accent, way of speaking and words stay. *Robot* changes the most. The microphone permission is asked
+  for only on the first tap.
+- Answering a message: hold it and choose *Reply*. The answer shows the message it answers, on both
+  phones.
+- Taking back a message: hold one of your own and choose *Delete for everyone*. It is removed here and,
+  as soon as the contact can be reached, from their phone too, with its file. What they have already read,
+  copied or saved stays with them, and a changed app could ignore the request: the app says so. Any
+  message can also be deleted on this phone only.
+- Personal notes, from the button at the top of the chats: a chat with yourself that never sends
+  anything, kept encrypted like the messages, and in a backup only if it includes the messages.
+- Pictures: faces can now also be covered by an emoji, drawn larger than the face over a blurred area,
+  so nothing shows past its edges.
+- Fixed: with a password set to be asked as soon as the app is closed, choosing a file with the paper
+  clip locked the app, and the file was lost. Coming back from the app's own file picker, or from saving a
+  copy, now does not lock, if within five minutes. Leaving the app in any other way still locks it, and
+  *Lock now*, the panic tile and panic apps are unchanged.
+- Earlier versions show answers as plain messages and ignore requests to delete; nothing they receive
+  from this version is refused.
+
 ## 0.16.0-beta
 
 Emergencies. Still an **experimental beta that nobody has independently audited**.

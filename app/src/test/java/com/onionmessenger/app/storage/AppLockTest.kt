@@ -173,4 +173,15 @@ class AppLockTest {
         assertEquals(AppLock.PanicAction.ERASE, lock().options.value.panicAction)
         assertEquals("info.guardianproject.ripple", lock().options.value.panicTrigger)
     }
+
+    @Test
+    fun `coming back from the app's own file picker does not lock, unless it took long`() {
+        val options = AppLock.Options(hasPassword = true, autoLockSeconds = 0)
+        val away = 1_000_000L
+        assertTrue(AppLock.locksOnReturn(options, away, away + 5_000, expectedReturn = false))
+        assertFalse(AppLock.locksOnReturn(options, away, away + 60_000, expectedReturn = true))
+        assertTrue(AppLock.locksOnReturn(options, away, away + AppLock.RETURN_GRACE, expectedReturn = true))
+        assertFalse(AppLock.locksOnReturn(options.copy(hasPassword = false), away, away + 5_000, expectedReturn = false))
+        assertFalse(AppLock.locksOnReturn(options.copy(autoLockSeconds = 60), away, away + 5_000, expectedReturn = false))
+    }
 }

@@ -49,8 +49,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.onionmessenger.app.AppState
 import com.onionmessenger.app.OnionMessengerApp
 import com.onionmessenger.app.R
+import com.onionmessenger.app.voice.VoiceAudio
 import com.onionmessenger.app.contacts.Contact
 import com.onionmessenger.app.files.FileStore
 import com.onionmessenger.app.files.FileTooLargeException
@@ -84,6 +86,7 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     // The in-app camera, or a chosen picture to cover parts of. Kept in memory only.
     var camera by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Bitmap?>(null) }
+    var voice by remember { mutableStateOf(false) }
     val tooLarge = stringResource(R.string.file_too_large, fileSize(FileStore.MAX_SIZE))
     val unreadable = stringResource(R.string.file_error)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri = it }
@@ -110,7 +113,29 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         Row {
             IconButton({ pick.launch(arrayOf("*/*")) }) { SmallIcon(R.drawable.ic_attach, stringResource(R.string.attach)) }
             IconButton({ camera = true }) { SmallIcon(R.drawable.ic_camera, stringResource(R.string.camera)) }
+            IconButton({ voice = true }) { SmallIcon(R.drawable.ic_mic, stringResource(R.string.voice_title)) }
         }
+    }
+    val state by (context.applicationContext as OnionMessengerApp).state.collectAsStateWithLifecycle()
+    val settings = (state as? AppState.Running)?.settings
+    if (voice && settings != null) {
+        VoiceDialog(
+            settings = settings,
+            onSend = { aac, preset ->
+                preparing = true
+                scope.launch {
+                    try {
+                        settings.update { it.copy(voice = preset.name) }
+                        messenger.sendFile(contact.id, VoiceAudio.FILE_NAME) { it.write(aac) }
+                    } catch (e: IOException) {
+                        failed(e)
+                    } finally {
+                        preparing = false
+                    }
+                }
+            },
+            onClose = { voice = false },
+        )
     }
     if (camera || editing != null) {
         PictureDialog(
@@ -215,6 +240,7 @@ internal fun FileCard(messenger: Messenger, contact: Contact, message: Message, 
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (isHere && !message.isOutgoing && contact.verified) PicturePreview(file)
+        if (isHere && file.name == VoiceAudio.FILE_NAME && (message.isOutgoing || contact.verified)) VoicePlayer(file)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             SmallIcon(R.drawable.ic_file)
             Column {

@@ -28,6 +28,7 @@ import com.onionmessenger.app.transport.TransportAddress
  * @property renewed when they started a new session while an earlier one was still in use, until
  *   the user has seen the warning.
  * @property hidden the hash of the code under which the chat is hidden, or null if it is shown.
+ * @property deletions ids of the user's messages that the contact is still to be told to remove.
  */
 data class Contact(
     val name: String,
@@ -50,6 +51,7 @@ data class Contact(
     val expirySent: Boolean = true,
     val renewed: Long? = null,
     val hidden: String? = null,
+    val deletions: List<String> = emptyList(),
 ) {
     init {
         require(keys == null || keys.fingerprint == fingerprint) { "Keys do not match the fingerprint" }

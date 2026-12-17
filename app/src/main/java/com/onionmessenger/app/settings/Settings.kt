@@ -35,6 +35,8 @@ data class Settings(
     val autoDownloadLimit: Long = 10_000_000,
     /** Whether to ask GitHub, over Tor, about new versions once a day. */
     val checkUpdates: Boolean = false,
+    /** The voice last chosen for voice messages, a [com.onionmessenger.app.voice.VoiceDisguise.Preset]. */
+    val voice: String = "OWN",
     /** Sent when the app has not been opened for the chosen number of days. */
     val farewell: Farewell? = null,
 )

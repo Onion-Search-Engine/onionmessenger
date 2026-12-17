@@ -162,15 +162,23 @@ internal data class BlockRequest(val file: UUID, val first: Int, val count: Int)
 
 /**
  * The plaintext inside an envelope:
- * `version (1) | kind (1) | message id (16) | sent at, ms (i64) | length (u32) | UTF-8 text | zeros`.
+ * `version (1) | kind (1) | message id (16) | sent at, ms (i64) | length (u32) | UTF-8 text | [extra] | zeros`.
  *
  * Zeros pad it to a power of two, so its size says little about the length of the text.
+ *
+ * `extra`, since 0.17, is `1 | real kind (1) | quotes (1) | [quoted message id (16)]`. Earlier versions
+ * stop reading after the text and so never see it. Kinds they do not know would make them refuse the
+ * whole message, and with it everything queued behind it, so new kinds travel as [Kind.FILE_RECEIVED],
+ * which they ignore when it names no file of theirs, with the real kind in `extra`. A kind that is not
+ * known at all is accepted and ignored, so that later versions can add more.
  */
 internal data class MessagePayload(
     val id: UUID,
     val sentAt: Long,
     val text: String,
     val kind: Kind = Kind.TEXT,
+    /** The message this one answers, in the same chat. */
+    val replyTo: UUID? = null,
 ) {
     enum class Kind {
         TEXT,
@@ -195,26 +203,50 @@ internal data class MessagePayload(
 
         /** Seconds after which messages in this chat disappear from now on, or nothing to keep them. */
         TIMER,
+
+        // --- Since 0.17: sent as FILE_RECEIVED, see above. --------------------------------------
+
+        /** The sender took back their message with this id: it is to be removed, with its file. */
+        DELETE,
+
+        /** A kind added by a later version. Never sent. */
+        UNKNOWN,
+        ;
+
+        internal val isNew get() = ordinal > TIMER.ordinal
     }
 
     fun encode(): ByteArray {
+        require(kind != Kind.UNKNOWN)
         val bytes = text.toByteArray()
         require(bytes.size <= MAX_TEXT_BYTES) { "Message too long" }
+        val extra = if (kind.isNew || replyTo != null) {
+            ByteBuffer.allocate(3 + if (replyTo != null) 16 else 0).apply {
+                put(EXTRA)
+                put(if (kind.isNew) kind.ordinal.toByte() else 0)
+                put(if (replyTo != null) 1 else 0)
+                if (replyTo != null) putLong(replyTo.mostSignificantBits).putLong(replyTo.leastSignificantBits)
+            }.array()
+        } else {
+            ByteArray(0)
+        }
         var size = MIN_SIZE
-        while (size < HEADER_SIZE + bytes.size) size *= 2
+        while (size < HEADER_SIZE + bytes.size + extra.size) size *= 2
         return ByteBuffer.allocate(size)
             .put(VERSION)
-            .put(kind.ordinal.toByte())
+            .put((if (kind.isNew) Kind.FILE_RECEIVED else kind).ordinal.toByte())
             .putLong(id.mostSignificantBits)
             .putLong(id.leastSignificantBits)
             .putLong(sentAt)
             .putInt(bytes.size)
             .put(bytes)
+            .put(extra)
             .array()
     }
 
     companion object {
         private const val VERSION: Byte = 3
+        private const val EXTRA: Byte = 1
         private const val HEADER_SIZE = 2 + 16 + 8 + 4
         private const val MIN_SIZE = 256
         const val MAX_TEXT_BYTES = 16 * 1024
@@ -224,13 +256,24 @@ internal data class MessagePayload(
             if (bytes.size !in HEADER_SIZE..MAX_SIZE || bytes[0] != VERSION) {
                 throw IOException("Unsupported message payload")
             }
-            val kind = Kind.entries.getOrNull(bytes[1].toInt()) ?: throw IOException("Unknown message kind")
+            var kind = Kind.entries.getOrNull(bytes[1].toInt())?.takeIf { !it.isNew } ?: Kind.UNKNOWN
             val buffer = ByteBuffer.wrap(bytes, 2, bytes.size - 2)
             val id = UUID(buffer.getLong(), buffer.getLong())
             val sentAt = buffer.getLong()
             val length = buffer.getInt()
             if (length !in 0..minOf(buffer.remaining(), MAX_TEXT_BYTES)) throw IOException("Invalid text length")
-            return MessagePayload(id, sentAt, bytes.decodeToString(HEADER_SIZE, HEADER_SIZE + length), kind)
+            val text = bytes.decodeToString(HEADER_SIZE, HEADER_SIZE + length)
+            buffer.position(HEADER_SIZE + length)
+            var replyTo: UUID? = null
+            if (buffer.remaining() >= 3 && buffer.get() == EXTRA) {
+                val real = buffer.get().toInt()
+                if (real != 0) kind = Kind.entries.getOrNull(real)?.takeIf { it.isNew } ?: Kind.UNKNOWN
+                if (buffer.get().toInt() == 1) {
+                    if (buffer.remaining() < 16) throw IOException("Invalid quote")
+                    replyTo = UUID(buffer.getLong(), buffer.getLong())
+                }
+            }
+            return MessagePayload(id, sentAt, text, kind, replyTo)
         }
     }
 }

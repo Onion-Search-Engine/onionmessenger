@@ -66,6 +66,7 @@ data class SharedFile(
  * @property text for a [file], its name.
  * @property expiresIn for a message that is to disappear, the seconds it is kept once seen.
  * @property expiresAt when the message disappears, once that is known.
+ * @property replyTo the id of the message in the same chat that this one answers.
  */
 @Serializable
 data class Message(
@@ -77,6 +78,7 @@ data class Message(
     val file: SharedFile? = null,
     val expiresIn: Long? = null,
     val expiresAt: Long? = null,
+    val replyTo: String? = null,
 ) {
     val isOutgoing: Boolean get() = status != MessageStatus.RECEIVED
 
@@ -178,6 +180,7 @@ class ConversationStore private constructor(
         val expirySent: Boolean = true,
         val renewed: Long? = null,
         val hidden: String? = null,
+        val deletions: List<String> = emptyList(),
     )
 
     @Serializable
@@ -216,6 +219,7 @@ class ConversationStore private constructor(
                     contact.expirySent,
                     contact.renewed,
                     contact.hidden,
+                    contact.deletions,
                 )
             }
             return json.encodeToString(Stored(VERSION, contacts, data.messages)).toByteArray()
@@ -252,6 +256,7 @@ class ConversationStore private constructor(
                         contact.expirySent,
                         contact.renewed,
                         contact.hidden,
+                        contact.deletions,
                     )
                 },
                 stored.messages,

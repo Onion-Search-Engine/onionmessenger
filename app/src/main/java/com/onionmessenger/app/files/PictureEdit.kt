@@ -31,7 +31,8 @@ object PictureEdit {
     private const val JPEG_QUALITY = 90
 
     /** How a covered area looks. Blurred keeps the shape of the scene; black hides everything. */
-    enum class Style { BLUR, BLACK }
+    /** EMOJI blurs too, then puts a face larger than the area on top, so nothing shows past its edges. */
+    enum class Style { BLUR, BLACK, EMOJI }
 
     /** An area to cover, in fractions of the picture's width and height. */
     data class Area(val left: Float, val top: Float, val right: Float, val bottom: Float) {
@@ -137,7 +138,7 @@ object PictureEdit {
             if (rect.width() < 1 || rect.height() < 1) continue
             when (style) {
                 Style.BLACK -> canvas.drawRect(rect, black)
-                Style.BLUR -> {
+                Style.BLUR, Style.EMOJI -> {
                     // Shrunk to a few blocks and stretched back: what was there cannot be recovered,
                     // as only the average colour of each block is left.
                     val blocks = BLUR_BLOCKS
@@ -148,6 +149,7 @@ object PictureEdit {
                     canvas.drawBitmap(tiny, null, RectF(rect), Paint(Paint.FILTER_BITMAP_FLAG))
                     part.recycle()
                     tiny.recycle()
+                    if (style == Style.EMOJI) drawFace(canvas, RectF(rect))
                 }
             }
         }
@@ -155,6 +157,19 @@ object PictureEdit {
     }
 
     private const val BLUR_BLOCKS = 5
+    private const val FACE = "\uD83D\uDE42"
+    private const val FACE_SCALE = 1.5f
+
+    private fun drawFace(canvas: Canvas, area: RectF) {
+        val size = maxOf(area.width(), area.height()) * FACE_SCALE
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = size; textAlign = Paint.Align.CENTER }
+        val bounds = Rect()
+        paint.getTextBounds(FACE, 0, FACE.length, bounds)
+        // Fitted so the drawn face, not the font's line, is the size wanted.
+        if (bounds.width() > 0) paint.textSize = size * size / maxOf(bounds.width(), bounds.height())
+        paint.getTextBounds(FACE, 0, FACE.length, bounds)
+        canvas.drawText(FACE, area.centerX(), area.centerY() - bounds.exactCenterY(), paint)
+    }
 
     /** Only the image: a JPEG has nothing else unless one adds it. */
     fun jpeg(picture: Bitmap): ByteArray = ByteArrayOutputStream().also {

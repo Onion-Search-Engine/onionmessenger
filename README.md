@@ -68,8 +68,9 @@ stopped, and text messages are delivered between its parts.
   memory until it is sent and never reaches the gallery. Before it is sent, and also for a picture
   chosen with the paper clip (*Cover faces*), faces are looked for with Android's own `FaceDetector`,
   on the phone and without Google services, and covered. Anything else can be covered by dragging over
-  it, and a cover is removed by tapping it. A cover is black, or a blur that keeps only a few blocks of
-  average colour, from which the face cannot be recovered. The picture is then sent as shown, as a new
+  it, and a cover is removed by tapping it. A cover is black, a blur that keeps only a few blocks of
+  average colour, from which the face cannot be recovered, or an emoji drawn larger than the face over
+  such a blur. The picture is then sent as shown, as a new
   JPEG named `picture.jpg`, without hidden details. The detector finds faces turned towards the camera;
   faces in profile, small or far away may be missed, and the screen says so.
 - **Videos are cleaned too**, if they are MP4, MOV, 3GP or M4V, as phones record them. Such a file is a
@@ -84,6 +85,11 @@ stopped, and text messages are delivered between its parts.
   may contain your name or a place. The app says so before sending.
 - Files are stored encrypted. To open one, the app decrypts it piece by piece for the app you choose,
   without writing it to disk. That app may keep it, and *Save a copy* writes an unencrypted copy.
+- **Voice messages** are recorded with the microphone button, up to five minutes, at 16 kHz into memory.
+  Before sending, the voice can be changed on the phone (see *Voice disguise* below) and listened to;
+  only the changed voice is encoded, as AAC at 24 kbit/s in ADTS frames, and sent as `voice.aac` like any
+  file. It is played in the chat, decrypted as it plays, for your own messages and those of verified
+  contacts.
 - **Pictures from verified contacts are shown in the chat** once they are downloaded, if they are JPEG, PNG or WebP.
   The preview is made by Android's own decoder and kept in memory only. Other files show just their
   name. Nothing is opened in another app without asking first.
@@ -117,6 +123,7 @@ have to add you again.
 | Private keys, ratchet sessions, the key of your I2P address, name, picture, contacts, requests, invitations, messages, settings | Encrypted twice with AES-256-GCM: under a random data key, and under an Android Keystore key |
 | The data key | Without an app password, encrypted under the Keystore key only. With one, also under a key derived from the password with Argon2id (64 MiB, 3 passes) |
 | Whether there is a password, the emergency PIN as an Argon2id hash, the cover profile's data key under the cover password, the lock, panic and not-opening options | Encrypted under the Keystore key, as they are needed before the password is entered |
+| Personal notes | Like the messages; in a backup only if it includes the messages |
 | Notes and city of the disguise screens | Encrypted under the Keystore key only, as they are shown before the password is entered |
 | Sent and received files | Encrypted with AES-256-GCM, each under its own random key, which is stored with the message |
 | Key and name of your Tor address | Readable by the app only, but not encrypted by it, because Tor needs the files |
@@ -236,6 +243,36 @@ nothing the list simply stays as it was, so the app never tells whether a code i
 can be used for different chats. The code is stored only as an Argon2id hash, salted with your own
 fingerprint. A forgotten code cannot be recovered, but adding the contact's code again shows the chat
 in the list again.
+
+**Answering** a message: hold it and choose *Reply*. The answer carries the id of the message it
+answers, and both phones show it above the answer. **Deleting**: any message can be deleted on this
+phone only; your own can also be deleted for everyone. Then the contact's app is asked, as soon as it
+can be reached, to remove its copy and the file, which 0.17 and later do. What they already read, copied
+or saved stays with them, and a changed app could ignore the request.
+
+These travel in a few bytes after the text, which earlier versions do not read: they show an answer as a
+plain message, and a request to delete looks to them like a confirmation for a file they do not have, so
+they ignore it. Kinds of message that a version does not know are accepted and ignored, so that adding
+more later never makes an older app refuse messages.
+
+**Personal notes**, from the button at the top of the chats, are a chat with yourself: never sent, stored
+encrypted like the messages.
+
+### Voice disguise
+
+All on the phone, nothing in a cloud. Each recording is cut into overlapping frames of 64 ms; in each,
+the spectrum is split into its envelope, found from the first terms of the cepstrum, which carries the
+vowels and much of what makes a voice someone's own, and the fine structure, which carries the pitch.
+A phase vocoder moves the pitch, and the envelope is stretched on its own, so that a voice moved up or
+down still sounds like a person. *Woman*, *Man*, *Child* and *Deep* aim at a typical pitch for that kind
+of voice from wherever the speaker's own is, by at least 12%, and move the envelope part of the way with
+it, as it differs between real speakers. *Robot* keeps only the envelope over a steady buzz, so the
+speaker's pitch and its movement are gone. Each message gets a small random change of its own, so that
+comparing messages does not reveal the settings.
+
+What it does not do: a changed pitch can partly be undone by someone who knows how, and accent, rhythm,
+way of speaking and words stay. It is meant to stop strangers from recognising a voice, not an expert;
+the app says so before sending.
 
 ## Contacts and notifications
 
@@ -489,6 +526,17 @@ closed the app; a panic request from an app that was not connected, with erasing
 and erased nothing; the notes and the weather app opened the chats for the password, and the city was
 not stored as the password; and with 3 days chosen and erasing on, a debug build told to pretend that
 time had passed showed the reminder at two and a half days and erased everything at three.
+
+0.16.0-beta was then used on the Galaxy Z Fold5, where its new features worked.
+
+For 0.17.0-beta, on two emulators, a voice message was recorded, changed to *Robot*
+and then *Woman*, listened to and sent; it arrived, was offered for download as the sender was not
+verified, and played on the sender's side; an answer showed what it answered on both; a message deleted for everyone
+disappeared from the other phone; a personal note was kept; and with a password asked as soon as the
+app is closed and the calculator icon, a picture chosen with the paper clip came back to the send dialog
+instead of the calculator. The emulator's microphone records silence, so the changed voices were tried
+on recordings on a computer, with the same code. The release was then used on both real phones, the
+Galaxy A72 and the Galaxy Z Fold5, where its new features worked.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

@@ -269,6 +269,20 @@ class AppLock(private val vault: Vault, private val clock: () -> Long = System::
     }
 
     companion object {
+        /** How long the app may be away to let the user pick a file or the like, without locking. */
+        const val RETURN_GRACE = 5 * 60 * 1000L
+
+        /**
+         * Whether coming back after [awaySince] locks the screen. Not when the app itself sent the user to
+         * another screen for an answer, such as the file picker, unless that took longer than [RETURN_GRACE].
+         */
+        fun locksOnReturn(options: Options, awaySince: Long, now: Long, expectedReturn: Boolean): Boolean {
+            if (!options.hasPassword || awaySince == 0L) return false
+            val away = now - awaySince
+            if (expectedReturn && away < RETURN_GRACE) return false
+            return away >= options.autoLockSeconds * 1000L
+        }
+
         const val ENTRY = "lock"
         const val MIN_PASSWORD_LENGTH = 6
         const val MIN_PIN_LENGTH = 4

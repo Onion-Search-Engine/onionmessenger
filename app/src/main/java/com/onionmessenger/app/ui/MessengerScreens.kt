@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -68,6 +69,7 @@ private const val SETTINGS = "settings"
 
 // One step below a tab, or two
 private const val ADD_CONTACT = "add-contact"
+private const val NOTES = "notes"
 internal const val PROFILE = "profile"
 private const val BACKUP = "backup"
 internal const val CONNECTIONS = "connections"
@@ -172,6 +174,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
             LaunchedEffect(Unit) { app.backgroundGuideShown() }
             BackgroundScreen(back, onContinue = back)
         }
+        screen == NOTES -> NotesScreen(running.notes, onBack = back)
         screen == ADD_CONTACT -> AddContactScreen(
             messenger = running.messenger,
             supportedSchemes = running.transports.map { it.scheme }.toSet(),
@@ -186,6 +189,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
                 onConnect = app::connect,
                 onAddContact = { screen = ADD_CONTACT },
                 onOpenChat = { screen = CHAT + it },
+                onNotes = { screen = NOTES },
                 onBridges = { screen = BRIDGES_FROM_CHATS },
                 hiddenShown = revealed != null && conversations.contacts.any { it.hidden != null },
                 onHideAgain = { app.revealedChats.value = null },
@@ -235,12 +239,15 @@ private fun ChatsScreen(
     onConnect: () -> Unit,
     onAddContact: () -> Unit,
     onOpenChat: (String) -> Unit,
+    onNotes: () -> Unit,
     onBridges: () -> Unit,
     hiddenShown: Boolean,
     onHideAgain: () -> Unit,
 ) = Scaffold(
     topBar = {
-        BackTopBar(onBack = null) {
+        BackTopBar(onBack = null, actions = {
+            IconButton(onNotes) { SmallIcon(R.drawable.ic_note, stringResource(R.string.notes_self)) }
+        }) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Image(painterResource(R.drawable.logo), null, Modifier.size(40.dp))
                 Text(stringResource(R.string.app_name), fontWeight = FontWeight.SemiBold)

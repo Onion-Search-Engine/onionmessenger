@@ -21,6 +21,7 @@ import com.onionmessenger.app.files.FileStore
 import com.onionmessenger.app.messenger.Backup
 import com.onionmessenger.app.messenger.ConversationStore
 import com.onionmessenger.app.messenger.Messenger
+import com.onionmessenger.app.messenger.NotesStore
 import com.onionmessenger.app.messenger.Profile
 import com.onionmessenger.app.messenger.RequestStore
 import com.onionmessenger.app.messenger.SessionStore
@@ -85,6 +86,7 @@ sealed interface AppState {
         val workingBridges: StateFlow<List<String>>,
         /** What the last look for new versions found. */
         val updates: StateFlow<UpdateState>,
+        val notes: NotesStore,
     ) : AppState
 }
 
@@ -358,6 +360,14 @@ class OnionMessengerApp : Application() {
         revealedChats.value = running.messenger.hiddenKey(code)
     }
 
+    /** Set when the app opens a screen of the system for an answer, such as the file picker. */
+    @Volatile private var expectingReturn = false
+
+    /** The app sends the user to another screen and waits for what they choose there. */
+    fun expectReturn() {
+        expectingReturn = true
+    }
+
     fun onScreenHidden() {
         backgroundSince = System.currentTimeMillis()
     }
@@ -365,9 +375,8 @@ class OnionMessengerApp : Application() {
     fun onScreenShown() {
         val options = lock.options.value
         if (!isCover && dataKey != null && !_screenLocked.value) scope.launch(Dispatchers.IO) { lock.opened() }
-        if (options.hasPassword && backgroundSince != 0L &&
-            System.currentTimeMillis() - backgroundSince >= options.autoLockSeconds * 1000L
-        ) _screenLocked.value = true
+        if (AppLock.locksOnReturn(options, backgroundSince, System.currentTimeMillis(), expectingReturn)) _screenLocked.value = true
+        expectingReturn = false
         val away = System.currentTimeMillis() - backgroundSince
         val keepFor = if (options.hasPassword) minOf(options.autoLockSeconds * 1000L, HIDDEN_FOR) else HIDDEN_FOR
         if (backgroundSince != 0L && away >= keepFor) revealedChats.value = null
@@ -548,6 +557,7 @@ class OnionMessengerApp : Application() {
             combine(tor.state, bridges.inUse) { state, lines -> if (state == TransportState.Ready) lines else emptyList() }
                 .stateIn(scope, SharingStarted.Eagerly, emptyList()),
             updates.asStateFlow(),
+            NotesStore(vault),
         )
     }
 

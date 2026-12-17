@@ -17,7 +17,10 @@ send_file_video video_not_cleaned video_not_cleaned_body video_send_anyway
 wipe_after wipe_after_body wipe_after_attempts wipe_after_never bridges_share bridges_share_body bridges_share_none bridges_share_qr bridges_share_lines bridges_send_contact bridges_sent bridges_use bridges_use_body bridges_use_confirm bridges_scan updates updates_on update_available updates_body updates_check updates_check_body updates_not_yet updates_checked update_install_body update_other_certificate update_download_page update_notes
 camera camera_take camera_switch picture_edit picture_cover picture_finding_faces picture_no_faces picture_faces picture_edit_help picture_blur picture_black
 panic_tile panic_erase_confirm panic_erase panic_connect_title panic_connect_body panic_connect panic panic_body panic_lock panic_hide panic_erase_all panic_no_password panic_no_app panic_app panic_disconnect idle idle_body idle_never idle_days idle_erase idle_erase_body farewell farewell_body farewell_text farewell_no_contacts farewell_remove idle_reminders idle_reminder cover cover_body cover_set cover_change cover_remove cover_password cover_taken disguise_screens calculator_error notes_done notes_delete notes_title notes_text notes_search notes_none notes_not_found notes_new weather_sunny weather_partly_cloudy weather_cloudy weather_rain weather_showers weather_choose_city weather_offline weather_city weather_set
-disguise_needs_password'''.split()
+disguise_needs_password
+voice_title voice_choose voice_own voice_woman voice_man voice_child voice_deep voice_robot voice_warning voice_own_warning voice_record voice_stop voice_recording voice_working voice_listen voice_again voice_failed voice_play voice_cannot_play
+reply reply_you reply_cancel delete_here delete_everyone delete_everyone_title delete_everyone_body message_actions
+notes_self notes_self_body notes_self_write notes_self_add picture_emoji'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -384,7 +387,39 @@ Choose a city
 Offline · last updated %1$s
 City
 Set
-Set an app password above to make the disguised app open as a working calculator, notes or weather app, rather than straight into your chats.'''
+Set an app password above to make the disguised app open as a working calculator, notes or weather app, rather than straight into your chats.
+Voice message
+Choose how your voice sounds. It is changed on this phone, before sending; only the changed voice is sent.
+Own voice
+Woman
+Man
+Child
+Deep
+Robot
+Makes you hard to recognise for people who do not know you. Not for an expert: a changed pitch can partly be undone, and your accent, way of speaking and words stay. Robot changes the most.
+Your own voice is sent. Anyone who knows it, or has a recording of it, can recognise you.
+Record
+Stop
+Recording %1$d:%2$02d
+Changing the voice…
+Listen
+Record again
+The microphone could not be used or the voice could not be changed.
+Play
+Cannot be played
+Reply
+You
+Do not reply
+Delete on this phone
+Delete for everyone
+Delete for everyone?
+The message is removed here and, as soon as they can be reached, from their phone too, with its file. What they have already read, copied or saved stays with them, and a changed app could ignore the request.
+Message actions
+Personal notes
+Only for you. Never sent, kept encrypted on this phone, and in a backup only if it includes messages.
+Write a note
+Add note
+Emoji'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -750,7 +785,39 @@ Stadt wählen
 Offline · zuletzt aktualisiert %1$s
 Stadt
 Übernehmen
-Lege oben ein App-Passwort fest, damit sich die getarnte App als funktionierender Rechner, Notizen oder Wetter öffnet statt direkt mit deinen Chats.'''
+Lege oben ein App-Passwort fest, damit sich die getarnte App als funktionierender Rechner, Notizen oder Wetter öffnet statt direkt mit deinen Chats.
+Sprachnachricht
+Wähle, wie deine Stimme klingt. Sie wird auf diesem Telefon verändert, vor dem Senden; nur die veränderte Stimme wird gesendet.
+Eigene Stimme
+Frau
+Mann
+Kind
+Tief
+Roboter
+Macht dich für Menschen, die dich nicht kennen, schwer erkennbar. Nicht gegen Fachleute: Eine veränderte Tonhöhe lässt sich teilweise rückgängig machen, und Akzent, Sprechweise und Worte bleiben. Roboter verändert am meisten.
+Deine eigene Stimme wird gesendet. Wer sie kennt oder eine Aufnahme davon hat, kann dich erkennen.
+Aufnehmen
+Stopp
+Aufnahme %1$d:%2$02d
+Stimme wird verändert…
+Anhören
+Neu aufnehmen
+Das Mikrofon konnte nicht verwendet oder die Stimme nicht verändert werden.
+Abspielen
+Kann nicht abgespielt werden
+Antworten
+Du
+Nicht antworten
+Auf diesem Telefon löschen
+Für alle löschen
+Für alle löschen?
+Die Nachricht wird hier entfernt und, sobald die Person erreichbar ist, auch von deren Telefon, samt Datei. Was sie schon gelesen, kopiert oder gespeichert hat, bleibt ihr, und eine veränderte App könnte die Bitte ignorieren.
+Aktionen für die Nachricht
+Persönliche Notizen
+Nur für dich. Nie gesendet, verschlüsselt auf diesem Telefon gespeichert und in einer Sicherung nur, wenn sie die Nachrichten enthält.
+Notiz schreiben
+Notiz hinzufügen
+Emoji'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1116,7 +1183,39 @@ Choisir une ville
 Hors ligne · mis à jour à %1$s
 Ville
 Valider
-Définissez un mot de passe ci-dessus pour que l’app déguisée s’ouvre comme une vraie calculatrice, des notes ou une météo, et non directement sur vos discussions.'''
+Définissez un mot de passe ci-dessus pour que l’app déguisée s’ouvre comme une vraie calculatrice, des notes ou une météo, et non directement sur vos discussions.
+Message vocal
+Choisissez comment sonne votre voix. Elle est modifiée sur ce téléphone, avant l’envoi ; seule la voix modifiée est envoyée.
+Ma voix
+Femme
+Homme
+Enfant
+Grave
+Robot
+Vous rend difficile à reconnaître pour qui ne vous connaît pas. Pas face à un expert : une hauteur modifiée peut être en partie rétablie, et votre accent, votre façon de parler et vos mots restent. Robot change le plus.
+Votre propre voix est envoyée. Quiconque la connaît, ou en a un enregistrement, peut vous reconnaître.
+Enregistrer
+Arrêter
+Enregistrement %1$d:%2$02d
+Modification de la voix…
+Écouter
+Recommencer
+Le micro n’a pas pu être utilisé ou la voix n’a pas pu être modifiée.
+Lire
+Lecture impossible
+Répondre
+Vous
+Ne pas répondre
+Supprimer sur ce téléphone
+Supprimer pour tous
+Supprimer pour tous ?
+Le message est supprimé ici et, dès que la personne est joignable, de son téléphone aussi, avec son fichier. Ce qu’elle a déjà lu, copié ou enregistré lui reste, et une application modifiée pourrait ignorer la demande.
+Actions sur le message
+Notes personnelles
+Pour vous seul. Jamais envoyées, gardées chiffrées sur ce téléphone, et dans une sauvegarde seulement si elle contient les messages.
+Écrire une note
+Ajouter la note
+Emoji'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1482,7 +1581,39 @@ Elegir una ciudad
 Sin conexión · actualizado a las %1$s
 Ciudad
 Aceptar
-Pon una contraseña arriba para que la app disfrazada se abra como una calculadora, notas o tiempo que funcionan, en vez de directamente en tus chats.'''
+Pon una contraseña arriba para que la app disfrazada se abra como una calculadora, notas o tiempo que funcionan, en vez de directamente en tus chats.
+Mensaje de voz
+Elige cómo suena tu voz. Se cambia en este teléfono, antes de enviarla; solo se envía la voz cambiada.
+Voz propia
+Mujer
+Hombre
+Niño
+Grave
+Robot
+Hace difícil que te reconozca quien no te conoce. No frente a un experto: un tono cambiado puede deshacerse en parte, y tu acento, tu forma de hablar y tus palabras se mantienen. Robot es lo que más cambia.
+Se envía tu propia voz. Quien la conozca, o tenga una grabación, puede reconocerte.
+Grabar
+Detener
+Grabando %1$d:%2$02d
+Cambiando la voz…
+Escuchar
+Grabar de nuevo
+No se pudo usar el micrófono o cambiar la voz.
+Reproducir
+No se puede reproducir
+Responder
+Tú
+No responder
+Eliminar en este teléfono
+Eliminar para todos
+¿Eliminar para todos?
+El mensaje se elimina aquí y, en cuanto se pueda contactar a la otra persona, también de su teléfono, con su archivo. Lo que ya haya leído, copiado o guardado se queda con ella, y una aplicación modificada podría ignorar la petición.
+Acciones del mensaje
+Notas personales
+Solo para ti. Nunca se envían, se guardan cifradas en este teléfono y en una copia de seguridad solo si incluye los mensajes.
+Escribe una nota
+Añadir nota
+Emoji'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -1848,7 +1979,39 @@ Escolher uma cidade
 Offline · atualizado às %1$s
 Cidade
 Definir
-Defina uma senha acima para que o app disfarçado abra como uma calculadora, notas ou previsão do tempo que funcionam, e não direto nas suas conversas.'''
+Defina uma senha acima para que o app disfarçado abra como uma calculadora, notas ou previsão do tempo que funcionam, e não direto nas suas conversas.
+Mensagem de voz
+Escolha como sua voz soa. Ela é alterada neste telefone, antes do envio; só a voz alterada é enviada.
+Voz própria
+Mulher
+Homem
+Criança
+Grave
+Robô
+Torna você difícil de reconhecer para quem não o conhece. Não diante de um especialista: um tom alterado pode ser desfeito em parte, e seu sotaque, jeito de falar e palavras permanecem. Robô é o que mais muda.
+Sua própria voz é enviada. Quem a conhece, ou tem uma gravação dela, pode reconhecer você.
+Gravar
+Parar
+Gravando %1$d:%2$02d
+Alterando a voz…
+Ouvir
+Gravar de novo
+Não foi possível usar o microfone ou alterar a voz.
+Reproduzir
+Não pode ser reproduzida
+Responder
+Você
+Não responder
+Apagar neste telefone
+Apagar para todos
+Apagar para todos?
+A mensagem é apagada aqui e, assim que a outra pessoa puder ser contatada, também do telefone dela, com o arquivo. O que ela já leu, copiou ou salvou fica com ela, e um aplicativo modificado poderia ignorar o pedido.
+Ações da mensagem
+Notas pessoais
+Só para você. Nunca enviadas, guardadas criptografadas neste telefone e num backup só se ele incluir as mensagens.
+Escreva uma nota
+Adicionar nota
+Emoji'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -2214,7 +2377,39 @@ Tor перезапустится с этими мостами вместо те�
 Нет сети · обновлено в %1$s
 Город
 Готово
-Задайте выше пароль приложения, чтобы замаскированное приложение открывалось как работающий калькулятор, заметки или погода, а не сразу в чатах.'''
+Задайте выше пароль приложения, чтобы замаскированное приложение открывалось как работающий калькулятор, заметки или погода, а не сразу в чатах.
+Голосовое сообщение
+Выберите, как будет звучать голос. Он изменяется на этом телефоне до отправки; отправляется только изменённый голос.
+Свой голос
+Женщина
+Мужчина
+Ребёнок
+Низкий
+Робот
+Незнакомым людям будет трудно вас узнать. Не против эксперта: изменённую высоту можно частично вернуть, а акцент, манера речи и слова остаются. Робот меняет сильнее всего.
+Отправляется ваш собственный голос. Тот, кто его знает или имеет запись, может вас узнать.
+Записать
+Стоп
+Запись %1$d:%2$02d
+Голос изменяется…
+Прослушать
+Записать заново
+Не удалось использовать микрофон или изменить голос.
+Воспроизвести
+Не удаётся воспроизвести
+Ответить
+Вы
+Не отвечать
+Удалить на этом телефоне
+Удалить у всех
+Удалить у всех?
+Сообщение удаляется здесь и, как только собеседник будет доступен, на его телефоне тоже, вместе с файлом. То, что он уже прочитал, скопировал или сохранил, останется у него, а изменённое приложение может проигнорировать запрос.
+Действия с сообщением
+Личные заметки
+Только для вас. Никогда не отправляются, хранятся зашифрованными на этом телефоне и попадают в резервную копию, только если в неё включены сообщения.
+Напишите заметку
+Добавить заметку
+Эмодзи'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -2580,7 +2775,39 @@ Tor 将用这些网桥代替你当前的选择重新启动。只有信任发送�
 离线 · 更新于 %1$s
 城市
 设置
-请在上方设置应用密码，这样伪装的应用会以可用的计算器、便签或天气应用打开，而不是直接进入聊天。'''
+请在上方设置应用密码，这样伪装的应用会以可用的计算器、便签或天气应用打开，而不是直接进入聊天。
+语音消息
+选择你的声音听起来如何。声音在发送前于本手机上改变；只发送改变后的声音。
+原声
+女声
+男声
+童声
+低沉
+机器人
+让不认识你的人难以认出你。对专家无效：改变的音高可以部分还原，你的口音、说话方式和用词不会改变。机器人改变最多。
+将发送你本人的声音。认识你声音或有你录音的人可以认出你。
+录音
+停止
+录音中 %1$d:%2$02d
+正在改变声音…
+试听
+重新录音
+无法使用麦克风或无法改变声音。
+播放
+无法播放
+回复
+你
+取消回复
+在本手机上删除
+为所有人删除
+为所有人删除？
+消息会在这里删除，并在能联系到对方时从对方手机上删除，连同文件。对方已经读过、复制或保存的内容仍归对方所有，被修改过的应用也可能忽略这个请求。
+消息操作
+个人笔记
+仅供你自己使用。从不发送，加密保存在本手机上，只有在备份包含消息时才会被备份。
+写笔记
+添加笔记
+表情'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -2946,7 +3173,39 @@ Tor가 현재 선택 대신 이 브리지로 다시 시작합니다. 보낸 사�
 오프라인 · %1$s 업데이트
 도시
 설정
-위에서 앱 비밀번호를 설정하면 위장한 앱이 채팅 대신 실제로 작동하는 계산기, 메모, 날씨 앱으로 열립니다.'''
+위에서 앱 비밀번호를 설정하면 위장한 앱이 채팅 대신 실제로 작동하는 계산기, 메모, 날씨 앱으로 열립니다.
+음성 메시지
+목소리가 어떻게 들릴지 고르세요. 보내기 전에 이 휴대폰에서 바뀌며, 바뀐 목소리만 전송됩니다.
+내 목소리
+여성
+남성
+어린이
+낮은 목소리
+로봇
+당신을 모르는 사람이 알아보기 어렵게 합니다. 전문가에게는 통하지 않습니다. 바뀐 음높이는 일부 되돌릴 수 있고, 억양과 말투와 단어는 그대로 남습니다. 로봇이 가장 많이 바꿉니다.
+당신의 실제 목소리가 전송됩니다. 목소리를 알거나 녹음을 가진 사람은 당신을 알아볼 수 있습니다.
+녹음
+정지
+녹음 중 %1$d:%2$02d
+목소리를 바꾸는 중…
+들어보기
+다시 녹음
+마이크를 사용할 수 없거나 목소리를 바꿀 수 없습니다.
+재생
+재생할 수 없음
+답장
+나
+답장 안 함
+이 휴대폰에서 삭제
+모두에게서 삭제
+모두에게서 삭제할까요?
+메시지가 여기에서 삭제되고, 상대에게 연결되는 즉시 상대 휴대폰에서도 파일과 함께 삭제됩니다. 상대가 이미 읽거나 복사하거나 저장한 것은 남으며, 변경된 앱은 이 요청을 무시할 수 있습니다.
+메시지 작업
+개인 메모
+나만 봅니다. 전송되지 않고 이 휴대폰에 암호화되어 저장되며, 메시지를 포함한 백업에만 들어갑니다.
+메모 쓰기
+메모 추가
+이모지'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -3312,7 +3571,39 @@ Tor は現在の選択の代わりにこれらのブリッジで再起動しま�
 オフライン · %1$s に更新
 都市
 設定
-上でアプリのパスワードを設定すると、偽装したアプリはチャットではなく、実際に使える電卓・メモ・天気アプリとして開きます。'''
+上でアプリのパスワードを設定すると、偽装したアプリはチャットではなく、実際に使える電卓・メモ・天気アプリとして開きます。
+ボイスメッセージ
+声の聞こえ方を選んでください。送信前にこのスマートフォンで変えられ、変えた声だけが送られます。
+自分の声
+女性
+男性
+子ども
+低い声
+ロボット
+あなたを知らない人には分かりにくくなります。専門家には通用しません。変えた声の高さは一部元に戻せ、なまりや話し方、言葉はそのまま残ります。ロボットが最も大きく変わります。
+あなた自身の声が送られます。声を知っている人や録音を持つ人は、あなたと分かります。
+録音
+停止
+録音中 %1$d:%2$02d
+声を変えています…
+試聴
+録音し直す
+マイクを使えないか、声を変えられませんでした。
+再生
+再生できません
+返信
+あなた
+返信しない
+このスマートフォンで削除
+全員から削除
+全員から削除しますか？
+メッセージはここで削除され、相手に届き次第、相手のスマートフォンからもファイルごと削除されます。相手がすでに読んだり、コピーや保存をしたりしたものは残り、改変されたアプリはこの要求を無視する可能性があります。
+メッセージの操作
+個人メモ
+自分だけのものです。送信されず、このスマートフォンに暗号化して保存され、メッセージを含むバックアップにのみ入ります。
+メモを書く
+メモを追加
+絵文字'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -3678,7 +3969,39 @@ Onion Messenger قيد التشغيل
 غير متصل · آخر تحديث %1$s
 المدينة
 تعيين
-عيّن كلمة مرور للتطبيق أعلاه ليُفتح التطبيق المموّه كآلة حاسبة أو ملاحظات أو طقس تعمل فعلًا، بدل فتح محادثاتك مباشرة.'''
+عيّن كلمة مرور للتطبيق أعلاه ليُفتح التطبيق المموّه كآلة حاسبة أو ملاحظات أو طقس تعمل فعلًا، بدل فتح محادثاتك مباشرة.
+رسالة صوتية
+اختر كيف يبدو صوتك. يُغيَّر على هذا الهاتف قبل الإرسال، ولا يُرسل إلا الصوت المُغيَّر.
+صوتي
+امرأة
+رجل
+طفل
+عميق
+روبوت
+يصعّب على من لا يعرفك أن يتعرّف عليك. لا يصمد أمام خبير: يمكن عكس تغيير طبقة الصوت جزئيًا، وتبقى لهجتك وطريقة كلامك وكلماتك. الروبوت يغيّر أكثر.
+سيُرسل صوتك الحقيقي. من يعرفه أو لديه تسجيل له يمكنه التعرّف عليك.
+تسجيل
+إيقاف
+جارٍ التسجيل %1$d:%2$02d
+جارٍ تغيير الصوت…
+استماع
+إعادة التسجيل
+تعذّر استخدام الميكروفون أو تغيير الصوت.
+تشغيل
+لا يمكن تشغيلها
+رد
+أنت
+بلا رد
+حذف من هذا الهاتف
+حذف لدى الجميع
+حذف لدى الجميع؟
+تُحذف الرسالة هنا، ومن هاتف الطرف الآخر أيضًا مع ملفها حالما يمكن الوصول إليه. ما قرأه أو نسخه أو حفظه يبقى لديه، وقد يتجاهل تطبيق معدَّل هذا الطلب.
+إجراءات الرسالة
+ملاحظات شخصية
+لك وحدك. لا تُرسل أبدًا، وتُحفظ مشفّرة على هذا الهاتف، ولا تدخل النسخة الاحتياطية إلا إذا تضمّنت الرسائل.
+اكتب ملاحظة
+إضافة ملاحظة
+رمز تعبيري'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -4044,7 +4367,39 @@ Tor با این پل‌ها به جای انتخاب فعلی شما دوبار�
 آفلاین · آخرین به‌روزرسانی %1$s
 شهر
 تنظیم
-بالا یک گذرواژه برای برنامه بگذارید تا برنامهٔ پنهان‌شده به شکل ماشین‌حساب، یادداشت یا آب‌وهوای کارا باز شود، نه مستقیم در گفتگوهایتان.'''
+بالا یک گذرواژه برای برنامه بگذارید تا برنامهٔ پنهان‌شده به شکل ماشین‌حساب، یادداشت یا آب‌وهوای کارا باز شود، نه مستقیم در گفتگوهایتان.
+پیام صوتی
+انتخاب کنید صدایتان چگونه شنیده شود. پیش از ارسال روی همین گوشی تغییر می‌کند و فقط صدای تغییریافته فرستاده می‌شود.
+صدای خودم
+زن
+مرد
+کودک
+بم
+ربات
+شناختن شما را برای کسانی که شما را نمی‌شناسند دشوار می‌کند. در برابر کارشناس نه: تغییر زیر و بمی تا حدی برگشت‌پذیر است و لهجه، شیوهٔ گفتار و کلمات شما می‌ماند. ربات بیشترین تغییر را می‌دهد.
+صدای واقعی شما فرستاده می‌شود. هر کس آن را بشناسد یا ضبطی از آن داشته باشد، می‌تواند شما را بشناسد.
+ضبط
+توقف
+در حال ضبط %1$d:%2$02d
+در حال تغییر صدا…
+گوش دادن
+ضبط دوباره
+استفاده از میکروفون یا تغییر صدا ممکن نشد.
+پخش
+پخش ممکن نیست
+پاسخ
+شما
+پاسخ نده
+حذف در این گوشی
+حذف برای همه
+برای همه حذف شود؟
+پیام اینجا حذف می‌شود و به محض دسترسی به طرف مقابل، از گوشی او هم همراه با فایلش حذف می‌شود. آنچه او قبلاً خوانده، کپی یا ذخیره کرده نزد او می‌ماند و یک برنامهٔ تغییریافته ممکن است این درخواست را نادیده بگیرد.
+کارهای پیام
+یادداشت‌های شخصی
+فقط برای شما. هرگز فرستاده نمی‌شود، رمزگذاری‌شده روی همین گوشی می‌ماند و فقط در پشتیبانی‌ای که پیام‌ها را دارد ذخیره می‌شود.
+یک یادداشت بنویسید
+افزودن یادداشت
+ایموجی'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

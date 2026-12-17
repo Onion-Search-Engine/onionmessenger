@@ -44,6 +44,17 @@ class MainActivity : ComponentActivity() {
         (application as OnionMessengerApp).requestedChat.value = contact
     }
 
+    /**
+     * Every launcher for a result ends here: picking a file, saving a copy, choosing a backup. Coming back
+     * from those is part of using the app, so it does not lock, or the answer would be lost.
+     */
+    @Deprecated("Called by the activity result launchers")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        (application as OnionMessengerApp).expectReturn()
+        @Suppress("DEPRECATION")
+        super.startActivityForResult(intent, requestCode, options)
+    }
+
     override fun onStart() {
         super.onStart()
         (application as OnionMessengerApp).onScreenShown()

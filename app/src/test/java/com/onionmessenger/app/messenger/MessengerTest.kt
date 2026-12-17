@@ -521,6 +521,63 @@ class MessengerTest {
     }.toByteArray()
 
     @Test
+    fun `answers show what they answer, on both sides`() = runBlocking<Unit> {
+        introduce()
+        alice.messenger.send(bob.id, "lunch?")
+        bob.awaitReceived("lunch?")
+        val question = bob.store.conversations.value.messages.single()
+        bob.messenger.send(alice.id, "yes", replyTo = question)
+        alice.awaitReceived("yes")
+        val answer = alice.store.conversations.value.messages.single { !it.isOutgoing }
+        assertEquals(alice.store.conversations.value.messages.single { it.isOutgoing }.id, answer.replyTo)
+        assertEquals(question.id, bob.store.conversations.value.messages.single { it.isOutgoing }.replyTo)
+    }
+
+    @Test
+    fun `a message taken back goes on both sides, with its file`() = runBlocking<Unit> {
+        introduce()
+        alice.messenger.send(bob.id, "wrong chat")
+        alice.messenger.sendFile(bob.id, "secret.txt") { it.write(content(100)) }
+        alice.messenger.send(bob.id, "stays")
+        bob.awaitReceived("wrong chat", "secret.txt", "stays")
+        withTimeout(20_000) { alice.store.conversations.first { data -> data.messages.any { it.file?.state == FileState.DONE } } }
+        alice.awaitDelivered()
+        assertEquals(1, bob.directory.listFiles()!!.size)
+        val unread = bob.store.conversations.value.contact(alice.id)!!.unread
+        for (text in listOf("wrong chat", "secret.txt")) {
+            alice.messenger.deleteForEveryone(alice.store.conversations.value.messages.single { it.text == text })
+        }
+        withTimeout(10_000) { bob.store.conversations.first { bob.received() == listOf("stays") } }
+        withTimeout(10_000) { alice.store.conversations.first { it.contact(bob.id)!!.deletions.isEmpty() } }
+        assertEquals(listOf("stays"), alice.store.conversations.value.messages.map { it.text })
+        assertEquals(0, bob.directory.listFiles()!!.size)
+        assertEquals(0, alice.directory.listFiles()!!.size)
+        assertEquals(unread - 2, bob.store.conversations.value.contact(alice.id)!!.unread)
+    }
+
+    @Test
+    fun `a message taken back before it went is never sent, and only the sender can take it back`() = runBlocking<Unit> {
+        alice.messenger.addContact(bob.code())
+        bob.messenger.addContact(alice.code())
+        alice.messenger.send(bob.id, "never mind")
+        alice.messenger.deleteForEveryone(alice.store.conversations.value.messages.single())
+        assertTrue(alice.store.conversations.value.contact(bob.id)!!.deletions.isEmpty())
+        alice.messenger.send(bob.id, "hello")
+        alice.transport.start()
+        bob.transport.start()
+        bob.awaitReceived("hello")
+        // Bob asks to remove Alice's own message, under its id: nothing happens.
+        bob.messenger.send(alice.id, "hi")
+        alice.awaitReceived("hi")
+        val theirs = bob.store.conversations.value.messages.single { !it.isOutgoing }
+        val forged = theirs.copy(status = MessageStatus.DELIVERED, contactId = alice.id)
+        bob.store.update { it.copy(messages = it.messages + forged) }
+        bob.messenger.deleteForEveryone(forged)
+        withTimeout(10_000) { bob.store.conversations.first { it.contact(alice.id)!!.deletions.isEmpty() } }
+        assertEquals(listOf("hi", "hello"), alice.store.conversations.value.messages.map { it.text }.sortedDescending())
+    }
+
+    @Test
     fun `files arrive whole and are stored encrypted`() = runBlocking<Unit> {
         introduce()
         for (size in listOf(0, 10, FileStore.BLOCK_SIZE, 3_000_001)) {

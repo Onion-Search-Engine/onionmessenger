@@ -1,14 +1,14 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026, for version 0.16.
+17 December 2026, for version 0.17.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
 
 ## What stays on your phone
 
-Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The
+Your name, picture, keys, contacts, messages, personal notes, files and settings are stored on your phone only. The
 app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen
 language, which other apps cannot read. If you set an app password, the encryption also depends on
 it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all
@@ -19,7 +19,8 @@ disguised weather app are encrypted with the phone's Keystore only, so that they
 the password is entered. The weather app asks no one: its values are made up. Messages set to disappear are deleted from your phone when their time is up, and from your
 contact's phone by their app.
 
-Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
+When you delete one of your messages for everyone, your contact's app is asked to delete its copy too;
+a changed app could ignore that, and what they already read, copied or saved stays with them. Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
 Profiles you exported and files you saved elsewhere stay where you put them.
 
 ## What others receive
@@ -47,6 +48,8 @@ Profiles you exported and files you saved elsewhere stay where you put them.
 
 ## Permissions
 
+- **Microphone:** only while you record a voice message. The recording is kept in memory, changed if
+  you chose another voice, and only what you send is stored, encrypted like any file you send.
 - **Camera:** to scan contact codes, and to take pictures in a chat when you ask. Those are kept in memory
   until you send them, then stored encrypted like any file you send; they never go to the gallery.
 - **Bluetooth**, and on Android 11 and older **location**, which those versions require for

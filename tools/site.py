@@ -20,9 +20,9 @@ BASE = sys.argv[2].rstrip("/") + "/" if len(sys.argv) > 2 else None
 COMPANY = "Onion Search Engine LLC"
 
 # For a new release, change the first three. The certificate stays the same.
-VERSION = "0.13.0-beta"
-APK_SHA256 = "a2b94e4e984c55eca2e80ff1f304b7bf7a2038dd18da6e4f120bd0621d084f80"
-APK_SIZE = "61 MB"
+VERSION = "0.17.0-beta"
+APK_SHA256 = "63b846104193303d4da154ad7108f45ae0102b3f920da80ea7407e814394e97f"
+APK_SIZE = "62 MB"
 CERTIFICATE_SHA256 = "5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844666d20"
 REPOSITORY = "https://github.com/Onion-Search-Engine/onionmessenger"
 RELEASE = f"{REPOSITORY}/releases/tag/v{VERSION}"
@@ -51,6 +51,7 @@ SHOTS = [
         ("chats-dark", "Dark theme", "Follows the setting of your phone."),
         ("contact", "Contact details", "Rename, verify or remove a contact."),
         ("disappearing", "Disappearing messages", "Agreed with the contact for each chat. A chat can also be hidden under a code."),
+        ("voice", "Voice messages", "Change your voice on the phone before sending: woman, man, child, deep or robot. Listen first."),
     ]),
     ("If your phone is taken", "Protection for the moment someone else holds it.", [
         ("privacy", "Lock and privacy", "An app password, an emergency PIN that erases everything, and blocked screenshots."),
@@ -333,6 +334,7 @@ ROADMAP = """
       <li>Cleaned videos, an incognito keyboard, erasing after wrong passwords, passing on bridges, and an optional notice of new versions over Tor</li>
       <li>A camera inside the app, and covering faces and other parts of pictures before sending</li>
       <li>A panic tile and panic apps, erasing after days unopened, a cover profile, and disguises that work as a calculator, notes or weather app</li>
+      <li>Voice messages with a changed voice, answers, deleting for everyone, personal notes, and emoji over faces</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -397,6 +399,7 @@ PRIVACY = """
     </ul>
     <h2>Permissions</h2>
     <ul>
+      <li><strong>Microphone:</strong> only while you record a voice message. The recording stays in memory, is changed if you chose another voice, and only what you send is stored, encrypted like any file you send.</li>
       <li><strong>Camera:</strong> to scan contact codes, and to take pictures in a chat when you ask. They stay in memory until you send them, are then stored encrypted like any file you send, and never go to the gallery.</li>
       <li><strong>Bluetooth</strong>, and on Android 11 and older <strong>location</strong>, which those versions require for finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.</li>
       <li><strong>Notifications:</strong> to tell you about new messages.</li>
