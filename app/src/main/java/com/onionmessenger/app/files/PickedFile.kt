@@ -28,6 +28,12 @@ class PickedFile private constructor(
 
     val isVideo: Boolean get() = video
 
+    /** A picture that can be shown, and so have parts covered before sending. */
+    val isPicture: Boolean get() = format != null || convert
+
+    /** Upright and in memory, for covering parts. Blocking. */
+    fun decodePicture() = PictureEdit.decode(context, uri)
+
     /** Blocking. @throws IOException also if a picture cannot be cleaned: it is not sent then. */
     fun copyTo(output: OutputStream) = when {
         format != null -> open(context, uri).use { PictureCleaner.clean(format, it, output) }

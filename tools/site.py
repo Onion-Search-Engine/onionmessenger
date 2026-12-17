@@ -64,6 +64,7 @@ SHOTS = [
         ("background", "Running in the background", "Why the app has to stay awake, and how to allow it."),
         ("backup", "Backup", "Export your profile to a file protected by a password, and import it on another phone."),
         ("share-app", "Share the app", "Pass on the installation file without internet, or show the way to this website."),
+        ("cover", "Cover faces", "Faces are found on the phone and blurred; drag over anything else to cover it."),
         ("updates", "New versions", "If you wish, the app looks for them over Tor once a day. Nothing is downloaded."),
         ("chats-arabic", "Eleven languages", "Arabic and Persian read from right to left."),
     ]),
@@ -281,6 +282,7 @@ SECURITY = f"""
       <li>Messages can disappear from both phones after a time agreed for each chat, and chats can be hidden under a code. The app never tells whether a code is right.</li>
       <li>The app warns when a contact starts a new session while the old one was still in use, which can mean that someone else has their keys.</li>
       <li>The place, the time, the device and other hidden details are removed from pictures before they are sent. If that fails, the picture is not sent.</li>
+      <li>Pictures can be taken in the app, without passing through the gallery, and faces are found and covered on the phone before sending; anything else can be covered by hand.</li>
       <li>Videos as phones record them (MP4, MOV, 3GP) lose the place, the device and the dates too, and tracks such as GPS are dropped. If a video cannot be cleaned, the app asks before sending it as it is.</li>
       <li>Received files are never opened in another app by themselves. Only pictures are shown, small, in the chat.</li>
       <li>Notifications only say that a message has arrived, unless you choose to show names and text.</li>
@@ -325,6 +327,7 @@ ROADMAP = """
       <li>Disappearing messages, hidden chats and emoji</li>
       <li>Passing the app on without internet, with the fingerprints to compare</li>
       <li>Cleaned videos, an incognito keyboard, erasing after wrong passwords, passing on bridges, and an optional notice of new versions over Tor</li>
+      <li>A camera inside the app, and covering faces and other parts of pictures before sending</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -389,7 +392,7 @@ PRIVACY = """
     </ul>
     <h2>Permissions</h2>
     <ul>
-      <li><strong>Camera:</strong> only to scan contact codes. Pictures from it are not stored or sent.</li>
+      <li><strong>Camera:</strong> to scan contact codes, and to take pictures in a chat when you ask. They stay in memory until you send them, are then stored encrypted like any file you send, and never go to the gallery.</li>
       <li><strong>Bluetooth</strong>, and on Android 11 and older <strong>location</strong>, which those versions require for finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.</li>
       <li><strong>Notifications:</strong> to tell you about new messages.</li>
       <li><strong>Network and background use:</strong> to send and receive messages. The app asks before it is exempted from battery optimisation, and works without that, though messages may then arrive late.</li>

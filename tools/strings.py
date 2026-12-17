@@ -14,7 +14,8 @@ lock_title lock_unlock lock_wrong lock_wait privacy privacy_on privacy_off app_p
 session_renewed understood expiry expiry_body expiry_off expiry_minutes expiry_hour expiry_day expiry_week expiry_label hide_chat hide_chat_body hide_code hide_repeat hide_confirm unhide_chat hidden_chats hidden_chats_body hidden_show hidden_shown hidden_hide_again emoji keyboard
 share_app share_app_body share_offline share_offline_body share_send share_receiver share_receiver_body share_certificate share_file_hash share_hashing share_online share_online_body share_link
 send_file_video video_not_cleaned video_not_cleaned_body video_send_anyway
-wipe_after wipe_after_body wipe_after_attempts wipe_after_never bridges_share bridges_share_body bridges_share_none bridges_share_qr bridges_share_lines bridges_send_contact bridges_sent bridges_use bridges_use_body bridges_use_confirm bridges_scan updates updates_on update_available updates_body updates_check updates_check_body updates_not_yet updates_checked update_install_body update_other_certificate update_download_page update_notes'''.split()
+wipe_after wipe_after_body wipe_after_attempts wipe_after_never bridges_share bridges_share_body bridges_share_none bridges_share_qr bridges_share_lines bridges_send_contact bridges_sent bridges_use bridges_use_body bridges_use_confirm bridges_scan updates updates_on update_available updates_body updates_check updates_check_body updates_not_yet updates_checked update_install_body update_other_certificate update_download_page update_notes
+camera camera_take camera_switch picture_edit picture_cover picture_finding_faces picture_no_faces picture_faces picture_edit_help picture_blur picture_black'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -315,7 +316,18 @@ Last looked %1$s
 Download it from the website or GitHub, or ask someone who has it. Before installing, compare the file and certificate with these numbers. It installs over this version and keeps your data.
 The release notes name another signing certificate. Do not install this version: it may not come from us. Android would refuse it as an update anyway.
 Download page
-Release notes'''
+Release notes
+Take a picture in the app
+Take the picture
+Switch camera
+Picture to send
+Cover faces
+Looking for faces…
+No faces found. Faces in profile or far away may be missed.
+Faces covered: %1$d. Faces in profile or far away may be missed.
+Drag over anything else to cover it; tap a frame to uncover it. The picture is sent as you see it, without hidden details, and is not saved in the gallery.
+Blur
+Black'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -615,7 +627,18 @@ Zuletzt gesucht %1$s
 Laden Sie sie von der Website oder GitHub, oder fragen Sie jemanden, der sie hat. Vergleichen Sie vor der Installation Datei und Zertifikat mit diesen Zahlen. Sie wird über diese Version installiert und behält Ihre Daten.
 Die Versionshinweise nennen ein anderes Signaturzertifikat. Installieren Sie diese Version nicht: Sie stammt vielleicht nicht von uns. Android würde sie als Update ohnehin ablehnen.
 Download-Seite
-Versionshinweise'''
+Versionshinweise
+Ein Foto in der App aufnehmen
+Foto aufnehmen
+Kamera wechseln
+Zu sendendes Foto
+Gesichter verdecken
+Gesichter werden gesucht…
+Keine Gesichter gefunden. Gesichter im Profil oder in der Ferne können übersehen werden.
+Verdeckte Gesichter: %1$d. Gesichter im Profil oder in der Ferne können übersehen werden.
+Ziehe über alles andere, um es zu verdecken; tippe auf einen Rahmen, um ihn aufzuheben. Das Foto wird gesendet, wie du es siehst, ohne versteckte Angaben, und nicht in der Galerie gespeichert.
+Unscharf
+Schwarz'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -915,7 +938,18 @@ Dernière recherche %1$s
 Téléchargez-la sur le site ou GitHub, ou demandez-la à quelqu'un qui l'a. Avant l'installation, comparez le fichier et le certificat avec ces nombres. Elle s'installe par-dessus cette version et garde vos données.
 Les notes de version indiquent un autre certificat de signature. N'installez pas cette version : elle ne vient peut-être pas de nous. Android la refuserait de toute façon comme mise à jour.
 Page de téléchargement
-Notes de version'''
+Notes de version
+Prendre une photo dans l’app
+Prendre la photo
+Changer de caméra
+Photo à envoyer
+Masquer les visages
+Recherche des visages…
+Aucun visage trouvé. Les visages de profil ou lointains peuvent échapper.
+Visages masqués : %1$d. Les visages de profil ou lointains peuvent échapper.
+Faites glisser sur autre chose pour le masquer ; touchez un cadre pour l’enlever. La photo est envoyée telle que vous la voyez, sans détails cachés, et n’est pas enregistrée dans la galerie.
+Flou
+Noir'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1215,7 +1249,18 @@ Aún no se ha buscado: esperando a Tor.
 Descárguela del sitio web o de GitHub, o pídasela a alguien que la tenga. Antes de instalarla, compare el archivo y el certificado con estos números. Se instala sobre esta versión y conserva sus datos.
 Las notas de la versión indican otro certificado de firma. No instale esta versión: puede que no venga de nosotros. Android la rechazaría de todos modos como actualización.
 Página de descarga
-Notas de la versión'''
+Notas de la versión
+Hacer una foto en la app
+Hacer la foto
+Cambiar de cámara
+Foto que se enviará
+Tapar caras
+Buscando caras…
+No se han encontrado caras. Las caras de perfil o lejanas pueden pasarse por alto.
+Caras tapadas: %1$d. Las caras de perfil o lejanas pueden pasarse por alto.
+Arrastra sobre cualquier otra cosa para taparla; toca un marco para quitarlo. La foto se envía tal como la ves, sin detalles ocultos, y no se guarda en la galería.
+Desenfoque
+Negro'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -1515,7 +1560,18 @@ Ainda não procurado: aguardando o Tor.
 Baixe-a do site ou do GitHub, ou peça a alguém que a tenha. Antes de instalar, compare o arquivo e o certificado com estes números. Ela é instalada sobre esta versão e mantém seus dados.
 As notas da versão indicam outro certificado de assinatura. Não instale esta versão: talvez não venha de nós. O Android a recusaria como atualização de qualquer forma.
 Página de download
-Notas da versão'''
+Notas da versão
+Tirar uma foto no app
+Tirar a foto
+Trocar de câmera
+Foto a enviar
+Cobrir rostos
+Procurando rostos…
+Nenhum rosto encontrado. Rostos de perfil ou distantes podem escapar.
+Rostos cobertos: %1$d. Rostos de perfil ou distantes podem escapar.
+Arraste sobre qualquer outra coisa para cobri-la; toque em um quadro para removê-lo. A foto é enviada como você a vê, sem detalhes ocultos, e não é salva na galeria.
+Desfoque
+Preto'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -1815,7 +1871,18 @@ Tor перезапустится с этими мостами вместо те�
 Скачайте её с сайта или GitHub или попросите у того, у кого она есть. Перед установкой сравните файл и сертификат с этими числами. Она устанавливается поверх этой версии и сохраняет ваши данные.
 В примечаниях к выпуску указан другой сертификат подписи. Не устанавливайте эту версию: возможно, она не от нас. Android всё равно отклонил бы её как обновление.
 Страница загрузки
-Примечания к выпуску'''
+Примечания к выпуску
+Сделать снимок в приложении
+Сделать снимок
+Сменить камеру
+Снимок для отправки
+Скрыть лица
+Поиск лиц…
+Лица не найдены. Лица в профиль или вдалеке могут быть пропущены.
+Скрыто лиц: %1$d. Лица в профиль или вдалеке могут быть пропущены.
+Проведите пальцем по чему-то ещё, чтобы скрыть это; коснитесь рамки, чтобы убрать её. Снимок отправляется таким, каким вы его видите, без скрытых данных, и не сохраняется в галерее.
+Размытие
+Чёрный'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -2115,7 +2182,18 @@ Tor 将用这些网桥代替你当前的选择重新启动。只有信任发送�
 从网站或 GitHub 下载，或向已有的人索取。安装前，请将文件和证书与这些数字对比。新版本会覆盖安装在当前版本上，并保留你的数据。
 发布说明中给出的签名证书不同。不要安装这个版本：它可能不是我们发布的。无论如何，Android 也会拒绝将其作为更新安装。
 下载页面
-发布说明'''
+发布说明
+在应用内拍照
+拍照
+切换摄像头
+要发送的照片
+遮挡人脸
+正在查找人脸…
+未找到人脸。侧脸或远处的人脸可能会被遗漏。
+已遮挡人脸：%1$d。侧脸或远处的人脸可能会被遗漏。
+在其他任何内容上拖动即可遮挡；点按方框可取消遮挡。照片将按你所见发送，不含隐藏信息，也不会保存到图库。
+模糊
+黑色'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -2415,7 +2493,18 @@ Tor가 현재 선택 대신 이 브리지로 다시 시작합니다. 보낸 사�
 웹사이트나 GitHub에서 내려받거나, 가진 사람에게 부탁하세요. 설치 전에 파일과 인증서를 이 숫자와 비교하세요. 이 버전 위에 설치되며 데이터는 유지됩니다.
 릴리스 노트에 다른 서명 인증서가 적혀 있습니다. 이 버전을 설치하지 마세요. 저희가 만든 것이 아닐 수 있습니다. 어차피 Android도 업데이트로 받아들이지 않습니다.
 다운로드 페이지
-릴리스 노트'''
+릴리스 노트
+앱에서 사진 찍기
+사진 찍기
+카메라 전환
+보낼 사진
+얼굴 가리기
+얼굴을 찾는 중…
+얼굴을 찾지 못했습니다. 옆모습이나 멀리 있는 얼굴은 놓칠 수 있습니다.
+가린 얼굴: %1$d. 옆모습이나 멀리 있는 얼굴은 놓칠 수 있습니다.
+다른 부분을 드래그하면 가려지고, 테두리를 탭하면 가림이 해제됩니다. 사진은 보이는 그대로 숨은 정보 없이 전송되며 갤러리에 저장되지 않습니다.
+흐림
+검정'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -2715,7 +2804,18 @@ Tor は現在の選択の代わりにこれらのブリッジで再起動しま�
 ウェブサイトか GitHub からダウンロードするか、持っている人に頼んでください。インストール前に、ファイルと証明書をこれらの数値と照合してください。このバージョンに上書きインストールされ、データは保たれます。
 リリースノートに別の署名証明書が記載されています。このバージョンはインストールしないでください。私たちが公開したものではない可能性があります。いずれにせよ Android は更新として受け付けません。
 ダウンロードページ
-リリースノート'''
+リリースノート
+アプリ内で写真を撮る
+撮影
+カメラを切り替え
+送信する写真
+顔を隠す
+顔を探しています…
+顔は見つかりませんでした。横顔や遠くの顔は見逃されることがあります。
+隠した顔：%1$d。横顔や遠くの顔は見逃されることがあります。
+ほかの部分はドラッグで隠せます。枠をタップすると元に戻ります。写真は見たとおりに、隠れた情報なしで送信され、ギャラリーには保存されません。
+ぼかし
+黒'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -3015,7 +3115,18 @@ Onion Messenger قيد التشغيل
 نزّله من الموقع أو من GitHub، أو اطلبه ممن لديه. قبل التثبيت، قارن الملف والشهادة بهذه الأرقام. يُثبَّت فوق هذا الإصدار ويحتفظ ببياناتك.
 تذكر ملاحظات الإصدار شهادة توقيع أخرى. لا تثبّت هذا الإصدار: قد لا يكون منا. وسيرفضه أندرويد كتحديث على أي حال.
 صفحة التنزيل
-ملاحظات الإصدار'''
+ملاحظات الإصدار
+التقاط صورة داخل التطبيق
+التقط الصورة
+تبديل الكاميرا
+الصورة المراد إرسالها
+إخفاء الوجوه
+جارٍ البحث عن الوجوه…
+لم يُعثر على وجوه. قد تفوت الوجوه الجانبية أو البعيدة.
+الوجوه المخفاة: %1$d. قد تفوت الوجوه الجانبية أو البعيدة.
+اسحب فوق أي شيء آخر لإخفائه، واضغط على إطار لإلغاء إخفائه. تُرسل الصورة كما تراها، دون تفاصيل مخفية، ولا تُحفظ في المعرض.
+تمويه
+أسود'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -3315,7 +3426,18 @@ Tor با این پل‌ها به جای انتخاب فعلی شما دوبار�
 آن را از وب‌سایت یا GitHub دانلود کنید، یا از کسی که دارد بخواهید. پیش از نصب، پرونده و گواهی را با این عددها مقایسه کنید. روی همین نسخه نصب می‌شود و داده‌هایتان می‌ماند.
 یادداشت‌های انتشار گواهی امضای دیگری را نام می‌برند. این نسخه را نصب نکنید: شاید از ما نباشد. اندروید هم به‌هرحال آن را به‌عنوان به‌روزرسانی نمی‌پذیرد.
 صفحهٔ دانلود
-یادداشت‌های انتشار'''
+یادداشت‌های انتشار
+گرفتن عکس در برنامه
+گرفتن عکس
+تعویض دوربین
+عکسی که فرستاده می‌شود
+پوشاندن چهره‌ها
+در حال یافتن چهره‌ها…
+چهره‌ای پیدا نشد. چهره‌های نیم‌رخ یا دور ممکن است از قلم بیفتند.
+چهره‌های پوشانده: %1$d. چهره‌های نیم‌رخ یا دور ممکن است از قلم بیفتند.
+برای پوشاندن هر چیز دیگر روی آن بکشید؛ برای برداشتن پوشش روی کادر ضربه بزنید. عکس همان‌طور که می‌بینید، بدون جزئیات پنهان، فرستاده می‌شود و در گالری ذخیره نمی‌شود.
+محو
+سیاه'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

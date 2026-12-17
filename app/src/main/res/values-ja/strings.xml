@@ -300,4 +300,15 @@
     <string name="update_other_certificate">リリースノートに別の署名証明書が記載されています。このバージョンはインストールしないでください。私たちが公開したものではない可能性があります。いずれにせよ Android は更新として受け付けません。</string>
     <string name="update_download_page">ダウンロードページ</string>
     <string name="update_notes">リリースノート</string>
+    <string name="camera">アプリ内で写真を撮る</string>
+    <string name="camera_take">撮影</string>
+    <string name="camera_switch">カメラを切り替え</string>
+    <string name="picture_edit">送信する写真</string>
+    <string name="picture_cover">顔を隠す</string>
+    <string name="picture_finding_faces">顔を探しています…</string>
+    <string name="picture_no_faces">顔は見つかりませんでした。横顔や遠くの顔は見逃されることがあります。</string>
+    <string name="picture_faces">隠した顔：%1$d。横顔や遠くの顔は見逃されることがあります。</string>
+    <string name="picture_edit_help">ほかの部分はドラッグで隠せます。枠をタップすると元に戻ります。写真は見たとおりに、隠れた情報なしで送信され、ギャラリーには保存されません。</string>
+    <string name="picture_blur">ぼかし</string>
+    <string name="picture_black">黒</string>
 </resources>

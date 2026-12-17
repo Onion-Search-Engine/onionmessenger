@@ -64,6 +64,14 @@ stopped, and text messages are delivered between its parts.
 - **Pictures are cleaned first.** Place, time, device, previews and comments are removed from JPEG,
   PNG and WebP files without touching the image. HEIC and AVIF pictures are converted to JPEG, which
   needs Android 9. A picture that cannot be cleaned is not sent.
+- **The camera button** next to the paper clip takes a picture inside the app (with CameraX). It stays in
+  memory until it is sent and never reaches the gallery. Before it is sent, and also for a picture
+  chosen with the paper clip (*Cover faces*), faces are looked for with Android's own `FaceDetector`,
+  on the phone and without Google services, and covered. Anything else can be covered by dragging over
+  it, and a cover is removed by tapping it. A cover is black, or a blur that keeps only a few blocks of
+  average colour, from which the face cannot be recovered. The picture is then sent as shown, as a new
+  JPEG named `picture.jpg`, without hidden details. The detector finds faces turned towards the camera;
+  faces in profile, small or far away may be missed, and the screen says so.
 - **Videos are cleaned too**, if they are MP4, MOV, 3GP or M4V, as phones record them. Such a file is a
   series of boxes, with an index that points into the picture and sound by position. Boxes holding the
   place, the device, titles and other details are turned into empty boxes of the same size, the dates

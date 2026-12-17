@@ -300,4 +300,15 @@
     <string name="update_other_certificate">Las notas de la versión indican otro certificado de firma. No instale esta versión: puede que no venga de nosotros. Android la rechazaría de todos modos como actualización.</string>
     <string name="update_download_page">Página de descarga</string>
     <string name="update_notes">Notas de la versión</string>
+    <string name="camera">Hacer una foto en la app</string>
+    <string name="camera_take">Hacer la foto</string>
+    <string name="camera_switch">Cambiar de cámara</string>
+    <string name="picture_edit">Foto que se enviará</string>
+    <string name="picture_cover">Tapar caras</string>
+    <string name="picture_finding_faces">Buscando caras…</string>
+    <string name="picture_no_faces">No se han encontrado caras. Las caras de perfil o lejanas pueden pasarse por alto.</string>
+    <string name="picture_faces">Caras tapadas: %1$d. Las caras de perfil o lejanas pueden pasarse por alto.</string>
+    <string name="picture_edit_help">Arrastra sobre cualquier otra cosa para taparla; toca un marco para quitarlo. La foto se envía tal como la ves, sin detalles ocultos, y no se guarda en la galería.</string>
+    <string name="picture_blur">Desenfoque</string>
+    <string name="picture_black">Negro</string>
 </resources>

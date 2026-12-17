@@ -300,4 +300,15 @@
     <string name="update_other_certificate">تذكر ملاحظات الإصدار شهادة توقيع أخرى. لا تثبّت هذا الإصدار: قد لا يكون منا. وسيرفضه أندرويد كتحديث على أي حال.</string>
     <string name="update_download_page">صفحة التنزيل</string>
     <string name="update_notes">ملاحظات الإصدار</string>
+    <string name="camera">التقاط صورة داخل التطبيق</string>
+    <string name="camera_take">التقط الصورة</string>
+    <string name="camera_switch">تبديل الكاميرا</string>
+    <string name="picture_edit">الصورة المراد إرسالها</string>
+    <string name="picture_cover">إخفاء الوجوه</string>
+    <string name="picture_finding_faces">جارٍ البحث عن الوجوه…</string>
+    <string name="picture_no_faces">لم يُعثر على وجوه. قد تفوت الوجوه الجانبية أو البعيدة.</string>
+    <string name="picture_faces">الوجوه المخفاة: %1$d. قد تفوت الوجوه الجانبية أو البعيدة.</string>
+    <string name="picture_edit_help">اسحب فوق أي شيء آخر لإخفائه، واضغط على إطار لإلغاء إخفائه. تُرسل الصورة كما تراها، دون تفاصيل مخفية، ولا تُحفظ في المعرض.</string>
+    <string name="picture_blur">تمويه</string>
+    <string name="picture_black">أسود</string>
 </resources>

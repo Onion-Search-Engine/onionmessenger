@@ -300,4 +300,15 @@
     <string name="update_other_certificate">Les notes de version indiquent un autre certificat de signature. N\'installez pas cette version : elle ne vient peut-être pas de nous. Android la refuserait de toute façon comme mise à jour.</string>
     <string name="update_download_page">Page de téléchargement</string>
     <string name="update_notes">Notes de version</string>
+    <string name="camera">Prendre une photo dans l’app</string>
+    <string name="camera_take">Prendre la photo</string>
+    <string name="camera_switch">Changer de caméra</string>
+    <string name="picture_edit">Photo à envoyer</string>
+    <string name="picture_cover">Masquer les visages</string>
+    <string name="picture_finding_faces">Recherche des visages…</string>
+    <string name="picture_no_faces">Aucun visage trouvé. Les visages de profil ou lointains peuvent échapper.</string>
+    <string name="picture_faces">Visages masqués : %1$d. Les visages de profil ou lointains peuvent échapper.</string>
+    <string name="picture_edit_help">Faites glisser sur autre chose pour le masquer ; touchez un cadre pour l’enlever. La photo est envoyée telle que vous la voyez, sans détails cachés, et n’est pas enregistrée dans la galerie.</string>
+    <string name="picture_blur">Flou</string>
+    <string name="picture_black">Noir</string>
 </resources>

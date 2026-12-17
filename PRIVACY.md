@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026, for version 0.14.
+17 December 2026, for version 0.15.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
@@ -43,7 +43,8 @@ Profiles you exported and files you saved elsewhere stay where you put them.
 
 ## Permissions
 
-- **Camera:** only to scan contact codes. Pictures from it are not stored or sent.
+- **Camera:** to scan contact codes, and to take pictures in a chat when you ask. Those are kept in memory
+  until you send them, then stored encrypted like any file you send; they never go to the gallery.
 - **Bluetooth**, and on Android 11 and older **location**, which those versions require for
   finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.
 - **Notifications:** to tell you about new messages.

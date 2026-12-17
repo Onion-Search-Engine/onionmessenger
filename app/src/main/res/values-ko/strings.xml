@@ -300,4 +300,15 @@
     <string name="update_other_certificate">릴리스 노트에 다른 서명 인증서가 적혀 있습니다. 이 버전을 설치하지 마세요. 저희가 만든 것이 아닐 수 있습니다. 어차피 Android도 업데이트로 받아들이지 않습니다.</string>
     <string name="update_download_page">다운로드 페이지</string>
     <string name="update_notes">릴리스 노트</string>
+    <string name="camera">앱에서 사진 찍기</string>
+    <string name="camera_take">사진 찍기</string>
+    <string name="camera_switch">카메라 전환</string>
+    <string name="picture_edit">보낼 사진</string>
+    <string name="picture_cover">얼굴 가리기</string>
+    <string name="picture_finding_faces">얼굴을 찾는 중…</string>
+    <string name="picture_no_faces">얼굴을 찾지 못했습니다. 옆모습이나 멀리 있는 얼굴은 놓칠 수 있습니다.</string>
+    <string name="picture_faces">가린 얼굴: %1$d. 옆모습이나 멀리 있는 얼굴은 놓칠 수 있습니다.</string>
+    <string name="picture_edit_help">다른 부분을 드래그하면 가려지고, 테두리를 탭하면 가림이 해제됩니다. 사진은 보이는 그대로 숨은 정보 없이 전송되며 갤러리에 저장되지 않습니다.</string>
+    <string name="picture_blur">흐림</string>
+    <string name="picture_black">검정</string>
 </resources>

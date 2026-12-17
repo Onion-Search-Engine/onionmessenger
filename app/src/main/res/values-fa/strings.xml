@@ -300,4 +300,15 @@
     <string name="update_other_certificate">یادداشت‌های انتشار گواهی امضای دیگری را نام می‌برند. این نسخه را نصب نکنید: شاید از ما نباشد. اندروید هم به‌هرحال آن را به‌عنوان به‌روزرسانی نمی‌پذیرد.</string>
     <string name="update_download_page">صفحهٔ دانلود</string>
     <string name="update_notes">یادداشت‌های انتشار</string>
+    <string name="camera">گرفتن عکس در برنامه</string>
+    <string name="camera_take">گرفتن عکس</string>
+    <string name="camera_switch">تعویض دوربین</string>
+    <string name="picture_edit">عکسی که فرستاده می‌شود</string>
+    <string name="picture_cover">پوشاندن چهره‌ها</string>
+    <string name="picture_finding_faces">در حال یافتن چهره‌ها…</string>
+    <string name="picture_no_faces">چهره‌ای پیدا نشد. چهره‌های نیم‌رخ یا دور ممکن است از قلم بیفتند.</string>
+    <string name="picture_faces">چهره‌های پوشانده: %1$d. چهره‌های نیم‌رخ یا دور ممکن است از قلم بیفتند.</string>
+    <string name="picture_edit_help">برای پوشاندن هر چیز دیگر روی آن بکشید؛ برای برداشتن پوشش روی کادر ضربه بزنید. عکس همان‌طور که می‌بینید، بدون جزئیات پنهان، فرستاده می‌شود و در گالری ذخیره نمی‌شود.</string>
+    <string name="picture_blur">محو</string>
+    <string name="picture_black">سیاه</string>
 </resources>

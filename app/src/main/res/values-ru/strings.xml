@@ -300,4 +300,15 @@
     <string name="update_other_certificate">В примечаниях к выпуску указан другой сертификат подписи. Не устанавливайте эту версию: возможно, она не от нас. Android всё равно отклонил бы её как обновление.</string>
     <string name="update_download_page">Страница загрузки</string>
     <string name="update_notes">Примечания к выпуску</string>
+    <string name="camera">Сделать снимок в приложении</string>
+    <string name="camera_take">Сделать снимок</string>
+    <string name="camera_switch">Сменить камеру</string>
+    <string name="picture_edit">Снимок для отправки</string>
+    <string name="picture_cover">Скрыть лица</string>
+    <string name="picture_finding_faces">Поиск лиц…</string>
+    <string name="picture_no_faces">Лица не найдены. Лица в профиль или вдалеке могут быть пропущены.</string>
+    <string name="picture_faces">Скрыто лиц: %1$d. Лица в профиль или вдалеке могут быть пропущены.</string>
+    <string name="picture_edit_help">Проведите пальцем по чему-то ещё, чтобы скрыть это; коснитесь рамки, чтобы убрать её. Снимок отправляется таким, каким вы его видите, без скрытых данных, и не сохраняется в галерее.</string>
+    <string name="picture_blur">Размытие</string>
+    <string name="picture_black">Чёрный</string>
 </resources>

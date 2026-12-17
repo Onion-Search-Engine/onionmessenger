@@ -303,4 +303,15 @@
     <string name="update_other_certificate">The release notes name another signing certificate. Do not install this version: it may not come from us. Android would refuse it as an update anyway.</string>
     <string name="update_download_page">Download page</string>
     <string name="update_notes">Release notes</string>
+    <string name="camera">Take a picture in the app</string>
+    <string name="camera_take">Take the picture</string>
+    <string name="camera_switch">Switch camera</string>
+    <string name="picture_edit">Picture to send</string>
+    <string name="picture_cover">Cover faces</string>
+    <string name="picture_finding_faces">Looking for faces…</string>
+    <string name="picture_no_faces">No faces found. Faces in profile or far away may be missed.</string>
+    <string name="picture_faces">Faces covered: %1$d. Faces in profile or far away may be missed.</string>
+    <string name="picture_edit_help">Drag over anything else to cover it; tap a frame to uncover it. The picture is sent as you see it, without hidden details, and is not saved in the gallery.</string>
+    <string name="picture_blur">Blur</string>
+    <string name="picture_black">Black</string>
 </resources>

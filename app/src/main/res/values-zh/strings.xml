@@ -300,4 +300,15 @@
     <string name="update_other_certificate">发布说明中给出的签名证书不同。不要安装这个版本：它可能不是我们发布的。无论如何，Android 也会拒绝将其作为更新安装。</string>
     <string name="update_download_page">下载页面</string>
     <string name="update_notes">发布说明</string>
+    <string name="camera">在应用内拍照</string>
+    <string name="camera_take">拍照</string>
+    <string name="camera_switch">切换摄像头</string>
+    <string name="picture_edit">要发送的照片</string>
+    <string name="picture_cover">遮挡人脸</string>
+    <string name="picture_finding_faces">正在查找人脸…</string>
+    <string name="picture_no_faces">未找到人脸。侧脸或远处的人脸可能会被遗漏。</string>
+    <string name="picture_faces">已遮挡人脸：%1$d。侧脸或远处的人脸可能会被遗漏。</string>
+    <string name="picture_edit_help">在其他任何内容上拖动即可遮挡；点按方框可取消遮挡。照片将按你所见发送，不含隐藏信息，也不会保存到图库。</string>
+    <string name="picture_blur">模糊</string>
+    <string name="picture_black">黑色</string>
 </resources>

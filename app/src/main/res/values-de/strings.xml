@@ -300,4 +300,15 @@
     <string name="update_other_certificate">Die Versionshinweise nennen ein anderes Signaturzertifikat. Installieren Sie diese Version nicht: Sie stammt vielleicht nicht von uns. Android würde sie als Update ohnehin ablehnen.</string>
     <string name="update_download_page">Download-Seite</string>
     <string name="update_notes">Versionshinweise</string>
+    <string name="camera">Ein Foto in der App aufnehmen</string>
+    <string name="camera_take">Foto aufnehmen</string>
+    <string name="camera_switch">Kamera wechseln</string>
+    <string name="picture_edit">Zu sendendes Foto</string>
+    <string name="picture_cover">Gesichter verdecken</string>
+    <string name="picture_finding_faces">Gesichter werden gesucht…</string>
+    <string name="picture_no_faces">Keine Gesichter gefunden. Gesichter im Profil oder in der Ferne können übersehen werden.</string>
+    <string name="picture_faces">Verdeckte Gesichter: %1$d. Gesichter im Profil oder in der Ferne können übersehen werden.</string>
+    <string name="picture_edit_help">Ziehe über alles andere, um es zu verdecken; tippe auf einen Rahmen, um ihn aufzuheben. Das Foto wird gesendet, wie du es siehst, ohne versteckte Angaben, und nicht in der Galerie gespeichert.</string>
+    <string name="picture_blur">Unscharf</string>
+    <string name="picture_black">Schwarz</string>
 </resources>

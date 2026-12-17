@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.15.0-beta
+
+Pictures. Still an **experimental beta that nobody has independently audited**.
+
+- A camera in the chat: pictures are taken inside the app and kept in memory only, never in the
+  gallery or anywhere else on the phone unencrypted.
+- Before a picture is sent, from the camera or chosen with the paper clip (*Cover faces*), faces are
+  looked for on the phone itself, with Android's own detector and no Google services, and covered.
+  Anything else can be covered by dragging over it, and a cover removed by tapping it. Covers are
+  blurred or black; the blur keeps only a few blocks of average colour, so the face cannot be recovered.
+- The picture is sent exactly as shown, as a new JPEG with no hidden details and a neutral name.
+  Faces in profile, small or far away may be missed: the screen says so.
+
 ## 0.14.0-beta
 
 Quick protection. Still an **experimental beta that nobody has independently audited**.

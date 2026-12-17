@@ -3,6 +3,7 @@ package com.onionmessenger.app.ui
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.text.format.Formatter
 import android.widget.Toast
@@ -67,6 +68,9 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun fileSize(bytes: Long): String = Formatter.formatShortFileSize(LocalContext.current, bytes)
 
+/** Pictures taken or edited in the app have no name of their own, nor a date in it. */
+private const val PICTURE_NAME = "picture.jpg"
+
 /** Chooses a file, says what will be sent, and sends it once the user agrees. */
 @Composable
 internal fun AttachButton(messenger: Messenger, contact: Contact) {
@@ -77,6 +81,9 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     var preparing by remember { mutableStateOf(false) }
     // A video whose details could not be removed, kept until the user decides.
     var uncleaned by remember { mutableStateOf<PickedFile?>(null) }
+    // The in-app camera, or a chosen picture to cover parts of. Kept in memory only.
+    var camera by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<Bitmap?>(null) }
     val tooLarge = stringResource(R.string.file_too_large, fileSize(FileStore.MAX_SIZE))
     val unreadable = stringResource(R.string.file_error)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri = it }
@@ -100,7 +107,28 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             Modifier.padding(12.dp).size(24.dp).semantics { contentDescription = description }, strokeWidth = 3.dp,
         )
     } else {
-        IconButton({ pick.launch(arrayOf("*/*")) }) { SmallIcon(R.drawable.ic_attach, stringResource(R.string.attach)) }
+        Row {
+            IconButton({ pick.launch(arrayOf("*/*")) }) { SmallIcon(R.drawable.ic_attach, stringResource(R.string.attach)) }
+            IconButton({ camera = true }) { SmallIcon(R.drawable.ic_camera, stringResource(R.string.camera)) }
+        }
+    }
+    if (camera || editing != null) {
+        PictureDialog(
+            start = editing,
+            onSend = { jpeg ->
+                camera = false
+                editing = null
+                preparing = true
+                try {
+                    messenger.sendFile(contact.id, PICTURE_NAME) { it.write(jpeg) }
+                } catch (e: IOException) {
+                    failed(e)
+                } finally {
+                    preparing = false
+                }
+            },
+            onClose = { camera = false; editing = null },
+        )
     }
     picked?.let { file ->
         AlertDialog(
@@ -127,7 +155,26 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                     }
                 }) { Text(stringResource(R.string.send)) }
             },
-            dismissButton = { TextButton({ uri = null }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = {
+                Row {
+                    if (file.isPicture) {
+                        TextButton({
+                            uri = null
+                            preparing = true
+                            scope.launch {
+                                try {
+                                    editing = withContext(Dispatchers.IO) { file.decodePicture() }
+                                } catch (e: IOException) {
+                                    failed(e)
+                                } finally {
+                                    preparing = false
+                                }
+                            }
+                        }) { Text(stringResource(R.string.picture_cover)) }
+                    }
+                    TextButton({ uri = null }) { Text(stringResource(R.string.cancel)) }
+                }
+            },
         )
     }
     uncleaned?.let { file ->

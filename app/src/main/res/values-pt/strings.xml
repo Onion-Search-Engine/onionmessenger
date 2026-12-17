@@ -300,4 +300,15 @@
     <string name="update_other_certificate">As notas da versão indicam outro certificado de assinatura. Não instale esta versão: talvez não venha de nós. O Android a recusaria como atualização de qualquer forma.</string>
     <string name="update_download_page">Página de download</string>
     <string name="update_notes">Notas da versão</string>
+    <string name="camera">Tirar uma foto no app</string>
+    <string name="camera_take">Tirar a foto</string>
+    <string name="camera_switch">Trocar de câmera</string>
+    <string name="picture_edit">Foto a enviar</string>
+    <string name="picture_cover">Cobrir rostos</string>
+    <string name="picture_finding_faces">Procurando rostos…</string>
+    <string name="picture_no_faces">Nenhum rosto encontrado. Rostos de perfil ou distantes podem escapar.</string>
+    <string name="picture_faces">Rostos cobertos: %1$d. Rostos de perfil ou distantes podem escapar.</string>
+    <string name="picture_edit_help">Arraste sobre qualquer outra coisa para cobri-la; toque em um quadro para removê-lo. A foto é enviada como você a vê, sem detalhes ocultos, e não é salva na galeria.</string>
+    <string name="picture_blur">Desfoque</string>
+    <string name="picture_black">Preto</string>
 </resources>
