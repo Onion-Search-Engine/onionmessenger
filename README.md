@@ -652,7 +652,9 @@ one or two moments in half a minute where the sound ran out. Hanging up on eithe
 leaving a call unanswered ended it on both, and the lines in the chat said so. With the called app in
 the background, the notification rang and *Answer* in it opened the call; leaving the app during the
 call kept the microphone service running. *Robot* was chosen during a call without a break. The
-emulator's microphone records silence, so the changed voice was checked in tests.
+emulator's microphone records silence, so the changed voice was checked in tests. The release was then
+used on both real phones, the Galaxy A72 and the Galaxy Z Fold5, where voice calls between them worked
+well.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and
