@@ -307,6 +307,43 @@ What it does not do: a changed pitch can partly be undone by someone who knows h
 way of speaking and words stay. It is meant to stop strangers from recognising a voice, not an expert;
 the app says so before sending.
 
+## Calls
+
+The phone button at the top of a chat **calls** the contact. It tries the ways that reach them in the
+same order as messages, nearby first, and uses the first that connects; the call screen says which.
+First a message of a new kind is delivered, sealed by the ratchet like any other, carrying a random
+call id. Then, on the same authenticated connection, a frame repeats that id: the phone that is called
+rings only for an id it has just received from a contact, within 30 seconds, so a stranger who knows
+the address cannot ring. Answering, declining, hanging up and being busy are one-byte frames, and the
+sound goes in frames of its own, each with one encoded packet of 20 ms. The connection is encrypted as
+for messages; nothing passes through a server.
+
+Sound is recorded at 16 kHz in mono, with Android's echo cancelling, noise reduction and gain control
+where the phone has them. It is encoded as Opus at 16 kbit/s, 8 kbit/s if *Smallest* is chosen under
+*Data and downloads*; Android 9 and older have no Opus encoder and use AAC-LC at 24 kbit/s. Each phone
+decodes what the other sends, whichever it is. The receiving side keeps about 160 ms in hand, more if
+packets arrive unevenly, up to 400 ms, and plays silence if they stop coming.
+
+Over Tor, measured between two emulators on home Wi-Fi with packets like those of a call, the time
+there and back was 250 to 350 ms in the middle and rarely more than 600 ms, with no packets lost: a
+word arrives about a third of a second after it is said. On Wi-Fi nearby it is much less.
+
+The **voice** can be changed during the call with the same presets as voice messages (see *Voice
+disguise*), frame by frame as it is spoken, which adds 64 ms. As the speaker's pitch cannot be measured
+in advance, the change aims from a typical voice for the first three seconds of speech, then from the
+speaker's own. Calls start in the voice last chosen for voice messages.
+
+A call **rings** with the app in the background or the phone locked: a notification with a ringtone,
+*Answer* and *Decline*, which never names the caller, and which can show the call screen over the lock
+screen while it rings. During the call a foreground service keeps the microphone on with the screen
+off; the screen goes dark when the phone is held to the ear. A call that is not answered stops ringing
+after 45 seconds. Each call leaves a line in the chat with its length, or that it was missed, declined,
+busy or not answered. That line is kept on this phone only, never sent, never counted as unread, and
+disappears with the chat's other messages.
+
+Both sides need 0.19 or later. With direct connections the contact sees your IP address, as for
+messages.
+
 ## Contacts and notifications
 
 **Your own name** can be changed under Settings, your profile. Contacts get the new one encrypted, as
@@ -512,6 +549,9 @@ the network sees only roughly how large a file is.
   give a contact yourself stays.
 - A verified contact can fill your storage with files below the download limit. Lower it or remove them.
 - Both sides need a current version: one from before the Double Ratchet cannot connect to this one.
+- Calls over Tor have a delay of about a third of a second each way, more on a slow circuit. The sound
+  of a call is not padded: someone watching the traffic can tell that a call is going on, and roughly
+  when someone speaks.
 
 ### What has been tried
 
@@ -605,6 +645,14 @@ the recording was deleted after sending and after cancelling, and the gallery st
 covered with emoji, with everything but one area blurred, arrived in the right places and the right way
 up. On the Galaxy Z Fold5, *Cover faces* was used on a video recorded in the app with a clearly visible
 face: the emoji covered the face and followed it.
+
+For 0.19.0-beta, two emulators called each other over Tor. The call rang about 11 seconds after the
+button was pressed, and after answering both sides sent and received about 50 packets a second, with
+one or two moments in half a minute where the sound ran out. Hanging up on either side, declining, and
+leaving a call unanswered ended it on both, and the lines in the chat said so. With the called app in
+the background, the notification rang and *Answer* in it opened the call; leaving the app during the
+call kept the microphone service running. *Robot* was chosen during a call without a break. The
+emulator's microphone records silence, so the changed voice was checked in tests.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

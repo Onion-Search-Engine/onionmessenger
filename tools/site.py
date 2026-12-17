@@ -20,8 +20,8 @@ BASE = sys.argv[2].rstrip("/") + "/" if len(sys.argv) > 2 else None
 COMPANY = "Onion Search Engine LLC"
 
 # For a new release, change the first three. The certificate stays the same.
-VERSION = "0.18.2-beta"
-APK_SHA256 = "2ce915c139320e07f8fecd90e2054e7f3e98331e274d64540a7af7d55a2339d7"
+VERSION = "0.19.0-beta"
+APK_SHA256 = "6a1c888e73576b1612b4eb22723811bc4526dc48fd9c4c37018dd4895a3541b8"
 APK_SIZE = "62 MB"
 CERTIFICATE_SHA256 = "5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844666d20"
 REPOSITORY = "https://github.com/Onion-Search-Engine/onionmessenger"
@@ -341,6 +341,7 @@ ROADMAP = """
       <li>Smaller pictures, videos and voice messages, a setting to save data, a connection check and a safety guide in the app</li>
       <li>Recording videos inside the app, and covering faces in videos before sending</li>
       <li>A smallest level for slow, blocked or costly connections, at about 1 MB a minute of video</li>
+      <li>Voice calls over Tor and the other connections, with a changed voice if wanted</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -358,6 +359,7 @@ ROADMAP = """
     </ul>
     <h2>Later</h2>
     <ul>
+      <li>Video calls</li>
       <li>Group conversations</li>
       <li>Messages that wait for an offline contact on an optional server</li>
       <li>Smaller downloads for each kind of phone</li>

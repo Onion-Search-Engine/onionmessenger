@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.19.0-beta
+
+Voice calls. Still an **experimental beta that nobody has independently audited**.
+
+- The phone button at the top of a chat calls the contact, over the quickest way that reaches them:
+  Wi-Fi nearby, Bluetooth, a direct connection if allowed, then Tor or I2P. The call is announced in a
+  message sealed like any other, so only a contact can ring, and the sound then goes both ways on that
+  same encrypted connection. No server is involved.
+- Sound is recorded at 16 kHz with the phone's echo cancelling and noise reduction, and sent as Opus at
+  16 kbit/s, 8 kbit/s with *Smallest*; Android 9 and older use AAC at 24 kbit/s. Over Tor a word takes
+  about a third of a second to arrive, so the two sides should leave a short pause before answering.
+- The voice can be changed during the call, as for voice messages: *Woman*, *Man*, *Child*, *Deep* or
+  *Robot*, from the button on the call screen. Calls start with the voice last chosen for voice
+  messages. The change adds about 70 ms.
+- A call rings with the app in the background or the phone locked, with *Answer* and *Decline* in the
+  notification, which never names the caller. During a call the microphone stays on with the screen
+  off; the screen goes dark when the phone is held to the ear.
+- Each call leaves a line in the chat: its length, or that it was missed, declined, busy or not
+  answered. The line stays on this phone and disappears with the chat's other messages.
+- Both sides need 0.19 or later.
+
 ## 0.18.2-beta
 
 Smaller files. Still an **experimental beta that nobody has independently audited**.
