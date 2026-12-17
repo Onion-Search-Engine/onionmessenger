@@ -86,6 +86,16 @@ stopped, and text messages are delivered between its parts.
   such a blur. The picture is then sent as shown, drawn anew
   at the chosen size as `picture.webp` (`picture.jpg` with *Original*), without hidden details. The detector finds faces turned towards the camera;
   faces in profile, small or far away may be missed, and the screen says so.
+- **The camera also records videos**, with or without sound, for up to five minutes, into a file only
+  the app can read (`no_backup/recording`), never the gallery. It is deleted once the video is sent or
+  dropped, or at the next start. *Cover faces* works on videos as well, recorded or chosen: the video is
+  looked through a frame every quarter of a second with the same detector, faces are followed between
+  two looks and covered about 30% larger than found, a face seen only once stays covered until the next
+  look, and areas can be marked by hand for the whole video or everything but one area blurred. A
+  slider shows any moment as it will be sent. The cover is drawn by an OpenGL effect in Media3 while the
+  video is encoded anew (`FaceCoverEffect`), so the pixels of a covered face are gone from the file;
+  the same effect takes any frame source, so a live picture can use it later. If covering fails, the
+  video is not sent.
 - **Videos are cleaned too**, if they are MP4, MOV, 3GP or M4V, as phones record them. Such a file is a
   series of boxes, with an index that points into the picture and sound by position. Boxes holding the
   place, the device, titles and other details are turned into empty boxes of the same size, the dates

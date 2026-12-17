@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.18.1-beta
+
+Videos. Still an **experimental beta that nobody has independently audited**.
+
+- The camera button can now record a video, with *Photo* and *Video* at the top of the camera and
+  sound that can be switched off. A video is recorded into a file only the app can read, never into the
+  gallery, for at most five minutes. It is made smaller as chosen under *Data and downloads*, its
+  hidden details are removed, and the file is deleted once it is sent or dropped, or at the next start.
+- *Cover faces* now works for videos too, recorded in the app or chosen with the paper clip. The video
+  is looked through on the phone, a frame every quarter of a second, with Android's own face detector;
+  between two looks a face is followed from one place to the next, and a face seen in only one of them
+  is still covered. Covered areas are made about 30% larger than the face, as people move. Before
+  sending, any moment can be checked with a slider exactly as it will look. Areas can be covered by hand
+  for the whole video, or everything but one area blurred. A cover is a blur into a few blocks of
+  average colour, from which the face cannot be recovered, black, or an emoji over such a blur. The
+  covering is drawn on the phone's graphics chip as the video is encoded anew, so the original pixels of
+  a covered face are not in the file that is sent. Faces in profile, turned away or far off may be
+  missed, and the screen says so. If covering fails, the video is not sent.
+
 ## 0.18.0-beta
 
 Hard conditions. Still an **experimental beta that nobody has independently audited**.

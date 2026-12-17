@@ -20,8 +20,8 @@ BASE = sys.argv[2].rstrip("/") + "/" if len(sys.argv) > 2 else None
 COMPANY = "Onion Search Engine LLC"
 
 # For a new release, change the first three. The certificate stays the same.
-VERSION = "0.18.0-beta"
-APK_SHA256 = "92ab2c7992d9301c383ae42927e9e6f8cef8af52b68f377dd0eae3e3021fe48c"
+VERSION = "0.18.1-beta"
+APK_SHA256 = "a95dff492b882adeb12d29d6da2a5d3b964865be19d2a00529ce628d106fb5f0"
 APK_SIZE = "62 MB"
 CERTIFICATE_SHA256 = "5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844666d20"
 REPOSITORY = "https://github.com/Onion-Search-Engine/onionmessenger"
@@ -339,6 +339,7 @@ ROADMAP = """
       <li>A panic tile and panic apps, erasing after days unopened, a cover profile, and disguises that work as a calculator, notes or weather app</li>
       <li>Voice messages with a changed voice, answers, deleting for everyone, personal notes, and emoji over faces</li>
       <li>Smaller pictures, videos and voice messages, a setting to save data, a connection check and a safety guide in the app</li>
+      <li>Recording videos inside the app, and covering faces in videos before sending</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -389,7 +390,7 @@ PRIVACY = """
     <h2>What stays on your phone</h2>
     <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it, as do too many wrong passwords in a row, the panic button or not opening the app for the days you chose, if you choose so. A cover profile is stored the same way, apart from your own. Notes in the disguised notes app and the city of the disguised weather app are encrypted with the phone's Keystore only, as they are shown before the password; the weather app asks no one, and its values are made up. Messages set to disappear are deleted from your phone when their time is up, and from your contact's phone by their app.</p>
     <p>Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything. Profiles you exported and files you saved elsewhere stay where you put them.</p>
-    <p>Pictures, videos and voice messages are made smaller on your phone before they are sent, unless you choose to send the original. A video being made smaller is kept unencrypted, readable by the app only, for as long as that takes, and deleted right after, or at the next start if the app was stopped meanwhile. The connection check and the safety guide use only what is on your phone: the check reads what Android already knows about the network, the battery settings and the clock, and sends nothing.</p>
+    <p>Pictures, videos and voice messages are made smaller on your phone before they are sent, unless you choose to send the original. A video being made smaller is kept unencrypted, readable by the app only, for as long as that takes, and deleted right after, or at the next start if the app was stopped meanwhile. The same goes for a video recorded with the app's camera: it is never saved to the gallery, and it is deleted once sent or dropped. Faces in videos are looked for and covered on your phone only. The connection check and the safety guide use only what is on your phone: the check reads what Android already knows about the network, the battery settings and the clock, and sends nothing.</p>
     <h2>What others receive</h2>
     <ul>
       <li><strong>Your contacts</strong> receive your name, your picture if you chose one, your addresses, your public keys and what you send them. They keep their copy. Neither you nor we can delete it.</li>

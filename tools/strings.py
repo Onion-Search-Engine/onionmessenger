@@ -23,7 +23,8 @@ reply reply_you reply_cancel delete_here delete_everyone delete_everyone_title d
 notes_self notes_self_body notes_self_write notes_self_add picture_emoji
 data_saver data_saver_body check check_menu check_body check_phone check_no_network check_no_network_body check_not_validated check_not_validated_body check_network check_restricted check_restricted_body check_battery check_battery_body check_clock check_clock_manual check_clock_body check_tor_blocked check_tor_blocked_bridges check_none_on check_contacts check_contacts_fine check_contacts_unreachable check_contacts_unreachable_body check_data check_data_used check_data_saver_on check_data_saver_off check_kind_vpn check_kind_wifi check_kind_mobile guide guide_menu guide_body guide_limits_title guide_limits guide_verify_title guide_verify guide_lock_title guide_lock guide_taken_title guide_taken guide_media_title guide_media guide_located_title guide_located guide_censored_title guide_censored guide_install_title guide_install guide_phone_title guide_phone
 data_downloads send_size send_normal send_normal_body send_original_level send_original_body send_smaller_picture send_smaller_video send_original video_not_shrunk video_not_shrunk_body
-camera_photo camera_video camera_sound_on camera_sound_off camera_record camera_stop_recording video_send_title video_recorded_body'''.split()
+camera_photo camera_video camera_sound_on camera_sound_off camera_record camera_stop_recording video_send_title video_recorded_body
+video_cover video_finding_faces video_faces video_no_faces video_cover_help video_keep video_keep_help'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -494,7 +495,14 @@ Sound off
 Start recording
 Stop recording
 Send this video?
-Recorded in the app and never saved to the gallery. Place, device and dates are removed before it is sent.'''
+Recorded in the app and never saved to the gallery. Place, device and dates are removed before it is sent.
+Cover faces in the video
+Looking for faces… %1$d%%
+Faces found at %1$d of %2$d moments. Faces in profile, turned away or far off may be missed: mark them by hand.
+No faces found. Faces in profile, turned away or far off may be missed: mark them by hand.
+Slide to check any moment as it will be sent. Drag to cover an area for the whole video; tap a frame to uncover it.
+Blur all but one area
+Drag over the area to keep clear. Everything else is blurred, and faces in it are still covered.'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -964,7 +972,14 @@ Ton aus
 Aufnahme starten
 Aufnahme beenden
 Dieses Video senden?
-Im App aufgenommen und nie in der Galerie gespeichert. Ort, Gerät und Daten werden vor dem Senden entfernt.'''
+Im App aufgenommen und nie in der Galerie gespeichert. Ort, Gerät und Daten werden vor dem Senden entfernt.
+Gesichter im Video verdecken
+Suche nach Gesichtern … %1$d %%
+Gesichter an %1$d von %2$d Stellen gefunden. Gesichter im Profil, abgewandt oder weit weg können fehlen: markiere sie von Hand.
+Keine Gesichter gefunden. Gesichter im Profil, abgewandt oder weit weg können fehlen: markiere sie von Hand.
+Schieben, um jede Stelle so zu prüfen, wie sie gesendet wird. Ziehen, um einen Bereich im ganzen Video zu verdecken; einen Rahmen antippen, um ihn freizugeben.
+Alles außer einem Bereich verwischen
+Ziehe über den Bereich, der klar bleiben soll. Alles andere wird verwischt, Gesichter darin bleiben verdeckt.'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1434,7 +1449,14 @@ Son coupé
 Lancer l’enregistrement
 Arrêter l’enregistrement
 Envoyer cette vidéo ?
-Enregistrée dans l’application et jamais dans la galerie. Le lieu, l’appareil et les dates sont retirés avant l’envoi.'''
+Enregistrée dans l’application et jamais dans la galerie. Le lieu, l’appareil et les dates sont retirés avant l’envoi.
+Masquer les visages dans la vidéo
+Recherche des visages… %1$d %%
+Visages trouvés à %1$d moments sur %2$d. Les visages de profil, détournés ou lointains peuvent échapper : marquez-les à la main.
+Aucun visage trouvé. Les visages de profil, détournés ou lointains peuvent échapper : marquez-les à la main.
+Faites glisser pour vérifier chaque moment tel qu’il sera envoyé. Tracez une zone pour la masquer dans toute la vidéo ; touchez un cadre pour la démasquer.
+Flouter tout sauf une zone
+Tracez la zone à garder nette. Tout le reste est flouté, et les visages qui s’y trouvent restent masqués.'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1904,7 +1926,14 @@ Sin sonido
 Empezar a grabar
 Dejar de grabar
 ¿Enviar este vídeo?
-Grabado en la aplicación y nunca guardado en la galería. El lugar, el dispositivo y las fechas se quitan antes de enviarlo.'''
+Grabado en la aplicación y nunca guardado en la galería. El lugar, el dispositivo y las fechas se quitan antes de enviarlo.
+Tapar caras en el vídeo
+Buscando caras… %1$d %%
+Caras encontradas en %1$d de %2$d momentos. Las caras de perfil, de espaldas o lejanas pueden escaparse: márcalas a mano.
+No se han encontrado caras. Las caras de perfil, de espaldas o lejanas pueden escaparse: márcalas a mano.
+Desliza para revisar cualquier momento tal como se enviará. Arrastra para tapar una zona en todo el vídeo; toca un marco para destaparla.
+Desenfocar todo menos una zona
+Arrastra sobre la zona que quieres mantener nítida. Todo lo demás se desenfoca, y las caras dentro siguen tapadas.'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2374,7 +2403,14 @@ Sem som
 Começar a gravar
 Parar de gravar
 Enviar este vídeo?
-Gravado no aplicativo e nunca salvo na galeria. Local, aparelho e datas são removidos antes do envio.'''
+Gravado no aplicativo e nunca salvo na galeria. Local, aparelho e datas são removidos antes do envio.
+Cobrir rostos no vídeo
+Procurando rostos… %1$d%%
+Rostos encontrados em %1$d de %2$d momentos. Rostos de perfil, virados ou distantes podem escapar: marque-os à mão.
+Nenhum rosto encontrado. Rostos de perfil, virados ou distantes podem escapar: marque-os à mão.
+Deslize para conferir qualquer momento como será enviado. Arraste para cobrir uma área no vídeo inteiro; toque num quadro para descobri-la.
+Desfocar tudo menos uma área
+Arraste sobre a área que deve ficar nítida. Todo o resto é desfocado, e os rostos nela continuam cobertos.'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -2844,7 +2880,14 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Начать запись
 Остановить запись
 Отправить это видео?
-Снято в приложении и не сохраняется в галерее. Место, устройство и даты удаляются перед отправкой.'''
+Снято в приложении и не сохраняется в галерее. Место, устройство и даты удаляются перед отправкой.
+Скрыть лица на видео
+Поиск лиц… %1$d%%
+Лица найдены в %1$d моментах из %2$d. Лица в профиль, отвёрнутые или далёкие могут быть пропущены: отметьте их вручную.
+Лица не найдены. Лица в профиль, отвёрнутые или далёкие могут быть пропущены: отметьте их вручную.
+Двигайте ползунок, чтобы проверить любой момент так, как он будет отправлен. Проведите, чтобы скрыть область на всём видео; нажмите на рамку, чтобы убрать её.
+Размыть всё, кроме одной области
+Проведите по области, которая останется чёткой. Всё остальное размывается, а лица в ней всё равно скрыты.'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -3314,7 +3357,14 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 开始录制
 停止录制
 发送这段视频？
-在应用内录制，从不保存到相册。发送前会去掉地点、设备和日期。'''
+在应用内录制，从不保存到相册。发送前会去掉地点、设备和日期。
+遮住视频中的人脸
+正在查找人脸… %1$d%%
+在 %2$d 个时刻中的 %1$d 个找到人脸。侧脸、背对或远处的人脸可能漏掉：请手动标出。
+没有找到人脸。侧脸、背对或远处的人脸可能漏掉：请手动标出。
+拖动滑块，查看任一时刻发送时的样子。拖画可在整段视频中遮住一个区域；点按框可取消。
+除一个区域外全部模糊
+拖画要保持清晰的区域。其余部分都会模糊，区域内的人脸仍会被遮住。'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -3784,7 +3834,14 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 녹화 시작
 녹화 중지
 이 동영상을 보낼까요?
-앱에서 녹화되며 갤러리에 저장되지 않습니다. 보내기 전에 장소, 기기, 날짜를 지웁니다.'''
+앱에서 녹화되며 갤러리에 저장되지 않습니다. 보내기 전에 장소, 기기, 날짜를 지웁니다.
+동영상 속 얼굴 가리기
+얼굴 찾는 중… %1$d%%
+%2$d개 순간 중 %1$d개에서 얼굴을 찾았습니다. 옆얼굴, 돌린 얼굴, 먼 얼굴은 놓칠 수 있으니 직접 표시하세요.
+얼굴을 찾지 못했습니다. 옆얼굴, 돌린 얼굴, 먼 얼굴은 놓칠 수 있으니 직접 표시하세요.
+슬라이더로 보낼 모습 그대로 아무 순간이나 확인하세요. 드래그하면 동영상 전체에서 그 영역을 가리고, 테두리를 탭하면 해제합니다.
+한 영역만 빼고 모두 흐리게
+선명하게 둘 영역을 드래그하세요. 나머지는 모두 흐려지고, 그 안의 얼굴은 계속 가려집니다.'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -4254,7 +4311,14 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 録画を開始
 録画を停止
 この動画を送信しますか？
-アプリ内で録画し、ギャラリーには保存しません。送信前に場所・機器・日時を取り除きます。'''
+アプリ内で録画し、ギャラリーには保存しません。送信前に場所・機器・日時を取り除きます。
+動画の顔を隠す
+顔を探しています… %1$d%%
+%2$d か所中 %1$d か所で顔が見つかりました。横顔、後ろ向き、遠くの顔は見落とすことがあるので、手で指定してください。
+顔は見つかりませんでした。横顔、後ろ向き、遠くの顔は見落とすことがあるので、手で指定してください。
+スライダーで、送信される状態のままどの場面でも確認できます。ドラッグすると動画全体でその範囲を隠し、枠をタップすると解除します。
+1 か所以外をすべてぼかす
+はっきり残す範囲をドラッグしてください。それ以外はすべてぼかされ、範囲内の顔も隠されたままです。'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -4724,7 +4788,14 @@ Wi-Fi
 بدء التسجيل
 إيقاف التسجيل
 إرسال هذا الفيديو؟
-سُجّل في التطبيق ولم يُحفظ في المعرض أبدًا. يُزال المكان والجهاز والتواريخ قبل الإرسال.'''
+سُجّل في التطبيق ولم يُحفظ في المعرض أبدًا. يُزال المكان والجهاز والتواريخ قبل الإرسال.
+تغطية الوجوه في الفيديو
+جارٍ البحث عن الوجوه… %1$d%%
+وُجدت وجوه في %1$d من %2$d لحظة. قد تفوت الوجوه الجانبية أو المُدارة أو البعيدة: حدّدها يدويًا.
+لم يُعثر على وجوه. قد تفوت الوجوه الجانبية أو المُدارة أو البعيدة: حدّدها يدويًا.
+اسحب المؤشر لتتحقق من أي لحظة كما ستُرسل. اسحب لتغطية منطقة في الفيديو كله؛ انقر على إطار لإزالته.
+تمويه كل شيء عدا منطقة واحدة
+اسحب فوق المنطقة التي تبقى واضحة. يُموَّه كل ما سواها، وتبقى الوجوه فيها مغطاة.'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -5194,7 +5265,14 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 شروع ضبط
 توقف ضبط
 این ویدیو فرستاده شود؟
-در برنامه ضبط شده و هرگز در گالری ذخیره نمی‌شود. مکان، دستگاه و تاریخ‌ها پیش از ارسال حذف می‌شوند.'''
+در برنامه ضبط شده و هرگز در گالری ذخیره نمی‌شود. مکان، دستگاه و تاریخ‌ها پیش از ارسال حذف می‌شوند.
+پوشاندن چهره‌ها در ویدیو
+در حال یافتن چهره‌ها… %1$d%%
+چهره در %1$d لحظه از %2$d لحظه پیدا شد. چهره‌های نیم‌رخ، برگشته یا دور ممکن است جا بمانند: آن‌ها را دستی علامت بزنید.
+چهره‌ای پیدا نشد. چهره‌های نیم‌رخ، برگشته یا دور ممکن است جا بمانند: آن‌ها را دستی علامت بزنید.
+لغزنده را بکشید تا هر لحظه را همان‌طور که فرستاده می‌شود ببینید. برای پوشاندن یک ناحیه در کل ویدیو بکشید؛ برای برداشتن، روی کادر بزنید.
+محو کردن همه‌چیز جز یک ناحیه
+روی ناحیه‌ای که باید واضح بماند بکشید. باقی همه محو می‌شود و چهره‌های داخل آن همچنان پوشیده می‌مانند.'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))
