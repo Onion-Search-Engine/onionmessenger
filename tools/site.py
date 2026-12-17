@@ -20,9 +20,9 @@ BASE = sys.argv[2].rstrip("/") + "/" if len(sys.argv) > 2 else None
 COMPANY = "Onion Search Engine LLC"
 
 # For a new release, change the first three. The certificate stays the same.
-VERSION = "0.9.0-beta"
-APK_SHA256 = "4f704c08396804443c1925f4a9daa34941cb25509dc10edae0a1356c3bfb1648"
-APK_SIZE = "50 MB"
+VERSION = "0.12.0-beta"
+APK_SHA256 = "48e7650278884af18c66387d7c45e8834932b1ee790da0bddae68c27e5a58d85"
+APK_SIZE = "61 MB"
 CERTIFICATE_SHA256 = "5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844666d20"
 REPOSITORY = "https://github.com/Onion-Search-Engine/onionmessenger"
 RELEASE = f"{REPOSITORY}/releases/tag/v{VERSION}"
