@@ -233,4 +233,27 @@
     <string name="disguise_weather">Météo</string>
     <string name="disguise_notification">Ouvrir pour voir les nouveautés</string>
     <string name="disguise_running">Fonctionne en arrière-plan</string>
+    <string name="session_renewed">L\'application de %1$s a ouvert une nouvelle session sécurisée. Cela arrive quand l\'application est réinstallée, transférée sur un autre téléphone ou restaurée depuis une sauvegarde. Si %1$s n\'a rien fait de tout cela, quelqu\'un d\'autre a peut-être ses clés : demandez-le-lui par un autre moyen.</string>
+    <string name="understood">OK</string>
+    <string name="expiry">Messages éphémères</string>
+    <string name="expiry_body">Les nouveaux messages de cette discussion disparaissent des deux téléphones après le délai choisi : dès l\'envoi pour ceux que vous envoyez, après lecture pour ceux que vous recevez. %1$s en est informé et peut aussi le modifier. Rien n\'empêche quiconque de photographier un message avant.</string>
+    <string name="expiry_off">Désactivé</string>
+    <string name="expiry_minutes">%1$d minutes</string>
+    <string name="expiry_hour">1 heure</string>
+    <string name="expiry_day">1 jour</string>
+    <string name="expiry_week">1 semaine</string>
+    <string name="expiry_label">Les messages disparaissent après %1$s</string>
+    <string name="hide_chat">Masquer cette discussion</string>
+    <string name="hide_chat_body">La discussion quitte la liste et ses notifications n\'affichent ni nom ni texte. Pour la revoir, saisissez le même code dans Paramètres, Verrouillage et confidentialité, Discussions masquées. Un code oublié ne peut pas être récupéré.</string>
+    <string name="hide_code">Code</string>
+    <string name="hide_repeat">Répéter le code</string>
+    <string name="hide_confirm">Masquer</string>
+    <string name="unhide_chat">Afficher de nouveau cette discussion dans la liste</string>
+    <string name="hidden_chats">Discussions masquées</string>
+    <string name="hidden_chats_body">Saisissez un code pour afficher les discussions masquées avec celui-ci, jusqu\'à ce que vous quittiez l\'application pendant une minute. L\'application n\'indique jamais si un code est correct.</string>
+    <string name="hidden_show">Afficher</string>
+    <string name="hidden_shown">Les discussions masquées sont affichées</string>
+    <string name="hidden_hide_again">Masquer de nouveau</string>
+    <string name="emoji">Emoji</string>
+    <string name="keyboard">Clavier</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.onionmessenger.app.ui
 
+import androidx.compose.runtime.remember
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,7 +30,9 @@ import com.onionmessenger.app.messenger.Messenger
 import kotlinx.coroutines.launch
 
 @Composable
-fun ContactScreen(messenger: Messenger, contact: Contact, onVerify: () -> Unit, onRemove: () -> Unit, onBack: () -> Unit) =
+fun ContactScreen(
+    messenger: Messenger, contact: Contact, onVerify: () -> Unit, onRemove: () -> Unit, onHidden: () -> Unit, onBack: () -> Unit,
+) =
     ScrollingPage(stringResource(R.string.contact_details), onBack) {
         val scope = rememberCoroutineScope()
         var renaming by rememberSaveable { mutableStateOf(false) }
@@ -50,6 +55,7 @@ fun ContactScreen(messenger: Messenger, contact: Contact, onVerify: () -> Unit, 
             OutlinedButton({ renaming = true }) { Text(stringResource(R.string.rename)) }
         }
         if (contact.keyAlert) KeyAlert(contact)
+        if (contact.renewed != null) RenewalAlert(messenger, contact)
         Section {
             if (!contact.verified) Text(stringResource(R.string.unverified_body), style = MaterialTheme.typography.bodyMedium)
             OutlinedButton(onVerify, Modifier.fillMaxWidth()) { Text(stringResource(R.string.verify_title)) }
@@ -60,6 +66,22 @@ fun ContactScreen(messenger: Messenger, contact: Contact, onVerify: () -> Unit, 
                 description = stringResource(R.string.allow_direct_body, contact.displayName),
                 checked = contact.allowDirect,
             ) { scope.launch { messenger.setAllowDirect(contact.id, it) } }
+        }
+        Section(stringResource(R.string.expiry)) {
+            Text(stringResource(R.string.expiry_body, contact.displayName), style = MaterialTheme.typography.bodyMedium)
+            Choice(stringResource(R.string.expiry_off), contact.expiry == null) { scope.launch { messenger.setExpiry(contact.id, null) } }
+            for (seconds in (EXPIRY_CHOICES + listOfNotNull(contact.expiry)).distinct()) {
+                Choice(expiryLabel(seconds), contact.expiry == seconds) { scope.launch { messenger.setExpiry(contact.id, seconds) } }
+            }
+        }
+        Section(stringResource(R.string.hide_chat)) {
+            if (contact.hidden != null) {
+                OutlinedButton({ scope.launch { messenger.hide(contact.id, null) } }, Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.unhide_chat))
+                }
+            } else {
+                HideForm(messenger, contact, onHidden)
+            }
         }
         Section { Detail(stringResource(R.string.key_fingerprint), contact.fingerprint.display) }
         Section(stringResource(R.string.addresses)) {
@@ -121,4 +143,31 @@ private fun RenameDialog(contact: Contact, onDismiss: () -> Unit, onRename: (Str
         },
         dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** The code is asked for twice: a mistake would hide the chat for good. */
+@Composable
+private fun HideForm(messenger: Messenger, contact: Contact, onHidden: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var code by remember { mutableStateOf("") }
+    var repeat by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    Text(stringResource(R.string.hide_chat_body), style = MaterialTheme.typography.bodyMedium)
+    val min = Messenger.MIN_HIDE_CODE
+    PasswordField(code, { code = it }, stringResource(R.string.hide_code), stringResource(R.string.password_help, min.toString()), false)
+    val mismatch = repeat.isNotEmpty() && repeat != code
+    PasswordField(repeat, { repeat = it }, stringResource(R.string.hide_repeat), if (mismatch) stringResource(R.string.password_mismatch) else null, mismatch)
+    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+    Button(
+        {
+            busy = true
+            scope.launch {
+                messenger.hide(contact.id, code)
+                busy = false
+                onHidden()
+            }
+        },
+        enabled = code.trim().length >= min && code == repeat && !busy,
+        modifier = Modifier.fillMaxWidth(),
+    ) { Text(stringResource(R.string.hide_confirm)) }
 }

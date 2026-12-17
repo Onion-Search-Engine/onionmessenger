@@ -233,4 +233,27 @@
     <string name="disguise_weather">Wetter</string>
     <string name="disguise_notification">Öffnen, um Neues zu sehen</string>
     <string name="disguise_running">Läuft im Hintergrund</string>
+    <string name="session_renewed">Die App von %1$s hat eine neue sichere Sitzung begonnen. Das geschieht, wenn die App neu installiert, auf ein anderes Telefon übertragen oder aus einer Sicherung wiederhergestellt wird. Wenn %1$s nichts davon getan hat, hat womöglich jemand anderes die Schlüssel: Fragen Sie auf anderem Weg nach.</string>
+    <string name="understood">OK</string>
+    <string name="expiry">Selbstlöschende Nachrichten</string>
+    <string name="expiry_body">Neue Nachrichten in diesem Chat verschwinden nach der gewählten Zeit von beiden Telefonen: gesendete sofort ab dem Senden, empfangene ab dem Lesen. %1$s wird informiert und kann die Zeit ebenfalls ändern. Niemand wird daran gehindert, eine Nachricht vorher zu fotografieren.</string>
+    <string name="expiry_off">Aus</string>
+    <string name="expiry_minutes">%1$d Minuten</string>
+    <string name="expiry_hour">1 Stunde</string>
+    <string name="expiry_day">1 Tag</string>
+    <string name="expiry_week">1 Woche</string>
+    <string name="expiry_label">Nachrichten verschwinden nach %1$s</string>
+    <string name="hide_chat">Diesen Chat verbergen</string>
+    <string name="hide_chat_body">Der Chat verschwindet aus der Liste, und seine Benachrichtigungen zeigen weder Namen noch Text. Um ihn wieder zu sehen, geben Sie denselben Code unter Einstellungen, Sperre und Privatsphäre, Verborgene Chats ein. Ein vergessener Code lässt sich nicht wiederherstellen.</string>
+    <string name="hide_code">Code</string>
+    <string name="hide_repeat">Code wiederholen</string>
+    <string name="hide_confirm">Verbergen</string>
+    <string name="unhide_chat">Diesen Chat wieder in der Liste zeigen</string>
+    <string name="hidden_chats">Verborgene Chats</string>
+    <string name="hidden_chats_body">Geben Sie einen Code ein, um die darunter verborgenen Chats zu zeigen, bis Sie die App für eine Minute verlassen. Die App sagt nie, ob ein Code richtig ist.</string>
+    <string name="hidden_show">Zeigen</string>
+    <string name="hidden_shown">Verborgene Chats werden gezeigt</string>
+    <string name="hidden_hide_again">Wieder verbergen</string>
+    <string name="emoji">Emoji</string>
+    <string name="keyboard">Tastatur</string>
 </resources>

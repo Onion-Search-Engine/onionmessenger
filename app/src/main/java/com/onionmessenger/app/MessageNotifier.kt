@@ -65,17 +65,21 @@ class MessageNotifier(private val context: Context) {
         val arrived = new.contacts.filter { it.unread > (old.contact(it.id)?.unread ?: 0) && it.id != visibleChat }
         if (arrived.isEmpty() || visibleChat == ALL_CHATS) return
         val disguise = Disguise.current(context)
-        // A disguised app keeps its notifications as plain as the icon: no names, no text.
-        if (preview && disguise == Disguise.NONE) {
-            arrived.forEach { contact ->
-                val text = new.messages.last { it.contactId == contact.id && !it.isOutgoing }.preview
-                manager.notify(tagOf(contact), MESSAGE_ID, build(contact.displayName, text, contact.unread, contact))
-            }
-        } else {
+        // A disguised app keeps its notifications as plain as the icon: no names, no text. So do hidden
+        // chats, and messages meant to disappear, which a notification could outlive.
+        val (named, plain) = arrived.partition { contact ->
+            preview && disguise == Disguise.NONE && contact.hidden == null && contact.expiry == null
+        }
+        named.forEach { contact ->
+            val text = new.messages.last { it.contactId == contact.id && !it.isOutgoing }.preview
+            manager.notify(tagOf(contact), MESSAGE_ID, build(contact.displayName, text, contact.unread, contact))
+        }
+        if (plain.isNotEmpty()) {
             val texts = AppLanguage.wrap(context)
             val title = texts.getString(disguise.label)
-            val text = if (disguise == Disguise.NONE) texts.getString(R.string.new_message) else texts.getString(R.string.disguise_notification)
-            manager.notify(MESSAGE_ID, build(title, text, new.contacts.sumOf { it.unread }, null))
+            val discreet = disguise != Disguise.NONE || plain.any { it.hidden != null }
+            val text = texts.getString(if (discreet) R.string.disguise_notification else R.string.new_message)
+            manager.notify(MESSAGE_ID, build(title, text, plain.sumOf { it.unread }, null))
         }
     }
 

@@ -10,7 +10,8 @@ contact_details addresses no_addresses allow_direct allow_direct_body connection
 bridges bridges_body bridge_none bridge_obfs4 bridge_snowflake bridge_custom bridge_lines bridge_lines_help bridge_invalid
 language language_system notification_title notification_text channel_name channel_description chats profile profile_body choose_picture remove_picture picture_body name_body background background_body background_allowed background_restricted background_allow background_samsung background_samsung_body background_open background_continue backup backup_body export_title export_body import_title import_body choose_backup password password_help password_repeat password_mismatch include_messages include_messages_body export_done import_wrong import_invalid file_error one_device replace_title replace_body replace cancel i2p_body preview preview_body new_message messages rename rename_body contact_name original_name remove_contact remove_title remove_body issue_no_space attach send_file_title send_file_picture send_file_other file_preparing file_too_large file_waiting file_progress file_gone download open save_copy save_copy_note delete_file file_received_body no_app auto_download auto_download_body never up_to requests requests_body requests_empty requests_open requests_open_body request_new request_accept request_decline request_decline_all request_block request_same_name request_waiting request_note invited unverified verified unverified_body key_alert invites invites_body invite_create invite_until invite_revoke invite_over blocked unblock verify_title verify_body safety_number verify_scan mark_verified mark_unverified in_person in_person_body
 bridge_auto bridge_auto_body bridge_use_auto tor_stalled tor_stalled_none tor_stalled_auto tor_stalled_other
-lock_title lock_unlock lock_wrong lock_wait privacy privacy_on privacy_off app_password app_password_body password_set password_change password_remove password_current password_new password_same_as_pin auto_lock auto_lock_now auto_lock_after lock_now lock_now_body emergency_pin emergency_pin_body pin_set pin_change pin_remove pin_label pin_repeat pin_same_as_password screenshots screenshots_body disguise disguise_body disguise_calculator disguise_notes disguise_weather disguise_notification disguise_running'''.split()
+lock_title lock_unlock lock_wrong lock_wait privacy privacy_on privacy_off app_password app_password_body password_set password_change password_remove password_current password_new password_same_as_pin auto_lock auto_lock_now auto_lock_after lock_now lock_now_body emergency_pin emergency_pin_body pin_set pin_change pin_remove pin_label pin_repeat pin_same_as_password screenshots screenshots_body disguise disguise_body disguise_calculator disguise_notes disguise_weather disguise_notification disguise_running
+session_renewed understood expiry expiry_body expiry_off expiry_minutes expiry_hour expiry_day expiry_week expiry_label hide_chat hide_chat_body hide_code hide_repeat hide_confirm unhide_chat hidden_chats hidden_chats_body hidden_show hidden_shown hidden_hide_again emoji keyboard'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -244,7 +245,30 @@ Calculator
 Notes
 Weather
 Open to see what is new
-Running in the background'''
+Running in the background
+%1$s's app started a new secure session. That happens after the app is reinstalled, moved to another phone or restored from a backup. If %1$s did none of these, someone else may have their keys: ask them in another way.
+OK
+Disappearing messages
+New messages in this chat disappear from both phones after the chosen time: messages you send at once, messages you receive once you have seen them. %1$s is told and can change it too. Nothing stops anyone from taking a picture of a message first.
+Off
+%1$d minutes
+1 hour
+1 day
+1 week
+Messages disappear after %1$s
+Hide this chat
+The chat leaves the list, and its notifications show no name or text. To see it again, enter the same code in Settings, Lock and privacy, Hidden chats. A forgotten code cannot be recovered.
+Code
+Repeat code
+Hide
+Show this chat in the list again
+Hidden chats
+Enter a code to show the chats hidden under it, until you leave the app for a minute. The app never says whether a code is right.
+Show
+Hidden chats are shown
+Hide again
+Emoji
+Keyboard'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -477,7 +501,30 @@ Rechner
 Notizen
 Wetter
 Öffnen, um Neues zu sehen
-Läuft im Hintergrund'''
+Läuft im Hintergrund
+Die App von %1$s hat eine neue sichere Sitzung begonnen. Das geschieht, wenn die App neu installiert, auf ein anderes Telefon übertragen oder aus einer Sicherung wiederhergestellt wird. Wenn %1$s nichts davon getan hat, hat womöglich jemand anderes die Schlüssel: Fragen Sie auf anderem Weg nach.
+OK
+Selbstlöschende Nachrichten
+Neue Nachrichten in diesem Chat verschwinden nach der gewählten Zeit von beiden Telefonen: gesendete sofort ab dem Senden, empfangene ab dem Lesen. %1$s wird informiert und kann die Zeit ebenfalls ändern. Niemand wird daran gehindert, eine Nachricht vorher zu fotografieren.
+Aus
+%1$d Minuten
+1 Stunde
+1 Tag
+1 Woche
+Nachrichten verschwinden nach %1$s
+Diesen Chat verbergen
+Der Chat verschwindet aus der Liste, und seine Benachrichtigungen zeigen weder Namen noch Text. Um ihn wieder zu sehen, geben Sie denselben Code unter Einstellungen, Sperre und Privatsphäre, Verborgene Chats ein. Ein vergessener Code lässt sich nicht wiederherstellen.
+Code
+Code wiederholen
+Verbergen
+Diesen Chat wieder in der Liste zeigen
+Verborgene Chats
+Geben Sie einen Code ein, um die darunter verborgenen Chats zu zeigen, bis Sie die App für eine Minute verlassen. Die App sagt nie, ob ein Code richtig ist.
+Zeigen
+Verborgene Chats werden gezeigt
+Wieder verbergen
+Emoji
+Tastatur'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -710,7 +757,30 @@ Calculatrice
 Notes
 Météo
 Ouvrir pour voir les nouveautés
-Fonctionne en arrière-plan'''
+Fonctionne en arrière-plan
+L'application de %1$s a ouvert une nouvelle session sécurisée. Cela arrive quand l'application est réinstallée, transférée sur un autre téléphone ou restaurée depuis une sauvegarde. Si %1$s n'a rien fait de tout cela, quelqu'un d'autre a peut-être ses clés : demandez-le-lui par un autre moyen.
+OK
+Messages éphémères
+Les nouveaux messages de cette discussion disparaissent des deux téléphones après le délai choisi : dès l'envoi pour ceux que vous envoyez, après lecture pour ceux que vous recevez. %1$s en est informé et peut aussi le modifier. Rien n'empêche quiconque de photographier un message avant.
+Désactivé
+%1$d minutes
+1 heure
+1 jour
+1 semaine
+Les messages disparaissent après %1$s
+Masquer cette discussion
+La discussion quitte la liste et ses notifications n'affichent ni nom ni texte. Pour la revoir, saisissez le même code dans Paramètres, Verrouillage et confidentialité, Discussions masquées. Un code oublié ne peut pas être récupéré.
+Code
+Répéter le code
+Masquer
+Afficher de nouveau cette discussion dans la liste
+Discussions masquées
+Saisissez un code pour afficher les discussions masquées avec celui-ci, jusqu'à ce que vous quittiez l'application pendant une minute. L'application n'indique jamais si un code est correct.
+Afficher
+Les discussions masquées sont affichées
+Masquer de nouveau
+Emoji
+Clavier'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -943,7 +1013,30 @@ Calculadora
 Notas
 El tiempo
 Abre para ver las novedades
-Funcionando en segundo plano'''
+Funcionando en segundo plano
+La aplicación de %1$s inició una nueva sesión segura. Eso ocurre cuando la aplicación se reinstala, se pasa a otro teléfono o se restaura desde una copia de seguridad. Si %1$s no hizo nada de esto, puede que otra persona tenga sus claves: pregúntele por otra vía.
+Aceptar
+Mensajes temporales
+Los mensajes nuevos de este chat desaparecen de los dos teléfonos tras el tiempo elegido: los que envía, desde el envío; los que recibe, desde que los ve. %1$s recibe el aviso y también puede cambiarlo. Nada impide que alguien fotografíe antes un mensaje.
+Desactivado
+%1$d minutos
+1 hora
+1 día
+1 semana
+Los mensajes desaparecen tras %1$s
+Ocultar este chat
+El chat sale de la lista y sus notificaciones no muestran ni nombre ni texto. Para volver a verlo, introduzca el mismo código en Ajustes, Bloqueo y privacidad, Chats ocultos. Un código olvidado no se puede recuperar.
+Código
+Repetir código
+Ocultar
+Volver a mostrar este chat en la lista
+Chats ocultos
+Introduzca un código para mostrar los chats ocultos con él, hasta que salga de la aplicación durante un minuto. La aplicación nunca dice si un código es correcto.
+Mostrar
+Se muestran los chats ocultos
+Volver a ocultar
+Emoji
+Teclado'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -1176,7 +1269,30 @@ Calculadora
 Notas
 Meteorologia
 Abra para ver as novidades
-A funcionar em segundo plano'''
+A funcionar em segundo plano
+O aplicativo de %1$s iniciou uma nova sessão segura. Isso acontece quando o aplicativo é reinstalado, passado para outro telefone ou restaurado de um backup. Se %1$s não fez nada disso, outra pessoa pode ter as chaves: pergunte por outro meio.
+OK
+Mensagens temporárias
+As novas mensagens desta conversa desaparecem dos dois telefones após o tempo escolhido: as enviadas, desde o envio; as recebidas, depois de vistas. %1$s é avisado e também pode mudar isso. Nada impede alguém de fotografar uma mensagem antes.
+Desativado
+%1$d minutos
+1 hora
+1 dia
+1 semana
+As mensagens desaparecem após %1$s
+Ocultar esta conversa
+A conversa sai da lista e as notificações dela não mostram nome nem texto. Para vê-la de novo, digite o mesmo código em Configurações, Bloqueio e privacidade, Conversas ocultas. Um código esquecido não pode ser recuperado.
+Código
+Repetir código
+Ocultar
+Mostrar esta conversa na lista de novo
+Conversas ocultas
+Digite um código para mostrar as conversas ocultas com ele, até sair do aplicativo por um minuto. O aplicativo nunca diz se um código está certo.
+Mostrar
+As conversas ocultas estão à vista
+Ocultar de novo
+Emoji
+Teclado'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -1409,7 +1525,30 @@ PIN-код должен отличаться от пароля
 Заметки
 Погода
 Откройте, чтобы увидеть новое
-Работает в фоне'''
+Работает в фоне
+Приложение %1$s начало новый защищённый сеанс. Так бывает после переустановки приложения, переноса на другой телефон или восстановления из резервной копии. Если %1$s ничего из этого не делал(а), возможно, ключи есть у кого-то другого: спросите другим способом.
+ОК
+Исчезающие сообщения
+Новые сообщения в этом чате исчезают с обоих телефонов через выбранное время: отправленные — сразу после отправки, полученные — после просмотра. %1$s получит уведомление и тоже может это изменить. Ничто не мешает заранее сфотографировать сообщение.
+Выключено
+%1$d минут
+1 час
+1 день
+1 неделя
+Сообщения исчезают через %1$s
+Скрыть этот чат
+Чат пропадает из списка, а уведомления о нём не показывают ни имени, ни текста. Чтобы снова увидеть его, введите тот же код в «Настройки», «Блокировка и конфиденциальность», «Скрытые чаты». Забытый код восстановить нельзя.
+Код
+Повторите код
+Скрыть
+Снова показывать этот чат в списке
+Скрытые чаты
+Введите код, чтобы показать скрытые под ним чаты, пока вы не выйдете из приложения на минуту. Приложение никогда не сообщает, верен ли код.
+Показать
+Скрытые чаты показаны
+Скрыть снова
+Эмодзи
+Клавиатура'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -1642,7 +1781,30 @@ PIN 码必须与密码不同
 笔记
 天气
 打开查看新内容
-正在后台运行'''
+正在后台运行
+%1$s 的应用开始了新的安全会话。重新安装应用、换到另一部手机或从备份恢复后都会这样。如果 %1$s 没有做过这些，可能有其他人拿到了其密钥：请通过其他方式问一问。
+确定
+阅后即焚
+此聊天中的新消息会在所选时间后从双方手机上消失：发出的消息从发送时起计时，收到的消息从查看后起计时。%1$s 会收到通知，也可以更改。但无法阻止任何人事先拍下消息。
+关闭
+%1$d 分钟
+1 小时
+1 天
+1 周
+消息在 %1$s 后消失
+隐藏此聊天
+此聊天会从列表中移除，其通知不显示名字或内容。要再次查看，请在“设置”“锁定与隐私”“隐藏的聊天”中输入同一代码。忘记的代码无法找回。
+代码
+再次输入代码
+隐藏
+重新在列表中显示此聊天
+隐藏的聊天
+输入代码以显示用它隐藏的聊天，直到你离开应用一分钟。应用从不提示代码是否正确。
+显示
+正在显示隐藏的聊天
+再次隐藏
+表情符号
+键盘'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -1875,7 +2037,30 @@ PIN은 비밀번호와 달라야 합니다
 메모
 날씨
 새 소식을 보려면 여세요
-백그라운드에서 실행 중'''
+백그라운드에서 실행 중
+%1$s의 앱이 새 보안 세션을 시작했습니다. 앱을 다시 설치하거나 다른 휴대폰으로 옮기거나 백업에서 복원하면 이렇게 됩니다. %1$s이(가) 이 중 아무것도 하지 않았다면 다른 사람이 키를 가지고 있을 수 있습니다. 다른 방법으로 물어보세요.
+확인
+사라지는 메시지
+이 채팅의 새 메시지는 선택한 시간이 지나면 두 휴대폰에서 모두 사라집니다. 보낸 메시지는 보낸 때부터, 받은 메시지는 본 뒤부터 계산합니다. %1$s에게도 알려지며 상대도 바꿀 수 있습니다. 누군가 미리 메시지를 촬영하는 것은 막을 수 없습니다.
+끄기
+%1$d분
+1시간
+1일
+1주
+메시지가 %1$s 후 사라집니다
+이 채팅 숨기기
+채팅이 목록에서 빠지고, 알림에 이름이나 내용이 표시되지 않습니다. 다시 보려면 설정, 잠금 및 개인정보, 숨긴 채팅에 같은 코드를 입력하세요. 잊은 코드는 복구할 수 없습니다.
+코드
+코드 다시 입력
+숨기기
+이 채팅을 목록에 다시 표시
+숨긴 채팅
+코드를 입력하면 그 코드로 숨긴 채팅이 앱을 1분 동안 떠날 때까지 표시됩니다. 앱은 코드가 맞는지 절대 알려 주지 않습니다.
+표시
+숨긴 채팅 표시 중
+다시 숨기기
+이모지
+키보드'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -2108,7 +2293,30 @@ PIN はパスワードと異なる必要があります
 メモ
 天気
 開いて新着を確認
-バックグラウンドで実行中'''
+バックグラウンドで実行中
+%1$s のアプリが新しい安全なセッションを開始しました。アプリの再インストール、別の端末への移行、バックアップからの復元のあとにこうなります。%1$s がどれもしていない場合、ほかの誰かが鍵を持っている可能性があります。別の方法で確認してください。
+OK
+消えるメッセージ
+このチャットの新しいメッセージは、選んだ時間がたつと両方の端末から消えます。送ったものは送信時から、受け取ったものは表示されてから数えます。%1$s にも通知され、相手も変更できます。事前にメッセージを撮影されることは防げません。
+オフ
+%1$d 分
+1 時間
+1 日
+1 週間
+メッセージは %1$s 後に消えます
+このチャットを隠す
+チャットが一覧から消え、通知には名前も本文も表示されません。再び見るには、設定の「ロックとプライバシー」の「隠したチャット」に同じコードを入力します。忘れたコードは復元できません。
+コード
+コードをもう一度
+隠す
+このチャットを一覧に再表示
+隠したチャット
+コードを入力すると、そのコードで隠したチャットが、アプリを 1 分離れるまで表示されます。アプリはコードが正しいかどうかを決して示しません。
+表示
+隠したチャットを表示中
+再び隠す
+絵文字
+キーボード'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -2341,7 +2549,30 @@ Onion Messenger قيد التشغيل
 الملاحظات
 الطقس
 افتح لترى الجديد
-يعمل في الخلفية'''
+يعمل في الخلفية
+بدأ تطبيق %1$s جلسة آمنة جديدة. يحدث هذا بعد إعادة تثبيت التطبيق أو نقله إلى هاتف آخر أو استعادته من نسخة احتياطية. إن لم يفعل %1$s شيئًا من ذلك، فقد يملك شخص آخر مفاتيحه: اسأله بطريقة أخرى.
+حسنًا
+الرسائل المؤقتة
+تختفي الرسائل الجديدة في هذه المحادثة من الهاتفين بعد المدة المختارة: الرسائل المرسلة من لحظة الإرسال، والمستلمة بعد رؤيتها. يُبلَّغ %1$s ويمكنه تغييرها أيضًا. لا شيء يمنع أحدًا من تصوير رسالة قبل ذلك.
+إيقاف
+%1$d دقيقة
+ساعة واحدة
+يوم واحد
+أسبوع واحد
+تختفي الرسائل بعد %1$s
+إخفاء هذه المحادثة
+تختفي المحادثة من القائمة، ولا تُظهر إشعاراتها اسمًا ولا نصًا. لرؤيتها مجددًا، أدخل الرمز نفسه في الإعدادات، القفل والخصوصية، المحادثات المخفية. لا يمكن استعادة رمز منسي.
+الرمز
+أعد إدخال الرمز
+إخفاء
+إظهار هذه المحادثة في القائمة مجددًا
+المحادثات المخفية
+أدخل رمزًا لإظهار المحادثات المخفية به، إلى أن تغادر التطبيق لمدة دقيقة. لا يقول التطبيق أبدًا إن كان الرمز صحيحًا.
+إظهار
+المحادثات المخفية ظاهرة
+إخفاء مجددًا
+الرموز التعبيرية
+لوحة المفاتيح'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -2574,7 +2805,30 @@ PIN باید با رمز عبور فرق داشته باشد
 یادداشت‌ها
 آب‌وهوا
 برای دیدن موارد تازه باز کنید
-در پس‌زمینه در حال اجرا'''
+در پس‌زمینه در حال اجرا
+برنامهٔ %1$s یک نشست امن تازه آغاز کرد. این پس از نصب دوبارهٔ برنامه، انتقال به تلفنی دیگر یا بازیابی از پشتیبان رخ می‌دهد. اگر %1$s هیچ‌کدام از این کارها را نکرده، شاید کس دیگری کلیدهایش را دارد: از راه دیگری از او بپرسید.
+باشه
+پیام‌های ناپدیدشونده
+پیام‌های تازهٔ این گفتگو پس از زمان انتخاب‌شده از هر دو تلفن پاک می‌شوند: پیام‌های فرستاده از لحظهٔ ارسال، و پیام‌های دریافتی پس از دیده‌شدن. به %1$s اطلاع داده می‌شود و او هم می‌تواند آن را تغییر دهد. هیچ چیز مانع نمی‌شود که کسی پیش از آن از پیام عکس بگیرد.
+خاموش
+%1$d دقیقه
+۱ ساعت
+۱ روز
+۱ هفته
+پیام‌ها پس از %1$s ناپدید می‌شوند
+پنهان کردن این گفتگو
+گفتگو از فهرست بیرون می‌رود و اعلان‌هایش نه نام نشان می‌دهند و نه متن. برای دیدن دوباره، همان کد را در تنظیمات، قفل و حریم خصوصی، گفتگوهای پنهان وارد کنید. کد فراموش‌شده بازیابی نمی‌شود.
+کد
+تکرار کد
+پنهان کردن
+نمایش دوبارهٔ این گفتگو در فهرست
+گفتگوهای پنهان
+کدی وارد کنید تا گفتگوهای پنهان‌شده با آن نمایش داده شوند، تا وقتی یک دقیقه از برنامه بیرون بروید. برنامه هرگز نمی‌گوید که کد درست است یا نه.
+نمایش
+گفتگوهای پنهان نمایش داده می‌شوند
+پنهان کردن دوباره
+ایموجی
+صفحه‌کلید'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

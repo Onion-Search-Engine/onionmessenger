@@ -124,6 +124,17 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Keeps the user reachable by their contacts. Messages arrive directly from the other person's device, so there is no server that could hold them or wake the app." />
         </service>
+        <!-- Emoji come from the font inside the app, set up in OnionMessengerApp. The default would ask
+             Google Play Services for a font, which may download it. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
     </application>
 
 </manifest>

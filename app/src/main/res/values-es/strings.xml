@@ -233,4 +233,27 @@
     <string name="disguise_weather">El tiempo</string>
     <string name="disguise_notification">Abre para ver las novedades</string>
     <string name="disguise_running">Funcionando en segundo plano</string>
+    <string name="session_renewed">La aplicación de %1$s inició una nueva sesión segura. Eso ocurre cuando la aplicación se reinstala, se pasa a otro teléfono o se restaura desde una copia de seguridad. Si %1$s no hizo nada de esto, puede que otra persona tenga sus claves: pregúntele por otra vía.</string>
+    <string name="understood">Aceptar</string>
+    <string name="expiry">Mensajes temporales</string>
+    <string name="expiry_body">Los mensajes nuevos de este chat desaparecen de los dos teléfonos tras el tiempo elegido: los que envía, desde el envío; los que recibe, desde que los ve. %1$s recibe el aviso y también puede cambiarlo. Nada impide que alguien fotografíe antes un mensaje.</string>
+    <string name="expiry_off">Desactivado</string>
+    <string name="expiry_minutes">%1$d minutos</string>
+    <string name="expiry_hour">1 hora</string>
+    <string name="expiry_day">1 día</string>
+    <string name="expiry_week">1 semana</string>
+    <string name="expiry_label">Los mensajes desaparecen tras %1$s</string>
+    <string name="hide_chat">Ocultar este chat</string>
+    <string name="hide_chat_body">El chat sale de la lista y sus notificaciones no muestran ni nombre ni texto. Para volver a verlo, introduzca el mismo código en Ajustes, Bloqueo y privacidad, Chats ocultos. Un código olvidado no se puede recuperar.</string>
+    <string name="hide_code">Código</string>
+    <string name="hide_repeat">Repetir código</string>
+    <string name="hide_confirm">Ocultar</string>
+    <string name="unhide_chat">Volver a mostrar este chat en la lista</string>
+    <string name="hidden_chats">Chats ocultos</string>
+    <string name="hidden_chats_body">Introduzca un código para mostrar los chats ocultos con él, hasta que salga de la aplicación durante un minuto. La aplicación nunca dice si un código es correcto.</string>
+    <string name="hidden_show">Mostrar</string>
+    <string name="hidden_shown">Se muestran los chats ocultos</string>
+    <string name="hidden_hide_again">Volver a ocultar</string>
+    <string name="emoji">Emoji</string>
+    <string name="keyboard">Teclado</string>
 </resources>

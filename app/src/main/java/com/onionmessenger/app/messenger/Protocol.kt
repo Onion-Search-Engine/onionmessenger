@@ -192,6 +192,9 @@ internal data class MessagePayload(
 
         /** Asks to be added, see [RequestBody]. Valid only in a REQUEST. */
         REQUEST,
+
+        /** Seconds after which messages in this chat disappear from now on, or nothing to keep them. */
+        TIMER,
     }
 
     fun encode(): ByteArray {

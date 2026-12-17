@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.12.0-beta
+
+Conversations. Still an **experimental beta that nobody has independently audited**.
+
+- Emoji: a picker in the message field, and a font inside the app, so that they look the same on every
+  phone and nothing is fetched from Google Play Services any more.
+- Disappearing messages for each chat, after 5 minutes, 1 hour, 1 day or 1 week, agreed with the
+  contact. Received messages count from when they are seen. They are left out of backups.
+- Hidden chats: out of the list under a code, shown again by entering it in Lock and privacy. The app
+  never tells whether a code is right.
+- A warning when a contact starts a new session while the old one was still in use, as after a
+  reinstall, or if someone else has their keys.
+- Notifications for hidden chats and disappearing messages never show names or text.
+
 ## 0.11.0-beta
 
 For a phone that someone else may take. Still an **experimental beta that nobody has independently

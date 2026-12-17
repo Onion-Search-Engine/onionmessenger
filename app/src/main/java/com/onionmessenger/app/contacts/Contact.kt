@@ -23,6 +23,11 @@ import com.onionmessenger.app.transport.TransportAddress
  * @property requestSent whether they have our request, as far as we can tell.
  * @property invite the invitation that came with their code, until it is used.
  * @property unread how many of their messages have not been on screen yet.
+ * @property expiry seconds after which messages in this chat disappear, or null to keep them.
+ * @property expirySent whether the contact has been told the current [expiry].
+ * @property renewed when they started a new session while an earlier one was still in use, until
+ *   the user has seen the warning.
+ * @property hidden the hash of the code under which the chat is hidden, or null if it is shown.
  */
 data class Contact(
     val name: String,
@@ -41,6 +46,10 @@ data class Contact(
     val awaiting: Boolean = false,
     val requestSent: Boolean = false,
     val invite: String? = null,
+    val expiry: Long? = null,
+    val expirySent: Boolean = true,
+    val renewed: Long? = null,
+    val hidden: String? = null,
 ) {
     init {
         require(keys == null || keys.fingerprint == fingerprint) { "Keys do not match the fingerprint" }

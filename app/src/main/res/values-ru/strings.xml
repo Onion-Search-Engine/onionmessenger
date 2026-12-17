@@ -233,4 +233,27 @@
     <string name="disguise_weather">Погода</string>
     <string name="disguise_notification">Откройте, чтобы увидеть новое</string>
     <string name="disguise_running">Работает в фоне</string>
+    <string name="session_renewed">Приложение %1$s начало новый защищённый сеанс. Так бывает после переустановки приложения, переноса на другой телефон или восстановления из резервной копии. Если %1$s ничего из этого не делал(а), возможно, ключи есть у кого-то другого: спросите другим способом.</string>
+    <string name="understood">ОК</string>
+    <string name="expiry">Исчезающие сообщения</string>
+    <string name="expiry_body">Новые сообщения в этом чате исчезают с обоих телефонов через выбранное время: отправленные — сразу после отправки, полученные — после просмотра. %1$s получит уведомление и тоже может это изменить. Ничто не мешает заранее сфотографировать сообщение.</string>
+    <string name="expiry_off">Выключено</string>
+    <string name="expiry_minutes">%1$d минут</string>
+    <string name="expiry_hour">1 час</string>
+    <string name="expiry_day">1 день</string>
+    <string name="expiry_week">1 неделя</string>
+    <string name="expiry_label">Сообщения исчезают через %1$s</string>
+    <string name="hide_chat">Скрыть этот чат</string>
+    <string name="hide_chat_body">Чат пропадает из списка, а уведомления о нём не показывают ни имени, ни текста. Чтобы снова увидеть его, введите тот же код в «Настройки», «Блокировка и конфиденциальность», «Скрытые чаты». Забытый код восстановить нельзя.</string>
+    <string name="hide_code">Код</string>
+    <string name="hide_repeat">Повторите код</string>
+    <string name="hide_confirm">Скрыть</string>
+    <string name="unhide_chat">Снова показывать этот чат в списке</string>
+    <string name="hidden_chats">Скрытые чаты</string>
+    <string name="hidden_chats_body">Введите код, чтобы показать скрытые под ним чаты, пока вы не выйдете из приложения на минуту. Приложение никогда не сообщает, верен ли код.</string>
+    <string name="hidden_show">Показать</string>
+    <string name="hidden_shown">Скрытые чаты показаны</string>
+    <string name="hidden_hide_again">Скрыть снова</string>
+    <string name="emoji">Эмодзи</string>
+    <string name="keyboard">Клавиатура</string>
 </resources>

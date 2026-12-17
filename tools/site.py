@@ -265,6 +265,8 @@ SECURITY = f"""
       <li>Keys, contacts, pictures, settings and messages are encrypted on the phone twice: under a key held by the Android Keystore, and under a data key that an optional app password protects with Argon2id. After “Lock now” or a restart, nothing can be read without the password.</li>
       <li>An optional emergency PIN, typed instead of the password, erases everything in the app at once and leaves it looking newly installed.</li>
       <li>Screenshots and the preview in recent apps are blocked, and the app can appear on the home screen as a calculator, notes or weather app.</li>
+      <li>Messages can disappear from both phones after a time agreed for each chat, and chats can be hidden under a code. The app never tells whether a code is right.</li>
+      <li>The app warns when a contact starts a new session while the old one was still in use, which can mean that someone else has their keys.</li>
       <li>The place, the time, the device and other hidden details are removed from pictures before they are sent. If that fails, the picture is not sent.</li>
       <li>Received files are never opened in another app by themselves. Only pictures are shown, small, in the chat.</li>
       <li>Notifications only say that a message has arrived, unless you choose to show names and text.</li>
@@ -272,13 +274,13 @@ SECURITY = f"""
     </ul>
     <h2>What is not protected yet</h2>
     <ul>
-      <li><strong>Stolen long-term keys.</strong> The ratchet recovers from a copied session, not from this: whoever has a phone's long-term keys can start new sessions in its owner's name until the profile is replaced. The app does not show when a contact starts a new session.</li>
+      <li><strong>Stolen long-term keys.</strong> The ratchet recovers from a copied session, not from this: whoever has a phone's long-term keys can start new sessions in its owner's name until the profile is replaced. The app warns when that happens while an old session was in use, but cannot tell a thief from a new installation.</li>
       <li><strong>Hidden details in other files.</strong> Videos, PDFs, GIFs and documents are sent as they are. The app says so before sending.</li>
       <li><strong>Files you open or save.</strong> The app you open a file with can keep it, and a saved copy is not encrypted.</li>
       <li><strong>Requests can be flooded.</strong> Someone with your code can make up any number of senders and use up the limits, which keeps others from asking. Switch open requests off and give out invitations if that happens.</li>
       <li><strong>Pictures from verified contacts are decoded when they arrive.</strong> A flaw in Android's picture decoder could be used against you by a contact. Setting automatic downloads to “Never” lets you decide for each file.</li>
       <li><strong>Names and pictures can be imitated.</strong> A contact can change theirs at any time, even to those of someone else you know. The key fingerprint cannot be copied, and a name you give a contact yourself stays.</li>
-      <li><strong>Your message history.</strong> Conversations stay on the phone until you remove the contact. While the app runs behind its lock screen, its key is in memory, so someone who can read the phone's memory can read them. Only “Lock now” or a restart removes the key.</li>
+      <li><strong>Your message history.</strong> Conversations stay on the phone until you remove the contact, unless messages are set to disappear. While the app runs behind its lock screen, its key is in memory, so someone who can read the phone's memory can read them. Only “Lock now” or a restart removes the key.</li>
       <li><strong>A disguised app is not invisible.</strong> The system settings still list it under its real name, and the emergency PIN does nothing against a copy taken before.</li>
       <li><strong>Other connections reveal more than Tor.</strong> Wi-Fi and Bluetooth show people nearby that the app is in use. Direct connections show your IP address to your contact and to network operators. Use only Tor if that is a risk for you.</li>
       <li><strong>Sender authentication is not post-quantum.</strong> A future quantum computer could forge messages.</li>
@@ -305,6 +307,7 @@ ROADMAP = """
       <li>Connections over Tor, I2P, local Wi-Fi, Bluetooth and, if allowed, direct IP. All but direct IP have worked between two real phones</li>
       <li>Tor bridges: automatic from the Tor Project, obfs4, Snowflake, WebTunnel, meek and your own, with a hint when Tor cannot connect</li>
       <li>App password, emergency PIN, blocked screenshots and a disguised app icon</li>
+      <li>Disappearing messages, hidden chats and emoji</li>
       <li>Interface in eleven languages</li>
       <li>Renaming and removing contacts</li>
       <li>Notifications for new messages</li>
@@ -315,7 +318,7 @@ ROADMAP = """
     </ul>
     <h2>Before anyone should rely on it</h2>
     <ul>
-      <li>A notice when a contact starts a new session, and a way to replace stolen keys</li>
+      <li>A way to replace stolen keys</li>
       <li>Tests on more phones and over longer times</li>
       <li>Review of the translations by native speakers</li>
       <li>An independent security audit</li>
@@ -323,6 +326,8 @@ ROADMAP = """
     <h2>Later</h2>
     <ul>
       <li>Group conversations</li>
+      <li>Messages that wait for an offline contact on an optional server</li>
+      <li>Smaller downloads for each kind of phone</li>
     </ul>
 """
 
@@ -351,7 +356,7 @@ PRIVACY = """
     <p class="lead">The app has no server of ours and no account, and it sends us nothing. There are no statistics, advertisements, trackers or automatic crash reports.</p>
     <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 17 December 2026.</p>
     <h2>What stays on your phone</h2>
-    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it.</p>
+    <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it. Messages set to disappear are deleted from your phone when their time is up, and from your contact's phone by their app.</p>
     <p>Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything. Profiles you exported and files you saved elsewhere stay where you put them.</p>
     <h2>What others receive</h2>
     <ul>

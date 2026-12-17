@@ -233,4 +233,27 @@
     <string name="disguise_weather">天气</string>
     <string name="disguise_notification">打开查看新内容</string>
     <string name="disguise_running">正在后台运行</string>
+    <string name="session_renewed">%1$s 的应用开始了新的安全会话。重新安装应用、换到另一部手机或从备份恢复后都会这样。如果 %1$s 没有做过这些，可能有其他人拿到了其密钥：请通过其他方式问一问。</string>
+    <string name="understood">确定</string>
+    <string name="expiry">阅后即焚</string>
+    <string name="expiry_body">此聊天中的新消息会在所选时间后从双方手机上消失：发出的消息从发送时起计时，收到的消息从查看后起计时。%1$s 会收到通知，也可以更改。但无法阻止任何人事先拍下消息。</string>
+    <string name="expiry_off">关闭</string>
+    <string name="expiry_minutes">%1$d 分钟</string>
+    <string name="expiry_hour">1 小时</string>
+    <string name="expiry_day">1 天</string>
+    <string name="expiry_week">1 周</string>
+    <string name="expiry_label">消息在 %1$s 后消失</string>
+    <string name="hide_chat">隐藏此聊天</string>
+    <string name="hide_chat_body">此聊天会从列表中移除，其通知不显示名字或内容。要再次查看，请在“设置”“锁定与隐私”“隐藏的聊天”中输入同一代码。忘记的代码无法找回。</string>
+    <string name="hide_code">代码</string>
+    <string name="hide_repeat">再次输入代码</string>
+    <string name="hide_confirm">隐藏</string>
+    <string name="unhide_chat">重新在列表中显示此聊天</string>
+    <string name="hidden_chats">隐藏的聊天</string>
+    <string name="hidden_chats_body">输入代码以显示用它隐藏的聊天，直到你离开应用一分钟。应用从不提示代码是否正确。</string>
+    <string name="hidden_show">显示</string>
+    <string name="hidden_shown">正在显示隐藏的聊天</string>
+    <string name="hidden_hide_again">再次隐藏</string>
+    <string name="emoji">表情符号</string>
+    <string name="keyboard">键盘</string>
 </resources>

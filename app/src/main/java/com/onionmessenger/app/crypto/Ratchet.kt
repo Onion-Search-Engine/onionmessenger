@@ -93,6 +93,9 @@ class Ratchet private constructor(
     internal class SkippedKey(val keys: ByteArray, val number: Int, val messageKey: ByteArray, val age: Int)
 
     class Encrypted(val next: Ratchet, val message: ByteArray)
+    /** Whether the other side has written in this session, which proves they keep it. */
+    val hasReceived: Boolean get() = receiving != null
+
     class Decrypted(val next: Ratchet, val plaintext: ByteArray)
 
     fun encrypt(plaintext: ByteArray, context: ByteArray): Encrypted {

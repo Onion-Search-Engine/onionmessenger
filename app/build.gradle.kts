@@ -19,8 +19,8 @@ android {
         applicationId = "com.onionmessenger.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.11.0-beta"
+        versionCode = 4
+        versionName = "0.12.0-beta"
     }
 
     signingConfigs {
@@ -88,6 +88,8 @@ dependencies {
     implementation(project(":i2p", "shadow"))
     implementation(libs.zxing.core)
     implementation(libs.zxing.embedded)
+    implementation(libs.emoji2.bundled)
+    implementation(libs.emoji2.picker)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)

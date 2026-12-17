@@ -233,4 +233,27 @@
     <string name="disguise_weather">آب‌وهوا</string>
     <string name="disguise_notification">برای دیدن موارد تازه باز کنید</string>
     <string name="disguise_running">در پس‌زمینه در حال اجرا</string>
+    <string name="session_renewed">برنامهٔ %1$s یک نشست امن تازه آغاز کرد. این پس از نصب دوبارهٔ برنامه، انتقال به تلفنی دیگر یا بازیابی از پشتیبان رخ می‌دهد. اگر %1$s هیچ‌کدام از این کارها را نکرده، شاید کس دیگری کلیدهایش را دارد: از راه دیگری از او بپرسید.</string>
+    <string name="understood">باشه</string>
+    <string name="expiry">پیام‌های ناپدیدشونده</string>
+    <string name="expiry_body">پیام‌های تازهٔ این گفتگو پس از زمان انتخاب‌شده از هر دو تلفن پاک می‌شوند: پیام‌های فرستاده از لحظهٔ ارسال، و پیام‌های دریافتی پس از دیده‌شدن. به %1$s اطلاع داده می‌شود و او هم می‌تواند آن را تغییر دهد. هیچ چیز مانع نمی‌شود که کسی پیش از آن از پیام عکس بگیرد.</string>
+    <string name="expiry_off">خاموش</string>
+    <string name="expiry_minutes">%1$d دقیقه</string>
+    <string name="expiry_hour">۱ ساعت</string>
+    <string name="expiry_day">۱ روز</string>
+    <string name="expiry_week">۱ هفته</string>
+    <string name="expiry_label">پیام‌ها پس از %1$s ناپدید می‌شوند</string>
+    <string name="hide_chat">پنهان کردن این گفتگو</string>
+    <string name="hide_chat_body">گفتگو از فهرست بیرون می‌رود و اعلان‌هایش نه نام نشان می‌دهند و نه متن. برای دیدن دوباره، همان کد را در تنظیمات، قفل و حریم خصوصی، گفتگوهای پنهان وارد کنید. کد فراموش‌شده بازیابی نمی‌شود.</string>
+    <string name="hide_code">کد</string>
+    <string name="hide_repeat">تکرار کد</string>
+    <string name="hide_confirm">پنهان کردن</string>
+    <string name="unhide_chat">نمایش دوبارهٔ این گفتگو در فهرست</string>
+    <string name="hidden_chats">گفتگوهای پنهان</string>
+    <string name="hidden_chats_body">کدی وارد کنید تا گفتگوهای پنهان‌شده با آن نمایش داده شوند، تا وقتی یک دقیقه از برنامه بیرون بروید. برنامه هرگز نمی‌گوید که کد درست است یا نه.</string>
+    <string name="hidden_show">نمایش</string>
+    <string name="hidden_shown">گفتگوهای پنهان نمایش داده می‌شوند</string>
+    <string name="hidden_hide_again">پنهان کردن دوباره</string>
+    <string name="emoji">ایموجی</string>
+    <string name="keyboard">صفحه‌کلید</string>
 </resources>

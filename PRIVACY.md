@@ -12,7 +12,8 @@ Your name, picture, keys, contacts, messages, files and settings are stored on y
 app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen
 language, which other apps cannot read. If you set an app password, the encryption also depends on
 it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all
-of it.
+of it. Messages set to disappear are deleted from your phone when their time is up, and from your
+contact's phone by their app.
 
 Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything.
 Profiles you exported and files you saved elsewhere stay where you put them.

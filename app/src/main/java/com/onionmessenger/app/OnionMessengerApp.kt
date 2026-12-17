@@ -1,5 +1,8 @@
 package com.onionmessenger.app
 
+import androidx.emoji2.bundled.BundledEmojiCompatConfig
+import androidx.emoji2.text.EmojiCompat
+import kotlinx.coroutines.asExecutor
 import android.app.Application
 import android.content.ComponentName
 import android.content.Intent
@@ -110,6 +113,8 @@ class OnionMessengerApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // The same pictures on every phone, also for emoji that an older Android does not know.
+        EmojiCompat.init(BundledEmojiCompatConfig(this, Dispatchers.IO.asExecutor()).setReplaceAll(true))
         scope.launch(Dispatchers.IO) {
             val key = try {
                 lock.keyWithoutPassword()
@@ -188,6 +193,15 @@ class OnionMessengerApp : Application() {
     /** The key in memory, for changing the password. Null while locked. */
     internal fun currentKey(): ByteArray? = dataKey
 
+    /** The key of the hidden chats on show, until the user leaves the app for a while. */
+    val revealedChats = MutableStateFlow<String?>(null)
+
+    /** Shows the chats hidden under [code], if any. Whether there are any is not told apart. */
+    suspend fun revealChats(code: String) {
+        val running = state.value as? AppState.Running ?: return
+        revealedChats.value = running.messenger.hiddenKey(code)
+    }
+
     fun onScreenHidden() {
         backgroundSince = System.currentTimeMillis()
     }
@@ -197,6 +211,9 @@ class OnionMessengerApp : Application() {
         if (options.hasPassword && backgroundSince != 0L &&
             System.currentTimeMillis() - backgroundSince >= options.autoLockSeconds * 1000L
         ) _screenLocked.value = true
+        val away = System.currentTimeMillis() - backgroundSince
+        val keepFor = if (options.hasPassword) minOf(options.autoLockSeconds * 1000L, HIDDEN_FOR) else HIDDEN_FOR
+        if (backgroundSince != 0L && away >= keepFor) revealedChats.value = null
         backgroundSince = 0L
     }
 
@@ -415,6 +432,9 @@ class OnionMessengerApp : Application() {
         const val TAG = "OnionMessenger"
         const val IMPORT_ENTRY = "import"
         const val STOP_TIMEOUT = 10_000L
+
+        /** Hidden chats stay on show for this long once the app is left. */
+        const val HIDDEN_FOR = 60_000L
 
         /** Snowflake can need a couple of minutes on a slow network. */
         const val STALL_AFTER = 150_000L

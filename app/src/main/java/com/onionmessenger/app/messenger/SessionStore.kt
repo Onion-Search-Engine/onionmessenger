@@ -56,6 +56,11 @@ internal class SessionStore(
 
     suspend fun current(contactId: String): SessionId? = mutex.withLock { sessions[contactId]?.firstOrNull()?.id }
 
+    /** The sessions in which [contactId] has written to us, so that they surely had them. */
+    suspend fun heard(contactId: String): Set<SessionId> = mutex.withLock {
+        sessions[contactId].orEmpty().filter { it.ratchet.hasReceived }.map { it.id }.toSet()
+    }
+
     suspend fun start(peer: PublicKeys, offer: ByteArray, binding: ByteArray): Opened = mutex.withLock {
         val started = Ratchet.start(identity, peer, offer, binding)
         val id = SessionId.of(started.opening)

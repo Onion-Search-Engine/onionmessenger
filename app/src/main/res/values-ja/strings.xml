@@ -233,4 +233,27 @@
     <string name="disguise_weather">天気</string>
     <string name="disguise_notification">開いて新着を確認</string>
     <string name="disguise_running">バックグラウンドで実行中</string>
+    <string name="session_renewed">%1$s のアプリが新しい安全なセッションを開始しました。アプリの再インストール、別の端末への移行、バックアップからの復元のあとにこうなります。%1$s がどれもしていない場合、ほかの誰かが鍵を持っている可能性があります。別の方法で確認してください。</string>
+    <string name="understood">OK</string>
+    <string name="expiry">消えるメッセージ</string>
+    <string name="expiry_body">このチャットの新しいメッセージは、選んだ時間がたつと両方の端末から消えます。送ったものは送信時から、受け取ったものは表示されてから数えます。%1$s にも通知され、相手も変更できます。事前にメッセージを撮影されることは防げません。</string>
+    <string name="expiry_off">オフ</string>
+    <string name="expiry_minutes">%1$d 分</string>
+    <string name="expiry_hour">1 時間</string>
+    <string name="expiry_day">1 日</string>
+    <string name="expiry_week">1 週間</string>
+    <string name="expiry_label">メッセージは %1$s 後に消えます</string>
+    <string name="hide_chat">このチャットを隠す</string>
+    <string name="hide_chat_body">チャットが一覧から消え、通知には名前も本文も表示されません。再び見るには、設定の「ロックとプライバシー」の「隠したチャット」に同じコードを入力します。忘れたコードは復元できません。</string>
+    <string name="hide_code">コード</string>
+    <string name="hide_repeat">コードをもう一度</string>
+    <string name="hide_confirm">隠す</string>
+    <string name="unhide_chat">このチャットを一覧に再表示</string>
+    <string name="hidden_chats">隠したチャット</string>
+    <string name="hidden_chats_body">コードを入力すると、そのコードで隠したチャットが、アプリを 1 分離れるまで表示されます。アプリはコードが正しいかどうかを決して示しません。</string>
+    <string name="hidden_show">表示</string>
+    <string name="hidden_shown">隠したチャットを表示中</string>
+    <string name="hidden_hide_again">再び隠す</string>
+    <string name="emoji">絵文字</string>
+    <string name="keyboard">キーボード</string>
 </resources>

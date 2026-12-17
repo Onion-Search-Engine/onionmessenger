@@ -4,6 +4,7 @@ import com.onionmessenger.app.contacts.Avatar
 import com.onionmessenger.app.contacts.Contact
 import com.onionmessenger.app.contacts.ContactCode
 import com.onionmessenger.app.crypto.DecryptionException
+import com.onionmessenger.app.crypto.PasswordBox
 import com.onionmessenger.app.crypto.PublicKeys
 import com.onionmessenger.app.crypto.RatchetKeys
 import com.onionmessenger.app.files.FileStore
@@ -19,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +34,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.io.OutputStream
 import java.security.GeneralSecurityException
+import java.security.MessageDigest
 import java.util.Base64
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -122,6 +125,7 @@ class Messenger internal constructor(
                 }
             }
         }
+        scope.launch { removeExpired() }
         scope.launch { profile.avatar.collect { wakeAll() } }
         scope.launch { profile.name.collect { wakeAll() } }
         store.conversations.value.contacts.forEach { openOutbox(it.id) }
@@ -133,7 +137,63 @@ class Messenger internal constructor(
         wake(contactId)
     }
 
-    suspend fun markRead(contactId: String) = updateContact(contactId) { it.copy(unread = 0) }
+    /** Also starts the time of the messages that disappear once seen. */
+    suspend fun markRead(contactId: String) = store.update { data ->
+        val seen = now()
+        data.copy(
+            contacts = data.contacts.map { if (it.id == contactId) it.copy(unread = 0) else it },
+            messages = data.messages.map {
+                if (it.contactId == contactId && it.expiresIn != null && it.expiresAt == null) it.copy(expiresAt = seen + it.expiresIn * 1000) else it
+            },
+        )
+    }
+
+    /**
+     * Makes messages in this chat disappear [seconds] after they have been sent or seen, or keeps
+     * them if null. Applies to new messages, on both sides: the contact is told.
+     */
+    suspend fun setExpiry(contactId: String, seconds: Long?) {
+        require(seconds == null || seconds in MIN_EXPIRY..MAX_EXPIRY) { "Invalid expiry" }
+        updateContact(contactId) { if (it.expiry == seconds) it else it.copy(expiry = seconds, expirySent = false) }
+        wake(contactId)
+    }
+
+    /** The user has seen that the contact started a new session. */
+    suspend fun dismissRenewal(contactId: String) = updateContact(contactId) { it.copy(renewed = null) }
+
+    /** Hides the chat under [code], or shows it in the list again if null. */
+    suspend fun hide(contactId: String, code: String?) {
+        val key = code?.let { hiddenKey(it) }
+        updateContact(contactId) { it.copy(hidden = key) }
+    }
+
+    /**
+     * What chats hidden under [code] are marked with. Slow to guess even for someone who has the
+     * stored data, and different for each profile, so that equal codes do not stand out.
+     */
+    suspend fun hiddenKey(code: String): String = withContext(Dispatchers.Default) {
+        val salt = MessageDigest.getInstance("SHA-256").digest(HIDDEN_SALT + profile.identity.fingerprint.bytes).copyOf(16)
+        Base64.getEncoder().encodeToString(PasswordBox.derive(code.trim(), salt))
+    }
+
+    /** Deletes messages whose time is up, for as long as the messenger runs. */
+    private suspend fun removeExpired() {
+        while (true) {
+            deleteExpired()
+            val next = store.conversations.value.messages.mapNotNull { it.expiresAt }.minOrNull()
+            delay(((next ?: Long.MAX_VALUE) - now()).coerceIn(1_000L, EXPIRY_CHECK))
+        }
+    }
+
+    internal suspend fun deleteExpired() {
+        val time = now()
+        var removed = emptyList<Message>()
+        store.update { data ->
+            removed = data.messages.filter { it.expiresAt != null && it.expiresAt <= time }
+            if (removed.isEmpty()) data else data.copy(messages = data.messages - removed.toSet())
+        }
+        removed.forEach { message -> message.file?.let { discard(it) } }
+    }
 
     /** Shows the contact under [alias] on this device only. Null goes back to the name they chose. */
     suspend fun rename(contactId: String, alias: String?) {
@@ -197,6 +257,8 @@ class Messenger internal constructor(
                     verified = known.verified || verified, keyAlert = known.keyAlert && !verified,
                     // If they ignored the first request, this is the way to send another.
                     requestSent = false, invite = code.invite,
+                    // The way back to a chat whose code was forgotten.
+                    hidden = null,
                 )
                 data.copy(contacts = data.contacts.map { if (it.id == known.id) updated else it })
             }.let {
@@ -209,8 +271,14 @@ class Messenger internal constructor(
         return result
     }
 
-    private fun newMessage(contactId: String, text: String) =
-        Message(UUID.randomUUID().toString(), contactId, text, now(), MessageStatus.QUEUED)
+    private fun newMessage(contactId: String, text: String, file: SharedFile? = null): Message {
+        val sent = now()
+        val expiry = store.conversations.value.contact(contactId)?.expiry
+        return Message(
+            UUID.randomUUID().toString(), contactId, text, sent, MessageStatus.QUEUED, file,
+            expiresIn = expiry, expiresAt = expiry?.let { sent + it * 1000 },
+        )
+    }
 
     /** An address belongs to one person. If it now comes with other keys, the earlier ones are in doubt. */
     private fun Conversations.withNew(contact: Contact) = copy(
@@ -287,7 +355,7 @@ class Messenger internal constructor(
         val stored = files.create(write)
         val safeName = FileStore.safeName(name)
         val file = SharedFile(safeName, stored.size, Base64.getEncoder().encodeToString(stored.key), stored.name)
-        val message = Message(UUID.randomUUID().toString(), contactId, safeName, now(), MessageStatus.QUEUED, file)
+        val message = newMessage(contactId, safeName, file)
         store.update { data ->
             if (data.contact(contactId) == null) data else data.copy(messages = data.messages + message)
         }
@@ -387,7 +455,7 @@ class Messenger internal constructor(
         return data.queuedFor(contactId).isNotEmpty() || newAddressesFor(contact) != null ||
             !hasAvatar(contact) || contact.sentName != profile.name.value ||
             data.incomingFiles(contactId, FileState.WANTED).isNotEmpty() ||
-            data.incomingFiles(contactId, FileState.RECEIVED).isNotEmpty()
+            data.incomingFiles(contactId, FileState.RECEIVED).isNotEmpty() || !contact.expirySent
     }
 
     /** The addresses [contact] should have, or null if they have them already. */
@@ -494,6 +562,10 @@ class Messenger internal constructor(
             deliver(MessagePayload(UUID.randomUUID(), now(), text, MessagePayload.Kind.AVATAR))
             updateContact(contactId) { it.copy(sentAvatar = avatar?.id.orEmpty()) }
         }
+        store.conversations.value.contact(contactId)?.takeIf { !it.expirySent }?.let { contact ->
+            deliver(MessagePayload(UUID.randomUUID(), now(), contact.expiry?.toString().orEmpty(), MessagePayload.Kind.TIMER))
+            updateContact(contactId) { if (it.expiry == contact.expiry) it.copy(expirySent = true) else it }
+        }
         val name = profile.name.value
         if (store.conversations.value.contact(contactId)?.let { it.sentName != name } == true) {
             deliver(MessagePayload(UUID.randomUUID(), now(), name, MessagePayload.Kind.NAME))
@@ -520,6 +592,7 @@ class Messenger internal constructor(
             val reply = channel.request(Frame(FrameType.MESSAGE, envelope.encode()))
             if (reply.type == FrameType.ACK) return true
             // They do not have this session, so it is of no use to us either.
+            if (session in sessions.heard(contactId)) renewed(contactId)
             sessions.drop(contactId, session)
             return false
         }
@@ -697,9 +770,12 @@ class Messenger internal constructor(
             val envelope = Envelope.decode(body)
             contact = store.conversations.value.contact(envelope.sender.hex) ?: return false
             val keys = contact.keys ?: return false
+            val heard = sessions.heard(contact.id)
             payload = MessagePayload.decode(
                 sessions.decrypt(keys, envelope.session, envelope.message, envelope.opening, offer, binding),
             )
+            // A new session, while one they surely had is still there: they lost theirs.
+            if (envelope.opening != null && heard.isNotEmpty() && envelope.session !in heard) renewed(contact.id)
             file = if (payload.kind == MessagePayload.Kind.FILE) FileOffer.decode(payload.text).toSharedFile(contact) else null
         } catch (_: DecryptionException) {
             return false
@@ -724,6 +800,12 @@ class Messenger internal constructor(
                 }
                 return true
             }
+            MessagePayload.Kind.TIMER -> {
+                val seconds = if (payload.text.isEmpty()) null else payload.text.toLongOrNull() ?: return false
+                if (seconds != null && seconds !in MIN_EXPIRY..MAX_EXPIRY) return false
+                updateContact(contact.id) { it.copy(expiry = seconds, expirySent = true) }
+                return true
+            }
             MessagePayload.Kind.TEXT, MessagePayload.Kind.FILE -> Unit
         }
         val message = Message(
@@ -734,6 +816,7 @@ class Messenger internal constructor(
             payload.sentAt.coerceIn(0, now()),
             MessageStatus.RECEIVED,
             file,
+            expiresIn = contact.expiry,
         )
         store.update { data ->
             // A retry after a lost ACK, or a replay: confirm it again but keep a single copy.
@@ -750,6 +833,8 @@ class Messenger internal constructor(
         wake(contact.id)
         return true
     }
+
+    private suspend fun renewed(contactId: String) = updateContact(contactId) { it.copy(renewed = now()) }
 
     private fun FileOffer.toSharedFile(sender: Contact) = SharedFile(
         name, size, Base64.getEncoder().encodeToString(key), files.newName(),
@@ -786,6 +871,11 @@ class Messenger internal constructor(
         /** Without any progress. */
         private const val SESSION_TIMEOUT = 120_000L
         private const val SPARE_SPACE = 50L * 1024 * 1024
+        const val MIN_EXPIRY = 60L
+        const val MAX_EXPIRY = 365L * 24 * 60 * 60
+        const val MIN_HIDE_CODE = 4
+        private const val EXPIRY_CHECK = 30_000L
+        private val HIDDEN_SALT = "OnionMessenger/hidden".toByteArray()
         private val DEFAULT_RETRY_DELAYS = listOf(5_000L, 15_000L, 30_000L, 60_000L, 120_000L, 300_000L, 600_000L)
     }
 }

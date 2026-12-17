@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.onionmessenger.app.messenger.Messenger
 import com.onionmessenger.app.Disguise
 import com.onionmessenger.app.OnionMessengerApp
 import com.onionmessenger.app.OnionMessengerApp.LockChange
@@ -105,7 +106,7 @@ fun LockScreen(unlock: suspend (String) -> AppLock.Attempt) = MessagePage {
 private enum class Editing { SET_PASSWORD, CHANGE_PASSWORD, REMOVE_PASSWORD, SET_PIN }
 
 @Composable
-fun PrivacyScreen(app: OnionMessengerApp, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.privacy), onBack) {
+fun PrivacyScreen(app: OnionMessengerApp, onShowChats: () -> Unit, onBack: () -> Unit) = ScrollingPage(stringResource(R.string.privacy), onBack) {
     val options by app.lock.options.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf<Editing?>(null) }
@@ -153,6 +154,26 @@ fun PrivacyScreen(app: OnionMessengerApp, onBack: () -> Unit) = ScrollingPage(st
         }
     }
 
+    Section(stringResource(R.string.hidden_chats)) {
+        Text(stringResource(R.string.hidden_chats_body))
+        var code by remember { mutableStateOf("") }
+        var busy by remember { mutableStateOf(false) }
+        PasswordField(code, { code = it }, stringResource(R.string.hide_code), null, false)
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        Button(
+            {
+                busy = true
+                scope.launch {
+                    app.revealChats(code)
+                    busy = false
+                    code = ""
+                    onShowChats()
+                }
+            },
+            enabled = code.trim().length >= Messenger.MIN_HIDE_CODE && !busy,
+        ) { Text(stringResource(R.string.hidden_show)) }
+    }
+
     Section {
         SwitchRow(stringResource(R.string.screenshots), stringResource(R.string.screenshots_body), checked = options.blockScreenshots) {
             scope.launch { app.setBlockScreenshots(it) }
@@ -173,7 +194,7 @@ fun PrivacyScreen(app: OnionMessengerApp, onBack: () -> Unit) = ScrollingPage(st
 }
 
 @Composable
-private fun Choice(label: String, selected: Boolean, onSelect: () -> Unit) = Row(
+internal fun Choice(label: String, selected: Boolean, onSelect: () -> Unit) = Row(
     Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton, onClick = onSelect).padding(vertical = 8.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {

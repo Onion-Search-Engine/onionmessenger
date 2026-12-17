@@ -16,6 +16,7 @@ iptproxy = "5.10.0"
 i2p = "2.14.1"
 shadow = "9.6.1"
 zxingCore = "3.5.4"
+emoji2 = "1.7.0"
 zxingEmbedded = "4.3.0"
 junit = "4.13.2"
 
@@ -39,6 +40,8 @@ i2p-router = { module = "net.i2p:router", version.ref = "i2p" }
 i2p-streaming = { module = "net.i2p.client:streaming", version.ref = "i2p" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
 zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxingEmbedded" }
+emoji2-bundled = { module = "androidx.emoji2:emoji2-bundled", version.ref = "emoji2" }
+emoji2-picker = { module = "androidx.emoji2:emoji2-emojipicker", version.ref = "emoji2" }
 junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]

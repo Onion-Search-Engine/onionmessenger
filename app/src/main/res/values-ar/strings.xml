@@ -233,4 +233,27 @@
     <string name="disguise_weather">الطقس</string>
     <string name="disguise_notification">افتح لترى الجديد</string>
     <string name="disguise_running">يعمل في الخلفية</string>
+    <string name="session_renewed">بدأ تطبيق %1$s جلسة آمنة جديدة. يحدث هذا بعد إعادة تثبيت التطبيق أو نقله إلى هاتف آخر أو استعادته من نسخة احتياطية. إن لم يفعل %1$s شيئًا من ذلك، فقد يملك شخص آخر مفاتيحه: اسأله بطريقة أخرى.</string>
+    <string name="understood">حسنًا</string>
+    <string name="expiry">الرسائل المؤقتة</string>
+    <string name="expiry_body">تختفي الرسائل الجديدة في هذه المحادثة من الهاتفين بعد المدة المختارة: الرسائل المرسلة من لحظة الإرسال، والمستلمة بعد رؤيتها. يُبلَّغ %1$s ويمكنه تغييرها أيضًا. لا شيء يمنع أحدًا من تصوير رسالة قبل ذلك.</string>
+    <string name="expiry_off">إيقاف</string>
+    <string name="expiry_minutes">%1$d دقيقة</string>
+    <string name="expiry_hour">ساعة واحدة</string>
+    <string name="expiry_day">يوم واحد</string>
+    <string name="expiry_week">أسبوع واحد</string>
+    <string name="expiry_label">تختفي الرسائل بعد %1$s</string>
+    <string name="hide_chat">إخفاء هذه المحادثة</string>
+    <string name="hide_chat_body">تختفي المحادثة من القائمة، ولا تُظهر إشعاراتها اسمًا ولا نصًا. لرؤيتها مجددًا، أدخل الرمز نفسه في الإعدادات، القفل والخصوصية، المحادثات المخفية. لا يمكن استعادة رمز منسي.</string>
+    <string name="hide_code">الرمز</string>
+    <string name="hide_repeat">أعد إدخال الرمز</string>
+    <string name="hide_confirm">إخفاء</string>
+    <string name="unhide_chat">إظهار هذه المحادثة في القائمة مجددًا</string>
+    <string name="hidden_chats">المحادثات المخفية</string>
+    <string name="hidden_chats_body">أدخل رمزًا لإظهار المحادثات المخفية به، إلى أن تغادر التطبيق لمدة دقيقة. لا يقول التطبيق أبدًا إن كان الرمز صحيحًا.</string>
+    <string name="hidden_show">إظهار</string>
+    <string name="hidden_shown">المحادثات المخفية ظاهرة</string>
+    <string name="hidden_hide_again">إخفاء مجددًا</string>
+    <string name="emoji">الرموز التعبيرية</string>
+    <string name="keyboard">لوحة المفاتيح</string>
 </resources>

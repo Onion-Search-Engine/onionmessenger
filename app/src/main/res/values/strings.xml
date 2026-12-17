@@ -236,4 +236,27 @@
     <string name="disguise_weather">Weather</string>
     <string name="disguise_notification">Open to see what is new</string>
     <string name="disguise_running">Running in the background</string>
+    <string name="session_renewed">%1$s\'s app started a new secure session. That happens after the app is reinstalled, moved to another phone or restored from a backup. If %1$s did none of these, someone else may have their keys: ask them in another way.</string>
+    <string name="understood">OK</string>
+    <string name="expiry">Disappearing messages</string>
+    <string name="expiry_body">New messages in this chat disappear from both phones after the chosen time: messages you send at once, messages you receive once you have seen them. %1$s is told and can change it too. Nothing stops anyone from taking a picture of a message first.</string>
+    <string name="expiry_off">Off</string>
+    <string name="expiry_minutes">%1$d minutes</string>
+    <string name="expiry_hour">1 hour</string>
+    <string name="expiry_day">1 day</string>
+    <string name="expiry_week">1 week</string>
+    <string name="expiry_label">Messages disappear after %1$s</string>
+    <string name="hide_chat">Hide this chat</string>
+    <string name="hide_chat_body">The chat leaves the list, and its notifications show no name or text. To see it again, enter the same code in Settings, Lock and privacy, Hidden chats. A forgotten code cannot be recovered.</string>
+    <string name="hide_code">Code</string>
+    <string name="hide_repeat">Repeat code</string>
+    <string name="hide_confirm">Hide</string>
+    <string name="unhide_chat">Show this chat in the list again</string>
+    <string name="hidden_chats">Hidden chats</string>
+    <string name="hidden_chats_body">Enter a code to show the chats hidden under it, until you leave the app for a minute. The app never says whether a code is right.</string>
+    <string name="hidden_show">Show</string>
+    <string name="hidden_shown">Hidden chats are shown</string>
+    <string name="hidden_hide_again">Hide again</string>
+    <string name="emoji">Emoji</string>
+    <string name="keyboard">Keyboard</string>
 </resources>

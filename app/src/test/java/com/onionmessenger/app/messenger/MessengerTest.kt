@@ -47,10 +47,13 @@ class MessengerTest {
         val sessions = SessionStore(vault, profile.identity)
         val requests = RequestStore.open(vault)
         var openRequests = true
+        /** Added to the real time, to let time pass at once. */
+        @Volatile var later = 0L
         val files = FileStore(directory)
         val messenger = Messenger(
             profile, store, sessions, requests, files, listOf(direct, transport), scope,
             autoDownloadLimit = { autoDownloadLimit }, openRequests = { openRequests }, retryDelaysMillis = listOf(50L),
+            now = { System.currentTimeMillis() + later },
         ).also { it.start() }
         val id = profile.identity.fingerprint.hex
 
@@ -435,6 +438,73 @@ class MessengerTest {
         alice.awaitReceived(*Array(10) { "b$it" })
         alice.awaitDelivered()
         bob.awaitDelivered()
+        // Nobody lost anything, so nobody is warned.
+        assertNull(alice.store.conversations.value.contact(bob.id)?.renewed)
+        assertNull(bob.store.conversations.value.contact(alice.id)?.renewed)
+    }
+
+    @Test
+    fun `a contact who starts over is pointed out, until the user has seen it`() = runBlocking<Unit> {
+        introduce()
+        alice.messenger.send(bob.id, "one")
+        bob.awaitReceived("one")
+        bob.messenger.send(alice.id, "two")
+        alice.awaitReceived("two")
+        alice.awaitDelivered()
+        assertNull(alice.store.conversations.value.contact(bob.id)?.renewed)
+        // Bob as after a new installation.
+        bob.sessions.keepOnly { emptySet() }
+        bob.messenger.send(alice.id, "three")
+        alice.awaitReceived("two", "three")
+        assertNotNull(alice.store.conversations.value.contact(bob.id)?.renewed)
+        assertNull(bob.store.conversations.value.contact(alice.id)?.renewed)
+        alice.messenger.dismissRenewal(bob.id)
+        assertNull(alice.store.conversations.value.contact(bob.id)?.renewed)
+    }
+
+    @Test
+    fun `disappearing messages are agreed on and go once their time is up`() = runBlocking<Unit> {
+        introduce()
+        alice.messenger.send(bob.id, "kept")
+        bob.awaitReceived("kept")
+        alice.messenger.setExpiry(bob.id, 300)
+        withTimeout(10_000) { bob.store.conversations.first { it.contact(alice.id)?.expiry == 300L } }
+        alice.messenger.send(bob.id, "gone")
+        bob.awaitReceived("kept", "gone")
+        val received = bob.store.conversations.value.messages.last()
+        assertEquals(300L, received.expiresIn)
+        // Unread, so its time has not begun.
+        assertNull(received.expiresAt)
+        bob.messenger.markRead(alice.id)
+        assertNotNull(bob.store.conversations.value.messages.last().expiresAt)
+        // Meant not to last, so left out of backups.
+        val copy = MemoryVault().apply { write(ConversationStore.ENTRY, bob.store.export(includeMessages = true)) }
+        assertEquals(listOf("kept"), ConversationStore.open(copy).conversations.value.messages.map { it.text })
+
+        for (peer in listOf(alice, bob)) {
+            peer.later = 301_000
+            peer.messenger.deleteExpired()
+            assertEquals(listOf("kept"), peer.store.conversations.value.messages.map { it.text })
+        }
+        // Either side can switch it off again.
+        bob.messenger.setExpiry(alice.id, null)
+        withTimeout(10_000) { alice.store.conversations.first { it.contact(bob.id)?.expiry == null } }
+        alice.messenger.send(bob.id, "kept too")
+        bob.awaitReceived("kept", "kept too")
+        assertNull(bob.store.conversations.value.messages.last().expiresIn)
+    }
+
+    @Test
+    fun `chats are hidden under a code that differs for each profile`() = runBlocking<Unit> {
+        introduce()
+        val key = alice.messenger.hiddenKey("2580")
+        assertEquals(key, alice.messenger.hiddenKey(" 2580 "))
+        assertTrue(key != alice.messenger.hiddenKey("2581"))
+        assertTrue(key != bob.messenger.hiddenKey("2580"))
+        alice.messenger.hide(bob.id, "2580")
+        assertEquals(key, alice.store.conversations.value.contact(bob.id)?.hidden)
+        alice.messenger.hide(bob.id, null)
+        assertNull(alice.store.conversations.value.contact(bob.id)?.hidden)
     }
 
     // --- Files -----------------------------------------------------------------------------------

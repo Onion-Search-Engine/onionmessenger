@@ -145,6 +145,35 @@ again and the app shows a warning. A request under the name of one of your conta
 
 Contacts from before this feature start as unverified.
 
+A contact's app can also **start over** with the same keys, after it was reinstalled, moved to another
+phone or restored from a backup. It then opens a new session while yours still holds the old one, in
+which the contact had written before. The chat and the contact's details then show a warning until you
+tap *OK*: if the contact did none of these things, someone else may have their keys. Two phones that
+start talking at the same moment are not taken for this.
+
+## Chats
+
+**Emoji** can be picked from the button in the message field, or typed with any keyboard. The app draws
+them with a font of its own, the same on every phone, so that an older Android shows newer emoji too
+and nothing has to be downloaded. Before 0.12, Android's default asked Google Play Services for that
+font. Emoji picked lately are kept in memory only.
+
+**Disappearing messages** are set for each chat in its details: off, 5 minutes, 1 hour, 1 day or
+1 week. The contact is told and the same time applies on both phones, to new messages only. A message
+you send is counted from the moment it is sent, a message you receive from the moment you see it, so
+unread messages wait for you. Once their time is up, they are deleted with their files. They are left
+out of backups, and their notifications never show names or text. Both sides need 0.12 or later: an
+older app refuses the change. Nothing stops anyone from photographing a message first.
+
+**Hidden chats** leave the chat list under a code of at least four characters, chosen in the contact's
+details. Their notifications show no names or text, and their unread messages are not counted. To see
+them, enter the code under Settings, Lock and privacy, Hidden chats: they stay on show until you tap
+*Hide again*, lock the app, or leave it for a minute. Any code is accepted, and with one that hides
+nothing the list simply stays as it was, so the app never tells whether a code is right. Several codes
+can be used for different chats. The code is stored only as an Argon2id hash, salted with your own
+fingerprint. A forgotten code cannot be recovered, but adding the contact's code again shows the chat
+in the list again.
+
 ## Contacts and notifications
 
 **Your own name** can be changed under Settings, your profile. Contacts get the new one encrypted, as
@@ -295,8 +324,8 @@ the network sees only roughly how large a file is.
 ### Known limits
 
 - The ratchet recovers from a copied *session*, not from stolen *long-term keys*: with those, someone
-  can start new sessions in your name until you create a new profile. The app does not tell you when
-  a contact starts a new session.
+  can start new sessions in your name until you create a new profile. The app warns when a contact
+  starts a new session while an old one was in use, but it cannot tell a new installation from a thief.
 - Recovery needs an exchange. While only one side writes, no new keys are mixed in.
 - Messages and file keys stay on the phone until you delete the file or the contact, so whoever can
   open the app's storage can read them, ratchet or not. An app password helps only while the key is not
@@ -360,6 +389,13 @@ the lock after one minute and at once in the background, the Calculator icon in 
 plain notification, and screenshots coming out black were all tried. The emergency PIN was tried in a
 debug build: afterwards the welcome screen appeared, and of the app's 17 files, Tor's onion key among
 them, only the new empty lock and a file of Android's own were left.
+
+For 0.12.0-beta, the debug build was tried on an emulator with a contact that could not be reached:
+emoji from the picker in a message and in the chat list, the 1-day and 5-minute settings with their label
+in the chat, a waiting message gone after five minutes, hiding the chat, a wrong code that changed
+nothing, the right code bringing it back, and *Hide again*. Agreeing on the time with the contact, the
+warning about a new session and the deletion on both sides are covered by automated tests with two
+complete messengers; no second phone was used.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and

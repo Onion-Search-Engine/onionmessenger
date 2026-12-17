@@ -233,4 +233,27 @@
     <string name="disguise_weather">Meteorologia</string>
     <string name="disguise_notification">Abra para ver as novidades</string>
     <string name="disguise_running">A funcionar em segundo plano</string>
+    <string name="session_renewed">O aplicativo de %1$s iniciou uma nova sessão segura. Isso acontece quando o aplicativo é reinstalado, passado para outro telefone ou restaurado de um backup. Se %1$s não fez nada disso, outra pessoa pode ter as chaves: pergunte por outro meio.</string>
+    <string name="understood">OK</string>
+    <string name="expiry">Mensagens temporárias</string>
+    <string name="expiry_body">As novas mensagens desta conversa desaparecem dos dois telefones após o tempo escolhido: as enviadas, desde o envio; as recebidas, depois de vistas. %1$s é avisado e também pode mudar isso. Nada impede alguém de fotografar uma mensagem antes.</string>
+    <string name="expiry_off">Desativado</string>
+    <string name="expiry_minutes">%1$d minutos</string>
+    <string name="expiry_hour">1 hora</string>
+    <string name="expiry_day">1 dia</string>
+    <string name="expiry_week">1 semana</string>
+    <string name="expiry_label">As mensagens desaparecem após %1$s</string>
+    <string name="hide_chat">Ocultar esta conversa</string>
+    <string name="hide_chat_body">A conversa sai da lista e as notificações dela não mostram nome nem texto. Para vê-la de novo, digite o mesmo código em Configurações, Bloqueio e privacidade, Conversas ocultas. Um código esquecido não pode ser recuperado.</string>
+    <string name="hide_code">Código</string>
+    <string name="hide_repeat">Repetir código</string>
+    <string name="hide_confirm">Ocultar</string>
+    <string name="unhide_chat">Mostrar esta conversa na lista de novo</string>
+    <string name="hidden_chats">Conversas ocultas</string>
+    <string name="hidden_chats_body">Digite um código para mostrar as conversas ocultas com ele, até sair do aplicativo por um minuto. O aplicativo nunca diz se um código está certo.</string>
+    <string name="hidden_show">Mostrar</string>
+    <string name="hidden_shown">As conversas ocultas estão à vista</string>
+    <string name="hidden_hide_again">Ocultar de novo</string>
+    <string name="emoji">Emoji</string>
+    <string name="keyboard">Teclado</string>
 </resources>

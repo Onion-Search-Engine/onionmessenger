@@ -1,5 +1,14 @@
 package com.onionmessenger.app.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.emoji2.emojipicker.EmojiPickerView
+import androidx.emoji2.emojipicker.RecentEmojiProvider
 import android.text.format.DateUtils
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -68,12 +77,19 @@ fun ChatScreen(
                 Column {
                     Text(contact.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (!contact.verified) Label(stringResource(R.string.unverified), positive = false)
+                    contact.expiry?.let {
+                        Text(
+                            stringResource(R.string.expiry_label, expiryLabel(it)),
+                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }
     }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
             if (contact.keyAlert) KeyAlert(contact)
+            if (contact.renewed != null) RenewalAlert(messenger, contact)
             if (contact.requestSent) {
                 Banner(stringResource(R.string.request_waiting, contact.displayName))
             } else {
@@ -177,35 +193,88 @@ private fun MessageBubble(message: Message, content: @Composable () -> Unit) = C
     )
 }
 
+/** Emoji picked lately, in memory only: the picker would otherwise store them unencrypted. */
+private object RecentEmoji : RecentEmojiProvider {
+    private val recent = ArrayDeque<String>()
+
+    override fun recordSelection(emoji: String) = synchronized(recent) {
+        recent.remove(emoji)
+        recent.addFirst(emoji)
+        while (recent.size > 24) recent.removeLast()
+    }
+
+    override suspend fun getRecentEmojiList(): List<String> = synchronized(recent) { recent.toList() }
+}
+
 @Composable
 private fun Composer(attach: @Composable () -> Unit, onSend: suspend (String) -> Unit) {
-    var text by rememberSaveable { mutableStateOf("") }
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var emoji by rememberSaveable { mutableStateOf(false) }
+    val keyboard = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
+    val text = field.text
     val tooLong = text.toByteArray().size > Messenger.MAX_TEXT_BYTES
-    Row(
-        Modifier.padding(start = 4.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        attach()
-        OutlinedTextField(
-            value = text,
-            onValueChange = { text = it },
-            placeholder = { Text(stringResource(R.string.message_label)) },
-            shape = RoundedCornerShape(28.dp),
-            isError = tooLong,
-            supportingText = if (tooLong) { { Text(stringResource(R.string.message_too_long)) } } else null,
-            maxLines = 5,
-            modifier = Modifier.weight(1f),
-        )
-        FilledIconButton(
-            onClick = {
-                val message = text.trim()
-                text = ""
-                scope.launch { onSend(message) }
-            },
-            enabled = text.isNotBlank() && !tooLong,
-            modifier = Modifier.size(52.dp),
-        ) { SmallIcon(R.drawable.ic_send, stringResource(R.string.send)) }
+    // The picker takes the place of the keyboard, and the back button closes it as it would the keyboard.
+    BackHandler(enabled = emoji) { emoji = false }
+    Column {
+        Row(
+            Modifier.padding(start = 4.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            attach()
+            OutlinedTextField(
+                value = field,
+                onValueChange = { field = it },
+                placeholder = { Text(stringResource(R.string.message_label)) },
+                shape = RoundedCornerShape(28.dp),
+                isError = tooLong,
+                supportingText = if (tooLong) { { Text(stringResource(R.string.message_too_long)) } } else null,
+                leadingIcon = {
+                    IconButton({
+                        if (emoji) keyboard?.show() else keyboard?.hide()
+                        emoji = !emoji
+                    }) {
+                        if (emoji) SmallIcon(R.drawable.ic_keyboard, stringResource(R.string.keyboard))
+                        else SmallIcon(R.drawable.ic_emoji, stringResource(R.string.emoji))
+                    }
+                },
+                maxLines = 5,
+                modifier = Modifier.weight(1f).onFocusChanged { if (it.isFocused && emoji) keyboard?.hide() },
+            )
+            FilledIconButton(
+                onClick = {
+                    val message = text.trim()
+                    field = TextFieldValue()
+                    scope.launch { onSend(message) }
+                },
+                enabled = text.isNotBlank() && !tooLong,
+                modifier = Modifier.size(52.dp),
+            ) { SmallIcon(R.drawable.ic_send, stringResource(R.string.send)) }
+        }
+        if (emoji) {
+            AndroidView(
+                factory = { context ->
+                    EmojiPickerView(context).apply {
+                        setRecentEmojiProvider(RecentEmoji)
+                        emojiGridColumns = 8
+                    }
+                },
+                update = { view ->
+                    view.setOnEmojiPickedListener { picked ->
+                        field = field.inserting(picked.emoji)
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().height(300.dp),
+            )
+        }
     }
+}
+
+/** Puts [insert] in place of the selection, with the cursor after it. */
+private fun TextFieldValue.inserting(insert: String): TextFieldValue {
+    val start = minOf(selection.start, selection.end)
+    val end = maxOf(selection.start, selection.end)
+    val updated = text.replaceRange(start, end, insert)
+    return TextFieldValue(updated, TextRange(start + insert.length))
 }

@@ -185,3 +185,27 @@ fun VerifyScreen(app: AppState.Running, contact: Contact, onBack: () -> Unit) =
 internal fun KeyAlert(contact: Contact) = Surface(color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth()) {
     Text(stringResource(R.string.key_alert, contact.displayName), Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.bodyMedium)
 }
+
+/** Another session can mean a new installation, or someone else with the contact's keys. */
+@Composable
+internal fun RenewalAlert(messenger: Messenger, contact: Contact) =
+    Surface(color = MaterialTheme.colorScheme.tertiaryContainer, modifier = Modifier.fillMaxWidth()) {
+        val scope = rememberCoroutineScope()
+        Column(Modifier.padding(16.dp, 8.dp)) {
+            Text(stringResource(R.string.session_renewed, contact.displayName), style = MaterialTheme.typography.bodyMedium)
+            TextButton({ scope.launch { messenger.dismissRenewal(contact.id) } }, Modifier.align(Alignment.End)) {
+                Text(stringResource(R.string.understood))
+            }
+        }
+    }
+
+/** The times a chat can keep its messages for, in seconds. */
+internal val EXPIRY_CHOICES = listOf(5L * 60, 60L * 60, 24L * 60 * 60, 7L * 24 * 60 * 60)
+
+@Composable
+internal fun expiryLabel(seconds: Long): String = when (seconds) {
+    60L * 60 -> stringResource(R.string.expiry_hour)
+    24L * 60 * 60 -> stringResource(R.string.expiry_day)
+    7L * 24 * 60 * 60 -> stringResource(R.string.expiry_week)
+    else -> stringResource(R.string.expiry_minutes, (seconds / 60).toInt())
+}

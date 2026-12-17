@@ -62,7 +62,11 @@ data class SharedFile(
     val keyBytes: ByteArray get() = Base64.getDecoder().decode(key)
 }
 
-/** @property text for a [file], its name. */
+/**
+ * @property text for a [file], its name.
+ * @property expiresIn for a message that is to disappear, the seconds it is kept once seen.
+ * @property expiresAt when the message disappears, once that is known.
+ */
 @Serializable
 data class Message(
     val id: String,
@@ -71,6 +75,8 @@ data class Message(
     val sentAt: Long,
     val status: MessageStatus,
     val file: SharedFile? = null,
+    val expiresIn: Long? = null,
+    val expiresAt: Long? = null,
 ) {
     val isOutgoing: Boolean get() = status != MessageStatus.RECEIVED
 
@@ -136,6 +142,8 @@ class ConversationStore private constructor(
     }
 
     private fun withoutFile(message: Message): Message? {
+        // Meant not to last, so not to be kept in a backup either.
+        if (message.expiresIn != null) return null
         val file = message.file ?: return message
         return when {
             !message.isOutgoing -> message.copy(
@@ -166,6 +174,10 @@ class ConversationStore private constructor(
         val awaiting: Boolean = false,
         val requestSent: Boolean = false,
         val invite: String? = null,
+        val expiry: Long? = null,
+        val expirySent: Boolean = true,
+        val renewed: Long? = null,
+        val hidden: String? = null,
     )
 
     @Serializable
@@ -174,7 +186,7 @@ class ConversationStore private constructor(
     companion object {
         internal const val ENTRY = "conversations"
         private const val VERSION = 1
-        private val json = Json { encodeDefaults = true }
+        private val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
 
         fun open(vault: Vault, dispatcher: CoroutineDispatcher = Dispatchers.IO): ConversationStore =
             ConversationStore(vault, vault.read(ENTRY)?.let(::decode) ?: Conversations(), dispatcher)
@@ -200,6 +212,10 @@ class ConversationStore private constructor(
                     contact.awaiting,
                     contact.requestSent,
                     contact.invite,
+                    contact.expiry,
+                    contact.expirySent,
+                    contact.renewed,
+                    contact.hidden,
                 )
             }
             return json.encodeToString(Stored(VERSION, contacts, data.messages)).toByteArray()
@@ -232,6 +248,10 @@ class ConversationStore private constructor(
                         contact.awaiting,
                         contact.requestSent,
                         contact.invite,
+                        contact.expiry,
+                        contact.expirySent,
+                        contact.renewed,
+                        contact.hidden,
                     )
                 },
                 stored.messages,

@@ -89,7 +89,10 @@ private const val DETAILS = "details:"
 @Composable
 fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: Boolean) {
     var screen by rememberSaveable { mutableStateOf(if (running.showBackgroundGuide) BACKGROUND_GUIDE else CHATS) }
-    val conversations by running.store.conversations.collectAsStateWithLifecycle()
+    val stored by running.store.conversations.collectAsStateWithLifecycle()
+    val revealed by app.revealedChats.collectAsStateWithLifecycle()
+    // Hidden chats are left out everywhere, their unread messages included, unless their code was given.
+    val conversations = stored.copy(contacts = stored.contacts.filter { it.hidden == null || it.hidden == revealed })
     val parent = when {
         screen.startsWith(DETAILS) -> CHAT + screen.removePrefix(DETAILS)
         screen.startsWith(VERIFY) -> DETAILS + screen.removePrefix(VERIFY)
@@ -128,10 +131,18 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
                 onDetails = { screen = DETAILS + chatContact.id }, onBack = back,
             )
         }
-        detailsContact != null -> ContactScreen(running.messenger, detailsContact, onBack = back, onVerify = { screen = VERIFY + detailsContact.id }, onRemove = {
-            screen = CHATS
-            scope.launch { running.messenger.removeContact(detailsContact.id) }
-        })
+        detailsContact != null -> ContactScreen(
+            running.messenger, detailsContact, onBack = back, onVerify = { screen = VERIFY + detailsContact.id },
+            onRemove = {
+                screen = CHATS
+                scope.launch { running.messenger.removeContact(detailsContact.id) }
+            },
+            // Out of sight at once, and not on show again until the code is given.
+            onHidden = {
+                app.revealedChats.value = null
+                screen = CHATS
+            },
+        )
         verifyContact != null -> VerifyScreen(running, verifyContact, back)
         screen == REQUESTS || screen == REQUESTS_FROM_CHATS -> {
             OnScreen(app, MessageNotifier.REQUESTS)
@@ -145,7 +156,7 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
         screen == CONNECTIONS -> ConnectionsScreen(running, back)
         screen == BRIDGES || screen == BRIDGES_FROM_CHATS -> BridgesScreen(running, back)
         screen == LANGUAGE -> LanguageScreen(back)
-        screen == PRIVACY -> PrivacyScreen(app, back)
+        screen == PRIVACY -> PrivacyScreen(app, onShowChats = { screen = CHATS }, onBack = back)
         screen == DOWNLOADS -> DownloadsScreen(running, back)
         screen == BACKGROUND -> BackgroundScreen(back)
         screen == BACKGROUND_GUIDE -> {
@@ -167,6 +178,8 @@ fun MessengerScreens(app: OnionMessengerApp, running: AppState.Running, online: 
                 onAddContact = { screen = ADD_CONTACT },
                 onOpenChat = { screen = CHAT + it },
                 onBridges = { screen = BRIDGES_FROM_CHATS },
+                hiddenShown = revealed != null && conversations.contacts.any { it.hidden != null },
+                onHideAgain = { app.revealedChats.value = null },
             )
         }
     }
@@ -214,6 +227,8 @@ private fun ChatsScreen(
     onAddContact: () -> Unit,
     onOpenChat: (String) -> Unit,
     onBridges: () -> Unit,
+    hiddenShown: Boolean,
+    onHideAgain: () -> Unit,
 ) = Scaffold(
     topBar = {
         BackTopBar(onBack = null) {
@@ -239,6 +254,14 @@ private fun ChatsScreen(
         ConnectionStatus(app.transports, online, onConnect)
         if (online) TorHint(app, onBridges)
         if (requests > 0) RequestsRow(requests, onRequests)
+        if (hiddenShown) {
+            ListItem(
+                leadingContent = { SmallIcon(R.drawable.ic_lock) },
+                headlineContent = { Text(stringResource(R.string.hidden_shown)) },
+                trailingContent = { TextButton(onHideAgain) { Text(stringResource(R.string.hidden_hide_again)) } },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+            )
+        }
         if (conversations.contacts.isEmpty()) {
             Column(
                 Modifier.fillMaxWidth().padding(32.dp),
