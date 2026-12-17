@@ -480,4 +480,7 @@
     <string name="video_cover_help">Slide to check any moment as it will be sent. Drag to cover an area for the whole video; tap a frame to uncover it.</string>
     <string name="video_keep">Blur all but one area</string>
     <string name="video_keep_help">Drag over the area to keep clear. Everything else is blurred, and faces in it are still covered.</string>
+    <string name="send_minimum">Smallest</string>
+    <string name="send_minimum_body">Pictures up to 800 pixels, videos at 240p and 12 frames a second, voice at the lowest quality, for slow, blocked or costly connections. On mobile data, nothing is downloaded without asking.</string>
+    <string name="send_about">About %1$s</string>
 </resources>

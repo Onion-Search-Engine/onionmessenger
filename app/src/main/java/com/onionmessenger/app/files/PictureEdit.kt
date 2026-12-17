@@ -171,7 +171,6 @@ object PictureEdit {
         canvas.drawText(FACE, area.centerX(), area.centerY() - bounds.exactCenterY(), paint)
     }
 
-    /** Only the image: a JPEG has nothing else unless one adds it. [small] for saving data: about a fifth of the bytes. */
     /** A picture ready to send, and the extension its name gets. */
     class Encoded(val bytes: ByteArray, val extension: String)
 

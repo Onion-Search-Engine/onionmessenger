@@ -14,6 +14,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -23,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -80,6 +82,19 @@ import kotlinx.coroutines.withContext
 internal fun fileSize(bytes: Long): String = Formatter.formatShortFileSize(LocalContext.current, bytes)
 
 /** Pictures taken or edited in the app have no name of their own, nor a date in it. */
+/** How large this one file is sent, starting from the setting, and roughly how large it becomes. */
+@Composable
+private fun SizeChoice(chosen: SendSize, estimate: Long?, onChoose: (SendSize) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (level in SendSize.entries) {
+                FilterChip(chosen == level, { onChoose(level) }, label = { Text(stringResource(sizeLabel(level))) })
+            }
+        }
+        if (estimate != null) Text(stringResource(R.string.send_about, fileSize(estimate)), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
 private const val PICTURE_NAME = "picture"
 private const val VIDEO_NAME = "video.mp4"
 
@@ -112,7 +127,6 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
     val state by (context.applicationContext as OnionMessengerApp).state.collectAsStateWithLifecycle()
     val settings = (state as? AppState.Running)?.settings
     val size = SendSize.of(settings?.settings?.collectAsStateWithLifecycle()?.value?.sendSize ?: SendSize.NORMAL.name)
-    fun sendSize() = size
 
     suspend fun sendSmallerVideo(file: PickedFile, at: SendSize, cover: VideoFaces.Cover?) {
         shrinking = 0
@@ -178,7 +192,10 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             try {
                 when {
                     cover != null -> sendSmallerVideo(file, at, cover)
-                    !file.shrinksAt(at) -> messenger.sendFile(contact.id, file.name, file::copyTo)
+                    !file.shrinksAt(at) -> {
+                        if ((file.size ?: 0) > FileStore.MAX_SIZE) throw FileTooLargeException()
+                        messenger.sendFile(contact.id, file.name, file::copyTo)
+                    }
                     file.isPicture -> messenger.sendFile(contact.id, file.nameAt(at)) { file.copySmaller(it, at) }
                     else -> sendSmallerVideo(file, at, null)
                 }
@@ -202,7 +219,8 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         try {
             val file = PickedFile.inspect(context, chosen)
             // A video made smaller is checked once it is.
-            if ((file.size ?: 0) > FileStore.MAX_SIZE && !(file.isVideo && sendSize().shrinks)) throw FileTooLargeException()
+            // A video can be made smaller, which the send dialog offers.
+            if ((file.size ?: 0) > FileStore.MAX_SIZE && !file.isVideo) throw FileTooLargeException()
             picked = file
         } catch (e: IOException) {
             uri = null
@@ -269,6 +287,11 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         )
     }
     picked?.let { file ->
+        var chosen by remember(file) { mutableStateOf(size) }
+        val shrinkable = file.shrinksAt(SendSize.NORMAL)
+        val estimate by produceState<Long?>(null, file, chosen) {
+            value = if (file.isVideo) withContext(Dispatchers.IO) { VideoShrinker.estimate(context, file.source, chosen) } else null
+        }
         AlertDialog(
             onDismissRequest = { uri = null },
             title = { Text(stringResource(R.string.send_file_title)) },
@@ -276,23 +299,18 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(listOfNotNull(file.name, file.size?.let { fileSize(it) }).joinToString(" · "), fontWeight = FontWeight.Medium)
                     Text(stringResource(if (file.isVideo) R.string.send_file_video else if (file.isCleaned) R.string.send_file_picture else R.string.send_file_other))
-                    if (file.shrinksAt(size)) Text(stringResource(if (file.isVideo) R.string.send_smaller_video else R.string.send_smaller_picture))
+                    if (shrinkable) SizeChoice(chosen, estimate) { chosen = it }
+                    if (file.shrinksAt(chosen)) Text(stringResource(if (file.isVideo) R.string.send_smaller_video else R.string.send_smaller_picture))
                 }
             },
             confirmButton = {
                 TextButton({
                     uri = null
-                    send(file, size)
+                    send(file, chosen)
                 }) { Text(stringResource(R.string.send)) }
             },
             dismissButton = {
                 Row {
-                    if (file.shrinksAt(size)) {
-                        TextButton({
-                            uri = null
-                            send(file, SendSize.ORIGINAL)
-                        }) { Text(stringResource(R.string.send_original)) }
-                    }
                     if (file.isPicture) {
                         TextButton({
                             uri = null
@@ -311,7 +329,7 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                     if (file.isVideo) {
                         TextButton({
                             uri = null
-                            covering = file.source to { cover -> send(file, size, cover) }
+                            covering = file.source to { cover -> send(file, chosen, cover) }
                         }) { Text(stringResource(R.string.picture_cover)) }
                     }
                     TextButton({ uri = null }) { Text(stringResource(R.string.cancel)) }
@@ -328,6 +346,10 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
         )
     }
     if (notShrunk == null && covering == null) recorded?.let { file ->
+        var chosen by remember(file) { mutableStateOf(size) }
+        val estimate by produceState<Long?>(null, file, chosen) {
+            value = withContext(Dispatchers.IO) { VideoShrinker.estimate(context, Uri.fromFile(file), chosen) }
+        }
         AlertDialog(
             onDismissRequest = {},
             title = { Text(stringResource(R.string.video_send_title)) },
@@ -335,17 +357,17 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(fileSize(file.length()), fontWeight = FontWeight.Medium)
                     Text(stringResource(R.string.video_recorded_body))
-                    if (size.shrinks) Text(stringResource(R.string.send_smaller_video))
+                    SizeChoice(chosen, estimate) { chosen = it }
+                    if (chosen.shrinks) Text(stringResource(R.string.send_smaller_video))
                 }
             },
             confirmButton = {
-                TextButton({ recorded = null; sendRecording(file, size) }) { Text(stringResource(R.string.send)) }
+                TextButton({ recorded = null; sendRecording(file, chosen) }) { Text(stringResource(R.string.send)) }
             },
             dismissButton = {
                 Row {
-                    if (size.shrinks) TextButton({ recorded = null; sendRecording(file, SendSize.ORIGINAL) }) { Text(stringResource(R.string.send_original)) }
                     TextButton({
-                        covering = Uri.fromFile(file) to { cover -> recorded = null; sendRecording(file, size, cover) }
+                        covering = Uri.fromFile(file) to { cover -> recorded = null; sendRecording(file, chosen, cover) }
                     }) { Text(stringResource(R.string.picture_cover)) }
                     TextButton({ recorded = null; dropRecording(file) }) { Text(stringResource(R.string.cancel)) }
                 }

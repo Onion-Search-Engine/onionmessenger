@@ -477,4 +477,7 @@
     <string name="video_cover_help">Desliza para revisar cualquier momento tal como se enviará. Arrastra para tapar una zona en todo el vídeo; toca un marco para destaparla.</string>
     <string name="video_keep">Desenfocar todo menos una zona</string>
     <string name="video_keep_help">Arrastra sobre la zona que quieres mantener nítida. Todo lo demás se desenfoca, y las caras dentro siguen tapadas.</string>
+    <string name="send_minimum">Lo más pequeño</string>
+    <string name="send_minimum_body">Imágenes de hasta 800 píxeles, vídeos a 240p y 12 fotogramas por segundo, voz en la calidad más baja, para conexiones lentas, bloqueadas o caras. Con datos móviles, nada se descarga sin preguntar.</string>
+    <string name="send_about">Unos %1$s</string>
 </resources>

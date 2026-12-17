@@ -24,7 +24,8 @@ notes_self notes_self_body notes_self_write notes_self_add picture_emoji
 data_saver data_saver_body check check_menu check_body check_phone check_no_network check_no_network_body check_not_validated check_not_validated_body check_network check_restricted check_restricted_body check_battery check_battery_body check_clock check_clock_manual check_clock_body check_tor_blocked check_tor_blocked_bridges check_none_on check_contacts check_contacts_fine check_contacts_unreachable check_contacts_unreachable_body check_data check_data_used check_data_saver_on check_data_saver_off check_kind_vpn check_kind_wifi check_kind_mobile guide guide_menu guide_body guide_limits_title guide_limits guide_verify_title guide_verify guide_lock_title guide_lock guide_taken_title guide_taken guide_media_title guide_media guide_located_title guide_located guide_censored_title guide_censored guide_install_title guide_install guide_phone_title guide_phone
 data_downloads send_size send_normal send_normal_body send_original_level send_original_body send_smaller_picture send_smaller_video send_original video_not_shrunk video_not_shrunk_body
 camera_photo camera_video camera_sound_on camera_sound_off camera_record camera_stop_recording video_send_title video_recorded_body
-video_cover video_finding_faces video_faces video_no_faces video_cover_help video_keep video_keep_help'''.split()
+video_cover video_finding_faces video_faces video_no_faces video_cover_help video_keep video_keep_help
+send_minimum send_minimum_body send_about'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -502,7 +503,10 @@ Faces found at %1$d of %2$d moments. Faces in profile, turned away or far off ma
 No faces found. Faces in profile, turned away or far off may be missed: mark them by hand.
 Slide to check any moment as it will be sent. Drag to cover an area for the whole video; tap a frame to uncover it.
 Blur all but one area
-Drag over the area to keep clear. Everything else is blurred, and faces in it are still covered.'''
+Drag over the area to keep clear. Everything else is blurred, and faces in it are still covered.
+Smallest
+Pictures up to 800 pixels, videos at 240p and 12 frames a second, voice at the lowest quality, for slow, blocked or costly connections. On mobile data, nothing is downloaded without asking.
+About %1$s'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -979,7 +983,10 @@ Gesichter an %1$d von %2$d Stellen gefunden. Gesichter im Profil, abgewandt oder
 Keine Gesichter gefunden. Gesichter im Profil, abgewandt oder weit weg können fehlen: markiere sie von Hand.
 Schieben, um jede Stelle so zu prüfen, wie sie gesendet wird. Ziehen, um einen Bereich im ganzen Video zu verdecken; einen Rahmen antippen, um ihn freizugeben.
 Alles außer einem Bereich verwischen
-Ziehe über den Bereich, der klar bleiben soll. Alles andere wird verwischt, Gesichter darin bleiben verdeckt.'''
+Ziehe über den Bereich, der klar bleiben soll. Alles andere wird verwischt, Gesichter darin bleiben verdeckt.
+Am kleinsten
+Bilder bis 800 Pixel, Videos mit 240p und 12 Bildern pro Sekunde, Sprache in niedrigster Qualität, für langsame, gesperrte oder teure Verbindungen. Über mobile Daten wird nichts ohne Nachfrage heruntergeladen.
+Etwa %1$s'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1456,7 +1463,10 @@ Visages trouvés à %1$d moments sur %2$d. Les visages de profil, détournés ou
 Aucun visage trouvé. Les visages de profil, détournés ou lointains peuvent échapper : marquez-les à la main.
 Faites glisser pour vérifier chaque moment tel qu’il sera envoyé. Tracez une zone pour la masquer dans toute la vidéo ; touchez un cadre pour la démasquer.
 Flouter tout sauf une zone
-Tracez la zone à garder nette. Tout le reste est flouté, et les visages qui s’y trouvent restent masqués.'''
+Tracez la zone à garder nette. Tout le reste est flouté, et les visages qui s’y trouvent restent masqués.
+Le plus petit
+Images jusqu’à 800 pixels, vidéos en 240p à 12 images par seconde, voix en qualité minimale, pour les connexions lentes, bloquées ou coûteuses. Sur les données mobiles, rien n’est téléchargé sans demander.
+Environ %1$s'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -1933,7 +1943,10 @@ Caras encontradas en %1$d de %2$d momentos. Las caras de perfil, de espaldas o l
 No se han encontrado caras. Las caras de perfil, de espaldas o lejanas pueden escaparse: márcalas a mano.
 Desliza para revisar cualquier momento tal como se enviará. Arrastra para tapar una zona en todo el vídeo; toca un marco para destaparla.
 Desenfocar todo menos una zona
-Arrastra sobre la zona que quieres mantener nítida. Todo lo demás se desenfoca, y las caras dentro siguen tapadas.'''
+Arrastra sobre la zona que quieres mantener nítida. Todo lo demás se desenfoca, y las caras dentro siguen tapadas.
+Lo más pequeño
+Imágenes de hasta 800 píxeles, vídeos a 240p y 12 fotogramas por segundo, voz en la calidad más baja, para conexiones lentas, bloqueadas o caras. Con datos móviles, nada se descarga sin preguntar.
+Unos %1$s'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2410,7 +2423,10 @@ Rostos encontrados em %1$d de %2$d momentos. Rostos de perfil, virados ou distan
 Nenhum rosto encontrado. Rostos de perfil, virados ou distantes podem escapar: marque-os à mão.
 Deslize para conferir qualquer momento como será enviado. Arraste para cobrir uma área no vídeo inteiro; toque num quadro para descobri-la.
 Desfocar tudo menos uma área
-Arraste sobre a área que deve ficar nítida. Todo o resto é desfocado, e os rostos nela continuam cobertos.'''
+Arraste sobre a área que deve ficar nítida. Todo o resto é desfocado, e os rostos nela continuam cobertos.
+O menor
+Imagens até 800 pixels, vídeos em 240p a 12 quadros por segundo, voz na qualidade mais baixa, para conexões lentas, bloqueadas ou caras. Nos dados móveis, nada é baixado sem perguntar.
+Cerca de %1$s'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -2887,7 +2903,10 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Лица не найдены. Лица в профиль, отвёрнутые или далёкие могут быть пропущены: отметьте их вручную.
 Двигайте ползунок, чтобы проверить любой момент так, как он будет отправлен. Проведите, чтобы скрыть область на всём видео; нажмите на рамку, чтобы убрать её.
 Размыть всё, кроме одной области
-Проведите по области, которая останется чёткой. Всё остальное размывается, а лица в ней всё равно скрыты.'''
+Проведите по области, которая останется чёткой. Всё остальное размывается, а лица в ней всё равно скрыты.
+Минимальный
+Фото до 800 пикселей, видео 240p и 12 кадров в секунду, голос в самом низком качестве — для медленных, заблокированных или дорогих соединений. По мобильной сети ничего не загружается без вопроса.
+Около %1$s'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -3364,7 +3383,10 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 没有找到人脸。侧脸、背对或远处的人脸可能漏掉：请手动标出。
 拖动滑块，查看任一时刻发送时的样子。拖画可在整段视频中遮住一个区域；点按框可取消。
 除一个区域外全部模糊
-拖画要保持清晰的区域。其余部分都会模糊，区域内的人脸仍会被遮住。'''
+拖画要保持清晰的区域。其余部分都会模糊，区域内的人脸仍会被遮住。
+最小
+图片最大 800 像素，视频为 240p、每秒 12 帧，语音为最低音质，适合缓慢、受封锁或昂贵的连接。使用移动数据时，不经询问不会下载任何内容。
+约 %1$s'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -3841,7 +3863,10 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 얼굴을 찾지 못했습니다. 옆얼굴, 돌린 얼굴, 먼 얼굴은 놓칠 수 있으니 직접 표시하세요.
 슬라이더로 보낼 모습 그대로 아무 순간이나 확인하세요. 드래그하면 동영상 전체에서 그 영역을 가리고, 테두리를 탭하면 해제합니다.
 한 영역만 빼고 모두 흐리게
-선명하게 둘 영역을 드래그하세요. 나머지는 모두 흐려지고, 그 안의 얼굴은 계속 가려집니다.'''
+선명하게 둘 영역을 드래그하세요. 나머지는 모두 흐려지고, 그 안의 얼굴은 계속 가려집니다.
+가장 작게
+사진은 최대 800픽셀, 동영상은 240p에 초당 12프레임, 음성은 가장 낮은 음질로 보냅니다. 느리거나 차단되었거나 비싼 연결에 알맞습니다. 모바일 데이터에서는 묻지 않고 아무것도 내려받지 않습니다.
+약 %1$s'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -4318,7 +4343,10 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 顔は見つかりませんでした。横顔、後ろ向き、遠くの顔は見落とすことがあるので、手で指定してください。
 スライダーで、送信される状態のままどの場面でも確認できます。ドラッグすると動画全体でその範囲を隠し、枠をタップすると解除します。
 1 か所以外をすべてぼかす
-はっきり残す範囲をドラッグしてください。それ以外はすべてぼかされ、範囲内の顔も隠されたままです。'''
+はっきり残す範囲をドラッグしてください。それ以外はすべてぼかされ、範囲内の顔も隠されたままです。
+最小
+写真は最大 800 ピクセル、動画は 240p・毎秒 12 フレーム、音声は最低音質。遅い、遮断された、または高価な回線向けです。モバイルデータでは確認なしに何もダウンロードしません。
+約 %1$s'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -4795,7 +4823,10 @@ Wi-Fi
 لم يُعثر على وجوه. قد تفوت الوجوه الجانبية أو المُدارة أو البعيدة: حدّدها يدويًا.
 اسحب المؤشر لتتحقق من أي لحظة كما ستُرسل. اسحب لتغطية منطقة في الفيديو كله؛ انقر على إطار لإزالته.
 تمويه كل شيء عدا منطقة واحدة
-اسحب فوق المنطقة التي تبقى واضحة. يُموَّه كل ما سواها، وتبقى الوجوه فيها مغطاة.'''
+اسحب فوق المنطقة التي تبقى واضحة. يُموَّه كل ما سواها، وتبقى الوجوه فيها مغطاة.
+الأصغر
+صور حتى 800 بكسل، وفيديو بدقة 240p و12 إطارًا في الثانية، وصوت بأدنى جودة، للاتصالات البطيئة أو المحجوبة أو المكلفة. على بيانات الجوال لا يُنزَّل شيء دون سؤال.
+نحو %1$s'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -5272,7 +5303,10 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 چهره‌ای پیدا نشد. چهره‌های نیم‌رخ، برگشته یا دور ممکن است جا بمانند: آن‌ها را دستی علامت بزنید.
 لغزنده را بکشید تا هر لحظه را همان‌طور که فرستاده می‌شود ببینید. برای پوشاندن یک ناحیه در کل ویدیو بکشید؛ برای برداشتن، روی کادر بزنید.
 محو کردن همه‌چیز جز یک ناحیه
-روی ناحیه‌ای که باید واضح بماند بکشید. باقی همه محو می‌شود و چهره‌های داخل آن همچنان پوشیده می‌مانند.'''
+روی ناحیه‌ای که باید واضح بماند بکشید. باقی همه محو می‌شود و چهره‌های داخل آن همچنان پوشیده می‌مانند.
+کوچک‌ترین
+عکس‌ها تا ۸۰۰ پیکسل، ویدیو با کیفیت 240p و ۱۲ فریم در ثانیه، صدا با کمترین کیفیت، برای اتصال‌های کند، مسدود یا گران. با داده تلفن همراه، هیچ چیز بدون پرسش دانلود نمی‌شود.
+حدود %1$s'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

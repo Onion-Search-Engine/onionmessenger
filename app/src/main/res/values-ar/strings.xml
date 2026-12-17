@@ -477,4 +477,7 @@
     <string name="video_cover_help">اسحب المؤشر لتتحقق من أي لحظة كما ستُرسل. اسحب لتغطية منطقة في الفيديو كله؛ انقر على إطار لإزالته.</string>
     <string name="video_keep">تمويه كل شيء عدا منطقة واحدة</string>
     <string name="video_keep_help">اسحب فوق المنطقة التي تبقى واضحة. يُموَّه كل ما سواها، وتبقى الوجوه فيها مغطاة.</string>
+    <string name="send_minimum">الأصغر</string>
+    <string name="send_minimum_body">صور حتى 800 بكسل، وفيديو بدقة 240p و12 إطارًا في الثانية، وصوت بأدنى جودة، للاتصالات البطيئة أو المحجوبة أو المكلفة. على بيانات الجوال لا يُنزَّل شيء دون سؤال.</string>
+    <string name="send_about">نحو %1$s</string>
 </resources>

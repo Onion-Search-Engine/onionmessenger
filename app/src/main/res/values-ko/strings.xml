@@ -477,4 +477,7 @@
     <string name="video_cover_help">슬라이더로 보낼 모습 그대로 아무 순간이나 확인하세요. 드래그하면 동영상 전체에서 그 영역을 가리고, 테두리를 탭하면 해제합니다.</string>
     <string name="video_keep">한 영역만 빼고 모두 흐리게</string>
     <string name="video_keep_help">선명하게 둘 영역을 드래그하세요. 나머지는 모두 흐려지고, 그 안의 얼굴은 계속 가려집니다.</string>
+    <string name="send_minimum">가장 작게</string>
+    <string name="send_minimum_body">사진은 최대 800픽셀, 동영상은 240p에 초당 12프레임, 음성은 가장 낮은 음질로 보냅니다. 느리거나 차단되었거나 비싼 연결에 알맞습니다. 모바일 데이터에서는 묻지 않고 아무것도 내려받지 않습니다.</string>
+    <string name="send_about">약 %1$s</string>
 </resources>

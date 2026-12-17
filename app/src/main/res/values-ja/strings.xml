@@ -477,4 +477,7 @@
     <string name="video_cover_help">スライダーで、送信される状態のままどの場面でも確認できます。ドラッグすると動画全体でその範囲を隠し、枠をタップすると解除します。</string>
     <string name="video_keep">1 か所以外をすべてぼかす</string>
     <string name="video_keep_help">はっきり残す範囲をドラッグしてください。それ以外はすべてぼかされ、範囲内の顔も隠されたままです。</string>
+    <string name="send_minimum">最小</string>
+    <string name="send_minimum_body">写真は最大 800 ピクセル、動画は 240p・毎秒 12 フレーム、音声は最低音質。遅い、遮断された、または高価な回線向けです。モバイルデータでは確認なしに何もダウンロードしません。</string>
+    <string name="send_about">約 %1$s</string>
 </resources>

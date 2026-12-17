@@ -477,4 +477,7 @@
     <string name="video_cover_help">Schieben, um jede Stelle so zu prüfen, wie sie gesendet wird. Ziehen, um einen Bereich im ganzen Video zu verdecken; einen Rahmen antippen, um ihn freizugeben.</string>
     <string name="video_keep">Alles außer einem Bereich verwischen</string>
     <string name="video_keep_help">Ziehe über den Bereich, der klar bleiben soll. Alles andere wird verwischt, Gesichter darin bleiben verdeckt.</string>
+    <string name="send_minimum">Am kleinsten</string>
+    <string name="send_minimum_body">Bilder bis 800 Pixel, Videos mit 240p und 12 Bildern pro Sekunde, Sprache in niedrigster Qualität, für langsame, gesperrte oder teure Verbindungen. Über mobile Daten wird nichts ohne Nachfrage heruntergeladen.</string>
+    <string name="send_about">Etwa %1$s</string>
 </resources>

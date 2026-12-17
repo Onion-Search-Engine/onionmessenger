@@ -477,4 +477,7 @@
     <string name="video_cover_help">拖动滑块，查看任一时刻发送时的样子。拖画可在整段视频中遮住一个区域；点按框可取消。</string>
     <string name="video_keep">除一个区域外全部模糊</string>
     <string name="video_keep_help">拖画要保持清晰的区域。其余部分都会模糊，区域内的人脸仍会被遮住。</string>
+    <string name="send_minimum">最小</string>
+    <string name="send_minimum_body">图片最大 800 像素，视频为 240p、每秒 12 帧，语音为最低音质，适合缓慢、受封锁或昂贵的连接。使用移动数据时，不经询问不会下载任何内容。</string>
+    <string name="send_about">约 %1$s</string>
 </resources>

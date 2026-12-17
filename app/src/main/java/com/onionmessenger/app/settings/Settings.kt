@@ -37,7 +37,7 @@ data class Settings(
     val checkUpdates: Boolean = false,
     /**
      * How large pictures, videos and voice messages are sent, a [com.onionmessenger.app.files.SendSize].
-     * With SAVE_DATA, nothing is downloaded without asking on a metered network either.
+     * With SAVE_DATA or MINIMUM, nothing is downloaded without asking on a metered network either.
      */
     val sendSize: String = "NORMAL",
     /** The voice last chosen for voice messages, a [com.onionmessenger.app.voice.VoiceDisguise.Preset]. */
@@ -45,7 +45,7 @@ data class Settings(
     /** Sent when the app has not been opened for the chosen number of days. */
     val farewell: Farewell? = null,
 ) {
-    val dataSaver: Boolean get() = sendSize == "SAVE_DATA"
+    val dataSaver: Boolean get() = com.onionmessenger.app.files.SendSize.of(sendSize).savesData
 }
 
 /** A message written in advance for [contacts], by id. [sentFor] is the deadline it went out for. */

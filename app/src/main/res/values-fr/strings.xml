@@ -477,4 +477,7 @@
     <string name="video_cover_help">Faites glisser pour vérifier chaque moment tel qu’il sera envoyé. Tracez une zone pour la masquer dans toute la vidéo ; touchez un cadre pour la démasquer.</string>
     <string name="video_keep">Flouter tout sauf une zone</string>
     <string name="video_keep_help">Tracez la zone à garder nette. Tout le reste est flouté, et les visages qui s’y trouvent restent masqués.</string>
+    <string name="send_minimum">Le plus petit</string>
+    <string name="send_minimum_body">Images jusqu’à 800 pixels, vidéos en 240p à 12 images par seconde, voix en qualité minimale, pour les connexions lentes, bloquées ou coûteuses. Sur les données mobiles, rien n’est téléchargé sans demander.</string>
+    <string name="send_about">Environ %1$s</string>
 </resources>

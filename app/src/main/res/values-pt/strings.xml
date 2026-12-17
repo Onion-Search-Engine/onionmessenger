@@ -477,4 +477,7 @@
     <string name="video_cover_help">Deslize para conferir qualquer momento como será enviado. Arraste para cobrir uma área no vídeo inteiro; toque num quadro para descobri-la.</string>
     <string name="video_keep">Desfocar tudo menos uma área</string>
     <string name="video_keep_help">Arraste sobre a área que deve ficar nítida. Todo o resto é desfocado, e os rostos nela continuam cobertos.</string>
+    <string name="send_minimum">O menor</string>
+    <string name="send_minimum_body">Imagens até 800 pixels, vídeos em 240p a 12 quadros por segundo, voz na qualidade mais baixa, para conexões lentas, bloqueadas ou caras. Nos dados móveis, nada é baixado sem perguntar.</string>
+    <string name="send_about">Cerca de %1$s</string>
 </resources>

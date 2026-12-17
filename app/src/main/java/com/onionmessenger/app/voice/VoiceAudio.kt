@@ -33,12 +33,14 @@ object VoiceAudio {
     class Encoded(val bytes: ByteArray, val name: String)
 
     /** Blocking. */
-    fun encode(samples: ShortArray, size: SendSize): Encoded =
-        if (Build.VERSION.SDK_INT >= 29 && hasOpus()) {
-            Encoded(opus(samples, size.voiceBitRate), OPUS_NAME)
+    fun encode(samples: ShortArray, size: SendSize): Encoded {
+        val spoken = if (size.shrinks) Silence.shorten(samples, VoiceDisguise.SAMPLE_RATE) else samples
+        return if (Build.VERSION.SDK_INT >= 29 && hasOpus()) {
+            Encoded(opus(spoken, size.voiceBitRate), OPUS_NAME)
         } else {
-            Encoded(aac(samples, size.voiceAacBitRate), AAC_NAME)
+            Encoded(aac(spoken, size.voiceAacBitRate), AAC_NAME)
         }
+    }
 
     private fun hasOpus() = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any { info ->
         info.isEncoder && info.supportedTypes.any { it.equals(MediaFormat.MIMETYPE_AUDIO_OPUS, ignoreCase = true) }

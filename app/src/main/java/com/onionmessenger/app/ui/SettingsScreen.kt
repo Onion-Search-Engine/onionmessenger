@@ -224,15 +224,17 @@ fun DownloadsScreen(app: AppState.Running, onBack: () -> Unit) = ScrollingPage(s
     }
 }
 
-private fun sizeLabel(size: SendSize) = when (size) {
+internal fun sizeLabel(size: SendSize) = when (size) {
     SendSize.NORMAL -> R.string.send_normal
     SendSize.SAVE_DATA -> R.string.data_saver
+    SendSize.MINIMUM -> R.string.send_minimum
     SendSize.ORIGINAL -> R.string.send_original_level
 }
 
 private fun sizeBody(size: SendSize) = when (size) {
     SendSize.NORMAL -> R.string.send_normal_body
     SendSize.SAVE_DATA -> R.string.data_saver_body
+    SendSize.MINIMUM -> R.string.send_minimum_body
     SendSize.ORIGINAL -> R.string.send_original_body
 }
 

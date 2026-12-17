@@ -1,6 +1,7 @@
 package com.onionmessenger.app.files
 
 import android.content.Context
+import android.media.MediaCodecInfo
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import androidx.media3.common.Effect
@@ -44,6 +45,21 @@ object VideoShrinker {
     private const val FOLDER = "shrinking"
     private const val RECORDING = "recording"
     const val MAX_RECORDING_SECONDS = 300
+    private const val KEY_FRAME_SECONDS = 3f
+
+    /** Roughly how large [uri] becomes at [size], or null if not known or sent as it is. Blocking. */
+    fun estimate(context: Context, uri: Uri, size: SendSize): Long? {
+        val retriever = MediaMetadataRetriever()
+        return try {
+            retriever.setDataSource(context, uri)
+            val ms = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: return null
+            size.videoBytes(ms / 1000.0)
+        } catch (_: RuntimeException) {
+            null
+        } finally {
+            runCatching { retriever.release() }
+        }
+    }
 
     /** Left over if the app was stopped while recording or encoding. */
     fun clear(context: Context) {
@@ -84,7 +100,16 @@ object VideoShrinker {
         val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(if (size.shrinks) listOf(mono) else emptyList(), video))
             .build()
         val encoders = DefaultEncoderFactory.Builder(context).apply {
-            if (size.videoBitRate > 0) setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(size.videoBitRate).build())
+            if (size.videoBitRate > 0) {
+                // A constant bit rate: with a variable one, Android 13 and later keep a minimum quality
+                // and may send twice the bytes asked for. Media3 picks another encoder, or the variable
+                // rate, where a phone cannot do it. Few key frames leave more bytes for the picture.
+                setRequestedVideoEncoderSettings(
+                    VideoEncoderSettings.Builder().setBitrate(size.videoBitRate)
+                        .setBitrateMode(MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR)
+                        .setiFrameIntervalSeconds(KEY_FRAME_SECONDS).build(),
+                )
+            }
             if (size.videoAudioBitRate > 0) setRequestedAudioEncoderSettings(AudioEncoderSettings.Builder().setBitrate(size.videoAudioBitRate).build())
         }.build()
         return withContext(Dispatchers.Main) {
