@@ -457,7 +457,7 @@
     <string name="send_normal_body">عکس تا ۱۶۰۰ پیکسل، ویدیو با کیفیت 480p، صدای واضح. برای صفحهٔ گوشی کاملاً کافی است.</string>
     <string name="send_original_level">اصلی</string>
     <string name="send_original_body">عکس‌ها و ویدیوها همان‌طور که هستند، فقط بدون جزئیات پنهان. بیشترین داده را مصرف می‌کند.</string>
-    <string name="send_smaller_picture">طبق تنظیم داده و بارگیری‌ها کوچک‌تر فرستاده می‌شود.</string>
+    <string name="send_smaller_picture">کوچک‌تر و با اندازه‌ای که در بالا انتخاب شده فرستاده می‌شود.</string>
     <string name="send_smaller_video">اول کوچک می‌شود که ممکن است یک دقیقه طول بکشد. در این مدت گفتگو را باز نگه دارید.</string>
     <string name="send_original">فرستادن اصلی</string>
     <string name="video_not_shrunk">ویدیو کوچک نشد</string>

@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026, for version 0.18.1.
+17 December 2026, for version 0.18.2.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.

@@ -19,8 +19,8 @@ android {
         applicationId = "com.onionmessenger.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.18.1-beta"
+        versionCode = 12
+        versionName = "0.18.2-beta"
     }
 
     signingConfigs {

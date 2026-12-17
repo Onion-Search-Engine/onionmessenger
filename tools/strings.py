@@ -484,7 +484,7 @@ Normal
 Pictures up to 1600 pixels, videos at 480p, clear voice. Plenty for a phone screen.
 Original
 Pictures and videos as they are, only without hidden details. Uses the most data.
-It is sent smaller, as set under Data and downloads.
+It is sent smaller, at the size chosen above.
 It is made smaller first, which can take a minute. Keep the chat open meanwhile.
 Send original
 The video could not be made smaller
@@ -964,7 +964,7 @@ Normal
 Bilder bis 1600 Pixel, Videos in 480p, klare Stimme. Reicht für einen Telefonbildschirm.
 Original
 Bilder und Videos so, wie sie sind, nur ohne versteckte Angaben. Verbraucht am meisten Daten.
-Es wird kleiner gesendet, wie unter Daten und Downloads eingestellt.
+Es wird kleiner gesendet, in der oben gewählten Größe.
 Es wird erst verkleinert, was eine Minute dauern kann. Lass den Chat so lange offen.
 Original senden
 Das Video ließ sich nicht verkleinern
@@ -1444,7 +1444,7 @@ Normal
 Photos jusqu’à 1600 pixels, vidéos en 480p, voix claire. Largement assez pour un écran de téléphone.
 Original
 Photos et vidéos telles quelles, seulement sans les informations cachées. Utilise le plus de données.
-Elle est envoyée plus petite, comme réglé dans Données et téléchargements.
+Elle est envoyée plus petite, à la taille choisie ci-dessus.
 Elle est d’abord réduite, ce qui peut prendre une minute. Gardez la discussion ouverte pendant ce temps.
 Envoyer l’original
 La vidéo n’a pas pu être réduite
@@ -1924,7 +1924,7 @@ Normal
 Fotos de hasta 1600 píxeles, vídeos en 480p, voz clara. De sobra para la pantalla de un teléfono.
 Original
 Fotos y vídeos tal como son, solo sin los datos ocultos. Usa más datos.
-Se envía más pequeño, según lo elegido en Datos y descargas.
+Se envía más pequeña, al tamaño elegido arriba.
 Primero se hace más pequeño, lo que puede tardar un minuto. Mantén el chat abierto mientras tanto.
 Enviar original
 No se pudo hacer más pequeño el vídeo
@@ -2404,7 +2404,7 @@ Normal
 Fotos de até 1600 pixels, vídeos em 480p, voz clara. Mais que suficiente para a tela de um telefone.
 Original
 Fotos e vídeos como estão, só sem os dados ocultos. Usa mais dados.
-É enviado menor, como definido em Dados e transferências.
+É enviada menor, no tamanho escolhido acima.
 Primeiro é reduzido, o que pode levar um minuto. Mantenha a conversa aberta enquanto isso.
 Enviar original
 Não foi possível reduzir o vídeo
@@ -2884,7 +2884,7 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Снимки до 1600 пикселей, видео в 480p, чёткий голос. Более чем достаточно для экрана телефона.
 Оригинал
 Снимки и видео как есть, только без скрытых сведений. Расходует больше всего данных.
-Будет отправлено в уменьшенном виде, как задано в разделе «Данные и загрузки».
+Отправляется уменьшенным, в размере, выбранном выше.
 Сначала видео будет уменьшено, это может занять минуту. Не закрывайте пока чат.
 Отправить оригинал
 Не удалось уменьшить видео
@@ -3364,7 +3364,7 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 照片最大 1600 像素，视频为 480p，语音清晰。手机屏幕上看绰绰有余。
 原始
 照片和视频保持原样，只去掉隐藏信息。最耗流量。
-它会按“流量与下载”中的设置以更小的尺寸发送。
+将按上方选择的大小缩小后发送。
 会先压缩视频，可能需要一分钟。期间请保持聊天打开。
 发送原始文件
 无法压缩视频
@@ -3844,7 +3844,7 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 사진은 최대 1600픽셀, 동영상은 480p, 음성은 선명하게. 휴대폰 화면에는 충분합니다.
 원본
 사진과 동영상을 그대로, 숨겨진 정보만 빼고 보냅니다. 데이터를 가장 많이 씁니다.
-데이터 및 다운로드의 설정대로 더 작게 보냅니다.
+위에서 고른 크기로 줄여서 보냅니다.
 먼저 크기를 줄이며, 1분 정도 걸릴 수 있습니다. 그동안 채팅을 열어 두세요.
 원본 보내기
 동영상 크기를 줄이지 못했습니다
@@ -4324,7 +4324,7 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 写真は最大 1600 ピクセル、動画は 480p、音声はクリア。スマートフォンの画面には十分です。
 オリジナル
 写真と動画をそのまま、隠れた情報だけを取り除いて送ります。データを最も多く使います。
-データとダウンロードの設定どおり、小さくして送ります。
+上で選んだサイズに小さくして送ります。
 まず小さくするので、1 分ほどかかることがあります。その間チャットを開いたままにしてください。
 オリジナルを送信
 動画を小さくできませんでした
@@ -4804,7 +4804,7 @@ Wi-Fi
 صور حتى 1600 بكسل، وفيديو بدقة 480p، وصوت واضح. يكفي تمامًا لشاشة هاتف.
 الأصلي
 الصور والفيديو كما هي، فقط دون التفاصيل المخفية. يستهلك أكثر البيانات.
-يُرسل بحجم أصغر، حسب الإعداد في البيانات والتنزيلات.
+تُرسل أصغر، بالحجم المختار أعلاه.
 يُصغَّر أولًا، وقد يستغرق ذلك دقيقة. أبقِ المحادثة مفتوحة في الأثناء.
 إرسال الأصلي
 تعذّر تصغير الفيديو
@@ -5284,7 +5284,7 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 عکس تا ۱۶۰۰ پیکسل، ویدیو با کیفیت 480p، صدای واضح. برای صفحهٔ گوشی کاملاً کافی است.
 اصلی
 عکس‌ها و ویدیوها همان‌طور که هستند، فقط بدون جزئیات پنهان. بیشترین داده را مصرف می‌کند.
-طبق تنظیم داده و بارگیری‌ها کوچک‌تر فرستاده می‌شود.
+کوچک‌تر و با اندازه‌ای که در بالا انتخاب شده فرستاده می‌شود.
 اول کوچک می‌شود که ممکن است یک دقیقه طول بکشد. در این مدت گفتگو را باز نگه دارید.
 فرستادن اصلی
 ویدیو کوچک نشد

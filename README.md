@@ -65,10 +65,17 @@ stopped, and text messages are delivered between its parts.
   downloads*. *Normal*, the default, draws pictures anew at up to 1600 pixels as WebP (quality 75),
   encodes videos anew at 480p in H.264 at about 600 kbit/s with mono AAC at 64 kbit/s, and voice in Opus
   at 16 kbit/s. *Save data* uses 1024 pixels (quality 60), 360p at 15 frames a second with about
-  170 + 32 kbit/s, asking for about 1.5 MB a minute (see the note on Android's floor under *What has
-  been tried*), and Opus at 8 kbit/s; on a metered network it also downloads
-  nothing without asking. *Original* sends pictures and videos as they are, only cleaned as below, and
-  voice at 24 kbit/s. The send dialog also has *Send original* for a single picture or video. Videos are
+  250 + 32 kbit/s, about 2 MB a minute, and Opus at 8 kbit/s. *Smallest*, for slow, blocked or costly
+  connections, uses 800 pixels (quality 50), 240p at 12 frames a second with about 110 + 24 kbit/s,
+  about 1 MB a minute, and Opus at 6 kbit/s, the lowest Opus allows. With either, a metered network
+  downloads nothing without asking. *Original* sends pictures and videos as they are, only cleaned as
+  below, and voice at 24 kbit/s. Videos are asked for at a constant bit rate, which phones keep to; at a
+  variable one, Android 13 and later hold a minimum quality of their own and may send twice the bytes.
+  Phones that cannot keep a constant rate use the variable one. Except at *Original*, pauses of more
+  than 0.7 seconds in a voice message are shortened to 0.7 seconds, with a short fade where it is cut;
+  a pause counts only if it is quiet compared with the message itself. The send dialog offers every
+  level for a single picture or video, starting from the setting, and shows how large a video will
+  roughly become. Videos are
   encoded by the phone's own encoders through AndroidX Media3 Transformer, with no codec in the app, in
   a temporary file that only the app can read and that is deleted at once; the result is cleaned as
   below. If the phone cannot do it, the app asks before sending the original. Pictures drawn anew carry

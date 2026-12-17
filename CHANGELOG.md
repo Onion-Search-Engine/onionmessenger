@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.18.2-beta
+
+Smaller files. Still an **experimental beta that nobody has independently audited**.
+
+- A new level under Settings, *Data and downloads*: *Smallest*, for slow, blocked or costly
+  connections. Pictures up to 800 pixels, videos at 240p and 12 frames a second (about 1 MB a minute),
+  voice in Opus at 6 kbit/s. On a metered network nothing is downloaded without asking.
+- Videos are now encoded at a constant bit rate, which phones keep to. With a variable one, Android 13
+  and later kept a minimum quality of their own and could send twice the bytes asked for. *Save data*
+  now asks for about 2 MB a minute, which it actually gets.
+- Long pauses in voice messages are shortened, except with *Original*.
+- The send dialog offers every level for the single picture or video, starting from the setting, and
+  shows roughly how large a video will become. A video larger than 100 MB can now be chosen and made
+  smaller.
+
 ## 0.18.1-beta
 
 Videos. Still an **experimental beta that nobody has independently audited**.

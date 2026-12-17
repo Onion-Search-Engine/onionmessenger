@@ -457,7 +457,7 @@
     <string name="send_normal_body">Photos jusqu’à 1600 pixels, vidéos en 480p, voix claire. Largement assez pour un écran de téléphone.</string>
     <string name="send_original_level">Original</string>
     <string name="send_original_body">Photos et vidéos telles quelles, seulement sans les informations cachées. Utilise le plus de données.</string>
-    <string name="send_smaller_picture">Elle est envoyée plus petite, comme réglé dans Données et téléchargements.</string>
+    <string name="send_smaller_picture">Elle est envoyée plus petite, à la taille choisie ci-dessus.</string>
     <string name="send_smaller_video">Elle est d’abord réduite, ce qui peut prendre une minute. Gardez la discussion ouverte pendant ce temps.</string>
     <string name="send_original">Envoyer l’original</string>
     <string name="video_not_shrunk">La vidéo n’a pas pu être réduite</string>

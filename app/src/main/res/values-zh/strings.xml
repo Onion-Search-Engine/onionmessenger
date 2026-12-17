@@ -457,7 +457,7 @@
     <string name="send_normal_body">照片最大 1600 像素，视频为 480p，语音清晰。手机屏幕上看绰绰有余。</string>
     <string name="send_original_level">原始</string>
     <string name="send_original_body">照片和视频保持原样，只去掉隐藏信息。最耗流量。</string>
-    <string name="send_smaller_picture">它会按“流量与下载”中的设置以更小的尺寸发送。</string>
+    <string name="send_smaller_picture">将按上方选择的大小缩小后发送。</string>
     <string name="send_smaller_video">会先压缩视频，可能需要一分钟。期间请保持聊天打开。</string>
     <string name="send_original">发送原始文件</string>
     <string name="video_not_shrunk">无法压缩视频</string>

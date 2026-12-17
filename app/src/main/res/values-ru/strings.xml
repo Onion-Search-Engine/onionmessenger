@@ -457,7 +457,7 @@
     <string name="send_normal_body">Снимки до 1600 пикселей, видео в 480p, чёткий голос. Более чем достаточно для экрана телефона.</string>
     <string name="send_original_level">Оригинал</string>
     <string name="send_original_body">Снимки и видео как есть, только без скрытых сведений. Расходует больше всего данных.</string>
-    <string name="send_smaller_picture">Будет отправлено в уменьшенном виде, как задано в разделе «Данные и загрузки».</string>
+    <string name="send_smaller_picture">Отправляется уменьшенным, в размере, выбранном выше.</string>
     <string name="send_smaller_video">Сначала видео будет уменьшено, это может занять минуту. Не закрывайте пока чат.</string>
     <string name="send_original">Отправить оригинал</string>
     <string name="video_not_shrunk">Не удалось уменьшить видео</string>

@@ -457,7 +457,7 @@
     <string name="send_normal_body">Fotos de hasta 1600 píxeles, vídeos en 480p, voz clara. De sobra para la pantalla de un teléfono.</string>
     <string name="send_original_level">Original</string>
     <string name="send_original_body">Fotos y vídeos tal como son, solo sin los datos ocultos. Usa más datos.</string>
-    <string name="send_smaller_picture">Se envía más pequeño, según lo elegido en Datos y descargas.</string>
+    <string name="send_smaller_picture">Se envía más pequeña, al tamaño elegido arriba.</string>
     <string name="send_smaller_video">Primero se hace más pequeño, lo que puede tardar un minuto. Mantén el chat abierto mientras tanto.</string>
     <string name="send_original">Enviar original</string>
     <string name="video_not_shrunk">No se pudo hacer más pequeño el vídeo</string>

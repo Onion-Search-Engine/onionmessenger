@@ -457,7 +457,7 @@
     <string name="send_normal_body">写真は最大 1600 ピクセル、動画は 480p、音声はクリア。スマートフォンの画面には十分です。</string>
     <string name="send_original_level">オリジナル</string>
     <string name="send_original_body">写真と動画をそのまま、隠れた情報だけを取り除いて送ります。データを最も多く使います。</string>
-    <string name="send_smaller_picture">データとダウンロードの設定どおり、小さくして送ります。</string>
+    <string name="send_smaller_picture">上で選んだサイズに小さくして送ります。</string>
     <string name="send_smaller_video">まず小さくするので、1 分ほどかかることがあります。その間チャットを開いたままにしてください。</string>
     <string name="send_original">オリジナルを送信</string>
     <string name="video_not_shrunk">動画を小さくできませんでした</string>

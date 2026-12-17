@@ -457,7 +457,7 @@
     <string name="send_normal_body">صور حتى 1600 بكسل، وفيديو بدقة 480p، وصوت واضح. يكفي تمامًا لشاشة هاتف.</string>
     <string name="send_original_level">الأصلي</string>
     <string name="send_original_body">الصور والفيديو كما هي، فقط دون التفاصيل المخفية. يستهلك أكثر البيانات.</string>
-    <string name="send_smaller_picture">يُرسل بحجم أصغر، حسب الإعداد في البيانات والتنزيلات.</string>
+    <string name="send_smaller_picture">تُرسل أصغر، بالحجم المختار أعلاه.</string>
     <string name="send_smaller_video">يُصغَّر أولًا، وقد يستغرق ذلك دقيقة. أبقِ المحادثة مفتوحة في الأثناء.</string>
     <string name="send_original">إرسال الأصلي</string>
     <string name="video_not_shrunk">تعذّر تصغير الفيديو</string>
