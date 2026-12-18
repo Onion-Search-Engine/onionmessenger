@@ -696,6 +696,11 @@ uses the detector that covered a face in a video on the Galaxy Z Fold5 for 0.18.
 The release was then used on both real phones, the Galaxy A72 and the Galaxy Z Fold5: sound and
 pictures were good, and the face stayed covered while its owner moved.
 
+For 0.20.1-beta, the chat and a video call were tried on an emulator with the size of the Fold's outer
+screen, 344 dp wide. One phone was cut off the network during a video call over Tor: the other ended
+the call within 21 seconds. A voice call with a phone on 0.20.0 went on while the 0.20.1 phone was
+muted for two and a half minutes. The release was then used on both real phones.
+
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and
 sending text and photos worked over Tor, I2P and Wi-Fi. Bluetooth and files of more than 10 MB worked
