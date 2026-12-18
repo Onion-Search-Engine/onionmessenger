@@ -53,6 +53,8 @@ SHOTS = [
         ("contact", "Contact details", "Rename, verify or remove a contact."),
         ("disappearing", "Disappearing messages", "Agreed with the contact for each chat. A chat can also be hidden under a code."),
         ("voice", "Voice messages", "Change your voice on the phone before sending: woman, man, child, deep or robot. Listen first."),
+        ("call", "Voice calls", "Straight to the other phone, over Tor too. Your voice can be changed during the call."),
+        ("video-call", "Video calls", "The camera stays off until you turn it on. Faces are covered before the picture leaves the phone."),
     ]),
     ("If your phone is taken", "Protection for the moment someone else holds it.", [
         ("privacy", "Lock and privacy", "An app password, an emergency PIN that erases everything, and blocked screenshots."),
