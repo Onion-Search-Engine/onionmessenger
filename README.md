@@ -687,6 +687,8 @@ contact's picture on the other side within two seconds, and coming back to the a
 pictures again; the sound went on throughout. A call between a 0.20 phone and one without video stayed
 a voice call, in tests in both directions. The emulators' cameras show no faces: covering faces live
 uses the detector that covered a face in a video on the Galaxy Z Fold5 for 0.18.1.
+The release was then used on both real phones, the Galaxy A72 and the Galaxy Z Fold5: sound and
+pictures were good, and the face stayed covered while its owner moved.
 
 An earlier debug build was tried on two real phones, a Galaxy A72 (Android 14) and a Galaxy Z Fold5
 (Android 17). Connecting and
