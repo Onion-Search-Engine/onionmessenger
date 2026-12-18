@@ -27,6 +27,7 @@ CERTIFICATE_SHA256 = "5d3c7677d043073d7c15a943c4e63682c9e7b9990921f153da6a19f844
 REPOSITORY = "https://github.com/Onion-Search-Engine/onionmessenger"
 RELEASE = f"{REPOSITORY}/releases/tag/v{VERSION}"
 APK = f"{REPOSITORY}/releases/download/v{VERSION}/onion-messenger-{VERSION}.apk"
+PLAY = "https://play.google.com/store/apps/details?id=com.onionmessenger.app"
 
 NAV = [("index.html", "Overview"), ("download.html", "Download"), ("app.html", "The app"), ("architecture.html", "How it works"),
        ("security.html", "Security"), ("roadmap.html", "Roadmap"), ("contact.html", "Contact")]
@@ -123,7 +124,7 @@ INDEX = f"""
         <div class="hero-text">
           <h1>Private messages, straight from phone to phone</h1>
           <p>Onion Messenger is a peer-to-peer messenger for Android. Text, pictures and files travel through Tor directly to the other person. No server in between, no phone number, no account.</p>
-          <p class="actions"><a class="button" href="download.html">Get the beta</a> <a class="quiet" href="app.html">See the app</a> <a class="quiet" href="security.html">How it protects you</a></p>
+          <p class="actions"><a class="button" href="download.html">Get the beta</a> <a class="button" href="{PLAY}">Get it on Google Play</a> <a class="quiet" href="app.html">See the app</a> <a class="quiet" href="security.html">How it protects you</a></p>
         </div>
         {RINGS}
       </div>
@@ -151,6 +152,7 @@ INDEX = f"""
         <div><dt>Encrypts with two methods at once</dt><dd>X25519 and the post-quantum ML-KEM-768 work together. An attacker has to break both to read a message.</dd></div>
         <div><dt>Changes keys all the time</dt><dd>A Double Ratchet gives every message its own key, so a copied key does not open the rest of the conversation.</dd></div>
         <div><dt>Sends files of any kind</dt><dd>Up to 100 MB, encrypted, and resumed if the connection drops. The place and other hidden details are removed from pictures first.</dd></div>
+        <div><dt>Calls with voice and video</dt><dd>Straight to the other phone, over Tor too. You can change your voice, and faces are covered as they are filmed.</dd></div>
         <div><dt>Lets you check who it is</dt><dd>You add people with a QR code that contains a fingerprint of their keys. A safety number, the same on both phones, confirms that nobody is in between.</dd></div>
         <div><dt>Keeps strangers at the door</dt><dd>New people send a request and learn nothing until you accept. Let in only those you invited, if you prefer, and block anyone for good.</dd></div>
         <div><dt>Keeps your profile yours</dt><dd>Export it to an encrypted file and carry on after a reinstall or on a new phone, with the same contacts and address.</dd></div>
@@ -193,17 +195,19 @@ DOWNLOAD = f"""
     <h1>Download the beta</h1>
     <p class="lead">Version {VERSION} for Android 8.0 or later, about {APK_SIZE}. Both people need the app.</p>
     {WARNING}
-    <p class="actions"><a class="button" href="{APK}">Download the APK</a> <a href="{RELEASE}">Release notes</a> <a href="{REPOSITORY}">Source code</a></p>
-    <h2>Install it</h2>
+    <p class="actions"><a class="button" href="{APK}">Download the APK</a> <a class="button" href="{PLAY}">Get it on Google Play</a> <a href="{RELEASE}">Release notes</a> <a href="{REPOSITORY}">Source code</a></p>
+    <h2>Which one to choose</h2>
+    <p>The APK is always the newest version, and needs neither Google Play nor a Google account. On Google Play the app is in open testing: it installs and updates like any other app, but new versions arrive there later, after Google's review, and Google knows that you installed it. Both are signed with the same certificate, so you can change from one to the other without losing your data, as long as the new one is not older.</p>
+    <h2>Install the APK</h2>
     <ol>
       <li><strong>Download the file on your phone.</strong> Open this page there and tap “Download the APK”. The file comes from GitHub. Your browser may warn about this type of file. Below you can read how to check it.</li>
       <li><strong>Open it</strong> from the notification or from the Downloads folder.</li>
-      <li><strong>Allow the installation.</strong> The app is not in the Play Store, so Android asks whether your browser or file manager may install apps. Switch that on in the settings it opens, then go back. You can switch it off again afterwards.</li>
+      <li><strong>Allow the installation.</strong> The file does not come from the Play Store, so Android asks whether your browser or file manager may install apps. Switch that on in the settings it opens, then go back. You can switch it off again afterwards.</li>
       <li><strong>If Android warns that the developer is not verified</strong>, it may first want you to change a setting and wait a day. Follow what it says on the screen.</li>
       <li><strong>Open Onion Messenger and create a profile.</strong> Follow the screen about running in the background, or messages will arrive late. On Samsung phones, also add the app to those that never sleep.</li>
     </ol>
     <h2>Keep it up to date</h2>
-    <p>The app does not update itself. In Settings, “New versions” can look for them once a day over Tor and tell you, without downloading anything; otherwise look at the <a href="{REPOSITORY}/releases">releases page</a> now and then. A new version installs over the old one and keeps your data. Export your profile from time to time all the same.</p>
+    <p>Installed from the APK, the app does not update itself. In Settings, “New versions” can look for them once a day over Tor and tell you, without downloading anything; otherwise look at the <a href="{REPOSITORY}/releases">releases page</a> now and then. A new version installs over the old one and keeps your data. Export your profile from time to time all the same.</p>
     <h2>Check the file</h2>
     <p>The SHA-256 of the file you downloaded should be:</p>
     <p><code class="hash">{APK_SHA256}</code></p>
@@ -389,7 +393,7 @@ CONTACT = """
 PRIVACY = """
     <h1>Privacy policy</h1>
     <p class="lead">The app has no server of ours and no account, and it sends us nothing. There are no statistics, advertisements, trackers or automatic crash reports.</p>
-    <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 17 December 2026.</p>
+    <p>For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on 18 December 2026, for version 0.20.0.</p>
     <h2>What stays on your phone</h2>
     <p>Your name, picture, keys, contacts, messages, files and settings are stored on your phone only. The app encrypts them, apart from the key of your Tor address, the caches of Tor and I2P and the chosen language, which other apps cannot read. If you set an app password, the encryption also depends on it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all of it, as do too many wrong passwords in a row, the panic button or not opening the app for the days you chose, if you choose so. A cover profile is stored the same way, apart from your own. Notes in the disguised notes app and the city of the disguised weather app are encrypted with the phone's Keystore only, as they are shown before the password; the weather app asks no one, and its values are made up. Messages set to disappear are deleted from your phone when their time is up, and from your contact's phone by their app.</p>
     <p>Removing a contact deletes the conversation from your phone. Uninstalling the app deletes everything. Profiles you exported and files you saved elsewhere stay where you put them.</p>
@@ -408,16 +412,16 @@ PRIVACY = """
     </ul>
     <h2>Permissions</h2>
     <ul>
-      <li><strong>Microphone:</strong> only while you record a voice message. The recording stays in memory, is changed if you chose another voice, and only what you send is stored, encrypted like any file you send.</li>
-      <li><strong>Camera:</strong> to scan contact codes, and to take pictures in a chat when you ask. They stay in memory until you send them, are then stored encrypted like any file you send, and never go to the gallery.</li>
+      <li><strong>Microphone:</strong> only while you record a voice message or are in a call. The recording stays in memory, is changed if you chose another voice, and only what you send is stored, encrypted like any file you send. The sound of a call is sent as it is spoken, encrypted, and never stored; the chat keeps only when the call was and how long it lasted. During a call Android shows that the microphone is in use, so that it keeps working with the screen off.</li>
+      <li><strong>Camera:</strong> to scan contact codes, and to take pictures in a chat when you ask. They stay in memory until you send them, are then stored encrypted like any file you send, and never go to the gallery. In a call, only after you turn the camera on, and only while the app is on the screen: the pictures are covered as you chose, sent as they are filmed, encrypted, and never stored.</li>
       <li><strong>Bluetooth</strong>, and on Android 11 and older <strong>location</strong>, which those versions require for finding Bluetooth devices: only if you switch Bluetooth on. The app does not determine your location.</li>
-      <li><strong>Notifications:</strong> to tell you about new messages.</li>
+      <li><strong>Notifications:</strong> to tell you about new messages and calls. A ringing call may be shown over the lock screen, without the caller's name, until it is answered or ends.</li>
       <li><strong>Starting with the phone:</strong> only to keep checking whether the app has gone unopened for the days you chose. Without that choice it does nothing.</li>
       <li><strong>Network and background use:</strong> to send and receive messages. The app asks before it is exempted from battery optimisation, and works without that, though messages may then arrive late.</li>
     </ul>
     <h2>The website</h2>
     <p>The website runs no scripts of its own, sets no cookies and loads nothing from other sites. It is delivered by Cloudflare, which receives the IP address of visitors and the pages they ask for, and passes them on to our server. If Cloudflare suspects an attack, it may show a check of its own, with a script and a cookie.</p>
-    <p>Downloads and the source code are on GitHub, which receives the same kind of data when you open its pages.</p>
+    <p>Downloads and the source code are on GitHub, which receives the same kind of data when you open its pages. So does Google if you follow the link to Google Play, and if you install the app from there it knows that you did.</p>
     <h2>If you write to us</h2>
     <p>We receive your email address and what you write, and use them to answer you.</p>
     <h2>Contact</h2>

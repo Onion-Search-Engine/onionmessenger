@@ -1,7 +1,7 @@
 # Privacy policy
 
 For the Onion Messenger app for Android and its website, onionmessenger.org. Last changed on
-17 December 2026, for version 0.20.0.
+18 December 2026, for version 0.20.0.
 
 **In short: the app has no server of ours and no account, and it sends us nothing.** There are no
 statistics, advertisements, trackers or automatic crash reports.
@@ -81,7 +81,8 @@ passes them on to our server. If Cloudflare suspects an attack, it may show a ch
 script and a cookie.
 
 Downloads and the source code are on GitHub, which receives the same kind of data when you open its
-pages.
+pages. So does Google if you follow the link to Google Play, and if you install the app from there it
+knows that you did.
 
 ## If you write to us
 
