@@ -152,6 +152,7 @@ def say(sender, receiver, text):
 
 def choose_file(device, name):
     """Picks a file from Downloads, up to the question whether to send it."""
+    device.tap("Add a file or picture")
     device.tap("Send a file")
     device.wait("Show roots", 30)
     if name not in device.texts():

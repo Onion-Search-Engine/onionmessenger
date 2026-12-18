@@ -61,7 +61,21 @@ internal object CallSignal {
      * announcement said it has video: a 0.19 phone would take an unknown signal for the end of the call.
      */
     const val VIDEO = 6
+
+    /**
+     * Since 0.20.1, every few seconds while talking: the first byte of a CALL_STATE body of two bytes,
+     * which older versions pass over, as they only read bodies of one. A muted phone sends no sound, so
+     * without this its silence could not be told from a broken connection.
+     */
+    const val STILL_HERE = 7
 }
+
+/**
+ * @property stillHereMillis how often each phone says that it is still there while talking.
+ * @property lostMillis without a sign from the other phone for this long, the call has ended.
+ * @property goodbyeMillis how long hanging up may take to be sent.
+ */
+class CallTiming(val stillHereMillis: Long = 4_000, val lostMillis: Long = 18_000, val goodbyeMillis: Long = 2_000)
 
 /** Bits in [MessagePayload.features] of a call's announcement. */
 internal object CallFeatures {

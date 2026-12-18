@@ -517,4 +517,7 @@
     <string name="call_blur_rest">Размыть всё, кроме середины</string>
     <string name="call_faces_note">Отвёрнутые или далёкие лица могут быть пропущены. Ваше изображение в углу — именно то, что отправляется.</string>
     <string name="call_faces_shown">Не закрыты</string>
+    <string name="attach_menu">Добавить файл или фото</string>
+    <string name="call_camera">Камера</string>
+    <string name="call_switch">Сменить</string>
 </resources>

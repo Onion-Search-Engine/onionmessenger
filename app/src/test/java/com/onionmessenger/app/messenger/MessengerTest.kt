@@ -10,6 +10,7 @@ import com.onionmessenger.app.transport.TransportAddress
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -41,6 +42,7 @@ class MessengerTest {
         autoDownloadLimit: Long = FileStore.MAX_SIZE,
         media: CallMedia? = null,
         video: CallVideoMedia? = null,
+        callTiming: CallTiming = CallTiming(),
     ) {
         val profile = Profile.load(vault) ?: Profile.create(vault, name)
         val store = ConversationStore.open(vault)
@@ -56,7 +58,7 @@ class MessengerTest {
             profile, store, sessions, requests, files, listOf(direct, transport), scope,
             autoDownloadLimit = { autoDownloadLimit }, openRequests = { openRequests }, retryDelaysMillis = listOf(50L),
             now = { System.currentTimeMillis() + later },
-            media = media, video = video,
+            media = media, video = video, callTiming = callTiming,
         ).also { it.start() }
         val id = profile.identity.fingerprint.hex
 
@@ -871,6 +873,55 @@ class MessengerTest {
                 caller.transport.stop()
                 called.transport.stop()
             }
+        }
+    }
+
+    private val quick = CallTiming(stillHereMillis = 100, lostMillis = 1_000, goodbyeMillis = 300)
+
+    private suspend fun withCall(callerTiming: CallTiming, calledTiming: CallTiming, block: suspend (Peer, Peer) -> Unit) {
+        val caller = Peer("Caller", media = QuietMedia(), callTiming = callerTiming)
+        val called = Peer("Called", media = QuietMedia(), callTiming = calledTiming)
+        try {
+            connectedCall(caller, called)
+            block(caller, called)
+        } finally {
+            caller.transport.stop()
+            called.transport.stop()
+        }
+    }
+
+    private suspend fun Peer.ended(withinMillis: Long) =
+        withTimeout(withinMillis) { messenger.call.first { it is CallState.Ended } } as CallState.Ended
+
+    @Test
+    fun `a call whose connection breaks without a word ends on both phones`() = runBlocking<Unit> {
+        withCall(quick, quick) { caller, called ->
+            kotlinx.coroutines.delay(300)
+            caller.transport.stuck = true
+            called.transport.stuck = true
+            val ends = listOf(caller, called).map { async(Dispatchers.Default) { it.ended(5_000) } }.map { it.await() }
+            assertEquals(listOf(EndReason.LOST, EndReason.LOST), ends.map { it.reason })
+        }
+    }
+
+    @Test
+    fun `a call without any sound goes on, as when both are muted`() = runBlocking<Unit> {
+        withCall(quick, quick) { caller, called ->
+            kotlinx.coroutines.delay(3_000)
+            assertTrue(caller.messenger.call.value is CallState.Active)
+            assertTrue(called.messenger.call.value is CallState.Active)
+        }
+    }
+
+    @Test
+    fun `hanging up works at once even if nothing can be sent`() = runBlocking<Unit> {
+        withCall(CallTiming(stillHereMillis = 100, lostMillis = 60_000, goodbyeMillis = 300), quick) { caller, called ->
+            kotlinx.coroutines.delay(300)
+            caller.transport.stuck = true
+            called.transport.stuck = true
+            kotlinx.coroutines.delay(200)
+            caller.messenger.hangUp()
+            assertEquals(EndReason.HUNG_UP, caller.ended(2_000).reason)
         }
     }
 }

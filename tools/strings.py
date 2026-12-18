@@ -30,7 +30,8 @@ call call_microphone call_calling call_ringing call_incoming call_answer call_de
 calls call_ongoing_channel call_ongoing call_incoming_body
 call_voice
 call_outgoing call_cancelled
-call_your_picture call_camera_starting call_camera_denied call_camera_on call_camera_off call_switch_camera call_faces call_blur_rest call_faces_note call_faces_shown'''.split()
+call_your_picture call_camera_starting call_camera_denied call_camera_on call_camera_off call_switch_camera call_faces call_blur_rest call_faces_note call_faces_shown
+attach_menu call_camera call_switch'''.split()
 T={}
 T['en']='''Back
 Your data cannot be opened
@@ -548,7 +549,10 @@ Switch camera
 Faces: %1$s
 Blur all but the middle
 Faces turned away or far off may be missed. Your picture in the corner is exactly what is sent.
-Not covered'''
+Not covered
+Add a file or picture
+Camera
+Switch'''
 T['de']='''Zurück
 Deine Daten können nicht geöffnet werden
 Der verschlüsselte Speicher auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht oder überschrieben.
@@ -1065,7 +1069,10 @@ Kamera wechseln
 Gesichter: %1$s
 Alles außer der Mitte verwischen
 Abgewandte oder weit entfernte Gesichter können übersehen werden. Dein Bild in der Ecke ist genau das, was gesendet wird.
-Nicht verdeckt'''
+Nicht verdeckt
+Datei oder Bild hinzufügen
+Kamera
+Wechseln'''
 T['fr']='''Retour
 Impossible d'ouvrir vos données
 Le stockage chiffré de cet appareil n'a pas pu être lu. Rien n'a été supprimé ni remplacé.
@@ -1582,7 +1589,10 @@ Changer de caméra
 Visages : %1$s
 Flouter tout sauf le centre
 Les visages détournés ou lointains peuvent être manqués. Votre image dans le coin est exactement ce qui est envoyé.
-Non masqués'''
+Non masqués
+Ajouter un fichier ou une photo
+Caméra
+Changer'''
 T['es']='''Atrás
 No se pueden abrir tus datos
 No se ha podido leer el almacenamiento cifrado de este dispositivo. No se ha borrado ni sobrescrito nada.
@@ -2099,7 +2109,10 @@ Cambiar de cámara
 Caras: %1$s
 Difuminar todo menos el centro
 Las caras de perfil o lejanas pueden pasarse por alto. Tu imagen en la esquina es exactamente lo que se envía.
-Sin tapar'''
+Sin tapar
+Añadir un archivo o una foto
+Cámara
+Cambiar'''
 T['pt']='''Voltar
 Não é possível abrir os seus dados
 Não foi possível ler o armazenamento cifrado deste dispositivo. Nada foi apagado nem substituído.
@@ -2616,7 +2629,10 @@ Trocar câmera
 Rostos: %1$s
 Desfocar tudo menos o centro
 Rostos virados ou distantes podem escapar. Sua imagem no canto é exatamente o que é enviado.
-Sem cobrir'''
+Sem cobrir
+Adicionar arquivo ou foto
+Câmera
+Trocar'''
 T['ru']='''Назад
 Не удаётся открыть ваши данные
 Не удалось прочитать зашифрованное хранилище на этом устройстве. Ничего не удалено и не перезаписано.
@@ -3133,7 +3149,10 @@ Tor и I2P не раскрывают, где вы находитесь. Прям
 Лица: %1$s
 Размыть всё, кроме середины
 Отвёрнутые или далёкие лица могут быть пропущены. Ваше изображение в углу — именно то, что отправляется.
-Не закрыты'''
+Не закрыты
+Добавить файл или фото
+Камера
+Сменить'''
 T['zh']='''返回
 无法打开您的数据
 无法读取此设备上的加密存储。没有任何内容被删除或覆盖。
@@ -3650,7 +3669,10 @@ Tor 和 I2P 不会透露你在哪里。直接连接会向联系人显示你的�
 人脸：%1$s
 除中间外全部模糊
 侧脸或远处的人脸可能会漏掉。角落里的画面正是发送出去的内容。
-不遮挡'''
+不遮挡
+添加文件或图片
+摄像头
+切换'''
 T['ko']='''뒤로
 데이터를 열 수 없습니다
 이 기기의 암호화된 저장소를 읽을 수 없습니다. 삭제되거나 덮어쓴 내용은 없습니다.
@@ -4167,7 +4189,10 @@ Android를 최신으로 유지하고 화면 잠금을 쓰며 필요 없는 앱�
 얼굴: %1$s
 가운데 말고 모두 흐리게
 옆을 보거나 멀리 있는 얼굴은 놓칠 수 있습니다. 모서리의 화면이 그대로 전송됩니다.
-가리지 않음'''
+가리지 않음
+파일 또는 사진 추가
+카메라
+전환'''
 T['ja']='''戻る
 データを開けません
 この端末の暗号化ストレージを読み取れませんでした。削除や上書きは行われていません。
@@ -4684,7 +4709,10 @@ Android を最新に保ち、画面ロックを使い、不要なアプリは入
 顔：%1$s
 中央以外をぼかす
 横向きや遠くの顔は見逃すことがあります。隅の映像がそのまま送られます。
-隠さない'''
+隠さない
+ファイルや写真を追加
+カメラ
+切り替え'''
 T['ar']='''رجوع
 تعذّر فتح بياناتك
 تعذّرت قراءة التخزين المشفّر على هذا الجهاز. لم يُحذف أي شيء ولم يُستبدل.
@@ -5201,7 +5229,10 @@ Wi-Fi
 الوجوه: %1$s
 تمويه كل شيء عدا الوسط
 قد تفوت الوجوه المائلة أو البعيدة. صورتك في الزاوية هي بالضبط ما يُرسل.
-بلا تغطية'''
+بلا تغطية
+إضافة ملف أو صورة
+الكاميرا
+تبديل'''
 T['fa']='''بازگشت
 داده‌های شما باز نمی‌شود
 حافظهٔ رمزگذاری‌شدهٔ این دستگاه خوانده نشد. چیزی پاک یا بازنویسی نشده است.
@@ -5718,7 +5749,10 @@ Tor و I2P جای شما را فاش نمی‌کنند. اتصال‌های مس
 چهره‌ها: %1$s
 تار کردن همه‌چیز جز وسط
 چهره‌های رو برگردانده یا دور ممکن است دیده نشوند. تصویر شما در گوشه دقیقاً همان چیزی است که فرستاده می‌شود.
-بدون پوشش'''
+بدون پوشش
+افزودن فایل یا عکس
+دوربین
+تعویض'''
 import re
 root=sys.argv[1]+'/app/src/main/res/'
 ph=lambda s: sorted(re.findall(r'%\d\$[sd]|%%',s))

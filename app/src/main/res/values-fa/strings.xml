@@ -517,4 +517,7 @@
     <string name="call_blur_rest">تار کردن همه‌چیز جز وسط</string>
     <string name="call_faces_note">چهره‌های رو برگردانده یا دور ممکن است دیده نشوند. تصویر شما در گوشه دقیقاً همان چیزی است که فرستاده می‌شود.</string>
     <string name="call_faces_shown">بدون پوشش</string>
+    <string name="attach_menu">افزودن فایل یا عکس</string>
+    <string name="call_camera">دوربین</string>
+    <string name="call_switch">تعویض</string>
 </resources>

@@ -56,6 +56,9 @@ class LoopbackTransport(
         }
     }
 
+    /** Nothing more gets through, and nobody is told: sending blocks, as it does once the network's buffers are full. */
+    @Volatile var stuck = false
+
     /** Cuts the connections others have made to us, as when the network goes away. */
     fun interrupt() = clients.forEach { it.close() }
 
@@ -68,9 +71,18 @@ class LoopbackTransport(
         SocketConnection(Socket(loopback, address.value.toInt()))
     }
 
-    private class SocketConnection(private val socket: Socket) : Connection {
+    private inner class SocketConnection(private val socket: Socket) : Connection {
         override val input = socket.getInputStream()
-        override val output = socket.getOutputStream()
+        override val output: java.io.OutputStream = object : java.io.FilterOutputStream(socket.getOutputStream()) {
+            override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
+            override fun write(b: ByteArray, off: Int, len: Int) {
+                while (stuck) {
+                    if (socket.isClosed) throw IOException("Closed")
+                    Thread.sleep(10)
+                }
+                out.write(b, off, len)
+            }
+        }
         override fun close() = socket.close()
     }
 }

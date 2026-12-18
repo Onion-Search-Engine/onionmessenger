@@ -6,6 +6,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
 import android.content.Context
 import android.os.PowerManager
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -131,8 +134,10 @@ private fun CallView(messenger: Messenger, contact: Contact, call: CallState, vi
             CallPictures(video, Modifier.weight(1f).fillMaxWidth().padding(vertical = 12.dp)) {
                 AvatarImage(contact.shownAvatar, contact.displayName, contact.id, 120.dp)
             }
-            CameraControls(video)
-            Spacer(Modifier.height(12.dp))
+            if (CallCamera.on) {
+                FacesChoice()
+                Spacer(Modifier.height(4.dp))
+            }
         }
         if (call !is CallState.Ended) {
             VoiceChoice(messenger)
@@ -148,9 +153,36 @@ private fun CallView(messenger: Messenger, contact: Contact, call: CallState, vi
                 if (call is CallState.Active) {
                     var muted by remember { mutableStateOf(messenger.muted) }
                     var speaker by remember { mutableStateOf(messenger.speaker) }
-                    Row(horizontalArrangement = Arrangement.spacedBy(48.dp)) {
-                        Toggle(R.drawable.ic_mic_off, stringResource(R.string.call_mute), muted) { muted = it; messenger.muted = it }
-                        Toggle(R.drawable.ic_speaker, stringResource(R.string.call_speaker), speaker) { speaker = it; messenger.speaker = it }
+                    val mute = @Composable { modifier: Modifier ->
+                        Toggle(R.drawable.ic_mic_off, stringResource(R.string.call_mute), muted, modifier) { muted = it; messenger.muted = it }
+                    }
+                    val loud = @Composable { modifier: Modifier ->
+                        Toggle(R.drawable.ic_speaker, stringResource(R.string.call_speaker), speaker, modifier) { speaker = it; messenger.speaker = it }
+                    }
+                    if (video == null) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(48.dp)) {
+                            mute(Modifier)
+                            loud(Modifier)
+                        }
+                    } else {
+                        val switchCamera = rememberCameraSwitch()
+                        // Equal parts of the width, so that four fit on the narrowest phones.
+                        Row(Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+                            mute(Modifier.weight(1f))
+                            loud(Modifier.weight(1f))
+                            Toggle(
+                                R.drawable.ic_camera, stringResource(R.string.call_camera), CallCamera.on, Modifier.weight(1f),
+                                description = stringResource(if (CallCamera.on) R.string.call_camera_off else R.string.call_camera_on),
+                                onChange = switchCamera,
+                            )
+                            if (CallCamera.on) {
+                                Labelled(stringResource(R.string.call_switch), Modifier.weight(1f)) {
+                                    FilledTonalIconButton({ CallCamera.front = !CallCamera.front }, Modifier.size(64.dp), shape = CircleShape) {
+                                        SmallIcon(R.drawable.ic_switch_camera, stringResource(R.string.call_switch_camera))
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 RoundButton(R.drawable.ic_call_end, stringResource(R.string.call_hang_up), MaterialTheme.colorScheme.error) { messenger.hangUp() }
@@ -238,11 +270,24 @@ private fun VoiceChoice(messenger: Messenger) {
 }
 
 @Composable
-private fun Toggle(icon: Int, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        FilledTonalIconToggleButton(checked, onChange, Modifier.size(64.dp), shape = CircleShape) { SmallIcon(icon, label) }
+private fun Toggle(
+    icon: Int,
+    label: String,
+    checked: Boolean,
+    modifier: Modifier = Modifier,
+    description: String = label,
+    onChange: (Boolean) -> Unit,
+) = Labelled(label, modifier) {
+    FilledTonalIconToggleButton(checked, onChange, Modifier.size(64.dp), shape = CircleShape) { SmallIcon(icon, description) }
+}
+
+/** A round button with its name below, on one line whatever the language. */
+@Composable
+private fun Labelled(label: String, modifier: Modifier, button: @Composable () -> Unit) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        button()
         Spacer(Modifier.height(8.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge)
+        Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

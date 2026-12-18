@@ -517,4 +517,7 @@
     <string name="call_blur_rest">Flouter tout sauf le centre</string>
     <string name="call_faces_note">Les visages détournés ou lointains peuvent être manqués. Votre image dans le coin est exactement ce qui est envoyé.</string>
     <string name="call_faces_shown">Non masqués</string>
+    <string name="attach_menu">Ajouter un fichier ou une photo</string>
+    <string name="call_camera">Caméra</string>
+    <string name="call_switch">Changer</string>
 </resources>

@@ -517,4 +517,7 @@
     <string name="call_blur_rest">Alles außer der Mitte verwischen</string>
     <string name="call_faces_note">Abgewandte oder weit entfernte Gesichter können übersehen werden. Dein Bild in der Ecke ist genau das, was gesendet wird.</string>
     <string name="call_faces_shown">Nicht verdeckt</string>
+    <string name="attach_menu">Datei oder Bild hinzufügen</string>
+    <string name="call_camera">Kamera</string>
+    <string name="call_switch">Wechseln</string>
 </resources>

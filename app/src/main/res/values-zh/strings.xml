@@ -517,4 +517,7 @@
     <string name="call_blur_rest">除中间外全部模糊</string>
     <string name="call_faces_note">侧脸或远处的人脸可能会漏掉。角落里的画面正是发送出去的内容。</string>
     <string name="call_faces_shown">不遮挡</string>
+    <string name="attach_menu">添加文件或图片</string>
+    <string name="call_camera">摄像头</string>
+    <string name="call_switch">切换</string>
 </resources>

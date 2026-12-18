@@ -82,6 +82,7 @@ fun ChatScreen(
     // The message being answered, and the one whose actions are shown.
     var replyingId by rememberSaveable(contact.id) { mutableStateOf<String?>(null) }
     var actingOn by remember { mutableStateOf<Message?>(null) }
+    val attaching = remember { Attaching() }
     val replying = replyingId?.let { id -> messages.find { it.id == id } }
     Scaffold(topBar = {
         val details = stringResource(R.string.contact_details)
@@ -157,7 +158,8 @@ fun ChatScreen(
                 }
             }
             Composer(
-                attach = { AttachButton(messenger, contact) },
+                attach = { AttachButton(messenger, contact, attaching) },
+                onVoice = { attaching.voice = true }.takeIf { !attaching.preparing },
                 quote = replying?.let { quoted ->
                     {
                         Row(Modifier.padding(start = 12.dp, top = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -348,7 +350,13 @@ private object RecentEmoji : RecentEmojiProvider {
 }
 
 @Composable
-private fun Composer(attach: @Composable () -> Unit, quote: (@Composable () -> Unit)?, onSend: suspend (String) -> Unit) {
+private fun Composer(
+    attach: @Composable () -> Unit,
+    /** Null while something else is being made ready to send. */
+    onVoice: (() -> Unit)?,
+    quote: (@Composable () -> Unit)?,
+    onSend: suspend (String) -> Unit,
+) {
     var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var emoji by rememberSaveable { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
@@ -368,7 +376,7 @@ private fun Composer(attach: @Composable () -> Unit, quote: (@Composable () -> U
             OutlinedTextField(
                 value = field,
                 onValueChange = { field = it },
-                placeholder = { Text(stringResource(R.string.message_label)) },
+                placeholder = { Text(stringResource(R.string.message_label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 shape = RoundedCornerShape(28.dp),
                 isError = tooLong,
                 supportingText = if (tooLong) { { Text(stringResource(R.string.message_too_long)) } } else null,
@@ -384,15 +392,22 @@ private fun Composer(attach: @Composable () -> Unit, quote: (@Composable () -> U
                 maxLines = 5,
                 modifier = Modifier.weight(1f).onFocusChanged { if (it.isFocused && emoji) keyboard?.hide() },
             )
-            FilledIconButton(
-                onClick = {
-                    val message = text.trim()
-                    field = TextFieldValue()
-                    scope.launch { onSend(message) }
-                },
-                enabled = text.isNotBlank() && !tooLong,
-                modifier = Modifier.size(52.dp),
-            ) { SmallIcon(R.drawable.ic_send, stringResource(R.string.send)) }
+            // The microphone, until there is something to send.
+            if (text.isBlank()) {
+                FilledIconButton({ onVoice?.invoke() }, Modifier.size(52.dp), enabled = onVoice != null) {
+                    SmallIcon(R.drawable.ic_mic, stringResource(R.string.voice_title))
+                }
+            } else {
+                FilledIconButton(
+                    onClick = {
+                        val message = text.trim()
+                        field = TextFieldValue()
+                        scope.launch { onSend(message) }
+                    },
+                    enabled = !tooLong,
+                    modifier = Modifier.size(52.dp),
+                ) { SmallIcon(R.drawable.ic_send, stringResource(R.string.send)) }
+            }
         }
         if (emoji) {
             AndroidView(

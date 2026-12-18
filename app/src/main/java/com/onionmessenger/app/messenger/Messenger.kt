@@ -87,6 +87,7 @@ class Messenger internal constructor(
     private val compactCalls: () -> Boolean = { false },
     /** Pictures for calls; none means calls stay voice only, as with phones before 0.20. */
     private val video: CallVideoMedia? = null,
+    private val callTiming: CallTiming = CallTiming(),
 ) {
     private class Outbox(val wake: Channel<Unit>, val job: Job) {
         /** Set whenever something got through. */
@@ -728,6 +729,9 @@ class Messenger internal constructor(
         val sending = Any()
         // Set by the reader when the phone called says it has video too.
         val calledVideo = java.util.concurrent.atomic.AtomicBoolean(false)
+        val heardAt = java.util.concurrent.atomic.AtomicLong(System.nanoTime())
+        // Set once the other phone is known to say that it is still there (0.20.1 and later).
+        val saysStillHere = java.util.concurrent.atomic.AtomicBoolean(false)
         fun send(frame: Frame) = synchronized(sending) { channel.send(frame) }
         fun signal(value: Int) = send(Frame(FrameType.CALL_STATE, byteArrayOf(value.toByte())))
         val signals = Channel<Int>(Channel.UNLIMITED)
@@ -736,6 +740,7 @@ class Messenger internal constructor(
                 while (true) {
                     val frame = channel.receive() ?: break
                     extend()
+                    heardAt.set(System.nanoTime())
                     when (frame.type) {
                         FrameType.AUDIO -> session?.play(frame.body)
                         FrameType.CALL_STATE -> if (frame.body.size == 1) {
@@ -745,6 +750,8 @@ class Messenger internal constructor(
                             } else {
                                 signals.send(value)
                             }
+                        } else if (frame.body.firstOrNull()?.toInt() == CallSignal.STILL_HERE) {
+                            saysStillHere.set(true)
                         }
                         FrameType.VIDEO -> videoSession.value?.receive(frame.body)
                         FrameType.VIDEO_ACK -> videoSession.value?.acknowledged(frame.body)
@@ -817,9 +824,36 @@ class Messenger internal constructor(
                     compactCalls(), { sendQuietly(FrameType.VIDEO, it) }, { sendQuietly(FrameType.VIDEO_ACK, it) },
                 )
             }
+            val stillHere = launch(Dispatchers.IO) {
+                try {
+                    while (true) {
+                        send(Frame(FrameType.CALL_STATE, byteArrayOf(CallSignal.STILL_HERE.toByte(), 0)))
+                        delay(callTiming.stillHereMillis)
+                    }
+                } catch (_: IOException) {
+                    // The reader sees it too and ends the call.
+                }
+            }
+            // A connection can break without either phone being told, above all over Tor. An older
+            // version that is muted is silent too, so only SESSION_TIMEOUT ends a call with one.
+            val silence = async {
+                while (true) {
+                    val silent = (System.nanoTime() - heardAt.get()) / 1_000_000
+                    if (saysStillHere.get() && silent >= callTiming.lostMillis) break
+                    delay(callTiming.lostMillis / 20)
+                }
+            }
             val reason = select {
                 signals.onReceiveCatching { if (it.getOrNull() == CallSignal.HANG_UP) EndReason.HUNG_UP else EndReason.LOST }
-                local.onAwait { runCatching { signal(CallSignal.HANG_UP) }; EndReason.HUNG_UP }
+                silence.onAwait { EndReason.LOST }
+                local.onAwait { EndReason.HUNG_UP }
+            }
+            silence.cancel()
+            stillHere.cancel()
+            if (local.isCompleted) {
+                // On a broken connection sending can block until it is closed, which must not keep the call open.
+                val goodbye = launch(Dispatchers.IO) { runCatching { signal(CallSignal.HANG_UP) } }
+                withTimeoutOrNull(callTiming.goodbyeMillis) { goodbye.join() }
             }
             reason to (System.nanoTime() - started) / 1_000_000_000
         } finally {

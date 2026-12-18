@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.20.1-beta
+
+Clearer buttons on narrow screens, and calls that end when the connection does. Still an
+**experimental beta that nobody has independently audited**.
+
+- When the connection of a call breaks without either phone being told, the call now ends after about
+  18 seconds with *Connection lost*, and the microphone and the camera are released. Before, one of
+  the two phones could stay in the call for two minutes. This works between two phones on 0.20.1 or
+  later; with an older one the limit stays two minutes.
+- Muting the microphone for more than two minutes no longer ends a voice call.
+- *Hang up* works at once even if the connection is stuck.
+- Video calls: *Mute*, *Speaker*, *Camera* and *Switch* are round buttons side by side, and how faces are
+  covered has a line of its own. On narrow screens, such as the outer one of a folding phone, the words
+  were unreadable and left little room for the picture.
+- Chats: files and the camera are behind one *+* button, and the microphone takes the place of *Send*
+  until there is something to send, which leaves more room for the message.
+
 ## 0.20.0-beta
 
 Video calls. Still an **experimental beta that nobody has independently audited**.

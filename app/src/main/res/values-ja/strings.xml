@@ -517,4 +517,7 @@
     <string name="call_blur_rest">中央以外をぼかす</string>
     <string name="call_faces_note">横向きや遠くの顔は見逃すことがあります。隅の映像がそのまま送られます。</string>
     <string name="call_faces_shown">隠さない</string>
+    <string name="attach_menu">ファイルや写真を追加</string>
+    <string name="call_camera">カメラ</string>
+    <string name="call_switch">切り替え</string>
 </resources>

@@ -341,6 +341,12 @@ after 45 seconds. Each call leaves a line in the chat with its length, or that i
 busy or not answered. That line is kept on this phone only, never sent, never counted as unread, and
 disappears with the chat's other messages.
 
+While talking, each phone sends a small sign every 4 seconds that it is still there, also when it is
+muted. A phone that has heard such signs and then receives nothing at all for 18 seconds ends the call
+with *Connection lost* and releases the microphone and the camera, as connections can break without
+either side being told, above all over Tor. Versions before 0.20.1 pass over these signs and send none;
+a call with one of them ends after two minutes of silence.
+
 Both sides need 0.19 or later. With direct connections the contact sees your IP address, as for
 messages.
 

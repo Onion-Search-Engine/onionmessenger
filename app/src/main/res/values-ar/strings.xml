@@ -517,4 +517,7 @@
     <string name="call_blur_rest">تمويه كل شيء عدا الوسط</string>
     <string name="call_faces_note">قد تفوت الوجوه المائلة أو البعيدة. صورتك في الزاوية هي بالضبط ما يُرسل.</string>
     <string name="call_faces_shown">بلا تغطية</string>
+    <string name="attach_menu">إضافة ملف أو صورة</string>
+    <string name="call_camera">الكاميرا</string>
+    <string name="call_switch">تبديل</string>
 </resources>

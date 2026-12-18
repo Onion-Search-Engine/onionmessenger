@@ -17,7 +17,6 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -43,6 +42,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -186,47 +186,30 @@ private fun upright(frame: Bitmap, degrees: Int): Bitmap {
     return result
 }
 
-/** Camera on and off, front and back, and how faces are covered. */
+/** Turns the camera on or off, asking for the permission first if needed. */
 @Composable
-internal fun CameraControls(video: CallVideo.Running?) {
-    if (video == null) return
+internal fun rememberCameraSwitch(): (Boolean) -> Unit {
     val context = LocalContext.current
     val denied = stringResource(R.string.call_camera_denied)
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) CallCamera.on = true else context.say(denied)
     }
-    androidx.compose.foundation.layout.Row(
-        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        OutlinedButton({
-            if (CallCamera.on) {
-                CallCamera.on = false
-            } else if (context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                CallCamera.on = true
-            } else {
-                ask.launch(Manifest.permission.CAMERA)
-            }
-        }) {
-            SmallIcon(R.drawable.ic_camera, null)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(if (CallCamera.on) R.string.call_camera_off else R.string.call_camera_on))
-        }
-        if (CallCamera.on) {
-            androidx.compose.material3.IconButton({ CallCamera.front = !CallCamera.front }) {
-                SmallIcon(R.drawable.ic_switch_camera, stringResource(R.string.call_switch_camera))
-            }
-            FacesChoice()
+    return { on ->
+        if (!on || context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            CallCamera.on = on
+        } else {
+            ask.launch(Manifest.permission.CAMERA)
         }
     }
 }
 
+/** How faces are covered: on a line of its own, as the words are too long to share one on a narrow screen. */
 @Composable
-private fun FacesChoice() {
+internal fun FacesChoice() {
     var open by remember { mutableStateOf(false) }
     Box {
         OutlinedButton({ open = true }) {
-            Text(stringResource(R.string.call_faces, stringResource(styleLabel(CallCamera.style))))
+            Text(stringResource(R.string.call_faces, stringResource(styleLabel(CallCamera.style))), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         DropdownMenu(open, { open = false }) {
             for (choice in listOf(PictureEdit.Style.EMOJI, PictureEdit.Style.BLUR, PictureEdit.Style.BLACK, null)) {

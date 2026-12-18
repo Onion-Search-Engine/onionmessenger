@@ -520,4 +520,7 @@
     <string name="call_blur_rest">Blur all but the middle</string>
     <string name="call_faces_note">Faces turned away or far off may be missed. Your picture in the corner is exactly what is sent.</string>
     <string name="call_faces_shown">Not covered</string>
+    <string name="attach_menu">Add a file or picture</string>
+    <string name="call_camera">Camera</string>
+    <string name="call_switch">Switch</string>
 </resources>

@@ -517,4 +517,7 @@
     <string name="call_blur_rest">Desfocar tudo menos o centro</string>
     <string name="call_faces_note">Rostos virados ou distantes podem escapar. Sua imagem no canto é exatamente o que é enviado.</string>
     <string name="call_faces_shown">Sem cobrir</string>
+    <string name="attach_menu">Adicionar arquivo ou foto</string>
+    <string name="call_camera">Câmera</string>
+    <string name="call_switch">Trocar</string>
 </resources>

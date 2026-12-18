@@ -517,4 +517,7 @@
     <string name="call_blur_rest">Difuminar todo menos el centro</string>
     <string name="call_faces_note">Las caras de perfil o lejanas pueden pasarse por alto. Tu imagen en la esquina es exactamente lo que se envía.</string>
     <string name="call_faces_shown">Sin tapar</string>
+    <string name="attach_menu">Añadir un archivo o una foto</string>
+    <string name="call_camera">Cámara</string>
+    <string name="call_switch">Cambiar</string>
 </resources>

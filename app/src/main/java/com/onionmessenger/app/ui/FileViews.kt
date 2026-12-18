@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -98,20 +101,30 @@ private fun SizeChoice(chosen: SendSize, estimate: Long?, onChoose: (SendSize) -
 private const val PICTURE_NAME = "picture"
 private const val VIDEO_NAME = "video.mp4"
 
+/** What the message bar and [AttachButton] share: the microphone is beside the text, the rest behind one button. */
+internal class Attaching {
+    /** Recording a voice message. */
+    var voice by mutableStateOf(false)
+
+    /** Something is being made ready to send. */
+    var preparing by mutableStateOf(false)
+}
+
 /** Chooses a file, says what will be sent, and sends it once the user agrees. */
 @Composable
-internal fun AttachButton(messenger: Messenger, contact: Contact) {
+internal fun AttachButton(messenger: Messenger, contact: Contact, attaching: Attaching) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var uri by rememberSaveable { mutableStateOf<Uri?>(null) }
     var picked by remember { mutableStateOf<PickedFile?>(null) }
-    var preparing by remember { mutableStateOf(false) }
+    var preparing by attaching::preparing
     // A video whose details could not be removed, kept until the user decides.
     var uncleaned by remember { mutableStateOf<PickedFile?>(null) }
     // The in-app camera, or a chosen picture to cover parts of. Kept in memory only.
     var camera by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Bitmap?>(null) }
-    var voice by remember { mutableStateOf(false) }
+    var voice by attaching::voice
+    var menu by remember { mutableStateOf(false) }
     // A video being made smaller, in percent.
     var shrinking by remember { mutableStateOf<Int?>(null) }
     // A video that could not be made smaller: how to send it as it is, kept until the user decides.
@@ -241,10 +254,21 @@ internal fun AttachButton(messenger: Messenger, contact: Contact) {
             )
         }
     } else {
-        Row {
-            IconButton({ pick.launch(arrayOf("*/*")) }) { SmallIcon(R.drawable.ic_attach, stringResource(R.string.attach)) }
-            IconButton({ camera = true }) { SmallIcon(R.drawable.ic_camera, stringResource(R.string.camera)) }
-            IconButton({ voice = true }) { SmallIcon(R.drawable.ic_mic, stringResource(R.string.voice_title)) }
+        // One button for both, so that narrow screens keep room for the message.
+        Box {
+            IconButton({ menu = true }) { SmallIcon(R.drawable.ic_add, stringResource(R.string.attach_menu)) }
+            DropdownMenu(menu, { menu = false }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.attach)) },
+                    leadingIcon = { SmallIcon(R.drawable.ic_attach, null) },
+                    onClick = { menu = false; pick.launch(arrayOf("*/*")) },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.camera)) },
+                    leadingIcon = { SmallIcon(R.drawable.ic_camera, null) },
+                    onClick = { menu = false; camera = true },
+                )
+            }
         }
     }
     if (voice && settings != null) {
