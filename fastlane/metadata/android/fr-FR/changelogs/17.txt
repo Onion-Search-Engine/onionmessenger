@@ -1,0 +1,1 @@
+Prête pour F-Droid et IzzyOnDroid : l'APK ne contient plus la liste des bibliothèques qu'Android Studio ajoute, chiffrée pour Google seul. L'application fonctionne comme en 0.20.1 : appels vocaux et vidéo sans serveur, visages masqués en vidéo, appels qui se terminent seuls quand la connexion est perdue.

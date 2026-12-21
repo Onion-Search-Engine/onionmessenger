@@ -1,0 +1,1 @@
+Bereit für F-Droid und IzzyOnDroid: Die APK enthält nicht mehr die Liste der Bibliotheken, die Android Studio nur für Google verschlüsselt hinzufügt. Die App funktioniert wie in 0.20.1: Sprach- und Videoanrufe ohne Server, verdeckte Gesichter in Videoanrufen, Anrufe, die bei Verbindungsabbruch von selbst enden.

@@ -1,0 +1,1 @@
+Ready for F-Droid and IzzyOnDroid: the APK no longer contains the list of libraries that Android Studio adds, encrypted for Google alone. The app works as in 0.20.1: voice and video calls with no server, faces covered in video calls, calls that end by themselves when the connection is lost.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.20.3-beta
+
+The same app as 0.20.2, built again from the commit of its tag, so that anyone can build the same APK
+from the source and compare it, as F-Droid does. Still an **experimental beta that nobody has
+independently audited**.
+
+- The APK of 0.20.2 named the commit before the last change to the changelog, so it could not be
+  matched with the tag. Nothing in the app was different.
+
 ## 0.20.2-beta
 
 Ready for F-Droid and IzzyOnDroid. The app works as in 0.20.1. Still an **experimental beta that nobody
