@@ -1,0 +1,1 @@
+Lista para F-Droid e IzzyOnDroid: el APK ya no contiene la lista de bibliotecas que Android Studio añade, cifrada solo para Google. La app funciona como en la 0.20.1: llamadas de voz y vídeo sin servidor, caras tapadas en las videollamadas, llamadas que terminan solas si se pierde la conexión.

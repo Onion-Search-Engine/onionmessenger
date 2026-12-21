@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.20.2-beta
+
+Ready for F-Droid and IzzyOnDroid. The app works as in 0.20.1. Still an **experimental beta that nobody
+has independently audited**.
+
+- The APK and the bundle no longer contain the list of libraries that Android Studio adds, encrypted for
+  Google alone.
+- Each release also has an APK for arm64 phones alone, about half the size: same version, same
+  signature, from the same build. Phones with other processors keep using the APK for every phone.
+- The store texts and pictures, in 11 languages, are in `fastlane/metadata/android`, where F-Droid and
+  IzzyOnDroid read them.
+
 ## 0.20.1-beta
 
 Clearer buttons on narrow screens, and calls that end when the connection does. Still an

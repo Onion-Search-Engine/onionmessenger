@@ -1,0 +1,27 @@
+O Onion Messenger é um mensageiro privado para Android sem servidor, sem conta e sem número de telefone. As mensagens vão diretamente do seu telefone para o do seu contato, com criptografia de ponta a ponta, pelo Tor, I2P, pela rede Wi-Fi local ou por Bluetooth.
+
+Ele foi feito para quem mais precisa: jornalistas, ativistas e qualquer pessoa exposta à censura, à vigilância ou ao risco de ser localizada.
+
+O QUE ELE FAZ
+• Mensagens, fotos, vídeos, arquivos e mensagens de voz, com criptografia de ponta a ponta por um Double Ratchet que usa X25519 e ML-KEM-768, resistente a computadores quânticos
+• Nenhum servidor nosso: nada para invadir, de quem exigir dados ou para desligar
+• Contatos adicionados com um código ou QR code e conferidos pessoalmente
+• Funciona também sem internet, por Wi-Fi próximo ou Bluetooth
+• Pontes do Tor para países onde o Tor é bloqueado
+• Mensagens de voz com a voz alterada, no próprio telefone
+• Rostos em fotos e vídeos cobertos antes do envio
+• Mensagens temporárias, conversas ocultas e notas pessoais
+• Uma senha para o app, um PIN de emergência que apaga tudo e um botão de pânico
+• O ícone pode se disfarçar de calculadora que funciona, de notas ou de previsão do tempo
+• Fotos e vídeos menores para conexões lentas, bloqueadas ou caras
+• Chamadas de voz com criptografia de ponta a ponta, com a voz alterada se você quiser
+• Chamadas de vídeo com os rostos cobertos ao filmar
+• Interface em 11 idiomas
+
+PRIVACIDADE
+O app não coleta nada e não nos envia nada: nada de estatísticas, anúncios, rastreadores ou relatórios de falhas. Tudo fica no seu telefone, criptografado.
+
+BOM SABER
+• Como não há servidor, o app mantém uma conexão aberta para continuar acessível, o que é mostrado por uma notificação permanente. Mensagens para um contato offline esperam no seu telefone e seguem quando ele voltar.
+• Este é um beta que ninguém auditou de forma independente ainda. Não confie só nele quando sua segurança estiver em jogo.
+• O código-fonte é público: github.com/Onion-Search-Engine/onionmessenger

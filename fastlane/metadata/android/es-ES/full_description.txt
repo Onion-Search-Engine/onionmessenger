@@ -1,0 +1,27 @@
+Onion Messenger es una app de mensajería privada para Android sin servidor, sin cuenta y sin número de teléfono. Los mensajes van directamente de tu teléfono al de tu contacto, cifrados de extremo a extremo, por Tor, I2P, la red Wi-Fi local o Bluetooth.
+
+Está hecha para quienes más la necesitan: periodistas, activistas y cualquier persona expuesta a la censura, la vigilancia o el riesgo de ser localizada.
+
+QUÉ HACE
+• Mensajes, fotos, vídeos, archivos y mensajes de voz, cifrados de extremo a extremo con un Double Ratchet que usa X25519 y ML-KEM-768, resistente a ordenadores cuánticos
+• Ningún servidor nuestro: nada que hackear, a lo que exigir datos o que apagar
+• Contactos añadidos con un código o un código QR, y comprobados en persona
+• Funciona también sin internet, por Wi-Fi cercano o Bluetooth
+• Puentes de Tor para los países donde Tor está bloqueado
+• Mensajes de voz con la voz cambiada, en el propio teléfono
+• Caras tapadas en fotos y vídeos antes de enviarlos
+• Mensajes temporales, chats ocultos y notas personales
+• Una contraseña para la app, un PIN de emergencia que lo borra todo y un botón de pánico
+• El icono puede disfrazarse de calculadora que funciona, de notas o del tiempo
+• Fotos y vídeos más pequeños para conexiones lentas, bloqueadas o caras
+• Llamadas de voz cifradas de extremo a extremo, con la voz cambiada si quieres
+• Videollamadas con las caras tapadas mientras se graba
+• Interfaz en 11 idiomas
+
+PRIVACIDAD
+La app no recoge nada y no nos envía nada: ni estadísticas, ni anuncios, ni rastreadores, ni informes de errores. Todo se guarda en tu teléfono, cifrado.
+
+CONVIENE SABER
+• Como no hay servidor, la app mantiene una conexión abierta para seguir localizable, lo que indica una notificación permanente. Los mensajes para un contacto sin conexión esperan en tu teléfono y se envían cuando vuelve.
+• Es una beta que nadie ha auditado todavía de forma independiente. No confíes solo en ella cuando tu seguridad esté en juego.
+• El código fuente es público: github.com/Onion-Search-Engine/onionmessenger

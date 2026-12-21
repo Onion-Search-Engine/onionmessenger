@@ -1,0 +1,27 @@
+Onion Messenger is a private messenger for Android with no server, no account and no phone number. Messages go directly from your phone to your contact's phone, end-to-end encrypted, over Tor, I2P, the local Wi-Fi network or Bluetooth.
+
+It is made for the people who need it most: journalists, activists and anyone facing censorship, surveillance or the risk of being located.
+
+WHAT IT DOES
+• Messages, pictures, videos, files and voice messages, end-to-end encrypted with a Double Ratchet using X25519 and post-quantum ML-KEM-768
+• No server of ours: nothing to hack, to demand data from or to switch off
+• Contacts added with a code or a QR code, and checked in person
+• Works without internet too, over Wi-Fi nearby or Bluetooth
+• Tor bridges for countries where Tor is blocked
+• Voice messages with a changed voice, made on the phone
+• Faces in pictures and videos covered before sending
+• Disappearing messages, hidden chats and personal notes
+• An app password, an emergency PIN that erases everything, and a panic button
+• The icon can be disguised as a working calculator, notes or weather app
+• Smaller pictures and videos for slow, blocked or costly connections
+• Voice calls, end-to-end encrypted, with a changed voice if you want
+• Video calls with faces covered as they are filmed
+• Interface in 11 languages
+
+PRIVACY
+The app collects nothing and sends us nothing: no statistics, advertisements, trackers or crash reports. Everything is stored on your phone, encrypted.
+
+GOOD TO KNOW
+• As there is no server, the app keeps a connection open to stay reachable, shown by a permanent notification. Messages to a contact who is offline wait on your phone and go when they are back.
+• This is a beta that nobody has independently audited yet. Do not rely on it alone where your safety is at stake.
+• The source code is public: github.com/Onion-Search-Engine/onionmessenger

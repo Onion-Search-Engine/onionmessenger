@@ -19,8 +19,8 @@ android {
         applicationId = "com.onionmessenger.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.20.1-beta"
+        versionCode = 16
+        versionName = "0.20.2-beta"
     }
 
     signingConfigs {
@@ -50,6 +50,26 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    // Besides the APK for every phone, one for arm64 alone, which is about half the size: IzzyOnDroid
+    // keeps apps under about 30 MB. Same version and signature, so either can update the other.
+    // Bundles for Google Play are split by Play itself, and the bundle task fails if this is on, so it is
+    // off when the build makes a bundle: run assembleRelease and bundleRelease as two commands.
+    splits {
+        abi {
+            isEnable = gradle.startParameter.taskNames.none { it.contains("bundle", ignoreCase = true) }
+            reset()
+            include("arm64-v8a")
+            isUniversalApk = true
+        }
+    }
+
+    // Android Studio adds a list of the libraries to the APK and the bundle, encrypted with a key that only
+    // Google can read. Nobody else can check what it says, and F-Droid and IzzyOnDroid flag it.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     // The language can be changed inside the app, so every install needs all of them.

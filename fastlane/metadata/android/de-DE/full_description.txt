@@ -1,0 +1,27 @@
+Onion Messenger ist ein privater Messenger für Android ohne Server, ohne Konto und ohne Telefonnummer. Nachrichten gehen direkt von deinem Telefon zum Telefon deines Kontakts, Ende-zu-Ende-verschlüsselt, über Tor, I2P, das lokale WLAN oder Bluetooth.
+
+Er ist für die Menschen gemacht, die ihn am meisten brauchen: Journalisten, Aktivisten und alle, die mit Zensur, Überwachung oder der Gefahr leben, geortet zu werden.
+
+WAS ER KANN
+• Nachrichten, Bilder, Videos, Dateien und Sprachnachrichten, Ende-zu-Ende-verschlüsselt mit einem Double Ratchet aus X25519 und dem Post-Quanten-Verfahren ML-KEM-768
+• Kein Server von uns: nichts, was gehackt, zur Herausgabe von Daten gezwungen oder abgeschaltet werden könnte
+• Kontakte werden mit einem Code oder QR-Code hinzugefügt und persönlich überprüft
+• Funktioniert auch ohne Internet, über WLAN in der Nähe oder Bluetooth
+• Tor-Brücken für Länder, in denen Tor gesperrt ist
+• Sprachnachrichten mit veränderter Stimme, auf dem Telefon erzeugt
+• Gesichter in Bildern und Videos werden vor dem Senden verdeckt
+• Verschwindende Nachrichten, versteckte Chats und persönliche Notizen
+• Ein App-Passwort, eine Notfall-PIN, die alles löscht, und ein Panikknopf
+• Das Symbol lässt sich als funktionierender Taschenrechner, als Notizen- oder Wetter-App tarnen
+• Kleinere Bilder und Videos für langsame, gesperrte oder teure Verbindungen
+• Sprachanrufe, Ende-zu-Ende-verschlüsselt, auf Wunsch mit veränderter Stimme
+• Videoanrufe, bei denen Gesichter schon beim Filmen verdeckt werden
+• Oberfläche in 11 Sprachen
+
+DATENSCHUTZ
+Die App sammelt nichts und schickt uns nichts: keine Statistiken, keine Werbung, keine Tracker, keine Absturzberichte. Alles wird verschlüsselt auf deinem Telefon gespeichert.
+
+GUT ZU WISSEN
+• Da es keinen Server gibt, hält die App eine Verbindung offen, um erreichbar zu bleiben; eine dauerhafte Benachrichtigung zeigt das an. Nachrichten an einen Kontakt, der offline ist, warten auf deinem Telefon und gehen los, sobald er wieder da ist.
+• Dies ist eine Beta, die noch niemand unabhängig geprüft hat. Verlass dich nicht allein auf sie, wenn deine Sicherheit auf dem Spiel steht.
+• Der Quellcode ist öffentlich: github.com/Onion-Search-Engine/onionmessenger
