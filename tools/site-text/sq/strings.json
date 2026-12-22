@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Përmbledhje",
+    "download.html": "Shkarkim",
+    "app.html": "Aplikacioni",
+    "architecture.html": "Si funksionon",
+    "security.html": "Siguria",
+    "roadmap.html": "Plani",
+    "contact.html": "Kontakt"
+  },
+  "nav_label": "Kryesore",
+  "language_label": "Gjuha",
+  "skip": "Kalo te përmbajtja",
+  "warning": "<strong>Version beta eksperimental, i pakontrolluar.</strong> Askush nuk e ka shqyrtuar në mënyrë të pavarur këtë program, përfshirë fshehtëzimin e tij. Mos e përdorni aty ku siguria juaj varet nga fshehtësia.",
+  "translation_note": "Ky është një përkthim. Nëse ndryshon nga versioni në anglisht, vlen versioni në anglisht.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Program i lirë nën GPL, versioni 3: <a href=\"{repository}\">kodi burimor</a>.<br>Nuk ka lidhje me Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontakt dhe informacion ligjor</a> · <a href=\"privacy.html\">Politika e privatësisë</a><br>Ky sajt nuk ekzekuton skripte, nuk vendos cookies dhe nuk ngarkon asgjë nga vende të tjera.</p>",
+  "rings_title": "Një mesazh brenda tri shtresave: rrjeti, lidhja e fshehtëzuar dhe Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi ose Bluetooth",
+  "phones": {
+    "chats": "Lista e bisedave në Onion Messenger, e lidhur përmes Tor",
+    "chat": "Një bisedë me mesazhe, një dokument dhe një foto",
+    "connections": "Cilësimet e lidhjes: Tor, I2P, IP e drejtpërdrejtë, Bluetooth dhe Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger për Android, ekrani: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Fillimi", "lead": "Pa numër telefoni, pa llogari. Mjafton një emër."},
+      {"title": "Biseda", "lead": "Tekst, foto dhe skedarë deri në 100 MB."},
+      {"title": "Nëse ju marrin telefonin", "lead": "Mbrojtje për çastin kur e mban dikush tjetër."},
+      {"title": "Ta bëni tuajin", "lead": "Çdo zgjedhje tregon çfarë do të thotë për privatësinë tuaj."}
+    ],
+    "captions": {
+      "welcome": ["Mirë se vini", "Zgjidhni një emër ose importoni një profil që e keni eksportuar më parë."],
+      "my-code": ["Kodi im", "Tregojini kodin tuaj QR një kontakti ose ndajeni si tekst."],
+      "add-contact": ["Shto kontakt", "Skanoni ose ngjitni kodin e tij dhe dërgoni disa fjalë me kërkesën tuaj."],
+      "requests": ["Kërkesat për kontakt", "Pranoni, refuzoni ose bllokoni. Personi tjetër nuk mëson asgjë derisa të pranoni."],
+      "invitation": ["Ftesat", "Një kod që vlen për një kërkesë, brenda 24 orësh."],
+      "verify": ["Verifiko kontaktin", "Krahasoni një numër në të dy telefonat për të qenë të sigurt me kë po flisni."],
+      "chats": ["Bisedat", "Kontaktet tuaja me mesazhin e tyre të fundit, dhe lart lidhjet në përdorim."],
+      "chat": ["Një bisedë", "Çdo mesazh tregon nëse është në pritje apo është dorëzuar. Fotot që merrni shfaqen në bisedë."],
+      "send-file": ["Dërgimi i një skedari", "Aplikacioni tregon çfarë ndodh me detajet e fshehura para se diçka të largohet nga telefoni."],
+      "open-file": ["Hapja e një skedari", "Asgjë nuk hapet në një aplikacion tjetër derisa ta thoni ju."],
+      "emoji": ["Emoji", "Zgjidhini nga fusha e mesazhit. Duken njësoj në çdo telefon dhe nuk shkarkohet asgjë."],
+      "chats-dark": ["Tema e errët", "Ndjek cilësimin e telefonit tuaj."],
+      "contact": ["Të dhënat e kontaktit", "Riemërtoni, verifikoni ose hiqni një kontakt."],
+      "disappearing": ["Mesazhe që zhduken", "Bien dakord me kontaktin për çdo bisedë. Një bisedë mund edhe të fshihet nën një kod."],
+      "voice": ["Mesazhe zanore", "Ndryshoni zërin në telefon para se ta dërgoni: grua, burrë, fëmijë, i thellë ose robot. Dëgjojeni më parë."],
+      "call": ["Thirrje zanore", "Drejt e te telefoni tjetër, edhe përmes Tor. Zëri juaj mund të ndryshohet gjatë thirrjes."],
+      "video-call": ["Thirrje video", "Kamera mbetet e fikur derisa ta ndizni. Fytyrat mbulohen para se pamja të largohet nga telefoni."],
+      "privacy": ["Kyçja dhe privatësia", "Një fjalëkalim për aplikacionin, një PIN emergjence që fshin gjithçka dhe pamje ekrani të bllokuara."],
+      "disguise": ["Një ikonë e maskuar", "Aplikacioni mund të duket si makinë llogaritëse, shënime ose moti."],
+      "lock": ["E kyçur", "Asgjë në ekranin e kyçjes nuk tregon se çfarë aplikacioni është."],
+      "settings": ["Cilësimet", "Gjithçka në një menu, me zgjedhjen aktuale te çdo zë."],
+      "connections": ["Lidhjet", "Secila tregon çfarë zbulon. Në fillim është aktiv vetëm Tor."],
+      "profile": ["Profili", "Një foto opsionale, e dërguar e fshehtëzuar te kontaktet tuaja."],
+      "background": ["Funksionimi në sfond", "Pse aplikacioni duhet të qëndrojë zgjuar dhe si ta lejoni."],
+      "data": ["Të dhënat dhe shkarkimet", "Fotot, videot dhe zëri zvogëlohen në telefon para dërgimit, pa detajet e fshehura."],
+      "check": ["Kontrolli i lidhjes", "Çfarë mund t’i pengojë mesazhet, nga ajo që telefoni e di tashmë. Nuk dërgohet asgjë për kontrollin."],
+      "guide": ["Udhëzues sigurie", "Këshilla të shkurtra për njerëz në rrezik, që lexohen pa internet, në njëmbëdhjetë gjuhë."],
+      "backup": ["Kopje rezervë", "Eksportoni profilin tuaj në një skedar të mbrojtur me fjalëkalim dhe importojeni në një telefon tjetër."],
+      "share-app": ["Ndaj aplikacionin", "Jepni skedarin e instalimit pa internet ose tregoni rrugën për te ky sajt."],
+      "calculator": ["Një makinë llogaritëse që funksionon", "E maskuar, aplikacioni hapet si një makinë llogaritëse e vërtetë. Kodi i duhur, pastaj „=”, hap bisedat tuaja."],
+      "cover": ["Mbuloni fytyrat", "Fytyrat gjenden në telefon dhe turbullohen; tërhiqni gishtin mbi çdo gjë tjetër për ta mbuluar."],
+      "updates": ["Versione të reja", "Nëse dëshironi, aplikacioni i kërkon përmes Tor një herë në ditë. Nuk shkarkohet asgjë."],
+      "chats-arabic": ["Njëmbëdhjetë gjuhë", "Arabishtja dhe persishtja lexohen nga e djathta në të majtë."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: aplikacion privat mesazhesh peer-to-peer përmes Tor",
+      "description": "Një aplikacion privat mesazhesh për Android pa serverë, llogari ose numra telefoni. Mesazhet dhe skedarët e fshehtëzuar shkojnë nga telefoni në telefon përmes Tor, I2P ose Bluetooth."
+    },
+    "download.html": {
+      "title": "Shkarkoni versionin beta për Android | Onion Messenger",
+      "description": "Shkarkoni versionin beta të Onion Messenger për Android 8.0 ose më të ri, instalojeni dhe kontrolloni skedarin me SHA-256 dhe certifikatën e nënshkrimit."
+    },
+    "app.html": {
+      "title": "Pamje ekrani dhe funksione | Onion Messenger për Android",
+      "description": "Shihni Onion Messenger për Android: bisedat, dërgimin e skedarëve, kodet QR të kontakteve, lidhjet Tor dhe I2P, kopjen rezervë të fshehtëzuar dhe njëmbëdhjetë gjuhë."
+    },
+    "architecture.html": {
+      "title": "Si funksionojnë mesazhet peer-to-peer përmes Tor | Onion Messenger",
+      "description": "Si i dorëzon Onion Messenger mesazhet dhe skedarët mes dy telefonave pa server, përmes Tor, I2P, Wi-Fi, Bluetooth ose IP të drejtpërdrejtë."
+    },
+    "security.html": {
+      "title": "Siguria: Double Ratchet me ML-KEM-768 | Onion Messenger",
+      "description": "Çfarë mbron Onion Messenger dhe çfarë jo: Double Ratchet, X25519 me ML-KEM-768 post-kuantik, ruajtje e fshehtëzuar dhe kufij të njohur."
+    },
+    "roadmap.html": {
+      "title": "Plani | Onion Messenger",
+      "description": "Çfarë funksionon sot në Onion Messenger, çfarë duhet të ndodhë para se dikush të mbështetet tek ai dhe çfarë planifikohet për më vonë."
+    },
+    "contact.html": {
+      "title": "Kontakt dhe informacion ligjor | Onion Messenger",
+      "description": "Kontaktoni Onion Search Engine LLC, kompaninë pas Onion Messenger, ose raportoni një dobësi sigurie."
+    },
+    "privacy.html": {
+      "title": "Politika e privatësisë | Onion Messenger",
+      "description": "Onion Messenger nuk ka server, llogari ose gjurmues. Çfarë mbetet në telefonin tuaj, çfarë marrin të tjerët dhe për çfarë shërben çdo leje."
+    }
+  },
+  "not_found": {
+    "title": "Faqja nuk u gjet | Onion Messenger",
+    "description": "Kjo faqe nuk ekziston.",
+    "body": "\n    <div class=\"page-head\"><h1>Faqja nuk u gjet</h1>\n    <p class=\"lead\">Nuk ka asgjë në këtë adresë. Shkoni te <a href=\"index.html\">përmbledhja</a> ose te <a href=\"download.html\">faqja e shkarkimit</a>.</p></div>\n"
+  }
+}

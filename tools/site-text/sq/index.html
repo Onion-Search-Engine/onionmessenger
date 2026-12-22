@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Mesazhe private, drejt e nga telefoni në telefon</h1>
+          <p>Onion Messenger është një aplikacion mesazhesh peer-to-peer për Android. Teksti, fotot dhe skedarët udhëtojnë përmes Tor drejt e te personi tjetër. Pa server në mes, pa numër telefoni, pa llogari.</p>
+          <p class="actions"><a class="button" href="download.html">Merrni versionin beta</a> <a class="button" href="{play}">Merreni në Google Play</a> <a class="quiet" href="app.html">Shihni aplikacionin</a> <a class="quiet" href="security.html">Si ju mbron</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Si çdo aplikacion mesazhesh, por pa ndërmjetës</h2>
+        <p class="lead">Shumica e aplikacioneve ia dorëzojnë mesazhet tuaja serverit të një kompanie. Këtu dy telefonat gjejnë njëri-tjetrin dhe flasin drejtpërdrejt. Nëse kontakti juaj nuk është në linjë, mesazhi pret në telefonin tuaj dhe niset kur ai të kthehet.</p>
+        <p>Aplikacioni është program i lirë, me <a href="{repository}">kodin burimor në GitHub</a>. Ofrohet në njëmbëdhjetë gjuhë: anglisht, gjermanisht, frëngjisht, spanjisht, portugalisht, rusisht, kinezisht, koreanisht, japonisht, arabisht dhe persisht. Përkthimet kanë ende nevojë të shqyrtohen nga folës amtarë.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Çfarë bën</h2>
+      <dl class="features">
+        <div><dt>Fsheh se ku ndodheni</dt><dd>Përmes Tor, asnjëra palë nuk mëson adresën IP të tjetrës. Urat ndihmojnë aty ku Tor është i bllokuar, dhe I2P ofron një rrugë të dytë.</dd></div>
+        <div><dt>Funksionon pa internet</dt><dd>Telefonat në të njëjtin rrjet Wi-Fi, ose brenda pak metrash përmes Bluetooth, mund të flasin drejtpërdrejt.</dd></div>
+        <div><dt>Fshehtëzon me dy metoda njëherësh</dt><dd>X25519 dhe ML-KEM-768 post-kuantik punojnë së bashku. Një sulmues duhet t’i thyejë të dyja për të lexuar një mesazh.</dd></div>
+        <div><dt>Ndryshon çelësat vazhdimisht</dt><dd>Një Double Ratchet i jep çdo mesazhi çelësin e vet, kështu që një çelës i kopjuar nuk hap pjesën tjetër të bisedës.</dd></div>
+        <div><dt>Dërgon skedarë të çdo lloji</dt><dd>Deri në 100 MB, të fshehtëzuar, dhe dërgimi vazhdon nëse lidhja bie. Vendndodhja dhe detaje të tjera të fshehura hiqen më parë nga fotot.</dd></div>
+        <div><dt>Thirrje me zë dhe video</dt><dd>Drejt e te telefoni tjetër, edhe përmes Tor. Mund ta ndryshoni zërin, dhe fytyrat mbulohen ndërsa filmohen.</dd></div>
+        <div><dt>Ju lejon të kontrolloni kush është</dt><dd>Njerëzit i shtoni me një kod QR që përmban një gjurmë gishti të çelësave të tyre. Një numër sigurie, i njëjtë në të dy telefonat, konfirmon që askush nuk është në mes.</dd></div>
+        <div><dt>I mban të panjohurit te dera</dt><dd>Njerëzit e rinj dërgojnë një kërkesë dhe nuk mësojnë asgjë derisa të pranoni. Nëse preferoni, lini të hyjnë vetëm ata që i keni ftuar, dhe bllokoni kë të doni përgjithmonë.</dd></div>
+        <div><dt>Profili mbetet i juaji</dt><dd>Eksportojeni në një skedar të fshehtëzuar dhe vazhdoni pas një riinstalimi ose në një telefon të ri, me të njëjtat kontakte dhe të njëjtën adresë.</dd></div>
+        <div><dt>Lidhet drejtpërdrejt nëse e kërkoni</dt><dd>Lidhjet e drejtpërdrejta janë më të shpejta, por zbulojnë adresën tuaj IP. Janë të fikura derisa t’i lejoni, kontakt pas kontakti.</dd></div>
+        <div><dt>Kalon dorë më dorë</dt><dd>Aty ku sajti është i bllokuar, telefoni i një shoku mund t’jua dërgojë aplikacionin pa internet, me Quick Share ose Bluetooth.</dd></div>
+        <div><dt>Rri në heshtje</dt><dd>Njoftimet thonë vetëm se ka mbërritur një mesazh, përveç nëse zgjidhni të shfaqen emrat dhe teksti.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tre hapa deri te mesazhi i parë</h2>
+        <ol class="steps">
+          <li><strong>Zgjidhni një emër.</strong> Aplikacioni krijon në telefon çelësat tuaj dhe adresën tuaj onion.</li>
+          <li><strong>Ndani kodin tuaj.</strong> Personi tjetër e skanon dhe ju pranoni kërkesën e tij. Askush nuk mund t’ju shkruajë para kësaj.</li>
+          <li><strong>Shkruani.</strong> Aplikacioni zgjedh një lidhje që funksionon, e fshehtëzon mesazhin dhe e dorëzon.</li>
+        </ol>
+        <p><a href="architecture.html">Ndiqni një mesazh në detaje</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Pyetje</h2>
+      <div class="faq">
+        <details open><summary>A duhet të jenë të dy telefonat në linjë?</summary><p>Po, në të njëjtën kohë, sepse asnjë server nuk e ruan mesazhin. Lidhja përmes Tor mund të zgjasë nga disa sekonda deri në një-dy minuta. Aplikacioni qëndron i lidhur në sfond, gjë që harxhon pak bateri.</p></details>
+        <details><summary>Pse mesazhet vijnë me vonesë kur ekrani është i fikur?</summary><p>Ka gjasa që telefoni juaj ta ketë vënë aplikacionin në gjumë për të kursyer baterinë. Hapni Cilësimet, „Funksionimi në sfond”, dhe lejojeni aplikacionin të qëndrojë zgjuar. Në telefonat Samsung, shtojeni gjithashtu te aplikacionet që nuk flenë kurrë, te kufijtë e përdorimit në sfond në cilësimet e baterisë.</p></details>
+        <details><summary>A më duhet një aplikacion tjetër për Tor ose I2P?</summary><p>Jo. Të dyja janë të integruara. Aty ku Tor është i bllokuar, zgjidhni urat automatike në cilësime: aplikacioni pyet Tor Project se cilat funksionojnë në vendin tuaj, dhe ju njofton në listën e bisedave kur Tor nuk mund të lidhet. Mund të zgjidhni edhe obfs4 ose Snowflake, ose të vendosni urat tuaja.</p></details>
+        <details><summary>A mund ta shkarkoj?</summary><p>Po, si version beta eksperimental për Android 8.0 ose më të ri. <a href="download.html">Faqja e shkarkimit</a> shpjegon si ta instaloni, dhe <a href="roadmap.html">plani</a> rendit çfarë mungon. Aplikacioni është program i lirë nën GNU General Public License, versioni 3.</p></details>
+        <details><summary>A mund të mbështetem tek ai nëse fshehtësia është jetike?</summary><p>Jo. Deri tani askush i pavarur nuk e ka shqyrtuar. <a href="security.html">Faqja e sigurisë</a> tregon çfarë mbrohet dhe çfarë jo.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,45 @@
+
+    <h1>Necə işləyir</h1>
+    <p class="lead">Tətbiq təbəqələrdən qurulub. Şəbəkə haqqında yalnız ən aşağı təbəqə bilir, buna görə şifrələməni, kontaktları və ya interfeysi dəyişmədən başqa şəbəkələr əlavə etmək olar.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Təbəqə</th><th>Nə edir</th></tr></thead>
+      <tbody>
+        <tr><td>İnterfeys</td><td>Profil, kontaktlar, QR kodları və söhbət</td></tr>
+        <tr><td>Messencer</td><td>Mesajları və faylları növbəyə qoyur, şifrələyir, göndərir, təkrar cəhd edir, qəbul edir və saxlayır</td></tr>
+        <tr><td>Şifrələmə</td><td>Kimlik açarları, şifrələnmiş bağlantılar və hər kontaktla Double Ratchet sessiyası</td></tr>
+        <tr><td>Nəqliyyat</td><td>İki cihaz arasında baytları daşıyır: Tor, I2P, Wi-Fi, Bluetooth və ya birbaşa IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Bağlantılar</h2>
+    <p>Əvvəlcə yalnız Tor açıqdır. Bir kontakta bir neçə bağlantı çatanda tətbiq onları bu ardıcıllıqla sınayır.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Bağlantı</th><th>Harada işləyir</th><th>Başqaları nəyi görə bilər</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Eyni şəbəkədə, hətta internetsiz</td><td>Şəbəkədəki digərləri tətbiqdən istifadə etdiyinizi görür</td></tr>
+        <tr><td>Bluetooth</td><td>Bir neçə metr məsafədə, Android 10 və ya daha yeni versiyada</td><td>Yaxınlıqdakı insanlar kiminsə tətbiqdən istifadə etdiyini görür</td></tr>
+        <tr><td>Birbaşa IP</td><td>Ən azı bir tərəfə internetdən çatmaq mümkündürsə</td><td>Kontaktınız və aradakı şəbəkələr hər iki IP ünvanını görür</td></tr>
+        <tr><td>Tor</td><td>İnternet olan hər yerdə</td><td>Şəbəkəniz Tor-dan istifadə etdiyinizi görür</td></tr>
+        <tr><td>I2P</td><td>İnternet olan hər yerdə</td><td>Şəbəkəniz və qoşulduğunuz I2P marşrutlaşdırıcıları I2P-dən istifadə etdiyinizi görür</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tor-un bloklandığı yerlərdə tətbiq körpülərdən istifadə edə bilər. Avtomatik körpülərlə o, Tor Browser kimi, ölkənizdə hansı körpülərin işlədiyini Tor Project-in Moat xidmətindən soruşur: obfs4, Snowflake, WebTunnel və ya meek. Sorğu məzmun çatdırılma şəbəkəsindəki bir sayta ziyarət kimi maskalanır və Tor Project-ə qədər bütün yol boyu şifrələnir. Körpü növü bir neçə dəqiqə ərzində qoşulmazsa, tətbiq növbətisini sınayır. Daxili obfs4 və Snowflake körpüləri və öz körpü sətirləriniz də işləyir. Heç bir körpü cavab vermirsə, gözləyir və heç vaxt körpüsüz Tor-a qoşulmur.</p>
+    <p>I2P başqa tətbiq tələb etmir: onun marşrutlaşdırıcısı bu tətbiqin daxilində işləyir. O, IP ünvanınızı I2P kataloqunda dərc etmir və başqaları üçün trafik daşımır.</p>
+    <h2>Kontakt kodları</h2>
+    <p>Kontakt kodunda ad, <code>tor:….onion</code> kimi növü göstərilmiş ünvanların siyahısı və hər iki açıq açarın SHA-256 barmaq izi olur. Təkcə ML-KEM açarı bir kilobaytdan böyükdür və bu, QR kodunu yararsız edərdi, buna görə açarlar ilk əlaqədə yüklənir və istifadədən əvvəl barmaq izi ilə yoxlanılır.</p>
+    <h2>Kontakt sorğuları</h2>
+    <p>Kodunuzu əlavə edən şəxs sizə öz adı, ünvanları, açarları və istəsə qısa mesajla sorğu göndərir. Sorğu sizin üçün şifrələnir və açarların ona məxsus olduğunu sübut edir. Telefonunuz onun çatdığını təsdiqləyir və sorğu saxlanılsa da, nəzərə alınmasa da, bloklansa da eyni cavabı verir.</p>
+    <p>Bir göndərən gündə üç dəfə, hamısı birlikdə isə saatda on dəfə sorğu göndərə bilər, ən çoxu otuz sorğu gözləmədə ola bilər. Dəvət bu məhdudiyyətləri 24 saat ərzində bir dəfə keçən təsadüfi tokenli koddur. Dəvətsiz sorğuları söndürə bilərsiniz.</p>
+    <h2>Mesaj göndərmək</h2>
+    <ol>
+      <li>Mesaj göndərənin telefonunda şifrələnmiş növbədə saxlanılır.</li>
+      <li>Tətbiq alıcıya işləyən ilk bağlantı üzərindən qoşulur və bu bağlantını müvəqqəti açarlarla şifrələyir.</li>
+      <li>İlk əlaqədə tətbiq alıcının açıq açarlarını yükləyir və onların barmaq izini yoxlayır. Göndərən kim olduğunu deməzdən əvvəl alıcı uyğun gizli açarlara sahib olduğunu sübut edir.</li>
+      <li>Mesaj ikisi arasındakı sessiyanın növbəti açarı ilə şifrələnir və göndərilir. Hələ sessiya yoxdursa və ya tərəflərdən biri onu itiribsə, burada yenisi başlayır.</li>
+      <li>Alıcının tətbiqi onu deşifrə edir, saxlayır və təsdiqləyir. Yalnız bundan sonra o, növbədən çıxır.</li>
+    </ol>
+    <h2>Fayl göndərmək</h2>
+    <p>Göndərənin telefonu təsadüfi açarla şifrələnmiş nüsxə hazırlayır və onu açarı, adı və ölçünü saxlayan mesajda təklif edir. Sonra alıcının tətbiqi faylı 64 KiB-lıq bloklarla alır və hər birini yoxlayır. Bağlantı kəsilərsə, çatışmayan növbəti blokdan davam edir. Mətn mesajları bloklar arasında çatdırılır.</p>
+    <p>Seçdiyiniz ölçüdən böyük fayllar və təsdiqlənməmiş kontaktlardan gələn bütün fayllar yalnız siz istədikdə alınır. Hər iki telefon faylları şifrələnmiş saxlayır və faylı açmaq onu diskə yazmadan hissə-hissə deşifrə edir.</p>
+    <h2>Nəsə dəyişəndə və ya alınmayanda</h2>
+    <p>Öz ünvanlarınız və ya şəkliniz dəyişəndə kontaktlarınıza eyni yolla xəbər verilir. IP ünvanınız yalnız icazə verdiyiniz kontaktlara gedir.</p>
+    <p>Hər hansı addım alınmasa, tətbiq yenidən cəhd edir, əvvəlcə bir neçə saniyədən sonra, sonra isə hər on dəqiqədən bir. Qəbul etmədiyiniz insanlardan gələn mesajlar rədd edilir.</p>

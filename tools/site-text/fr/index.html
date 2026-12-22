@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Des messages privés, directement de téléphone à téléphone</h1>
+          <p>Onion Messenger est une messagerie pair à pair pour Android. Textes, images et fichiers passent par Tor directement jusqu’à l’autre personne. Aucun serveur entre les deux, pas de numéro de téléphone, pas de compte.</p>
+          <p class="actions"><a class="button" href="download.html">Obtenir la bêta</a> <a class="button" href="{play}">Disponible sur Google Play</a> <a class="quiet" href="app.html">Voir l’application</a> <a class="quiet" href="security.html">Comment elle vous protège</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Comme toute messagerie, sans intermédiaire</h2>
+        <p class="lead">La plupart des applications confient vos messages au serveur d’une entreprise. Ici, les deux téléphones se trouvent et se parlent directement. Si votre contact est hors ligne, le message attend sur votre téléphone et part dès qu’il revient.</p>
+        <p>L’application est un logiciel libre, avec son <a href="{repository}">code source sur GitHub</a>. Elle existe en onze langues : anglais, allemand, français, espagnol, portugais, russe, chinois, coréen, japonais, arabe et persan. Les traductions doivent encore être relues par des locuteurs natifs.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Ce qu’elle fait</h2>
+      <dl class="features">
+        <div><dt>Cache où vous êtes</dt><dd>Via Tor, aucune des deux parties ne connaît l’adresse IP de l’autre. Les ponts aident là où Tor est bloqué, et I2P offre une deuxième voie.</dd></div>
+        <div><dt>Fonctionne sans internet</dt><dd>Des téléphones sur le même réseau Wi-Fi, ou à quelques mètres en Bluetooth, peuvent se parler directement.</dd></div>
+        <div><dt>Chiffre avec deux méthodes à la fois</dt><dd>X25519 et ML-KEM-768, post-quantique, travaillent ensemble. Un attaquant doit casser les deux pour lire un message.</dd></div>
+        <div><dt>Change de clés sans arrêt</dt><dd>Un Double Ratchet donne à chaque message sa propre clé : une clé copiée n’ouvre pas le reste de la conversation.</dd></div>
+        <div><dt>Envoie des fichiers de tout type</dt><dd>Jusqu’à 100 MB, chiffrés, et repris si la connexion coupe. Le lieu et les autres détails cachés sont d’abord retirés des images.</dd></div>
+        <div><dt>Appelle en voix et en vidéo</dt><dd>Directement vers l’autre téléphone, y compris via Tor. Vous pouvez modifier votre voix, et les visages sont masqués pendant qu’on les filme.</dd></div>
+        <div><dt>Vous permet de vérifier qui c’est</dt><dd>Vous ajoutez des personnes avec un code QR qui contient une empreinte de leurs clés. Un numéro de sécurité, identique sur les deux téléphones, confirme que personne ne s’est glissé entre vous.</dd></div>
+        <div><dt>Laisse les inconnus à la porte</dt><dd>Les nouvelles personnes envoient une demande et n’apprennent rien tant que vous n’acceptez pas. Si vous préférez, ne laissez entrer que celles que vous avez invitées, et bloquez qui vous voulez pour de bon.</dd></div>
+        <div><dt>Votre profil reste à vous</dt><dd>Exportez-le dans un fichier chiffré et continuez après une réinstallation ou sur un nouveau téléphone, avec les mêmes contacts et la même adresse.</dd></div>
+        <div><dt>Passe en direct si vous le demandez</dt><dd>Les connexions directes sont plus rapides mais révèlent votre adresse IP. Elles sont désactivées tant que vous ne les autorisez pas, contact par contact.</dd></div>
+        <div><dt>Passe de main en main</dt><dd>Là où le site est bloqué, le téléphone d’un ami peut vous envoyer l’application sans internet, avec Quick Share ou Bluetooth.</dd></div>
+        <div><dt>Reste discrète</dt><dd>Les notifications disent seulement qu’un message est arrivé, sauf si vous choisissez d’afficher les noms et le texte.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Trois étapes jusqu’au premier message</h2>
+        <ol class="steps">
+          <li><strong>Choisissez un nom.</strong> L’application crée vos clés et votre propre adresse onion sur le téléphone.</li>
+          <li><strong>Partagez votre code.</strong> L’autre personne le scanne, et vous acceptez sa demande. Personne ne peut vous écrire avant.</li>
+          <li><strong>Écrivez.</strong> L’application choisit une connexion qui fonctionne, chiffre le message et le remet.</li>
+        </ol>
+        <p><a href="architecture.html">Suivre un message en détail</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Les deux téléphones doivent-ils être en ligne ?</summary><p>Oui, en même temps, car aucun serveur ne garde le message. La connexion via Tor peut prendre de quelques secondes à deux ou trois minutes. L’application reste connectée en arrière-plan, ce qui consomme un peu de batterie.</p></details>
+        <details><summary>Pourquoi les messages arrivent-ils en retard quand l’écran est éteint ?</summary><p>Votre téléphone a probablement mis l’application en veille pour économiser la batterie. Ouvrez Paramètres, « Fonctionnement en arrière-plan », et autorisez l’application à rester active. Sur les téléphones Samsung, ajoutez-la aussi aux applications jamais mises en veille, dans les limites d’utilisation en arrière-plan des réglages de la batterie.</p></details>
+        <details><summary>Ai-je besoin d’une autre application pour Tor ou I2P ?</summary><p>Non. Les deux sont intégrés. Là où Tor est bloqué, choisissez les ponts automatiques dans les réglages : l’application demande au Tor Project lesquels fonctionnent dans votre pays, et vous prévient dans la liste des discussions quand Tor ne parvient pas à se connecter. Vous pouvez aussi choisir obfs4 ou Snowflake, ou saisir les vôtres.</p></details>
+        <details><summary>Puis-je la télécharger ?</summary><p>Oui, en bêta expérimentale pour Android 8.0 ou plus récent. La <a href="download.html">page de téléchargement</a> explique comment l’installer, et la <a href="roadmap.html">feuille de route</a> indique ce qui manque. L’application est un logiciel libre sous GNU General Public License, version 3.</p></details>
+        <details><summary>Puis-je m’y fier si le secret est vital ?</summary><p>Non. Personne d’indépendant ne l’a examinée jusqu’ici. La <a href="security.html">page sur la sécurité</a> dit ce qui est protégé et ce qui ne l’est pas.</p></details>
+      </div>
+    </section>

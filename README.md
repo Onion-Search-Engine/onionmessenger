@@ -770,7 +770,11 @@ Another joins the real I2P network and calls its own address through it:
 ## Website
 
 `website/` is plain HTML and CSS with no scripts and no external resources. The pages are written by
-`python3 tools/site.py website`, so change the texts there. It needs `cwebp` (`brew install webp`) to
+`python3 tools/site.py website`. The words are in `tools/site-text`, one folder per language with
+English in `en`; `tools/site.py` holds the facts such as the version and the hashes. English pages are at
+the top of the site and every other language in a folder of its own, such as `fr/`. A language is left
+out if `python3 tools/sitecheck.py` finds that its tags, placeholders or sections differ from English,
+so run it after changing a text and change the same place in every language. It needs `cwebp` (`brew install webp`) to
 make the small versions of the pictures. All links are relative, so the same files work on a domain
 and on an onion service.
 

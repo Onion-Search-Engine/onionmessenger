@@ -1,0 +1,55 @@
+
+    <h1>Sicherheitsmodell</h1>
+    {warning}
+    <h2>Verschlüsselung</h2>
+    <p>Jede Verbindung wird als Ganzes mit temporären X25519- und ML-KEM-768-Schlüsseln verschlüsselt. Das verbirgt, wer miteinander spricht, auch in Netzwerken, die das selbst nicht tun. Darin haben die beiden Personen eine Sitzung, die wie der veröffentlichte Double Ratchet von Signal funktioniert, für diese App von Grund auf neu geschrieben:</p>
+    <ul>
+      <li><strong>Jede Nachricht hat ihren eigenen AES-256-GCM-Schlüssel.</strong> Schlüssel werden aus dem vorherigen abgeleitet und dann gelöscht, sodass eine kopierte Sitzung keine früher gelesenen Nachrichten öffnet.</li>
+      <li><strong>Jeder Wechsel der Richtung bringt neue Schlüssel.</strong> Wer eine Sitzung kopiert hat, ist nach einem Austausch wieder ausgesperrt.</li>
+      <li><strong>Jedes Mal beide Arten von Schlüsseln.</strong> Wo die Spezifikation X25519 verwendet, mischt diese App zusätzlich ML-KEM-768 hinein, um künftigen Quantencomputern standzuhalten.</li>
+    </ul>
+    <p>Eine Sitzung beginnt mit Einmalschlüsseln, die das Telefon des Empfängers sofort erzeugt, zusammen mit den Langzeitschlüsseln beider Seiten. Jede Datei wird mit einem eigenen zufälligen Schlüssel verschlüsselt, der in einer Nachricht übertragen wird.</p>
+    <h2>Was geschützt ist</h2>
+    <ul>
+      <li>Über Tor oder I2P sieht jemand, der dein Netzwerk beobachtet, dass du es nutzt, aber nicht, mit wem du sprichst oder was du sagst.</li>
+      <li>Aufgezeichnete Nachrichten bleiben unlesbar, solange nicht sowohl X25519 als auch ML-KEM-768 gebrochen sind, selbst wenn die Langzeitschlüssel des Telefons später gestohlen werden.</li>
+      <li>Ein Fremder, der deinen Code hat, kann nur eine Anfrage senden und erfährt nichts, bis du sie annimmst. Er kann sich nicht als einer deiner Kontakte ausgeben, denn deren Schlüssel hat er nicht.</li>
+      <li>Dateien und Bilder von Kontakten, die du nicht verifiziert hast, werden nie heruntergeladen oder angezeigt, außer du willst es.</li>
+      <li>Schlüssel, Kontakte, Bilder, Einstellungen und Nachrichten sind auf dem Telefon doppelt verschlüsselt: mit einem Schlüssel, den der Android Keystore verwahrt, und mit einem Datenschlüssel, den ein optionales App-Passwort mit Argon2id schützt. Nach „Jetzt sperren“ oder einem Neustart ist ohne das Passwort nichts lesbar.</li>
+      <li>Eine optionale Notfall-PIN, statt des Passworts eingegeben, löscht sofort alles in der App und lässt sie wie frisch installiert aussehen. Dasselbe können zu viele falsche Passwörter hintereinander bewirken, wenn du eine Grenze festlegst.</li>
+      <li>Eine Panik-Kachel in den Schnelleinstellungen und Panik-Apps wie Ripple schließen und sperren die App sofort oder, wenn du willst, tarnen sie oder löschen alles. Dasselbe kann geschehen, wenn du die App so viele Tage nicht öffnest, wie du gewählt hast, nachdem eine vorher geschriebene Nachricht an ausgewählte Kontakte gesendet wurde.</li>
+      <li>Ein Tarnprofil mit eigenen Kontakten öffnet sich mit einem zweiten Passwort, für den Fall, dass du gezwungen wirst, die App zu öffnen.</li>
+      <li>Als Rechner, Notizen oder Wetter-App getarnt, funktioniert die App auch so und öffnet sich nur mit dem richtigen Code an der richtigen Stelle.</li>
+      <li>Die Tastatur wird gebeten, nicht aus dem zu lernen, was du in der App tippst, damit deine Wörter nicht in ihrem Wörterbuch oder in der Cloud ihres Herstellers landen.</li>
+      <li>Screenshots und die Vorschau unter den letzten Apps sind blockiert, und die App kann auf dem Startbildschirm als Rechner, Notizen oder Wetter-App erscheinen.</li>
+      <li>Nachrichten können nach einer Zeit, die für jeden Chat vereinbart wird, von beiden Telefonen verschwinden, und Chats lassen sich hinter einem Code verbergen. Die App verrät nie, ob ein Code richtig ist.</li>
+      <li>Die App warnt, wenn ein Kontakt eine neue Sitzung beginnt, während die alte noch in Gebrauch war. Das kann bedeuten, dass jemand anderes seine Schlüssel hat.</li>
+      <li>Ort, Zeit, Gerät und andere versteckte Angaben werden aus Bildern entfernt, bevor sie gesendet werden. Wenn das fehlschlägt, wird das Bild nicht gesendet.</li>
+      <li>Bilder können in der App aufgenommen werden, ohne über die Galerie zu gehen, und Gesichter werden vor dem Senden auf dem Telefon gefunden und verdeckt. Alles andere lässt sich von Hand verdecken.</li>
+      <li>Videos, wie Telefone sie aufnehmen (MP4, MOV, 3GP), verlieren ebenfalls Ort, Gerät und Datum, und Spuren wie GPS werden entfernt. Lässt sich ein Video nicht bereinigen, fragt die App, bevor sie es unverändert sendet.</li>
+      <li>Empfangene Dateien werden nie von selbst in einer anderen App geöffnet. Nur Bilder werden angezeigt, klein, im Chat.</li>
+      <li>Benachrichtigungen sagen nur, dass eine Nachricht angekommen ist, außer du entscheidest, Namen und Text zu zeigen.</li>
+      <li>Ein exportiertes Profil ist mit AES-256-GCM verschlüsselt, unter einem Schlüssel, der mit Argon2id aus deinem Passwort abgeleitet wird. Das macht Raten langsam.</li>
+    </ul>
+    <h2>Was noch nicht geschützt ist</h2>
+    <ul>
+      <li><strong>Gestohlene Langzeitschlüssel.</strong> Der Ratchet erholt sich von einer kopierten Sitzung, aber nicht davon: Wer die Langzeitschlüssel eines Telefons hat, kann im Namen seines Besitzers neue Sitzungen beginnen, bis das Profil ersetzt wird. Die App warnt, wenn das geschieht, während eine alte Sitzung in Gebrauch war, kann aber einen Dieb nicht von einer Neuinstallation unterscheiden.</li>
+      <li><strong>Versteckte Angaben in anderen Dateien.</strong> Andere Videos, PDFs, GIFs und Dokumente werden unverändert gesendet. Die App sagt das vor dem Senden.</li>
+      <li><strong>Dateien, die du öffnest oder speicherst.</strong> Die App, mit der du eine Datei öffnest, kann sie behalten, und eine gespeicherte Kopie ist nicht verschlüsselt.</li>
+      <li><strong>Anfragen können überflutet werden.</strong> Jemand mit deinem Code kann beliebig viele Absender erfinden und die Grenzen ausschöpfen, sodass andere nicht mehr fragen können. Schalte dann offene Anfragen aus und gib Einladungen heraus.</li>
+      <li><strong>Bilder von verifizierten Kontakten werden beim Eintreffen dekodiert.</strong> Ein Fehler im Bilddecoder von Android könnte von einem Kontakt gegen dich genutzt werden. Wenn du automatische Downloads auf „Nie“ stellst, entscheidest du bei jeder Datei selbst.</li>
+      <li><strong>Namen und Bilder können nachgeahmt werden.</strong> Ein Kontakt kann seine jederzeit ändern, sogar in die einer anderen Person, die du kennst. Der Schlüssel-Fingerabdruck lässt sich nicht kopieren, und ein Name, den du einem Kontakt selbst gibst, bleibt.</li>
+      <li><strong>Dein Nachrichtenverlauf.</strong> Gespräche bleiben auf dem Telefon, bis du den Kontakt entfernst, außer Nachrichten sind auf Verschwinden eingestellt. Solange die App hinter ihrem Sperrbildschirm läuft, ist ihr Schlüssel im Arbeitsspeicher, sodass jemand, der den Speicher des Telefons auslesen kann, sie lesen kann. Nur „Jetzt sperren“ oder ein Neustart entfernt den Schlüssel.</li>
+      <li><strong>Eine getarnte App ist nicht unsichtbar.</strong> Die Systemeinstellungen führen sie weiterhin unter ihrem echten Namen, und die Notfall-PIN hilft nicht gegen eine Kopie, die vorher gemacht wurde.</li>
+      <li><strong>Andere Verbindungen verraten mehr als Tor.</strong> Wi-Fi und Bluetooth zeigen Menschen in der Nähe, dass die App benutzt wird. Direkte Verbindungen zeigen deine IP-Adresse deinem Kontakt und den Netzbetreibern. Nutze nur Tor, wenn das für dich ein Risiko ist.</li>
+      <li><strong>Die Authentifizierung des Absenders ist nicht post-quanten-sicher.</strong> Ein künftiger Quantencomputer könnte Nachrichten fälschen.</li>
+      <li><strong>Dein Online-Status ist sichtbar</strong> für alle, die deine Onion- oder I2P-Adresse kennen.</li>
+      <li><strong>Länge und Zeitpunkt von Nachrichten sind nur teilweise verborgen.</strong> Auffüllen verbirgt die genaue Länge, aber nicht, ob eine Nachricht lang ist oder wann sie gesendet wurde.</li>
+      <li><strong>Der Schlüssel deiner Tor-Adresse wird ohne diese zusätzliche Verschlüsselung gespeichert</strong>, weil Tor ihn lesen muss. Android hält ihn von anderen Apps fern. Wer ihn bekommt, kann deine Adresse übernehmen, aber weder deine Nachrichten lesen noch sich als du ausgeben.</li>
+      <li><strong>Ein exportiertes Profil ist nur so sicher wie sein Passwort.</strong> Wer die Datei und das Passwort hat, kann es lesen und als du auftreten.</li>
+      <li><strong>Ein kompromittiertes Telefon</strong> kann alles preisgeben, was die App anzeigen kann.</li>
+      <li><strong>Eine von Hand weitergegebene App</strong> kann eine veränderte Kopie sein, wenn sie nicht direkt von einem Telefon kommt, dem du vertraust. Vergleiche ihr Zertifikat mit dem auf der Download-Seite.</li>
+    </ul>
+    <h2>Kontakte sicher hinzufügen</h2>
+    <p>Ein Kontakt gilt als nicht verifiziert, bis du geprüft hast, wer hinter den Schlüsseln steckt. Scanne den Code direkt von seinem Telefon, wenn ihr zusammen seid, oder vergleicht die Sicherheitsnummer persönlich oder bei einem Anruf: Wer einen Code unterwegs austauschen kann, kann auch die Person dahinter austauschen.</p>
+    <p>Wenn du später einen Code mit anderen Schlüsseln scannst oder jemanden hinzufügst, der die Adresse eines verifizierten Kontakts nutzt, warnt dich die App, und der Kontakt ist wieder nicht verifiziert.</p>

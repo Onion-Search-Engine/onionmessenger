@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Prywatne wiadomości, prosto z telefonu do telefonu</h1>
+          <p>Onion Messenger to komunikator peer-to-peer na Androida. Tekst, zdjęcia i pliki płyną przez Tor bezpośrednio do drugiej osoby. Bez serwera pośrodku, bez numeru telefonu, bez konta.</p>
+          <p class="actions"><a class="button" href="download.html">Pobierz wersję beta</a> <a class="button" href="{play}">Pobierz z Google Play</a> <a class="quiet" href="app.html">Zobacz aplikację</a> <a class="quiet" href="security.html">Jak cię chroni</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Jak każdy komunikator, tylko bez pośrednika</h2>
+        <p class="lead">Większość aplikacji przekazuje twoje wiadomości na serwer jakiejś firmy. Tutaj dwa telefony same się odnajdują i rozmawiają bezpośrednio. Jeśli twój kontakt jest offline, wiadomość czeka na twoim telefonie i wychodzi, gdy on wróci.</p>
+        <p>Aplikacja jest wolnym oprogramowaniem, a jej <a href="{repository}">kod źródłowy jest na GitHub</a>. Jest dostępna w jedenastu językach: angielskim, niemieckim, francuskim, hiszpańskim, portugalskim, rosyjskim, chińskim, koreańskim, japońskim, arabskim i perskim. Tłumaczenia wciąż muszą sprawdzić rodzimi użytkownicy tych języków.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Co robi</h2>
+      <dl class="features">
+        <div><dt>Ukrywa, gdzie jesteś</dt><dd>Przez Tor żadna strona nie poznaje adresu IP drugiej. Mosty pomagają tam, gdzie Tor jest blokowany, a I2P daje drugą drogę.</dd></div>
+        <div><dt>Działa bez internetu</dt><dd>Telefony w tej samej sieci Wi-Fi albo oddalone o kilka metrów, przez Bluetooth, mogą rozmawiać bezpośrednio.</dd></div>
+        <div><dt>Szyfruje dwiema metodami naraz</dt><dd>X25519 i postkwantowy ML-KEM-768 działają razem. Atakujący musi złamać obie, aby przeczytać wiadomość.</dd></div>
+        <div><dt>Ciągle zmienia klucze</dt><dd>Double Ratchet daje każdej wiadomości własny klucz, więc skopiowany klucz nie otwiera reszty rozmowy.</dd></div>
+        <div><dt>Wysyła pliki każdego rodzaju</dt><dd>Do 100 MB, zaszyfrowane, z wznowieniem po zerwaniu połączenia. Ze zdjęć najpierw usuwane jest miejsce i inne ukryte dane.</dd></div>
+        <div><dt>Połączenia głosowe i wideo</dt><dd>Prosto do drugiego telefonu, także przez Tor. Możesz zmienić głos, a twarze są zasłaniane już podczas filmowania.</dd></div>
+        <div><dt>Pozwala sprawdzić, kto to jest</dt><dd>Dodajesz osoby kodem QR, który zawiera odcisk ich kluczy. Numer bezpieczeństwa, taki sam na obu telefonach, potwierdza, że nikt nie stoi pośrodku.</dd></div>
+        <div><dt>Trzyma obcych za drzwiami</dt><dd>Nowe osoby wysyłają prośbę i nic nie wiedzą, dopóki jej nie zaakceptujesz. Jeśli wolisz, wpuszczaj tylko zaproszonych, a każdego możesz zablokować na zawsze.</dd></div>
+        <div><dt>Twój profil zostaje twój</dt><dd>Wyeksportuj go do zaszyfrowanego pliku i kontynuuj po ponownej instalacji lub na nowym telefonie, z tymi samymi kontaktami i adresem.</dd></div>
+        <div><dt>Łączy bezpośrednio, jeśli chcesz</dt><dd>Połączenia bezpośrednie są szybsze, ale ujawniają twój adres IP. Są wyłączone, dopóki na nie nie pozwolisz, kontakt po kontakcie.</dd></div>
+        <div><dt>Przechodzi z rąk do rąk</dt><dd>Tam, gdzie strona jest zablokowana, telefon znajomego może przesłać ci aplikację bez internetu, przez Quick Share lub Bluetooth.</dd></div>
+        <div><dt>Zachowuje dyskrecję</dt><dd>Powiadomienia mówią tylko, że przyszła wiadomość, chyba że wybierzesz pokazywanie nazw i treści.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Trzy kroki do pierwszej wiadomości</h2>
+        <ol class="steps">
+          <li><strong>Wybierz imię.</strong> Aplikacja tworzy na telefonie twoje klucze i twój własny adres onion.</li>
+          <li><strong>Udostępnij swój kod.</strong> Druga osoba go skanuje, a ty akceptujesz jej prośbę. Wcześniej nikt nie może do ciebie pisać.</li>
+          <li><strong>Pisz.</strong> Aplikacja wybiera działające połączenie, szyfruje wiadomość i ją dostarcza.</li>
+        </ol>
+        <p><a href="architecture.html">Prześledź szczegółowo drogę wiadomości</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Pytania</h2>
+      <div class="faq">
+        <details open><summary>Czy oba telefony muszą być online?</summary><p>Tak, w tym samym czasie, bo żaden serwer nie przechowuje wiadomości. Łączenie przez Tor może trwać od kilku sekund do paru minut. Aplikacja pozostaje połączona w tle, co zużywa trochę baterii.</p></details>
+        <details><summary>Dlaczego wiadomości przychodzą z opóźnieniem, gdy ekran jest wyłączony?</summary><p>Telefon prawdopodobnie uśpił aplikację, aby oszczędzać baterię. Otwórz Ustawienia, „Działanie w tle”, i pozwól aplikacji pozostać aktywną. Na telefonach Samsung dodaj ją też do aplikacji, które nigdy nie są usypiane, w limitach użycia w tle w ustawieniach baterii.</p></details>
+        <details><summary>Czy potrzebuję innej aplikacji do Tor lub I2P?</summary><p>Nie. Oba są wbudowane. Tam, gdzie Tor jest blokowany, wybierz w ustawieniach automatyczne mosty: aplikacja pyta Tor Project, które działają w twoim kraju, i informuje cię na liście czatów, gdy Tor nie może się połączyć. Możesz też wybrać obfs4 lub Snowflake albo wpisać własne.</p></details>
+        <details><summary>Czy mogę ją pobrać?</summary><p>Tak, jako eksperymentalną wersję beta na Androida 8.0 lub nowszego. <a href="download.html">Strona pobierania</a> wyjaśnia, jak ją zainstalować, a <a href="roadmap.html">plan rozwoju</a> wymienia, czego brakuje. Aplikacja jest wolnym oprogramowaniem na licencji GNU General Public License, wersja 3.</p></details>
+        <details><summary>Czy mogę na niej polegać, jeśli tajemnica jest sprawą życia?</summary><p>Nie. Jak dotąd nikt niezależny jej nie sprawdził. <a href="security.html">Strona o bezpieczeństwie</a> mówi, co jest chronione, a co nie.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Privačios žinutės tiesiai iš telefono į telefoną</h1>
+          <p>Onion Messenger – tai lygiarangė (peer-to-peer) pokalbių programėlė, skirta Android. Tekstas, nuotraukos ir failai per Tor keliauja tiesiai kitam žmogui. Jokio serverio tarp jūsų, jokio telefono numerio, jokios paskyros.</p>
+          <p class="actions"><a class="button" href="download.html">Gauti beta versiją</a> <a class="button" href="{play}">Gauti iš Google Play</a> <a class="quiet" href="app.html">Pamatyti programėlę</a> <a class="quiet" href="security.html">Kaip ji jus saugo</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Kaip bet kuri pokalbių programėlė, tik be tarpininko</h2>
+        <p class="lead">Dauguma programėlių jūsų žinutes perduoda įmonės serveriui. Čia du telefonai suranda vienas kitą ir kalbasi tiesiogiai. Jei jūsų kontaktas neprisijungęs, žinutė laukia jūsų telefone ir išsiunčiama, kai jis grįžta.</p>
+        <p>Programėlė yra laisvoji programinė įranga, jos <a href="{repository}">pirminis kodas yra GitHub</a>. Ji prieinama vienuolika kalbų: anglų, vokiečių, prancūzų, ispanų, portugalų, rusų, kinų, korėjiečių, japonų, arabų ir persų. Vertimus dar turi peržiūrėti gimtakalbiai.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Ką ji daro</h2>
+      <dl class="features">
+        <div><dt>Slepia, kur esate</dt><dd>Per Tor nė viena pusė nesužino kitos IP adreso. Tiltai padeda ten, kur Tor užblokuotas, o I2P siūlo antrą kelią.</dd></div>
+        <div><dt>Veikia be interneto</dt><dd>Telefonai tame pačiame Wi-Fi tinkle arba per Bluetooth už kelių metrų gali kalbėtis tiesiogiai.</dd></div>
+        <div><dt>Šifruoja dviem būdais vienu metu</dt><dd>X25519 ir postkvantinis ML-KEM-768 veikia kartu. Kad perskaitytų žinutę, užpuolikas turi nulaužti abu.</dd></div>
+        <div><dt>Nuolat keičia raktus</dt><dd>Double Ratchet kiekvienai žinutei suteikia atskirą raktą, todėl nukopijuotas raktas neatveria likusio pokalbio.</dd></div>
+        <div><dt>Siunčia bet kokius failus</dt><dd>Iki 100 MB, šifruotus, o nutrūkus ryšiui siuntimas tęsiamas. Iš nuotraukų pirmiausia pašalinama vieta ir kiti paslėpti duomenys.</dd></div>
+        <div><dt>Balso ir vaizdo skambučiai</dt><dd>Tiesiai į kitą telefoną, taip pat per Tor. Galite pakeisti savo balsą, o veidai uždengiami filmuojant.</dd></div>
+        <div><dt>Leidžia patikrinti, kas tai</dt><dd>Žmones pridedate QR kodu, kuriame yra jų raktų kontrolinis kodas. Saugos numeris, vienodas abiejuose telefonuose, patvirtina, kad tarp jūsų nieko nėra.</dd></div>
+        <div><dt>Nepažįstamuosius laiko už durų</dt><dd>Nauji žmonės siunčia užklausą ir nieko nesužino, kol jos nepriimate. Jei norite, įsileiskite tik tuos, kuriuos pakvietėte, ir bet ką užblokuokite visam laikui.</dd></div>
+        <div><dt>Jūsų profilis lieka jūsų</dt><dd>Eksportuokite jį į šifruotą failą ir tęskite po pakartotinio įdiegimo arba naujame telefone su tais pačiais kontaktais ir adresu.</dd></div>
+        <div><dt>Jungiasi tiesiogiai, jei paprašote</dt><dd>Tiesioginiai ryšiai greitesni, bet atskleidžia jūsų IP adresą. Jie išjungti, kol juos leidžiate, kiekvienam kontaktui atskirai.</dd></div>
+        <div><dt>Keliauja iš rankų į rankas</dt><dd>Kur svetainė užblokuota, draugo telefonas gali atsiųsti jums programėlę be interneto, per Quick Share arba Bluetooth.</dd></div>
+        <div><dt>Išlieka diskreti</dt><dd>Pranešimai tik praneša, kad atėjo žinutė, nebent pasirinksite rodyti vardus ir tekstą.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Trys žingsniai iki pirmos žinutės</h2>
+        <ol class="steps">
+          <li><strong>Pasirinkite vardą.</strong> Programėlė telefone sukuria jūsų raktus ir jūsų nuosavą onion adresą.</li>
+          <li><strong>Pasidalykite savo kodu.</strong> Kitas žmogus jį nuskenuoja, o jūs priimate jo užklausą. Iki tol niekas negali jums parašyti.</li>
+          <li><strong>Rašykite.</strong> Programėlė parenka veikiantį ryšį, užšifruoja žinutę ir ją pristato.</li>
+        </ol>
+        <p><a href="architecture.html">Išsamiai sekite žinutės kelią</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Klausimai</h2>
+      <div class="faq">
+        <details open><summary>Ar abu telefonai turi būti prisijungę?</summary><p>Taip, tuo pačiu metu, nes joks serveris žinutės nesaugo. Prisijungimas per Tor gali užtrukti nuo kelių sekundžių iki poros minučių. Programėlė lieka prisijungusi fone, o tai naudoja šiek tiek akumuliatoriaus.</p></details>
+        <details><summary>Kodėl žinutės ateina pavėluotai, kai ekranas išjungtas?</summary><p>Jūsų telefonas tikriausiai užmigdė programėlę, kad taupytų akumuliatorių. Atidarykite Nustatymus, „Veikimas fone“, ir leiskite programėlei likti aktyviai. Samsung telefonuose taip pat pridėkite ją prie programėlių, kurios niekada neužmiega, akumuliatoriaus nustatymų foninio naudojimo apribojimuose.</p></details>
+        <details><summary>Ar man reikia kitos programėlės Tor ar I2P?</summary><p>Ne. Abu yra įtaisyti. Kur Tor užblokuotas, nustatymuose pasirinkite automatinius tiltus: programėlė paklausia Tor Project, kurie iš jų veikia jūsų šalyje, ir pokalbių sąraše praneša, kai Tor negali prisijungti. Taip pat galite pasirinkti obfs4 ar Snowflake arba įvesti savo tiltus.</p></details>
+        <details><summary>Ar galiu ją atsisiųsti?</summary><p>Taip, kaip eksperimentinę beta versiją, skirtą Android 8.0 ar naujesnei. <a href="download.html">Atsisiuntimo puslapyje</a> paaiškinta, kaip ją įdiegti, o <a href="roadmap.html">planuose</a> išvardyta, ko dar trūksta. Programėlė yra laisvoji programinė įranga pagal GNU General Public License 3 versiją.</p></details>
+        <details><summary>Ar galiu ja pasikliauti, jei paslaptis gyvybiškai svarbi?</summary><p>Ne. Kol kas jos nepatikrino niekas nepriklausomas. <a href="security.html">Saugumo puslapyje</a> nurodyta, kas apsaugota, o kas ne.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Yleiskatsaus",
+    "download.html": "Lataa",
+    "app.html": "Sovellus",
+    "architecture.html": "Miten se toimii",
+    "security.html": "Tietoturva",
+    "roadmap.html": "Suunnitelmat",
+    "contact.html": "Yhteystiedot"
+  },
+  "nav_label": "Päävalikko",
+  "language_label": "Kieli",
+  "skip": "Siirry sisältöön",
+  "warning": "<strong>Kokeellinen beta, ei auditoitu.</strong> Kukaan ei ole tarkastanut tätä ohjelmistoa riippumattomasti, ei myöskään sen salausta. Älä käytä sitä tilanteissa, joissa turvallisuutesi riippuu salassapidosta.",
+  "translation_note": "Tämä on käännös. Jos se poikkeaa englanninkielisestä versiosta, englanninkielinen versio on voimassa.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Vapaa ohjelmisto GPL-lisenssin version 3 alaisena: <a href=\"{repository}\">lähdekoodi</a>.<br>Ei yhteydessä Tor Projectiin.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Yhteystiedot ja oikeudelliset tiedot</a> · <a href=\"privacy.html\">Tietosuojakäytäntö</a><br>Tämä sivusto ei suorita skriptejä, ei aseta evästeitä eikä lataa mitään muualta.</p>",
+  "rings_title": "Viesti kolmen kerroksen sisällä: verkko, salattu yhteys ja Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi tai Bluetooth",
+  "phones": {
+    "chats": "Keskustelulista Onion Messengerissä, yhdistetty Torin kautta",
+    "chat": "Keskustelu, jossa on viestejä, asiakirja ja kuva",
+    "connections": "Yhteysasetukset: Tor, I2P, suora IP, Bluetooth ja Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger Androidille, näkymä: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Alkuun pääseminen", "lead": "Ei puhelinnumeroa, ei tiliä. Nimi riittää."},
+      {"title": "Keskustelu", "lead": "Tekstiä, kuvia ja enintään 100 MB:n tiedostoja."},
+      {"title": "Jos puhelimesi otetaan", "lead": "Suojaa siihen hetkeen, kun joku muu pitää sitä kädessään."},
+      {"title": "Omanlaiseksesi", "lead": "Jokainen valinta kertoo, mitä se merkitsee yksityisyydellesi."}
+    ],
+    "captions": {
+      "welcome": ["Tervetuloa", "Valitse nimi tai tuo aiemmin viemäsi profiili."],
+      "my-code": ["Oma koodi", "Näytä QR-koodisi yhteyshenkilölle tai jaa se tekstinä."],
+      "add-contact": ["Lisää yhteyshenkilö", "Skannaa tai liitä hänen koodinsa ja lähetä pyyntösi mukana muutama sana."],
+      "requests": ["Yhteyspyynnöt", "Hyväksy, hylkää tai estä. Toinen ei saa tietää mitään ennen kuin hyväksyt."],
+      "invitation": ["Kutsut", "Koodi, joka toimii yhdelle pyynnölle 24 tunnin sisällä."],
+      "verify": ["Vahvista yhteyshenkilö", "Vertaa numeroa molemmissa puhelimissa varmistaaksesi, kenen kanssa puhut."],
+      "chats": ["Keskustelut", "Yhteyshenkilösi viimeisimpine viesteineen ja ylhäällä käytössä olevat yhteydet."],
+      "chat": ["Keskustelu", "Jokaisesta viestistä näkee, odottaako se vai onko se toimitettu. Saamasi kuvat näkyvät keskustelussa."],
+      "send-file": ["Tiedoston lähettäminen", "Sovellus kertoo, mitä piilotiedoille tapahtuu, ennen kuin mitään lähtee puhelimesta."],
+      "open-file": ["Tiedoston avaaminen", "Mitään ei avata toisessa sovelluksessa ennen kuin sanot niin."],
+      "emoji": ["Emojit", "Valitse ne viestikentästä. Ne näyttävät samalta jokaisessa puhelimessa, eikä mitään ladata."],
+      "chats-dark": ["Tumma teema", "Noudattaa puhelimesi asetusta."],
+      "contact": ["Yhteyshenkilön tiedot", "Nimeä uudelleen, vahvista tai poista yhteyshenkilö."],
+      "disappearing": ["Katoavat viestit", "Sovitaan yhteyshenkilön kanssa jokaiselle keskustelulle. Keskustelun voi myös piilottaa koodin taakse."],
+      "voice": ["Ääniviestit", "Muuta ääntäsi puhelimessa ennen lähettämistä: nainen, mies, lapsi, matala tai robotti. Kuuntele ensin."],
+      "call": ["Äänipuhelut", "Suoraan toiseen puhelimeen, myös Torin kautta. Ääntäsi voi muuttaa puhelun aikana."],
+      "video-call": ["Videopuhelut", "Kamera pysyy pois päältä, kunnes kytket sen päälle. Kasvot peitetään ennen kuin kuva lähtee puhelimesta."],
+      "privacy": ["Lukitus ja yksityisyys", "Sovelluksen salasana, kaiken poistava hätä-PIN ja estetyt kuvakaappaukset."],
+      "disguise": ["Naamioitu kuvake", "Sovellus voi näkyä laskimena, muistiinpano- tai sääsovelluksena."],
+      "lock": ["Lukittu", "Mikään lukitusnäytöllä ei kerro, mikä sovellus on kyseessä."],
+      "settings": ["Asetukset", "Kaikki yhdessä valikossa, ja jokaisessa kohdassa näkyy nykyinen valinta."],
+      "connections": ["Yhteydet", "Jokainen kertoo, mitä se paljastaa. Aluksi vain Tor on päällä."],
+      "profile": ["Profiili", "Valinnainen kuva, joka lähetetään salattuna yhteyshenkilöillesi."],
+      "background": ["Toiminta taustalla", "Miksi sovelluksen täytyy pysyä hereillä ja miten sen voi sallia."],
+      "data": ["Data ja lataukset", "Kuvat, videot ja ääni pienennetään puhelimessa ennen lähettämistä, ja piilotiedot poistetaan."],
+      "check": ["Yhteystarkistus", "Mikä saattaa estää viestejä, sen perusteella mitä puhelin jo tietää. Tarkistusta varten ei lähetetä mitään."],
+      "guide": ["Turvallisuusopas", "Lyhyitä neuvoja vaarassa oleville ihmisille, luettavissa ilman internetiä, yhdellätoista kielellä."],
+      "backup": ["Varmuuskopio", "Vie profiilisi salasanalla suojattuun tiedostoon ja tuo se toiseen puhelimeen."],
+      "share-app": ["Jaa sovellus", "Anna asennustiedosto eteenpäin ilman internetiä tai näytä tie tälle sivustolle."],
+      "calculator": ["Toimiva laskin", "Naamioituna sovellus aukeaa oikeana laskimena. Oikea koodi ja sitten ”=” avaa keskustelusi."],
+      "cover": ["Peitä kasvot", "Kasvot tunnistetaan puhelimessa ja sumennetaan; vedä sormella minkä tahansa muun päälle peittääksesi sen."],
+      "updates": ["Uudet versiot", "Halutessasi sovellus etsii niitä Torin kautta kerran päivässä. Mitään ei ladata."],
+      "chats-arabic": ["Yksitoista kieltä", "Arabiaa ja persiaa luetaan oikealta vasemmalle."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: yksityinen vertaisverkkoviestin Torin kautta",
+      "description": "Yksityinen viestisovellus Androidille ilman palvelimia, tilejä tai puhelinnumeroita. Salatut viestit ja tiedostot kulkevat puhelimesta puhelimeen Torin, I2P:n tai Bluetoothin kautta."
+    },
+    "download.html": {
+      "title": "Lataa beta Androidille | Onion Messenger",
+      "description": "Lataa Onion Messengerin beta Android 8.0:lle tai uudemmalle, asenna se ja tarkista tiedosto sen SHA-256-tiivisteen ja allekirjoitusvarmenteen avulla."
+    },
+    "app.html": {
+      "title": "Kuvakaappaukset ja ominaisuudet | Onion Messenger Androidille",
+      "description": "Katso Onion Messenger Androidille: keskustelut, tiedostojen lähetys, yhteyshenkilöiden QR-koodit, Tor- ja I2P-yhteydet, salattu varmuuskopio ja yksitoista kieltä."
+    },
+    "architecture.html": {
+      "title": "Miten vertaisverkkoviestintä Torin kautta toimii | Onion Messenger",
+      "description": "Miten Onion Messenger toimittaa viestit ja tiedostot kahden puhelimen välillä ilman palvelinta Torin, I2P:n, Wi-Fin, Bluetoothin tai suoran IP:n kautta."
+    },
+    "security.html": {
+      "title": "Tietoturva: Double Ratchet ja ML-KEM-768 | Onion Messenger",
+      "description": "Mitä Onion Messenger suojaa ja mitä ei: Double Ratchet, X25519 yhdessä kvanttikestävän ML-KEM-768:n kanssa, salattu tallennus ja tunnetut rajoitukset."
+    },
+    "roadmap.html": {
+      "title": "Suunnitelmat | Onion Messenger",
+      "description": "Mikä Onion Messengerissä toimii nyt, minkä täytyy tapahtua ennen kuin kenenkään kannattaa luottaa siihen, ja mitä on suunniteltu myöhemmäksi."
+    },
+    "contact.html": {
+      "title": "Yhteystiedot ja oikeudelliset tiedot | Onion Messenger",
+      "description": "Ota yhteyttä Onion Search Engine LLC:hen, Onion Messengerin takana olevaan yritykseen, tai ilmoita haavoittuvuudesta."
+    },
+    "privacy.html": {
+      "title": "Tietosuojakäytäntö | Onion Messenger",
+      "description": "Onion Messengerillä ei ole palvelinta, tiliä eikä seurantaa. Mitä jää puhelimeesi, mitä muut saavat ja mihin kutakin käyttöoikeutta tarvitaan."
+    }
+  },
+  "not_found": {
+    "title": "Sivua ei löytynyt | Onion Messenger",
+    "description": "Tätä sivua ei ole olemassa.",
+    "body": "\n    <div class=\"page-head\"><h1>Sivua ei löytynyt</h1>\n    <p class=\"lead\">Tässä osoitteessa ei ole mitään. Siirry <a href=\"index.html\">yleiskatsaukseen</a> tai <a href=\"download.html\">lataussivulle</a>.</p></div>\n"
+  }
+}

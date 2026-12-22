@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Şəxsi mesajlar, birbaşa telefondan telefona</h1>
+          <p>Onion Messenger Android üçün peer-to-peer messencerdir. Mətn, şəkillər və fayllar Tor vasitəsilə birbaşa qarşı tərəfə gedir. Arada server yoxdur, telefon nömrəsi yoxdur, hesab yoxdur.</p>
+          <p class="actions"><a class="button" href="download.html">Betanı əldə edin</a> <a class="button" href="{play}">Google Play-dən əldə edin</a> <a class="quiet" href="app.html">Tətbiqə baxın</a> <a class="quiet" href="security.html">Sizi necə qoruyur</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Hər messencer kimi, amma vasitəçisiz</h2>
+        <p class="lead">Əksər tətbiqlər mesajlarınızı bir şirkətin serverinə verir. Burada iki telefon bir-birini tapır və birbaşa danışır. Kontaktınız oflayndırsa, mesaj telefonunuzda gözləyir və o qayıdanda yola düşür.</p>
+        <p>Tətbiq azad proqram təminatıdır, <a href="{repository}">mənbə kodu GitHub-dadır</a>. O, on bir dildə mövcuddur: ingilis, alman, fransız, ispan, portuqal, rus, çin, koreya, yapon, ərəb və fars. Tərcümələr hələ də dil daşıyıcıları tərəfindən yoxlanılmalıdır.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Nə edir</h2>
+      <dl class="features">
+        <div><dt>Harada olduğunuzu gizlədir</dt><dd>Tor üzərindən heç bir tərəf digərinin IP ünvanını öyrənmir. Tor-un bloklandığı yerlərdə körpülər kömək edir, I2P isə ikinci yol təklif edir.</dd></div>
+        <div><dt>İnternetsiz işləyir</dt><dd>Eyni Wi-Fi şəbəkəsindəki və ya Bluetooth ilə bir neçə metr məsafədəki telefonlar birbaşa danışa bilər.</dd></div>
+        <div><dt>Eyni anda iki üsulla şifrələyir</dt><dd>X25519 və post-kvant ML-KEM-768 birlikdə işləyir. Mesajı oxumaq üçün hücumçu hər ikisini sındırmalıdır.</dd></div>
+        <div><dt>Açarları daim dəyişir</dt><dd>Double Ratchet hər mesaja öz açarını verir, buna görə kopyalanmış açar söhbətin qalanını açmır.</dd></div>
+        <div><dt>İstənilən növ fayl göndərir</dt><dd>100 MB-a qədər, şifrələnmiş şəkildə, bağlantı kəsilərsə davam etdirilir. Yer və digər gizli detallar əvvəlcə şəkillərdən silinir.</dd></div>
+        <div><dt>Səsli və video zəng edir</dt><dd>Birbaşa digər telefona, Tor üzərindən də. Səsinizi dəyişə bilərsiniz, üzlər isə çəkilən anda örtülür.</dd></div>
+        <div><dt>Kim olduğunu yoxlamağa imkan verir</dt><dd>İnsanları onların açarlarının barmaq izini saxlayan QR kodu ilə əlavə edirsiniz. Hər iki telefonda eyni olan təhlükəsizlik nömrəsi arada heç kimin olmadığını təsdiqləyir.</dd></div>
+        <div><dt>Yad adamları qapıda saxlayır</dt><dd>Yeni insanlar sorğu göndərir və siz qəbul edənə qədər heç nə öyrənmir. İstəsəniz, yalnız dəvət etdiklərinizi içəri buraxın və istənilən kəsi həmişəlik bloklayın.</dd></div>
+        <div><dt>Profiliniz sizdə qalır</dt><dd>Onu şifrələnmiş fayla ixrac edin və yenidən quraşdırmadan sonra və ya yeni telefonda eyni kontaktlar və eyni ünvanla davam edin.</dd></div>
+        <div><dt>İstəsəniz birbaşa qoşulur</dt><dd>Birbaşa bağlantılar daha sürətlidir, amma IP ünvanınızı üzə çıxarır. Siz hər kontakt üçün ayrıca icazə verənə qədər bağlıdırlar.</dd></div>
+        <div><dt>Əldən-ələ keçir</dt><dd>Saytın bloklandığı yerlərdə dostunuzun telefonu tətbiqi sizə internetsiz, Quick Share və ya Bluetooth ilə göndərə bilər.</dd></div>
+        <div><dt>Səssiz qalır</dt><dd>Bildirişlər, adları və mətni göstərməyi seçməsəniz, yalnız mesajın gəldiyini deyir.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>İlk mesaja üç addım</h2>
+        <ol class="steps">
+          <li><strong>Bir ad seçin.</strong> Tətbiq açarlarınızı və öz onion ünvanınızı telefonda yaradır.</li>
+          <li><strong>Kodunuzu paylaşın.</strong> Qarşı tərəf onu skan edir, siz isə onun sorğusunu qəbul edirsiniz. Ondan əvvəl heç kim sizə yaza bilməz.</li>
+          <li><strong>Yazın.</strong> Tətbiq işləyən bağlantı seçir, mesajı şifrələyir və çatdırır.</li>
+        </ol>
+        <p><a href="architecture.html">Mesajın yolunu ətraflı izləyin</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Suallar</h2>
+      <div class="faq">
+        <details open><summary>Hər iki telefon onlayn olmalıdırmı?</summary><p>Bəli, eyni vaxtda, çünki mesajı heç bir server saxlamır. Tor vasitəsilə qoşulmaq bir neçə saniyədən bir-iki dəqiqəyə qədər çəkə bilər. Tətbiq arxa fonda qoşulu qalır və bu, bir az batareya sərf edir.</p></details>
+        <details><summary>Ekran sönülü olanda mesajlar niyə gec gəlir?</summary><p>Çox güman ki, telefonunuz batareyaya qənaət etmək üçün tətbiqi yuxu rejiminə salıb. Ayarları açın, «Arxa fonda işləmə» bölməsinə keçin və tətbiqin oyaq qalmasına icazə verin. Samsung telefonlarında, batareya ayarlarındakı arxa fon istifadəsi məhdudiyyətləri altında, tətbiqi heç vaxt yatmayan tətbiqlərə də əlavə edin.</p></details>
+        <details><summary>Tor və ya I2P üçün başqa tətbiq lazımdırmı?</summary><p>Xeyr. Hər ikisi daxilidir. Tor-un bloklandığı yerlərdə ayarlarda avtomatik körpüləri seçin: tətbiq ölkənizdə hansılarının işlədiyini Tor Project-dən soruşur və Tor qoşula bilməyəndə bunu söhbət siyahısında sizə bildirir. obfs4 və ya Snowflake də seçə, ya da öz körpülərinizi daxil edə bilərsiniz.</p></details>
+        <details><summary>Onu yükləyə bilərəmmi?</summary><p>Bəli, Android 8.0 və ya daha yeni versiya üçün eksperimental beta kimi. <a href="download.html">Yükləmə səhifəsi</a> onu necə quraşdırmağı izah edir, <a href="roadmap.html">yol xəritəsi</a> isə nəyin çatışmadığını sadalayır. Tətbiq GNU General Public License, versiya 3 altında azad proqram təminatıdır.</p></details>
+        <details><summary>Məxfilik həyati əhəmiyyət daşıyırsa, ona etibar edə bilərəmmi?</summary><p>Xeyr. İndiyə qədər heç bir müstəqil şəxs onu yoxlamayıb. <a href="security.html">Təhlükəsizlik səhifəsi</a> nəyin qorunduğunu və nəyin qorunmadığını deyir.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,45 @@
+
+    <h1>Paano ito gumagana</h1>
+    <p class="lead">Binuo ang app nang patong-patong. Ang pinakamababang layer lang ang may alam tungkol sa network, kaya puwedeng magdagdag ng ibang network nang hindi binabago ang encryption, mga contact o ang interface.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Layer</th><th>Ano ang ginagawa nito</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Profile, mga contact, mga QR code at chat</td></tr>
+        <tr><td>Messenger</td><td>Inilalagay sa pila, ine-encrypt, ipinapadala, sinusubukang muli, tinatanggap at iniimbak ang mga mensahe at file</td></tr>
+        <tr><td>Encryption</td><td>Mga identity key, mga naka-encrypt na koneksyon, at isang Double Ratchet session sa bawat contact</td></tr>
+        <tr><td>Transport</td><td>Naglilipat ng mga byte sa pagitan ng dalawang device: Tor, I2P, Wi-Fi, Bluetooth o direktang IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Mga koneksyon</h2>
+    <p>Tor lang ang naka-on sa simula. Kapag may ilang koneksyong nakakaabot sa isang contact, sinusubukan ng app ang mga ito ayon sa ganitong pagkakasunod.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Koneksyon</th><th>Saan ito gumagana</th><th>Ano ang nakikita ng iba</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Sa iisang network, kahit walang internet</td><td>Nakikita ng iba sa network na ginagamit mo ang app</td></tr>
+        <tr><td>Bluetooth</td><td>Sa loob ng ilang metro, sa Android 10 o mas bago</td><td>Nakikita ng mga tao sa malapit na may gumagamit ng app</td></tr>
+        <tr><td>Direktang IP</td><td>Kung maaabot mula sa internet ang kahit isang panig</td><td>Nakikita ng contact mo at ng mga network sa pagitan ang dalawang IP address</td></tr>
+        <tr><td>Tor</td><td>Kahit saan na may internet</td><td>Nakikita ng network mo na gumagamit ka ng Tor</td></tr>
+        <tr><td>I2P</td><td>Kahit saan na may internet</td><td>Nakikita ng network mo at ng mga I2P router na kinokonektahan mo na gumagamit ka ng I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Kung saan naka-block ang Tor, puwedeng gumamit ang app ng mga bridge. Sa mga awtomatikong bridge, tinatanong nito sa Moat service ng Tor Project, gaya ng ginagawa ng Tor Browser, kung aling mga bridge ang gumagana sa bansa mo: obfs4, Snowflake, WebTunnel o meek. Ibinabalatkayo ang request bilang pagbisita sa isang site sa isang content delivery network, at naka-encrypt hanggang sa Tor Project. Kung hindi makakonekta ang isang uri ng bridge sa loob ng ilang minuto, susubukan ng app ang kasunod. Gumagana rin ang mga built-in na obfs4 at Snowflake bridge at ang sarili mong mga bridge line. Kung walang bridge na sumasagot, naghihintay ito, at hindi kailanman kumokonekta sa Tor nang walang bridge.</p>
+    <p>Hindi kailangan ng I2P ng ibang app: tumatakbo ang router nito sa loob ng app na ito. Hindi nito inilalathala ang IP address mo sa direktoryo ng I2P, at hindi ito nagdadala ng trapiko para sa iba.</p>
+    <h2>Mga contact code</h2>
+    <p>Naglalaman ang isang contact code ng pangalan, listahan ng mga address na may uri gaya ng <code>tor:….onion</code>, at SHA-256 na fingerprint ng dalawang public key. Ang ML-KEM key pa lang ay mahigit isang kilobyte na, kaya mahirap gamitin ang QR code, kaya dina-download ang mga key sa unang pakikipag-ugnayan at sinusuri laban sa fingerprint bago gamitin.</p>
+    <h2>Mga contact request</h2>
+    <p>Ang sinumang nagdagdag ng code mo ay magpapadala sa iyo ng request na may pangalan nila, mga address nila, mga key nila at, kung gusto nila, isang maikling mensahe. Naka-encrypt ito para sa iyo at pinatutunayan nitong kanila ang mga key. Kinukumpirma ng phone mo na dumating ito, at pareho ang sagot nito kahit itinago, binalewala o na-block ang request.</p>
+    <p>Puwedeng humiling ang isang nagpapadala nang tatlong beses sa isang araw, at lahat-lahat ay sampung beses sa isang oras, na hanggang tatlumpu lang ang naghihintay. Ang imbitasyon ay isang code na may random na token na nakalalampas sa mga limitasyong ito nang isang beses, sa loob ng 24 na oras. Puwede mong i-off ang mga request na walang imbitasyon.</p>
+    <h2>Pagpapadala ng mensahe</h2>
+    <ol>
+      <li>Ise-save ang mensahe sa isang naka-encrypt na pila sa phone ng nagpapadala.</li>
+      <li>Kumokonekta ang app sa tatanggap gamit ang unang koneksyong gumagana, at ine-encrypt ang koneksyong iyon gamit ang mga pansamantalang key.</li>
+      <li>Sa unang pakikipag-ugnayan, dina-download ng app ang mga public key ng tatanggap at sinusuri ang fingerprint nito. Pinatutunayan ng tatanggap na hawak nito ang katugmang mga private key bago sabihin ng nagpapadala kung sino siya.</li>
+      <li>Ine-encrypt ang mensahe gamit ang susunod na key ng session ng dalawa, at ipinapadala. Kung wala pang session, o nawala ito sa isang panig, magsisimula rito ang bago.</li>
+      <li>Dine-decrypt ito ng app ng tatanggap, iniimbak at kinukumpirma. Saka lang ito aalis sa pila.</li>
+    </ol>
+    <h2>Pagpapadala ng file</h2>
+    <p>Gumagawa ang phone ng nagpapadala ng naka-encrypt na kopya gamit ang isang random na key, at iniaalok ito sa isang mensaheng naglalaman ng key, ng pangalan at ng laki. Pagkatapos, kinukuha ng app ng tatanggap ang file nang pa-block na 64 KiB at sinusuri ang bawat isa. Kung maputol ang koneksyon, itinutuloy nito sa susunod na block na kulang. Naihahatid ang mga text message sa pagitan ng mga block.</p>
+    <p>Ang mga file na lampas sa laking pinili mo, at lahat ng file mula sa mga hindi pa verified na contact, ay kinukuha lang kapag hiniling mo. Parehong iniimbak ng dalawang phone ang mga file nang naka-encrypt, at ang pagbubukas ng isa ay nagde-decrypt dito nang paunti-unti, nang hindi ito isinusulat sa storage.</p>
+    <h2>Kapag may nagbago o pumalya</h2>
+    <p>Kapag nagbago ang sarili mong mga address o ang larawan mo, sinasabihan ang mga contact mo sa parehong paraan. Ang IP address mo ay napupunta lang sa mga contact na pinapayagan mo.</p>
+    <p>Kung pumalya ang anumang hakbang, susubukan ulit ng app, una pagkalipas ng ilang segundo at pagkatapos ay bawat sampung minuto. Tinatanggihan ang mga mensahe mula sa mga taong hindi mo pa tinatanggap.</p>

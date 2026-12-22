@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Trosolwg",
+    "download.html": "Llwytho i lawr",
+    "app.html": "Yr ap",
+    "architecture.html": "Sut mae'n gweithio",
+    "security.html": "Diogelwch",
+    "roadmap.html": "Cynllun",
+    "contact.html": "Cysylltu"
+  },
+  "nav_label": "Prif ddewislen",
+  "language_label": "Iaith",
+  "skip": "Neidio i'r cynnwys",
+  "warning": "<strong>Fersiwn beta arbrofol, heb ei harchwilio.</strong> Does neb annibynnol wedi adolygu'r feddalwedd hon, gan gynnwys ei hamgryptio. Peidiwch â'i defnyddio lle mae eich diogelwch yn dibynnu ar gyfrinachedd.",
+  "translation_note": "Cyfieithiad yw hwn. Os yw'n wahanol i'r fersiwn Saesneg, y fersiwn Saesneg sy'n berthnasol.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Meddalwedd rydd dan y GPL, fersiwn 3: <a href=\"{repository}\">cod ffynhonnell</a>.<br>Dim cysylltiad â'r Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Cysylltu a materion cyfreithiol</a> · <a href=\"privacy.html\">Polisi preifatrwydd</a><br>Nid yw'r wefan hon yn rhedeg sgriptiau, nid yw'n gosod cwcis ac nid yw'n llwytho dim o unman arall.</p>",
+  "rings_title": "Neges o fewn tair haen: y rhwydwaith, y cysylltiad wedi'i amgryptio a'r Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi neu Bluetooth",
+  "phones": {
+    "chats": "Rhestr sgyrsiau yn Onion Messenger, wedi'i gysylltu dros Tor",
+    "chat": "Sgwrs gyda negeseuon, dogfen a llun",
+    "connections": "Gosodiadau cysylltu: Tor, I2P, IP uniongyrchol, Bluetooth a Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger ar gyfer Android, sgrin: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Dechrau arni", "lead": "Dim rhif ffôn, dim cyfrif. Mae enw'n ddigon."},
+      {"title": "Siarad", "lead": "Testun, lluniau a ffeiliau hyd at 100 MB."},
+      {"title": "Os bydd rhywun yn cymryd eich ffôn", "lead": "Diogelwch ar gyfer yr adeg pan fydd rhywun arall yn ei ddal."},
+      {"title": "Ei wneud yn eiddo i chi", "lead": "Mae pob dewis yn dweud beth mae'n ei olygu i'ch preifatrwydd."}
+    ],
+    "captions": {
+      "welcome": ["Croeso", "Dewiswch enw, neu mewnforiwch broffil a allforiwyd gennych yn gynharach."],
+      "my-code": ["Fy nghod", "Dangoswch eich cod QR i gyswllt, neu rhannwch ef fel testun."],
+      "add-contact": ["Ychwanegu cyswllt", "Sganiwch neu gludwch god y person arall, ac anfonwch ychydig eiriau gyda'ch cais."],
+      "requests": ["Ceisiadau cyswllt", "Derbyn, gwrthod neu rwystro. Nid yw'r person arall yn cael gwybod dim nes i chi dderbyn."],
+      "invitation": ["Gwahoddiadau", "Cod sy'n gweithio ar gyfer un cais, o fewn 24 awr."],
+      "verify": ["Gwirio cyswllt", "Cymharwch rif ar y ddau ffôn i fod yn siŵr gyda phwy rydych chi'n siarad."],
+      "chats": ["Sgyrsiau", "Eich cysylltiadau gyda'u neges ddiweddaraf, a'r cysylltiadau rhwydwaith sy'n cael eu defnyddio ar y brig."],
+      "chat": ["Sgwrs", "Mae pob neges yn dangos a yw'n aros neu wedi'i danfon. Mae lluniau a gewch yn ymddangos yn y sgwrs."],
+      "send-file": ["Anfon ffeil", "Mae'r ap yn dweud beth sy'n digwydd i fanylion cudd cyn i ddim adael y ffôn."],
+      "open-file": ["Agor ffeil", "Does dim yn cael ei agor mewn ap arall nes i chi ddweud."],
+      "emoji": ["Emoji", "Dewiswch nhw o'r maes neges. Maen nhw'n edrych yr un fath ar bob ffôn, a does dim yn cael ei lwytho i lawr."],
+      "chats-dark": ["Thema dywyll", "Yn dilyn gosodiad eich ffôn."],
+      "contact": ["Manylion cyswllt", "Ailenwi, gwirio neu ddileu cyswllt."],
+      "disappearing": ["Negeseuon sy'n diflannu", "Wedi'u cytuno gyda'r cyswllt ar gyfer pob sgwrs. Gellir cuddio sgwrs y tu ôl i god hefyd."],
+      "voice": ["Negeseuon llais", "Newidiwch eich llais ar y ffôn cyn anfon: menyw, dyn, plentyn, llais dwfn neu robot. Gwrandewch yn gyntaf."],
+      "call": ["Galwadau llais", "Yn syth i'r ffôn arall, dros Tor hefyd. Gellir newid eich llais yn ystod yr alwad."],
+      "video-call": ["Galwadau fideo", "Mae'r camera'n aros i ffwrdd nes i chi ei droi ymlaen. Mae wynebau'n cael eu cuddio cyn i'r llun adael y ffôn."],
+      "privacy": ["Clo a phreifatrwydd", "Cyfrinair ap, PIN argyfwng sy'n dileu popeth, a sgrinluniau wedi'u rhwystro."],
+      "disguise": ["Eicon mewn cuddwisg", "Gall yr ap ymddangos fel cyfrifiannell, nodiadau neu ap tywydd."],
+      "lock": ["Wedi'i gloi", "Does dim ar y sgrin clo yn dweud pa ap yw hwn."],
+      "settings": ["Gosodiadau", "Popeth mewn un ddewislen, gyda'r dewis presennol ar bob eitem."],
+      "connections": ["Cysylltiadau", "Mae pob un yn dweud beth mae'n ei ddatgelu. Dim ond Tor sydd ymlaen ar y dechrau."],
+      "profile": ["Proffil", "Llun dewisol, wedi'i anfon wedi'i amgryptio at eich cysylltiadau."],
+      "background": ["Rhedeg yn y cefndir", "Pam mae'n rhaid i'r ap aros yn effro, a sut i ganiatáu hynny."],
+      "data": ["Data a llwytho i lawr", "Mae lluniau, fideos a llais yn cael eu gwneud yn llai ar y ffôn cyn eu hanfon, a manylion cudd yn cael eu tynnu."],
+      "check": ["Gwirio'r cysylltiad", "Beth allai fod yn atal negeseuon, o'r hyn mae'r ffôn yn ei wybod yn barod. Does dim yn cael ei anfon i wirio."],
+      "guide": ["Canllaw diogelwch", "Cyngor byr i bobl sydd mewn perygl, i'w ddarllen heb y rhyngrwyd, mewn un iaith ar ddeg."],
+      "backup": ["Copi wrth gefn", "Allforiwch eich proffil i ffeil wedi'i diogelu gan gyfrinair, a'i fewnforio ar ffôn arall."],
+      "share-app": ["Rhannu'r ap", "Rhowch y ffeil gosod i rywun arall heb y rhyngrwyd, neu dangoswch y ffordd i'r wefan hon."],
+      "calculator": ["Cyfrifiannell sy'n gweithio", "Mewn cuddwisg, mae'r ap yn agor fel cyfrifiannell go iawn. Y cod cywir, yna “=”, sy'n agor eich sgyrsiau."],
+      "cover": ["Cuddio wynebau", "Mae wynebau'n cael eu canfod ar y ffôn a'u pylu; llusgwch dros unrhyw beth arall i'w guddio."],
+      "updates": ["Fersiynau newydd", "Os dymunwch, mae'r ap yn chwilio amdanynt dros Tor unwaith y dydd. Does dim yn cael ei lwytho i lawr."],
+      "chats-arabic": ["Un iaith ar ddeg", "Mae Arabeg a Perseg yn cael eu darllen o'r dde i'r chwith."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: negesydd preifat cymar-i-gymar dros Tor",
+      "description": "Negesydd preifat ar gyfer Android heb weinyddion, cyfrifon na rhifau ffôn. Mae negeseuon a ffeiliau wedi'u hamgryptio yn mynd o ffôn i ffôn dros Tor, I2P neu Bluetooth."
+    },
+    "download.html": {
+      "title": "Llwytho'r fersiwn beta i lawr ar gyfer Android | Onion Messenger",
+      "description": "Llwythwch fersiwn beta Onion Messenger i lawr ar gyfer Android 8.0 neu'n hwyrach, ei gosod, a gwirio'r ffeil gyda'i SHA-256 a'i thystysgrif llofnodi."
+    },
+    "app.html": {
+      "title": "Sgrinluniau a nodweddion | Onion Messenger ar gyfer Android",
+      "description": "Gweld Onion Messenger ar gyfer Android: sgyrsiau, anfon ffeiliau, codau QR cysylltiadau, cysylltiadau Tor ac I2P, copi wrth gefn wedi'i amgryptio ac un iaith ar ddeg."
+    },
+    "architecture.html": {
+      "title": "Sut mae negeseua cymar-i-gymar dros Tor yn gweithio | Onion Messenger",
+      "description": "Sut mae Onion Messenger yn danfon negeseuon a ffeiliau rhwng dau ffôn heb weinydd, dros Tor, I2P, Wi-Fi, Bluetooth neu IP uniongyrchol."
+    },
+    "security.html": {
+      "title": "Diogelwch: Double Ratchet gydag ML-KEM-768 | Onion Messenger",
+      "description": "Beth mae Onion Messenger yn ei ddiogelu a beth nad yw'n ei ddiogelu: Double Ratchet, X25519 gydag ML-KEM-768 ôl-gwantwm, storio wedi'i amgryptio a chyfyngiadau hysbys."
+    },
+    "roadmap.html": {
+      "title": "Cynllun | Onion Messenger",
+      "description": "Beth sy'n gweithio yn Onion Messenger heddiw, beth sy'n rhaid digwydd cyn i neb ddibynnu arno, a beth sydd wedi'i gynllunio ar gyfer yn nes ymlaen."
+    },
+    "contact.html": {
+      "title": "Cysylltu a materion cyfreithiol | Onion Messenger",
+      "description": "Cysylltwch ag Onion Search Engine LLC, y cwmni y tu ôl i Onion Messenger, neu rhowch wybod am wendid."
+    },
+    "privacy.html": {
+      "title": "Polisi preifatrwydd | Onion Messenger",
+      "description": "Does gan Onion Messenger ddim gweinydd, dim cyfrif a dim tracwyr. Beth sy'n aros ar eich ffôn, beth mae eraill yn ei gael a beth yw diben pob caniatâd."
+    }
+  },
+  "not_found": {
+    "title": "Heb ddod o hyd i'r dudalen | Onion Messenger",
+    "description": "Nid yw'r dudalen hon yn bodoli.",
+    "body": "\n    <div class=\"page-head\"><h1>Heb ddod o hyd i'r dudalen</h1>\n    <p class=\"lead\">Does dim byd yn y cyfeiriad hwn. Ewch i'r <a href=\"index.html\">trosolwg</a> neu i'r <a href=\"download.html\">dudalen llwytho i lawr</a>.</p></div>\n"
+  }
+}

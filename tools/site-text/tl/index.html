@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Pribadong mensahe, diretso mula phone papunta sa phone</h1>
+          <p>Ang Onion Messenger ay isang peer-to-peer na messenger para sa Android. Naglalakbay ang text, mga larawan at file sa Tor nang diretso sa kabilang tao. Walang server sa gitna, walang numero ng telepono, walang account.</p>
+          <p class="actions"><a class="button" href="download.html">Kunin ang beta</a> <a class="button" href="{play}">Kunin sa Google Play</a> <a class="quiet" href="app.html">Tingnan ang app</a> <a class="quiet" href="security.html">Paano ka nito pinoprotektahan</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Gaya ng ibang messenger, pero walang tagapamagitan</h2>
+        <p class="lead">Ibinibigay ng karamihan ng app ang mga mensahe mo sa server ng isang kumpanya. Dito, nagkakahanapan ang dalawang phone at direktang nag-uusap. Kung offline ang contact mo, naghihintay ang mensahe sa phone mo at aalis ito pagbalik nila.</p>
+        <p>Libreng software ang app, at nasa <a href="{repository}">GitHub ang source code</a> nito. Mayroon itong labing-isang wika: Ingles, Aleman, Pranses, Espanyol, Portuges, Ruso, Tsino, Koreano, Hapon, Arabic at Persian. Kailangan pang suriin ng mga katutubong nagsasalita ang mga salin.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Ano ang ginagawa nito</h2>
+      <dl class="features">
+        <div><dt>Itinatago kung nasaan ka</dt><dd>Sa Tor, hindi nalalaman ng alinmang panig ang IP address ng isa pa. Tumutulong ang mga bridge kung saan naka-block ang Tor, at nag-aalok ang I2P ng pangalawang daan.</dd></div>
+        <div><dt>Gumagana kahit walang internet</dt><dd>Direktang makakapag-usap ang mga phone na nasa iisang Wi-Fi network, o nasa loob ng ilang metro sa Bluetooth.</dd></div>
+        <div><dt>Nag-e-encrypt gamit ang dalawang paraan nang sabay</dt><dd>Magkasamang gumagana ang X25519 at ang post-quantum na ML-KEM-768. Kailangang basagin ng umaatake ang dalawa para mabasa ang isang mensahe.</dd></div>
+        <div><dt>Palaging nagpapalit ng mga key</dt><dd>Binibigyan ng Double Ratchet ang bawat mensahe ng sarili nitong key, kaya hindi nabubuksan ng nakopyang key ang natitirang bahagi ng usapan.</dd></div>
+        <div><dt>Nagpapadala ng anumang uri ng file</dt><dd>Hanggang 100 MB, naka-encrypt, at itinutuloy kapag naputol ang koneksyon. Inaalis muna sa mga larawan ang lokasyon at iba pang nakatagong detalye.</dd></div>
+        <div><dt>Tumatawag gamit ang boses at video</dt><dd>Diretso sa kabilang phone, sa Tor din. Puwede mong baguhin ang boses mo, at tinatakpan ang mga mukha habang kinukunan.</dd></div>
+        <div><dt>Hinahayaan kang tiyakin kung sino ito</dt><dd>Nagdadagdag ka ng tao gamit ang QR code na naglalaman ng fingerprint ng kanilang mga key. Ang isang safety number, na pareho sa dalawang phone, ay nagpapatunay na walang nasa gitna.</dd></div>
+        <div><dt>Pinananatili sa pinto ang mga estranghero</dt><dd>Nagpapadala ng request ang mga bagong tao at wala silang nalalaman hangga't hindi mo tinatanggap. Kung gusto mo, papasukin lang ang mga inimbitahan mo, at i-block nang tuluyan ang sinuman.</dd></div>
+        <div><dt>Sa iyo pa rin ang profile mo</dt><dd>I-export ito sa naka-encrypt na file at magpatuloy pagkatapos mag-reinstall o sa bagong phone, na may parehong mga contact at address.</dd></div>
+        <div><dt>Direktang kumokonekta kung hihilingin mo</dt><dd>Mas mabilis ang mga direktang koneksyon pero ibinubunyag nito ang IP address mo. Nakapatay ang mga ito hangga't hindi mo pinapayagan, isa-isang contact.</dd></div>
+        <div><dt>Naipapasa mula kamay papunta sa kamay</dt><dd>Kung saan naka-block ang site, puwedeng ipadala sa iyo ng phone ng isang kaibigan ang app nang walang internet, gamit ang Quick Share o Bluetooth.</dd></div>
+        <div><dt>Nananatiling tahimik</dt><dd>Sinasabi lang ng mga notification na may dumating na mensahe, maliban kung pipiliin mong ipakita ang mga pangalan at text.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tatlong hakbang papunta sa unang mensahe</h2>
+        <ol class="steps">
+          <li><strong>Pumili ng pangalan.</strong> Ginagawa ng app sa phone ang mga key mo at ang sarili mong onion address.</li>
+          <li><strong>Ibahagi ang code mo.</strong> I-scan ito ng kabilang tao, at tatanggapin mo ang request nila. Walang makakasulat sa iyo bago iyon.</li>
+          <li><strong>Sumulat.</strong> Pumipili ang app ng koneksyong gumagana, ine-encrypt ang mensahe at inihahatid ito.</li>
+        </ol>
+        <p><a href="architecture.html">Sundan nang detalyado ang isang mensahe</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Mga tanong</h2>
+      <div class="faq">
+        <details open><summary>Kailangan bang online ang dalawang phone?</summary><p>Oo, nang sabay, dahil walang server na nagtatago ng mensahe. Ang pagkonekta sa Tor ay puwedeng tumagal mula ilang segundo hanggang ilang minuto. Nananatiling nakakonekta ang app sa background, na gumagamit ng kaunting baterya.</p></details>
+        <details><summary>Bakit nahuhuli ang mga mensahe kapag nakapatay ang screen?</summary><p>Malamang pinatulog ng phone mo ang app para makatipid ng baterya. Buksan ang Mga Setting, “Tumatakbo sa background”, at payagang manatiling gising ang app. Sa mga Samsung phone, idagdag din ito sa mga app na hindi kailanman natutulog, sa ilalim ng mga limitasyon sa paggamit sa background sa mga setting ng baterya.</p></details>
+        <details><summary>Kailangan ko ba ng ibang app para sa Tor o I2P?</summary><p>Hindi. Parehong nakapaloob na ang mga ito. Kung saan naka-block ang Tor, piliin ang mga awtomatikong bridge sa mga setting: tinatanong ng app sa Tor Project kung aling mga bridge ang gumagana sa bansa mo, at sinasabi nito sa iyo sa listahan ng chat kapag hindi makakonekta ang Tor. Puwede mo ring piliin ang obfs4 o Snowflake, o ilagay ang sarili mong bridge.</p></details>
+        <details><summary>Puwede ko ba itong i-download?</summary><p>Oo, bilang eksperimental na beta para sa Android 8.0 o mas bago. Ipinapaliwanag ng <a href="download.html">page ng download</a> kung paano ito i-install, at nakalista sa <a href="roadmap.html">roadmap</a> ang mga kulang pa. Libreng software ang app sa ilalim ng GNU General Public License, bersyon 3.</p></details>
+        <details><summary>Puwede ba akong umasa rito kung napakahalaga ng paglilihim?</summary><p>Hindi. Wala pang independiyenteng sumuri rito hanggang ngayon. Sinasabi ng <a href="security.html">page ng seguridad</a> kung ano ang protektado at ano ang hindi.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,45 @@
+
+    <h1>Nasıl çalışır</h1>
+    <p class="lead">Uygulama katmanlar halinde kurulmuştur. Ağı yalnızca en alttaki katman bilir; böylece şifreleme, kişiler veya arayüz değişmeden başka ağlar eklenebilir.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Katman</th><th>Ne yapar</th></tr></thead>
+      <tbody>
+        <tr><td>Arayüz</td><td>Profil, kişiler, QR kodları ve sohbet</td></tr>
+        <tr><td>Mesajlaşma</td><td>Mesajları ve dosyaları kuyruğa alır, şifreler, gönderir, yeniden dener, alır ve saklar</td></tr>
+        <tr><td>Şifreleme</td><td>Kimlik anahtarları, şifreli bağlantılar ve her kişiyle bir Double Ratchet oturumu</td></tr>
+        <tr><td>Taşıma</td><td>İki cihaz arasında bayt taşır: Tor, I2P, Wi-Fi, Bluetooth veya doğrudan IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Bağlantılar</h2>
+    <p>Başlangıçta yalnızca Tor açıktır. Bir kişiye birden fazla bağlantı ulaşıyorsa uygulama onları bu sırayla dener.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Bağlantı</th><th>Nerede çalışır</th><th>Başkaları ne görebilir</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Aynı ağda, internet olmasa bile</td><td>Ağdaki diğer kişiler uygulamayı kullandığınızı görür</td></tr>
+        <tr><td>Bluetooth</td><td>Birkaç metre içinde, Android 10 veya üstünde</td><td>Yakındaki insanlar birinin uygulamayı kullandığını görür</td></tr>
+        <tr><td>Doğrudan IP</td><td>Taraflardan en az birine internetten ulaşılabiliyorsa</td><td>Kişiniz ve aradaki ağlar iki IP adresini de görür</td></tr>
+        <tr><td>Tor</td><td>İnternet olan her yerde</td><td>Ağınız Tor kullandığınızı görür</td></tr>
+        <tr><td>I2P</td><td>İnternet olan her yerde</td><td>Ağınız ve bağlandığınız I2P yönlendiricileri I2P kullandığınızı görür</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tor'un engellendiği yerlerde uygulama köprüler kullanabilir. Otomatik köprülerle, tıpkı Tor Browser gibi, ülkenizde hangi köprülerin çalıştığını Tor Project'in Moat hizmetine sorar: obfs4, Snowflake, WebTunnel veya meek. İstek, bir içerik dağıtım ağındaki bir siteye yapılan ziyaret gibi gizlenir ve Tor Project'e kadar baştan sona şifrelidir. Bir köprü türü birkaç dakika içinde bağlanmazsa uygulama bir sonrakini dener. Yerleşik obfs4 ve Snowflake köprüleri ile kendi köprü satırlarınız da çalışır. Hiçbir köprü yanıt vermezse bekler ve asla köprüsüz Tor'a bağlanmaz.</p>
+    <p>I2P başka bir uygulama gerektirmez: yönlendiricisi bu uygulamanın içinde çalışır. IP adresinizi I2P dizininde yayımlamaz ve başkaları için trafik taşımaz.</p>
+    <h2>Kişi kodları</h2>
+    <p>Bir kişi kodu bir ad, <code>tor:….onion</code> gibi türü belirtilmiş adreslerden oluşan bir liste ve iki açık anahtarın SHA-256 parmak izini içerir. Yalnızca ML-KEM anahtarı bir kilobayttan büyüktür ve bu, QR kodunu kullanışsız yapardı; bu yüzden anahtarlar ilk temasta indirilir ve kullanılmadan önce parmak izine göre denetlenir.</p>
+    <h2>Kişi istekleri</h2>
+    <p>Kodunuzu ekleyen kişi size adını, adreslerini, anahtarlarını ve isterse kısa bir mesajı içeren bir istek gönderir. İstek size özel şifrelenmiştir ve anahtarların ona ait olduğunu kanıtlar. Telefonunuz isteğin ulaştığını onaylar ve istek tutulsa da, yok sayılsa da, engellense de aynı yanıtı verir.</p>
+    <p>Bir gönderen günde üç kez, tüm gönderenler birlikte saatte on kez istekte bulunabilir; en fazla otuz istek bekleyebilir. Davet, bu sınırları 24 saat içinde bir kez aşan rastgele bir belirteç içeren bir koddur. Davetsiz istekleri kapatabilirsiniz.</p>
+    <h2>Mesaj gönderme</h2>
+    <ol>
+      <li>Mesaj, gönderenin telefonunda şifreli bir kuyruğa kaydedilir.</li>
+      <li>Uygulama alıcıya çalışan ilk bağlantı üzerinden bağlanır ve bu bağlantıyı geçici anahtarlarla şifreler.</li>
+      <li>İlk temasta uygulama alıcının açık anahtarlarını indirir ve parmak izlerini denetler. Gönderen kim olduğunu söylemeden önce alıcı, eşleşen özel anahtarlara sahip olduğunu kanıtlar.</li>
+      <li>Mesaj, ikisi arasındaki oturumun bir sonraki anahtarıyla şifrelenir ve gönderilir. Henüz oturum yoksa veya taraflardan biri onu kaybetmişse, burada yenisi başlar.</li>
+      <li>Alıcının uygulaması mesajı çözer, saklar ve onaylar. Mesaj ancak o zaman kuyruktan çıkar.</li>
+    </ol>
+    <h2>Dosya gönderme</h2>
+    <p>Gönderenin telefonu rastgele bir anahtarla şifreli bir kopya oluşturur ve onu anahtarı, adı ve boyutu içeren bir mesajla sunar. Ardından alıcının uygulaması dosyayı 64 KiB'lik bloklar halinde alır ve her birini denetler. Bağlantı koparsa eksik olan bir sonraki bloktan devam eder. Metin mesajları bloklar arasında teslim edilir.</p>
+    <p>Seçtiğiniz bir boyutun üzerindeki dosyalar ve doğrulanmamış kişilerden gelen tüm dosyalar yalnızca siz istediğinizde alınır. İki telefon da dosyaları şifreli saklar; bir dosyayı açmak onu diske yazmadan parça parça çözer.</p>
+    <h2>Bir şey değiştiğinde veya başarısız olduğunda</h2>
+    <p>Kendi adresleriniz veya resminiz değiştiğinde kişilerinize aynı şekilde bildirilir. IP adresiniz yalnızca izin verdiğiniz kişilere gider.</p>
+    <p>Herhangi bir adım başarısız olursa uygulama önce birkaç saniye sonra, daha sonra her on dakikada bir yeniden dener. Kabul etmediğiniz kişilerden gelen mesajlar reddedilir.</p>

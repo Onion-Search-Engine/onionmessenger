@@ -1,0 +1,55 @@
+
+    <h1>Sigurnosni model</h1>
+    {warning}
+    <h2>Šifriranje</h2>
+    <p>Svaka veza je šifrirana u cjelini privremenim ključevima X25519 i ML-KEM-768, što skriva ko razgovara na mrežama koje to same ne rade. Unutar nje dvije osobe imaju sesiju koja radi kao Signalov objavljeni Double Ratchet, napisan od nule za ovu aplikaciju:</p>
+    <ul>
+      <li><strong>Svaka poruka ima vlastiti AES-256-GCM ključ.</strong> Ključevi se izvode iz prethodnog i zatim brišu, pa kopirana sesija ne otvara ranije pročitane poruke.</li>
+      <li><strong>Svaka promjena smjera donosi nove ključeve.</strong> Ko je kopirao sesiju, ponovo je isključen nakon jedne razmjene.</li>
+      <li><strong>Obje vrste ključeva svaki put.</strong> Tamo gdje specifikacija koristi X25519, ova aplikacija dodaje i ML-KEM-768, da bi izdržala buduće kvantne računare.</li>
+    </ul>
+    <p>Sesija počinje jednokratnim ključevima koje telefon primaoca pravi na licu mjesta, zajedno s dugoročnim ključevima obje strane. Svaka datoteka šifrirana je vlastitim nasumičnim ključem, koji putuje unutar poruke.</p>
+    <h2>Šta je zaštićeno</h2>
+    <ul>
+      <li>Preko Tora ili I2P-a, neko ko posmatra vašu mrežu vidi da ga koristite, ali ne i s kim razgovarate ni šta govorite.</li>
+      <li>Snimljene poruke ostaju nečitljive osim ako nisu probijeni i X25519 i ML-KEM-768, čak i ako dugoročni ključevi telefona budu kasnije ukradeni.</li>
+      <li>Stranac koji ima vaš kod može samo poslati zahtjev i ne saznaje ništa dok ga ne prihvatite. Ne može se predstaviti kao neki od vaših kontakata, jer nema njihove ključeve.</li>
+      <li>Datoteke i slike od kontakata koje niste provjerili nikada se ne preuzimaju niti prikazuju ako to ne zatražite.</li>
+      <li>Ključevi, kontakti, slike, postavke i poruke šifrirani su na telefonu dva puta: ključem koji čuva Android Keystore i ključem podataka koji neobavezna lozinka aplikacije štiti pomoću Argon2id. Nakon „Zaključaj odmah“ ili ponovnog pokretanja ništa se ne može pročitati bez lozinke.</li>
+      <li>Neobavezni PIN za hitne slučajeve, unesen umjesto lozinke, odjednom briše sve u aplikaciji i ostavlja je kao tek instaliranu. Isto može učiniti i previše pogrešnih lozinki zaredom, ako odaberete ograničenje.</li>
+      <li>Panik pločica u brzim postavkama, i panik aplikacije kao što je Ripple, odmah zatvaraju i zaključavaju aplikaciju ili, ako tako odaberete, je prerušavaju ili brišu sve. Isto može učiniti i to što aplikaciju ne otvorite onoliko dana koliko odaberete, nakon slanja unaprijed napisane poruke odabranim kontaktima.</li>
+      <li>Lažni profil, s vlastitim kontaktima, otvara se drugom lozinkom, za slučaj kada vas neko prisili da otvorite aplikaciju.</li>
+      <li>Prerušena u kalkulator, bilješke ili aplikaciju za vremensku prognozu, aplikacija zaista radi kao takva i otvara se samo na ispravan kod unesen na pravom mjestu.</li>
+      <li>Od tastature se traži da ne uči iz onoga što kucate u aplikaciji, kako vaše riječi ne bi završile u njenom rječniku ili u oblaku njenog proizvođača.</li>
+      <li>Snimci ekrana i pregled u nedavnim aplikacijama su blokirani, a aplikacija se na početnom ekranu može prikazati kao kalkulator, bilješke ili aplikacija za vremensku prognozu.</li>
+      <li>Poruke mogu nestati s oba telefona nakon vremena dogovorenog za svaki razgovor, a razgovori se mogu sakriti iza koda. Aplikacija nikada ne kaže je li kod ispravan.</li>
+      <li>Aplikacija upozorava kada kontakt započne novu sesiju dok je stara još bila u upotrebi, što može značiti da neko drugi ima njegove ključeve.</li>
+      <li>Lokacija, vrijeme, uređaj i drugi skriveni podaci uklanjaju se iz slika prije slanja. Ako to ne uspije, slika se ne šalje.</li>
+      <li>Slike se mogu snimiti u aplikaciji, bez prolaska kroz galeriju, a lica se pronalaze i prekrivaju na telefonu prije slanja; sve ostalo može se prekriti ručno.</li>
+      <li>Videozapisi kakve telefoni snimaju (MP4, MOV, 3GP) također gube lokaciju, uređaj i datume, a trake poput GPS-a se odbacuju. Ako se videozapis ne može očistiti, aplikacija pita prije nego što ga pošalje takvog kakav jeste.</li>
+      <li>Primljene datoteke nikada se same ne otvaraju u drugoj aplikaciji. U razgovoru se prikazuju samo slike, umanjene.</li>
+      <li>Obavještenja samo kažu da je stigla poruka, osim ako ne odaberete da se prikazuju imena i tekst.</li>
+      <li>Izvezeni profil šifriran je pomoću AES-256-GCM ključem izvedenim iz vaše lozinke pomoću Argon2id, što pogađanje čini sporim.</li>
+    </ul>
+    <h2>Šta još nije zaštićeno</h2>
+    <ul>
+      <li><strong>Ukradeni dugoročni ključevi.</strong> Ratchet se oporavlja od kopirane sesije, ali ne i od ovoga: ko ima dugoročne ključeve nekog telefona, može pokretati nove sesije u ime vlasnika dok se profil ne zamijeni. Aplikacija upozorava kada se to desi dok je stara sesija bila u upotrebi, ali ne može razlikovati lopova od nove instalacije.</li>
+      <li><strong>Skriveni podaci u drugim datotekama.</strong> Ostali videozapisi, PDF-ovi, GIF-ovi i dokumenti šalju se takvi kakvi jesu. Aplikacija to kaže prije slanja.</li>
+      <li><strong>Datoteke koje otvorite ili sačuvate.</strong> Aplikacija kojom otvorite datoteku može je zadržati, a sačuvana kopija nije šifrirana.</li>
+      <li><strong>Zahtjevi se mogu zatrpati.</strong> Neko s vašim kodom može izmisliti bilo koliko pošiljalaca i potrošiti ograničenja, što drugima onemogućava da pitaju. Ako se to desi, isključite otvorene zahtjeve i dijelite pozivnice.</li>
+      <li><strong>Slike od provjerenih kontakata dekodiraju se čim stignu.</strong> Kontakt bi protiv vas mogao iskoristiti grešku u Androidovom dekoderu slika. Ako automatska preuzimanja postavite na „Nikad“, odlučujete za svaku datoteku.</li>
+      <li><strong>Imena i slike mogu se oponašati.</strong> Kontakt može svoje promijeniti u bilo kojem trenutku, čak i u ime i sliku nekog drugog koga poznajete. Otisak ključa ne može se kopirati, a ime koje vi date kontaktu ostaje.</li>
+      <li><strong>Historija vaših poruka.</strong> Razgovori ostaju na telefonu dok ne uklonite kontakt, osim ako je podešeno da poruke nestaju. Dok aplikacija radi iza svog ekrana zaključavanja, njen ključ je u memoriji, pa ih može pročitati neko ko može čitati memoriju telefona. Samo „Zaključaj odmah“ ili ponovno pokretanje uklanja ključ.</li>
+      <li><strong>Prerušena aplikacija nije nevidljiva.</strong> Sistemske postavke je i dalje navode pod pravim imenom, a PIN za hitne slučajeve ne može ništa protiv kopije napravljene ranije.</li>
+      <li><strong>Druge veze otkrivaju više od Tora.</strong> Wi-Fi i Bluetooth pokazuju ljudima u blizini da se aplikacija koristi. Direktne veze pokazuju vašu IP adresu vašem kontaktu i mrežnim operaterima. Ako je to za vas rizik, koristite samo Tor.</li>
+      <li><strong>Autentifikacija pošiljaoca nije postkvantna.</strong> Budući kvantni računar mogao bi krivotvoriti poruke.</li>
+      <li><strong>Vidi se jeste li na mreži</strong>, svakome ko zna vašu onion ili I2P adresu.</li>
+      <li><strong>Dužina poruka i vrijeme slanja samo su djelimično skriveni.</strong> Dopuna skriva tačnu dužinu, ali ne i je li poruka duga ni kada je poslana.</li>
+      <li><strong>Ključ vaše Tor adrese čuva se bez tog dodatnog šifriranja</strong>, jer ga Tor mora čitati. Android ga drži dalje od drugih aplikacija. Ko ga se domogne, može preuzeti vašu adresu, ali ne može čitati vaše poruke niti se predstavljati kao vi.</li>
+      <li><strong>Izvezeni profil siguran je onoliko koliko i njegova lozinka.</strong> Svako ko ima datoteku i lozinku može je pročitati i djelovati u vaše ime.</li>
+      <li><strong>Kompromitovan telefon</strong> može otkriti sve što aplikacija može prikazati.</li>
+      <li><strong>Aplikacija proslijeđena iz ruke u ruku</strong> može biti izmijenjena kopija ako ne dolazi direktno s telefona kojem vjerujete. Uporedite njen certifikat s onim na stranici za preuzimanje.</li>
+    </ul>
+    <h2>Sigurno dodavanje kontakata</h2>
+    <p>Kontakt se smatra neprovjerenim dok ne provjerite ko stoji iza ključeva. Skenirajte kod direktno s telefona te osobe kada ste zajedno, ili uporedite sigurnosni broj uživo ili u pozivu: ko može zamijeniti kod na putu, može zamijeniti i osobu iza njega.</p>
+    <p>Ako kasnije skenirate kod s drugim ključevima, ili dodate nekoga ko koristi adresu provjerenog kontakta, aplikacija vas upozorava i kontakt ponovo postaje neprovjeren.</p>

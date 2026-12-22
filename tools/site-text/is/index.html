@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Einkaskilaboð, beint frá síma til síma</h1>
+          <p>Onion Messenger er skilaboðaapp fyrir Android sem tengir jafningja beint. Texti, myndir og skrár fara um Tor beint til hins aðilans. Enginn netþjónn á milli, ekkert símanúmer, enginn aðgangur.</p>
+          <p class="actions"><a class="button" href="download.html">Sækja beta-útgáfuna</a> <a class="button" href="{play}">Sækja á Google Play</a> <a class="quiet" href="app.html">Skoða appið</a> <a class="quiet" href="security.html">Hvernig það verndar þig</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Eins og hvert annað skilaboðaapp, en án milliliðar</h2>
+        <p class="lead">Flest öpp afhenda netþjóni fyrirtækis skilaboðin þín. Hér finna símarnir tveir hvor annan og tala beint saman. Ef tengiliðurinn þinn er ekki tengdur bíða skilaboðin í símanum þínum og fara af stað þegar viðkomandi kemur aftur.</p>
+        <p>Appið er frjáls hugbúnaður, með <a href="{repository}">frumkóðann á GitHub</a>. Það er til á ellefu tungumálum: ensku, þýsku, frönsku, spænsku, portúgölsku, rússnesku, kínversku, kóresku, japönsku, arabísku og persnesku. Móðurmálshafar eiga enn eftir að yfirfara þýðingarnar.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Hvað það gerir</h2>
+      <dl class="features">
+        <div><dt>Felur hvar þú ert</dt><dd>Um Tor fær hvorugur aðilinn að vita IP-tölu hins. Brýr hjálpa þar sem lokað er á Tor, og I2P býður aðra leið.</dd></div>
+        <div><dt>Virkar án internets</dt><dd>Símar á sama Wi-Fi-neti, eða innan nokkurra metra um Bluetooth, geta talað beint saman.</dd></div>
+        <div><dt>Dulkóðar með tveimur aðferðum í einu</dt><dd>X25519 og skammtaþolið ML-KEM-768 vinna saman. Árásaraðili þarf að brjóta hvort tveggja til að lesa skilaboð.</dd></div>
+        <div><dt>Skiptir sífellt um lykla</dt><dd>Double Ratchet gefur hverjum skilaboðum sinn eigin lykil, svo afritaður lykill opnar ekki restina af samtalinu.</dd></div>
+        <div><dt>Sendir skrár af öllu tagi</dt><dd>Allt að 100 MB, dulkóðaðar, og sendingin heldur áfram ef tengingin rofnar. Staðsetning og aðrar faldar upplýsingar eru fyrst fjarlægðar úr myndum.</dd></div>
+        <div><dt>Hringir með rödd og mynd</dt><dd>Beint í hinn símann, líka um Tor. Þú getur breytt röddinni, og andlit eru hulin um leið og þau eru tekin upp.</dd></div>
+        <div><dt>Leyfir þér að athuga hver þetta er</dt><dd>Þú bætir fólki við með QR-kóða sem inniheldur fingrafar lykla þess. Öryggisnúmer, það sama á báðum símum, staðfestir að enginn sé á milli.</dd></div>
+        <div><dt>Heldur ókunnugum við dyrnar</dt><dd>Nýtt fólk sendir beiðni og fær ekkert að vita fyrr en þú samþykkir. Hleyptu aðeins inn þeim sem þú bauðst, ef þú vilt, og útilokaðu hvern sem er til frambúðar.</dd></div>
+        <div><dt>Prófíllinn þinn er þinn</dt><dd>Fluttu hann út í dulkóðaða skrá og haltu áfram eftir enduruppsetningu eða á nýjum síma, með sömu tengiliðum og sama vistfangi.</dd></div>
+        <div><dt>Fer beint ef þú biður um það</dt><dd>Beinar tengingar eru hraðari en afhjúpa IP-töluna þína. Slökkt er á þeim þar til þú leyfir þær, tengilið fyrir tengilið.</dd></div>
+        <div><dt>Gengur frá hendi til handar</dt><dd>Þar sem lokað er á vefinn getur sími vinar sent þér appið án internets, með Quick Share eða Bluetooth.</dd></div>
+        <div><dt>Þegir</dt><dd>Tilkynningar segja aðeins að skilaboð hafi borist, nema þú veljir að sýna nöfn og texta.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Þrjú skref að fyrstu skilaboðunum</h2>
+        <ol class="steps">
+          <li><strong>Veldu nafn.</strong> Appið býr til lyklana þína og þitt eigið onion-vistfang í símanum.</li>
+          <li><strong>Deildu kóðanum þínum.</strong> Hinn aðilinn skannar hann og þú samþykkir beiðni viðkomandi. Enginn getur skrifað þér fyrir þann tíma.</li>
+          <li><strong>Skrifaðu.</strong> Appið velur tengingu sem virkar, dulkóðar skilaboðin og kemur þeim til skila.</li>
+        </ol>
+        <p><a href="architecture.html">Fylgdu skilaboðum í smáatriðum</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Spurningar</h2>
+      <div class="faq">
+        <details open><summary>Þurfa báðir símar að vera tengdir?</summary><p>Já, á sama tíma, því enginn netþjónn geymir skilaboðin. Tenging um Tor getur tekið frá nokkrum sekúndum upp í nokkrar mínútur. Appið helst tengt í bakgrunni, sem notar svolítið af rafhlöðunni.</p></details>
+        <details><summary>Hvers vegna berast skilaboð seint þegar slökkt er á skjánum?</summary><p>Síminn hefur líklega svæft appið til að spara rafhlöðu. Opnaðu Stillingar, „Keyrsla í bakgrunni“, og leyfðu appinu að haldast vakandi. Á Samsung-símum skaltu líka bæta því við öppin sem sofna aldrei, undir takmörkunum á bakgrunnsnotkun í rafhlöðustillingunum.</p></details>
+        <details><summary>Þarf ég annað app fyrir Tor eða I2P?</summary><p>Nei. Hvort tveggja er innbyggt. Þar sem lokað er á Tor skaltu velja sjálfvirkar brýr í stillingunum: appið spyr Tor Project hvaða brýr virka í þínu landi, og lætur þig vita á spjalllistanum þegar Tor nær ekki að tengjast. Þú getur líka valið obfs4 eða Snowflake, eða slegið inn þínar eigin.</p></details>
+        <details><summary>Get ég sótt það?</summary><p>Já, sem tilraunaútgáfu (beta) fyrir Android 8.0 eða nýrra. <a href="download.html">Niðurhalssíðan</a> útskýrir hvernig á að setja það upp, og <a href="roadmap.html">áætlunin</a> telur upp hvað vantar. Appið er frjáls hugbúnaður samkvæmt GNU General Public License, útgáfu 3.</p></details>
+        <details><summary>Get ég treyst á það ef leynd skiptir sköpum?</summary><p>Nei. Enginn óháður aðili hefur yfirfarið það enn sem komið er. <a href="security.html">Öryggissíðan</a> segir hvað er varið og hvað ekki.</p></details>
+      </div>
+    </section>

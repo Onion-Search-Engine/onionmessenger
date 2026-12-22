@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Ikuspegi orokorra",
+    "download.html": "Deskargatu",
+    "app.html": "Aplikazioa",
+    "architecture.html": "Nola dabilen",
+    "security.html": "Segurtasuna",
+    "roadmap.html": "Bide-orria",
+    "contact.html": "Kontaktua"
+  },
+  "nav_label": "Nagusia",
+  "language_label": "Hizkuntza",
+  "skip": "Joan edukira",
+  "warning": "<strong>Beta esperimentala, auditatu gabea.</strong> Inork ez du software hau modu independentean berrikusi, ezta haren zifratzea ere. Ez erabili zure segurtasuna sekretuaren mende badago.",
+  "translation_note": "Hau itzulpen bat da. Ingelesezko bertsiotik bereizten bada, ingelesezko bertsioak balio du.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Software librea, GPL lizentziapean, 3. bertsioa: <a href=\"{repository}\">iturburu-kodea</a>.<br>Ez dago Tor Project-ari lotuta.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontaktua eta lege-informazioa</a> · <a href=\"privacy.html\">Pribatutasun-politika</a><br>Webgune honek ez du scriptik exekutatzen, ez du cookierik jartzen eta ez du ezer kargatzen beste inondik.</p>",
+  "rings_title": "Mezu bat hiru geruzaren barruan: sarea, konexio zifratua eta Double Ratchet-a",
+  "rings_network": "Tor, I2P, Wi-Fi edo Bluetooth",
+  "phones": {
+    "chats": "Onion Messenger-eko txaten zerrenda, Tor bidez konektatuta",
+    "chat": "Elkarrizketa bat mezuekin, dokumentu batekin eta irudi batekin",
+    "connections": "Konexio-ezarpenak: Tor, I2P, IP zuzena, Bluetooth eta Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger Androiderako, pantaila: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Hasteko", "lead": "Telefono-zenbakirik eta konturik gabe. Izen bat nahikoa da."},
+      {"title": "Hitz egiten", "lead": "Testua, irudiak eta 100 MB arteko fitxategiak."},
+      {"title": "Telefonoa kentzen badizute", "lead": "Babesa beste norbaitek telefonoa eskuan duen unerako."},
+      {"title": "Zure neurrira", "lead": "Aukera bakoitzak esaten du zer esan nahi duen zure pribatutasunerako."}
+    ],
+    "captions": {
+      "welcome": ["Ongi etorri", "Aukeratu izen bat, edo inportatu lehenago esportatutako profil bat."],
+      "my-code": ["Nire kodea", "Erakutsi zure QR kodea kontaktu bati, edo partekatu testu gisa."],
+      "add-contact": ["Gehitu kontaktua", "Eskaneatu edo itsatsi haren kodea, eta bidali hitz batzuk zure eskaerarekin."],
+      "requests": ["Kontaktu-eskaerak", "Onartu, baztertu edo blokeatu. Beste pertsonak ez du ezer jakingo zuk onartu arte."],
+      "invitation": ["Gonbidapenak", "Eskaera baterako balio duen kodea, 24 orduren barruan."],
+      "verify": ["Egiaztatu kontaktua", "Alderatu zenbaki bat bi telefonoetan, norekin ari zaren ziur jakiteko."],
+      "chats": ["Txatak", "Zure kontaktuak beren azken mezuarekin, eta goian erabiltzen ari diren konexioak."],
+      "chat": ["Elkarrizketa bat", "Mezu bakoitzak erakusten du zain dagoen ala entregatu den. Jasotzen dituzun irudiak txatean agertzen dira."],
+      "send-file": ["Fitxategi bat bidaltzea", "Aplikazioak esaten du zer gertatzen den ezkutuko datuekin, ezer telefonotik irten aurretik."],
+      "open-file": ["Fitxategi bat irekitzea", "Ez da ezer irekitzen beste aplikazio batean zuk esan arte."],
+      "emoji": ["Emojiak", "Hautatu mezuaren eremutik. Berdin ikusten dira telefono guztietan, eta ez da ezer deskargatzen."],
+      "chats-dark": ["Gai iluna", "Zure telefonoaren ezarpenari jarraitzen dio."],
+      "contact": ["Kontaktuaren xehetasunak", "Aldatu izena, egiaztatu edo kendu kontaktu bat."],
+      "disappearing": ["Desagertzen diren mezuak", "Txat bakoitzean kontaktuarekin adostuta. Txat bat kode baten atzean ezkuta daiteke, gainera."],
+      "voice": ["Ahots-mezuak", "Aldatu zure ahotsa telefonoan bidali aurretik: emakumea, gizona, haurra, sakona edo robota. Entzun lehenago."],
+      "call": ["Ahots-deiak", "Zuzenean beste telefonora, baita Tor bidez ere. Zure ahotsa alda daiteke deian zehar."],
+      "video-call": ["Bideo-deiak", "Kamera itzalita dago zuk piztu arte. Aurpegiak estaltzen dira irudia telefonotik irten aurretik."],
+      "privacy": ["Blokeoa eta pribatutasuna", "Aplikazioaren pasahitza, dena ezabatzen duen larrialdiko PIN bat, eta pantaila-argazkiak blokeatuta."],
+      "disguise": ["Ikono mozorrotua", "Aplikazioa kalkulagailu, ohar edo eguraldi-aplikazio gisa ager daiteke."],
+      "lock": ["Blokeatuta", "Blokeo-pantailan ez dago ezer aplikazioa zer den esaten duenik."],
+      "settings": ["Ezarpenak", "Dena menu bakarrean, sarrera bakoitzean uneko aukerarekin."],
+      "connections": ["Konexioak", "Bakoitzak esaten du zer agerian uzten duen. Hasieran Tor bakarrik dago aktibatuta."],
+      "profile": ["Profila", "Irudi bat, nahi baduzu, zure kontaktuei zifratuta bidalia."],
+      "background": ["Atzeko planoan exekutatzen", "Zergatik egon behar duen aplikazioak esna, eta nola baimendu."],
+      "data": ["Datuak eta deskargak", "Irudiak, bideoak eta ahotsa txikiagotu egiten dira telefonoan bidali aurretik, ezkutuko datuak kenduta."],
+      "check": ["Konexio-egiaztapena", "Zerk gelditu ditzakeen mezuak, telefonoak dagoeneko dakienetik. Ez da ezer bidaltzen egiaztatzeko."],
+      "guide": ["Segurtasun-gida", "Aholku laburrak arriskuan dauden pertsonentzat, internetik gabe irakur daitezkeenak, hamaika hizkuntzatan."],
+      "backup": ["Babeskopia", "Esportatu zure profila pasahitzez babestutako fitxategi batera, eta inportatu beste telefono batean."],
+      "share-app": ["Partekatu aplikazioa", "Pasatu instalazio-fitxategia internetik gabe, edo erakutsi webgune honetarako bidea."],
+      "calculator": ["Benetan dabilen kalkulagailua", "Mozorrotuta, aplikazioa benetako kalkulagailu gisa irekitzen da. Kode zuzenak, eta gero «=»-k, zure txatak irekitzen ditu."],
+      "cover": ["Estali aurpegiak", "Aurpegiak telefonoan bilatzen eta lausotzen dira; arrastatu beste edozeren gainetik hura estaltzeko."],
+      "updates": ["Bertsio berriak", "Nahi baduzu, aplikazioak egunean behin bilatzen ditu Tor bidez. Ez da ezer deskargatzen."],
+      "chats-arabic": ["Hamaika hizkuntza", "Arabiera eta persiera eskuinetik ezkerrera irakurtzen dira."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: mezularitza pribatua puntutik puntura, Tor bidez",
+      "description": "Androiderako mezulari pribatua, zerbitzaririk, konturik eta telefono-zenbakirik gabe. Mezu eta fitxategi zifratuak telefonotik telefonora doaz Tor, I2P edo Bluetooth bidez."
+    },
+    "download.html": {
+      "title": "Deskargatu Androiderako beta | Onion Messenger",
+      "description": "Deskargatu Onion Messenger-en beta Android 8.0 edo berriagorako, instalatu, eta egiaztatu fitxategia bere SHA-256 eta sinadura-ziurtagiriarekin."
+    },
+    "app.html": {
+      "title": "Pantaila-argazkiak eta ezaugarriak | Onion Messenger Androiderako",
+      "description": "Ikusi Onion Messenger Androiderako: txatak, fitxategiak bidaltzea, kontaktuen QR kodeak, Tor eta I2P konexioak, babeskopia zifratua eta hamaika hizkuntza."
+    },
+    "architecture.html": {
+      "title": "Nola dabilen mezularitza puntutik puntura Tor bidez | Onion Messenger",
+      "description": "Nola entregatzen dituen Onion Messenger-ek mezuak eta fitxategiak bi telefonoren artean zerbitzaririk gabe, Tor, I2P, Wi-Fi, Bluetooth edo IP zuzen bidez."
+    },
+    "security.html": {
+      "title": "Segurtasuna: Double Ratchet ML-KEM-768rekin | Onion Messenger",
+      "description": "Zer babesten duen Onion Messenger-ek eta zer ez: Double Ratchet, X25519 ML-KEM-768 post-kuantikoarekin, biltegiratze zifratua eta muga ezagunak."
+    },
+    "roadmap.html": {
+      "title": "Bide-orria | Onion Messenger",
+      "description": "Zer dabilen gaur Onion Messenger-en, zer gertatu behar den inor horretaz fidatu aurretik, eta zer dagoen aurreikusita geroago."
+    },
+    "contact.html": {
+      "title": "Kontaktua eta lege-informazioa | Onion Messenger",
+      "description": "Jarri harremanetan Onion Search Engine LLC-rekin, Onion Messenger-en atzean dagoen enpresarekin, edo jakinarazi ahultasun bat."
+    },
+    "privacy.html": {
+      "title": "Pribatutasun-politika | Onion Messenger",
+      "description": "Onion Messenger-ek ez du zerbitzaririk, konturik ez jarraitzailerik. Zer geratzen den zure telefonoan, zer jasotzen duten besteek eta zertarako den baimen bakoitza."
+    }
+  },
+  "not_found": {
+    "title": "Ez da orria aurkitu | Onion Messenger",
+    "description": "Orri hau ez dago.",
+    "body": "\n    <div class=\"page-head\"><h1>Ez da orria aurkitu</h1>\n    <p class=\"lead\">Helbide honetan ez dago ezer. Joan <a href=\"index.html\">ikuspegi orokorrera</a> edo <a href=\"download.html\">deskarga-orrira</a>.</p></div>\n"
+  }
+}

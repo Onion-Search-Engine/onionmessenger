@@ -1,0 +1,45 @@
+
+    <h1>Jak to działa</h1>
+    <p class="lead">Aplikacja jest zbudowana z warstw. Tylko najniższa wie o sieci, więc można dodawać inne sieci bez zmieniania szyfrowania, kontaktów czy interfejsu.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Warstwa</th><th>Co robi</th></tr></thead>
+      <tbody>
+        <tr><td>Interfejs</td><td>Profil, kontakty, kody QR i czat</td></tr>
+        <tr><td>Komunikator</td><td>Kolejkuje, szyfruje, wysyła, ponawia, odbiera i przechowuje wiadomości i pliki</td></tr>
+        <tr><td>Szyfrowanie</td><td>Klucze tożsamości, szyfrowane połączenia i sesja Double Ratchet z każdym kontaktem</td></tr>
+        <tr><td>Transport</td><td>Przenosi bajty między dwoma urządzeniami: Tor, I2P, Wi-Fi, Bluetooth lub bezpośrednie IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Połączenia</h2>
+    <p>Na początku włączony jest tylko Tor. Gdy do kontaktu prowadzi kilka połączeń, aplikacja próbuje ich w tej kolejności.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Połączenie</th><th>Gdzie działa</th><th>Co widzą inni</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>W tej samej sieci, nawet bez internetu</td><td>Inni w sieci widzą, że używasz aplikacji</td></tr>
+        <tr><td>Bluetooth</td><td>W promieniu kilku metrów, na Androidzie 10 lub nowszym</td><td>Osoby w pobliżu widzą, że ktoś używa aplikacji</td></tr>
+        <tr><td>Bezpośrednie IP</td><td>Jeśli co najmniej jedna strona jest osiągalna z internetu</td><td>Twój kontakt i sieci pośrodku widzą oba adresy IP</td></tr>
+        <tr><td>Tor</td><td>Wszędzie, gdzie jest internet</td><td>Twoja sieć widzi, że używasz Tor</td></tr>
+        <tr><td>I2P</td><td>Wszędzie, gdzie jest internet</td><td>Twoja sieć i routery I2P, z którymi się łączysz, widzą, że używasz I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tam, gdzie Tor jest blokowany, aplikacja może używać mostów. Przy automatycznych mostach pyta usługę Moat od Tor Project, tak jak Tor Browser, które mosty działają w twoim kraju: obfs4, Snowflake, WebTunnel czy meek. Zapytanie jest zamaskowane jako wizyta na stronie w sieci dostarczania treści i zaszyfrowane aż do Tor Project. Jeśli dany rodzaj mostu nie połączy się w ciągu kilku minut, aplikacja próbuje następnego. Działają też wbudowane mosty obfs4 i Snowflake oraz twoje własne linie mostów. Jeśli żaden most nie odpowiada, aplikacja czeka i nigdy nie łączy się z Tor bez mostu.</p>
+    <p>I2P nie potrzebuje innej aplikacji: jego router działa wewnątrz tej. Nie publikuje twojego adresu IP w katalogu I2P i nie przenosi ruchu innych osób.</p>
+    <h2>Kody kontaktów</h2>
+    <p>Kod kontaktu zawiera nazwę, listę adresów z określonym typem, takich jak <code>tor:….onion</code>, oraz odcisk SHA-256 obu kluczy publicznych. Sam klucz ML-KEM ma ponad kilobajt, co dałoby niewygodny kod QR, dlatego klucze są pobierane przy pierwszym kontakcie i sprawdzane z odciskiem przed użyciem.</p>
+    <h2>Prośby o kontakt</h2>
+    <p>Kto doda twój kod, wysyła ci prośbę ze swoją nazwą, adresami, kluczami i, jeśli chce, krótką wiadomością. Jest zaszyfrowana dla ciebie i dowodzi, że klucze należą do nadawcy. Twój telefon potwierdza jej odbiór i daje tę samą odpowiedź, czy prośba zostaje zachowana, zignorowana, czy zablokowana.</p>
+    <p>Jeden nadawca może prosić trzy razy dziennie, a wszyscy razem dziesięć razy na godzinę, przy maksymalnie trzydziestu oczekujących. Zaproszenie to kod z losowym tokenem, który raz omija te limity, w ciągu 24 godzin. Możesz wyłączyć prośby bez zaproszenia.</p>
+    <h2>Wysyłanie wiadomości</h2>
+    <ol>
+      <li>Wiadomość jest zapisywana w zaszyfrowanej kolejce na telefonie nadawcy.</li>
+      <li>Aplikacja łączy się z odbiorcą pierwszym działającym połączeniem i szyfruje to połączenie kluczami tymczasowymi.</li>
+      <li>Przy pierwszym kontakcie aplikacja pobiera klucze publiczne odbiorcy i sprawdza ich odcisk. Odbiorca dowodzi, że ma pasujące klucze prywatne, zanim nadawca powie, kim jest.</li>
+      <li>Wiadomość jest szyfrowana kolejnym kluczem sesji między nimi i wysyłana. Jeśli sesji jeszcze nie ma albo jedna strona ją utraciła, w tym miejscu zaczyna się nowa.</li>
+      <li>Aplikacja odbiorcy ją odszyfrowuje, zapisuje i potwierdza. Dopiero wtedy wiadomość opuszcza kolejkę.</li>
+    </ol>
+    <h2>Wysyłanie pliku</h2>
+    <p>Telefon nadawcy tworzy zaszyfrowaną kopię losowym kluczem i oferuje ją w wiadomości, która zawiera klucz, nazwę i rozmiar. Aplikacja odbiorcy pobiera wtedy plik w blokach po 64 KiB i sprawdza każdy z nich. Jeśli połączenie zostanie zerwane, kontynuuje od następnego brakującego bloku. Wiadomości tekstowe są dostarczane między blokami.</p>
+    <p>Pliki powyżej wybranego przez ciebie rozmiaru oraz wszystkie pliki od niezweryfikowanych kontaktów są pobierane tylko na twoje żądanie. Oba telefony przechowują pliki zaszyfrowane, a otwarcie pliku odszyfrowuje go kawałek po kawałku, bez zapisywania na dysku.</p>
+    <h2>Gdy coś się zmienia lub zawodzi</h2>
+    <p>Gdy zmieniają się twoje adresy lub zdjęcie, kontakty są o tym powiadamiane w ten sam sposób. Twój adres IP trafia tylko do kontaktów, którym na to pozwolisz.</p>
+    <p>Jeśli któryś krok się nie powiedzie, aplikacja próbuje ponownie, najpierw po kilku sekundach, a później co dziesięć minut. Wiadomości od osób, których prośby nie zostały przez ciebie zaakceptowane, są odrzucane.</p>

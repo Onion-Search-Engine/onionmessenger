@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Inici",
+    "download.html": "Baixada",
+    "app.html": "L’aplicació",
+    "architecture.html": "Com funciona",
+    "security.html": "Seguretat",
+    "roadmap.html": "Full de ruta",
+    "contact.html": "Contacte"
+  },
+  "nav_label": "Principal",
+  "language_label": "Llengua",
+  "skip": "Salta al contingut",
+  "warning": "<strong>Beta experimental, sense auditar.</strong> Ningú no ha revisat aquest programari de manera independent, ni tampoc el seu xifratge. No l’utilitzis si la teva seguretat depèn del secret.",
+  "translation_note": "Això és una traducció. Si difereix de la versió en anglès, preval la versió en anglès.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Programari lliure sota la GPL, versió 3: <a href=\"{repository}\">codi font</a>.<br>Sense relació amb el Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Contacte i avís legal</a> · <a href=\"privacy.html\">Política de privadesa</a><br>Aquest lloc no executa scripts, no desa galetes i no carrega res d’enlloc més.</p>",
+  "rings_title": "Un missatge dins de tres capes: la xarxa, la connexió xifrada i el Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi o Bluetooth",
+  "phones": {
+    "chats": "Llista de xats a Onion Messenger, connectat per Tor",
+    "chat": "Una conversa amb missatges, un document i una imatge",
+    "connections": "Configuració de les connexions: Tor, I2P, IP directa, Bluetooth i Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger per a Android, pantalla: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Per començar", "lead": "Sense número de telèfon, sense compte. N’hi ha prou amb un nom."},
+      {"title": "Parlar", "lead": "Text, imatges i fitxers de fins a 100 MB."},
+      {"title": "Si et prenen el telèfon", "lead": "Protecció per al moment en què una altra persona el té a les mans."},
+      {"title": "A la teva manera", "lead": "Cada opció diu què vol dir per a la teva privadesa."}
+    ],
+    "captions": {
+      "welcome": ["Benvinguda", "Tria un nom o importa un perfil que vas exportar abans."],
+      "my-code": ["El meu codi", "Mostra el teu codi QR a un contacte o comparteix-lo com a text."],
+      "add-contact": ["Afegeix un contacte", "Escaneja o enganxa el seu codi, i envia unes paraules amb la teva sol·licitud."],
+      "requests": ["Sol·licituds de contacte", "Accepta, rebutja o bloqueja. L’altra persona no en sap res fins que acceptes."],
+      "invitation": ["Invitacions", "Un codi que serveix per a una sola sol·licitud, en 24 hores."],
+      "verify": ["Verifica el contacte", "Compara un número als dos telèfons per estar segur de amb qui parles."],
+      "chats": ["Xats", "Els teus contactes amb el darrer missatge, i a dalt les connexions en ús."],
+      "chat": ["Una conversa", "Cada missatge mostra si està esperant o si ja s’ha lliurat. Les imatges que reps apareixen al xat."],
+      "send-file": ["Enviar un fitxer", "L’aplicació diu què passa amb les dades amagades abans que res surti del telèfon."],
+      "open-file": ["Obrir un fitxer", "No s’obre res en una altra aplicació fins que tu ho diguis."],
+      "emoji": ["Emojis", "Tria’ls des del camp del missatge. Es veuen igual a tots els telèfons, i no es baixa res."],
+      "chats-dark": ["Tema fosc", "Segueix la configuració del teu telèfon."],
+      "contact": ["Detalls del contacte", "Canvia el nom, verifica o elimina un contacte."],
+      "disappearing": ["Missatges temporals", "Acordats amb el contacte per a cada xat. Un xat també es pot amagar darrere d’un codi."],
+      "voice": ["Missatges de veu", "Canvia la veu al telèfon abans d’enviar: dona, home, infant, greu o robot. Escolta primer."],
+      "call": ["Trucades de veu", "Directament a l’altre telèfon, també per Tor. La teva veu es pot canviar durant la trucada."],
+      "video-call": ["Videotrucades", "La càmera continua apagada fins que l’encens. Les cares es tapen abans que la imatge surti del telèfon."],
+      "privacy": ["Bloqueig i privadesa", "Una contrasenya de l’aplicació, un PIN d’emergència que ho esborra tot, i captures de pantalla bloquejades."],
+      "disguise": ["Una icona disfressada", "L’aplicació pot aparèixer com una calculadora, unes notes o el temps."],
+      "lock": ["Bloquejada", "Res a la pantalla de bloqueig no diu quina aplicació és."],
+      "settings": ["Configuració", "Tot en un sol menú, amb l’opció actual a cada entrada."],
+      "connections": ["Connexions", "Cadascuna diu què revela. Al principi només Tor està activat."],
+      "profile": ["Perfil", "Una foto opcional, enviada xifrada als teus contactes."],
+      "background": ["Funcionament en segon pla", "Per què l’aplicació ha de continuar activa, i com permetre-ho."],
+      "data": ["Dades i baixades", "Les imatges, els vídeos i la veu es redueixen al telèfon abans d’enviar-los, sense les dades amagades."],
+      "check": ["Comprovació de la connexió", "Què pot estar aturant els missatges, a partir del que el telèfon ja sap. No s’envia res per comprovar-ho."],
+      "guide": ["Guia de seguretat", "Consells breus per a persones en risc, que es poden llegir sense internet, en onze llengües."],
+      "backup": ["Còpia de seguretat", "Exporta el teu perfil a un fitxer protegit amb contrasenya, i importa’l en un altre telèfon."],
+      "share-app": ["Comparteix l’aplicació", "Passa el fitxer d’instal·lació sense internet, o indica el camí cap a aquest web."],
+      "calculator": ["Una calculadora que funciona", "Disfressada, l’aplicació s’obre com una calculadora de debò. El codi correcte i després «=» obren els teus xats."],
+      "cover": ["Tapa les cares", "Les cares es detecten al telèfon i es difuminen; arrossega el dit per sobre de qualsevol altra cosa per tapar-la."],
+      "updates": ["Versions noves", "Si vols, l’aplicació les busca per Tor un cop al dia. No es baixa res."],
+      "chats-arabic": ["Onze llengües", "L’àrab i el persa es llegeixen de dreta a esquerra."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: missatgeria privada d’igual a igual per Tor",
+      "description": "Una aplicació de missatgeria privada per a Android sense servidors, comptes ni números de telèfon. Els missatges i fitxers xifrats van de telèfon a telèfon per Tor, I2P o Bluetooth."
+    },
+    "download.html": {
+      "title": "Baixa la beta per a Android | Onion Messenger",
+      "description": "Baixa la beta d’Onion Messenger per a Android 8.0 o posterior, instal·la-la i comprova el fitxer amb el seu SHA-256 i el certificat de signatura."
+    },
+    "app.html": {
+      "title": "Captures de pantalla i funcions | Onion Messenger per a Android",
+      "description": "Mira Onion Messenger per a Android: xats, enviament de fitxers, codis QR dels contactes, connexions Tor i I2P, còpia de seguretat xifrada i onze llengües."
+    },
+    "architecture.html": {
+      "title": "Com funciona la missatgeria d’igual a igual per Tor | Onion Messenger",
+      "description": "Com Onion Messenger lliura missatges i fitxers entre dos telèfons sense servidor, per Tor, I2P, Wi-Fi, Bluetooth o IP directa."
+    },
+    "security.html": {
+      "title": "Seguretat: Double Ratchet amb ML-KEM-768 | Onion Messenger",
+      "description": "Què protegeix Onion Messenger i què no: Double Ratchet, X25519 amb ML-KEM-768 postquàntic, emmagatzematge xifrat i límits coneguts."
+    },
+    "roadmap.html": {
+      "title": "Full de ruta | Onion Messenger",
+      "description": "Què funciona avui a Onion Messenger, què ha de passar abans que algú s’hi pugui refiar, i què està previst per a més endavant."
+    },
+    "contact.html": {
+      "title": "Contacte i avís legal | Onion Messenger",
+      "description": "Contacta amb Onion Search Engine LLC, l’empresa que hi ha darrere d’Onion Messenger, o informa d’una vulnerabilitat."
+    },
+    "privacy.html": {
+      "title": "Política de privadesa | Onion Messenger",
+      "description": "Onion Messenger no té servidor, ni compte, ni rastrejadors. Què es queda al teu telèfon, què reben els altres i per a què serveix cada permís."
+    }
+  },
+  "not_found": {
+    "title": "No s’ha trobat la pàgina | Onion Messenger",
+    "description": "Aquesta pàgina no existeix.",
+    "body": "\n    <div class=\"page-head\"><h1>No s’ha trobat la pàgina</h1>\n    <p class=\"lead\">No hi ha res en aquesta adreça. Ves a l’<a href=\"index.html\">inici</a> o a la <a href=\"download.html\">pàgina de baixada</a>.</p></div>\n"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Ringkasan",
+    "download.html": "Unduh",
+    "app.html": "Aplikasi",
+    "architecture.html": "Cara kerjanya",
+    "security.html": "Keamanan",
+    "roadmap.html": "Rencana",
+    "contact.html": "Kontak"
+  },
+  "nav_label": "Utama",
+  "language_label": "Bahasa",
+  "skip": "Lewati ke konten",
+  "warning": "<strong>Beta eksperimental, belum diaudit.</strong> Belum ada pihak independen yang memeriksa perangkat lunak ini, termasuk enkripsinya. Jangan gunakan jika keselamatan Anda bergantung pada kerahasiaan.",
+  "translation_note": "Ini adalah terjemahan. Jika berbeda dari versi bahasa Inggris, yang berlaku adalah versi bahasa Inggris.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Perangkat lunak bebas di bawah GPL, versi 3: <a href=\"{repository}\">kode sumber</a>.<br>Tidak berafiliasi dengan Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontak dan informasi hukum</a> · <a href=\"privacy.html\">Kebijakan privasi</a><br>Situs ini tidak menjalankan skrip, tidak memasang cookie, dan tidak memuat apa pun dari tempat lain.</p>",
+  "rings_title": "Pesan di dalam tiga lapisan: jaringan, koneksi terenkripsi, dan Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi atau Bluetooth",
+  "phones": {
+    "chats": "Daftar obrolan di Onion Messenger, terhubung melalui Tor",
+    "chat": "Percakapan dengan pesan, dokumen, dan gambar",
+    "connections": "Pengaturan koneksi: Tor, I2P, IP langsung, Bluetooth, dan Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger untuk Android, layar: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Memulai", "lead": "Tanpa nomor telepon, tanpa akun. Cukup sebuah nama."},
+      {"title": "Berkomunikasi", "lead": "Teks, gambar, dan file hingga 100 MB."},
+      {"title": "Jika ponsel Anda diambil", "lead": "Perlindungan untuk saat orang lain memegangnya."},
+      {"title": "Sesuaikan untuk Anda", "lead": "Setiap pilihan menjelaskan artinya bagi privasi Anda."}
+    ],
+    "captions": {
+      "welcome": ["Selamat datang", "Pilih nama, atau impor profil yang pernah Anda ekspor."],
+      "my-code": ["Kode saya", "Tunjukkan kode QR Anda kepada kontak, atau bagikan sebagai teks."],
+      "add-contact": ["Tambah kontak", "Pindai atau tempel kodenya, lalu kirim beberapa kata bersama permintaan Anda."],
+      "requests": ["Permintaan kontak", "Terima, tolak, atau blokir. Orang lain itu tidak tahu apa-apa sampai Anda menerima."],
+      "invitation": ["Undangan", "Kode yang berlaku untuk satu permintaan, dalam 24 jam."],
+      "verify": ["Verifikasi kontak", "Bandingkan sebuah angka di kedua ponsel untuk memastikan dengan siapa Anda berbicara."],
+      "chats": ["Obrolan", "Kontak Anda dengan pesan terbarunya, dan koneksi yang sedang dipakai di bagian atas."],
+      "chat": ["Percakapan", "Setiap pesan menunjukkan apakah masih menunggu atau sudah terkirim. Gambar yang Anda terima muncul di obrolan."],
+      "send-file": ["Mengirim file", "Aplikasi menjelaskan apa yang terjadi pada detail tersembunyi sebelum apa pun keluar dari ponsel."],
+      "open-file": ["Membuka file", "Tidak ada yang dibuka di aplikasi lain sampai Anda memintanya."],
+      "emoji": ["Emoji", "Pilih dari kolom pesan. Tampilannya sama di setiap ponsel, dan tidak ada yang diunduh."],
+      "chats-dark": ["Tema gelap", "Mengikuti pengaturan ponsel Anda."],
+      "contact": ["Detail kontak", "Ganti nama, verifikasi, atau hapus kontak."],
+      "disappearing": ["Pesan sementara", "Disepakati dengan kontak untuk setiap obrolan. Obrolan juga bisa disembunyikan di balik kode."],
+      "voice": ["Pesan suara", "Ubah suara Anda di ponsel sebelum mengirim: perempuan, laki-laki, anak, berat, atau robot. Dengarkan dulu."],
+      "call": ["Panggilan suara", "Langsung ke ponsel lawan bicara, juga melalui Tor. Suara Anda bisa diubah selama panggilan."],
+      "video-call": ["Panggilan video", "Kamera tetap mati sampai Anda menyalakannya. Wajah ditutupi sebelum gambar keluar dari ponsel."],
+      "privacy": ["Kunci dan privasi", "Kata sandi aplikasi, PIN darurat yang menghapus semuanya, dan tangkapan layar yang diblokir."],
+      "disguise": ["Ikon samaran", "Aplikasi bisa tampil sebagai kalkulator, catatan, atau aplikasi cuaca."],
+      "lock": ["Terkunci", "Tidak ada apa pun di layar kunci yang menunjukkan aplikasi apa ini."],
+      "settings": ["Pengaturan", "Semuanya dalam satu menu, dengan pilihan saat ini di setiap entri."],
+      "connections": ["Koneksi", "Masing-masing menjelaskan apa yang diungkapkannya. Awalnya hanya Tor yang aktif."],
+      "profile": ["Profil", "Foto opsional, dikirim terenkripsi ke kontak Anda."],
+      "background": ["Berjalan di latar belakang", "Mengapa aplikasi harus tetap aktif, dan cara mengizinkannya."],
+      "data": ["Data dan unduhan", "Gambar, video, dan suara diperkecil di ponsel sebelum dikirim, dan detail tersembunyinya dihapus."],
+      "check": ["Pemeriksaan koneksi", "Apa yang mungkin menghambat pesan, berdasarkan yang sudah diketahui ponsel. Tidak ada yang dikirim untuk memeriksa."],
+      "guide": ["Panduan keselamatan", "Saran singkat bagi orang yang berisiko, bisa dibaca tanpa internet, dalam sebelas bahasa."],
+      "backup": ["Cadangan", "Ekspor profil Anda ke file yang dilindungi kata sandi, lalu impor di ponsel lain."],
+      "share-app": ["Bagikan aplikasi", "Teruskan file instalasi tanpa internet, atau tunjukkan jalan ke situs web ini."],
+      "calculator": ["Kalkulator yang berfungsi", "Saat disamarkan, aplikasi terbuka sebagai kalkulator sungguhan. Kode yang benar, lalu “=”, membuka obrolan Anda."],
+      "cover": ["Tutupi wajah", "Wajah dikenali di ponsel lalu diburamkan; seret jari di atas bagian lain untuk menutupinya."],
+      "updates": ["Versi baru", "Jika Anda mau, aplikasi mencarinya melalui Tor sekali sehari. Tidak ada yang diunduh."],
+      "chats-arabic": ["Sebelas bahasa", "Bahasa Arab dan Persia dibaca dari kanan ke kiri."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: messenger peer-to-peer pribadi melalui Tor",
+      "description": "Messenger pribadi untuk Android tanpa server, akun, atau nomor telepon. Pesan dan file terenkripsi berpindah dari ponsel ke ponsel melalui Tor, I2P, atau Bluetooth."
+    },
+    "download.html": {
+      "title": "Unduh versi beta untuk Android | Onion Messenger",
+      "description": "Unduh versi beta Onion Messenger untuk Android 8.0 atau lebih baru, pasang, lalu periksa file dengan SHA-256 dan sertifikat tanda tangannya."
+    },
+    "app.html": {
+      "title": "Tangkapan layar dan fitur | Onion Messenger untuk Android",
+      "description": "Lihat Onion Messenger untuk Android: obrolan, pengiriman file, kode QR kontak, koneksi Tor dan I2P, cadangan terenkripsi, dan sebelas bahasa."
+    },
+    "architecture.html": {
+      "title": "Cara kerja pesan peer-to-peer melalui Tor | Onion Messenger",
+      "description": "Bagaimana Onion Messenger mengantarkan pesan dan file antara dua ponsel tanpa server, melalui Tor, I2P, Wi-Fi, Bluetooth, atau IP langsung."
+    },
+    "security.html": {
+      "title": "Keamanan: Double Ratchet dengan ML-KEM-768 | Onion Messenger",
+      "description": "Apa yang dilindungi Onion Messenger dan apa yang tidak: Double Ratchet, X25519 dengan ML-KEM-768 pascakuantum, penyimpanan terenkripsi, dan batasan yang diketahui."
+    },
+    "roadmap.html": {
+      "title": "Rencana | Onion Messenger",
+      "description": "Apa yang sudah berfungsi di Onion Messenger hari ini, apa yang harus terjadi sebelum orang bisa mengandalkannya, dan apa yang direncanakan untuk nanti."
+    },
+    "contact.html": {
+      "title": "Kontak dan informasi hukum | Onion Messenger",
+      "description": "Hubungi Onion Search Engine LLC, perusahaan di balik Onion Messenger, atau laporkan kerentanan."
+    },
+    "privacy.html": {
+      "title": "Kebijakan privasi | Onion Messenger",
+      "description": "Onion Messenger tidak punya server, akun, atau pelacak. Apa yang tetap di ponsel Anda, apa yang diterima orang lain, dan untuk apa setiap izin."
+    }
+  },
+  "not_found": {
+    "title": "Halaman tidak ditemukan | Onion Messenger",
+    "description": "Halaman ini tidak ada.",
+    "body": "\n    <div class=\"page-head\"><h1>Halaman tidak ditemukan</h1>\n    <p class=\"lead\">Tidak ada apa pun di alamat ini. Buka <a href=\"index.html\">ringkasan</a> atau <a href=\"download.html\">halaman unduhan</a>.</p></div>\n"
+  }
+}

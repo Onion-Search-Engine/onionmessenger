@@ -1,0 +1,45 @@
+
+    <h1>Cách hoạt động</h1>
+    <p class="lead">Ứng dụng được xây dựng theo từng lớp. Chỉ lớp thấp nhất biết về mạng, nên có thể thêm các mạng khác mà không phải thay đổi mã hóa, danh bạ hay giao diện.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Lớp</th><th>Chức năng</th></tr></thead>
+      <tbody>
+        <tr><td>Giao diện</td><td>Hồ sơ, liên hệ, mã QR và trò chuyện</td></tr>
+        <tr><td>Nhắn tin</td><td>Xếp hàng, mã hóa, gửi, thử lại, nhận và lưu tin nhắn và tệp</td></tr>
+        <tr><td>Mã hóa</td><td>Khóa định danh, kết nối được mã hóa, và một phiên Double Ratchet với mỗi liên hệ</td></tr>
+        <tr><td>Truyền tải</td><td>Chuyển byte giữa hai thiết bị: Tor, I2P, Wi-Fi, Bluetooth hoặc IP trực tiếp</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Kết nối</h2>
+    <p>Lúc đầu chỉ có Tor được bật. Khi có nhiều kết nối đến được một liên hệ, ứng dụng thử chúng theo thứ tự sau.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Kết nối</th><th>Hoạt động ở đâu</th><th>Người khác thấy được gì</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Trên cùng một mạng, kể cả khi không có internet</td><td>Những người khác trên mạng thấy rằng bạn dùng ứng dụng này</td></tr>
+        <tr><td>Bluetooth</td><td>Trong phạm vi vài mét, trên Android 10 trở lên</td><td>Người ở gần thấy rằng có ai đó dùng ứng dụng này</td></tr>
+        <tr><td>IP trực tiếp</td><td>Nếu ít nhất một bên có thể được truy cập từ internet</td><td>Liên hệ của bạn và các mạng ở giữa thấy cả hai địa chỉ IP</td></tr>
+        <tr><td>Tor</td><td>Ở bất cứ đâu có internet</td><td>Mạng của bạn thấy rằng bạn dùng Tor</td></tr>
+        <tr><td>I2P</td><td>Ở bất cứ đâu có internet</td><td>Mạng của bạn và các router I2P bạn kết nối tới thấy rằng bạn dùng I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ở nơi Tor bị chặn, ứng dụng có thể dùng cầu nối. Với cầu nối tự động, ứng dụng hỏi dịch vụ Moat của Tor Project, giống như Tor Browser, những cầu nối nào hoạt động ở nước bạn: obfs4, Snowflake, WebTunnel hoặc meek. Yêu cầu này được ngụy trang thành lượt truy cập một trang trên mạng phân phối nội dung, và được mã hóa suốt đường đến Tor Project. Nếu một loại cầu nối không kết nối được trong vài phút, ứng dụng thử loại tiếp theo. Các cầu nối obfs4 và Snowflake có sẵn và các dòng cầu nối của riêng bạn cũng hoạt động. Nếu không cầu nối nào trả lời, ứng dụng chờ, và không bao giờ kết nối với Tor mà không có cầu nối.</p>
+    <p>I2P không cần ứng dụng khác: router của nó chạy bên trong ứng dụng này. Nó không công bố địa chỉ IP của bạn trong danh bạ I2P, và không chuyển lưu lượng cho người khác.</p>
+    <h2>Mã liên hệ</h2>
+    <p>Một mã liên hệ chứa tên, danh sách các địa chỉ có ghi loại như <code>tor:….onion</code>, và một dấu vân tay SHA-256 của cả hai khóa công khai. Riêng khóa ML-KEM đã hơn một kilobyte, khiến mã QR khó dùng, nên các khóa được tải về ở lần liên lạc đầu tiên và được đối chiếu với dấu vân tay trước khi dùng.</p>
+    <h2>Yêu cầu liên hệ</h2>
+    <p>Bất kỳ ai thêm mã của bạn sẽ gửi cho bạn một yêu cầu với tên, địa chỉ, khóa của họ và, nếu muốn, một lời nhắn ngắn. Yêu cầu được mã hóa dành cho bạn và chứng minh rằng các khóa là của họ. Điện thoại của bạn xác nhận rằng yêu cầu đã đến, và đưa ra cùng một câu trả lời dù yêu cầu được giữ lại, bị bỏ qua hay bị chặn.</p>
+    <p>Một người gửi có thể yêu cầu ba lần một ngày, và tổng cộng tất cả mười lần một giờ, với tối đa ba mươi yêu cầu đang chờ. Lời mời là một mã có token ngẫu nhiên vượt qua các giới hạn này một lần, trong vòng 24 giờ. Bạn có thể tắt các yêu cầu không có lời mời.</p>
+    <h2>Gửi một tin nhắn</h2>
+    <ol>
+      <li>Tin nhắn được lưu trong một hàng đợi được mã hóa trên điện thoại người gửi.</li>
+      <li>Ứng dụng kết nối với người nhận qua kết nối đầu tiên hoạt động, và mã hóa kết nối đó bằng các khóa tạm thời.</li>
+      <li>Ở lần liên lạc đầu tiên, ứng dụng tải về các khóa công khai của người nhận và kiểm tra dấu vân tay của chúng. Người nhận chứng minh rằng mình giữ các khóa riêng tương ứng trước khi người gửi cho biết mình là ai.</li>
+      <li>Tin nhắn được mã hóa bằng khóa tiếp theo của phiên giữa hai người, rồi được gửi đi. Nếu chưa có phiên nào, hoặc một bên đã mất phiên, một phiên mới bắt đầu tại đây.</li>
+      <li>Ứng dụng của người nhận giải mã, lưu lại và xác nhận. Chỉ khi đó tin nhắn mới rời khỏi hàng đợi.</li>
+    </ol>
+    <h2>Gửi một tệp</h2>
+    <p>Điện thoại người gửi tạo một bản sao được mã hóa bằng một khóa ngẫu nhiên, và đưa ra trong một tin nhắn chứa khóa, tên và kích thước. Sau đó ứng dụng của người nhận lấy tệp theo từng khối 64 KiB và kiểm tra từng khối. Nếu kết nối bị ngắt, nó tiếp tục với khối còn thiếu tiếp theo. Tin nhắn văn bản vẫn được gửi xen giữa các khối.</p>
+    <p>Các tệp vượt quá kích thước bạn chọn, và mọi tệp từ liên hệ chưa được xác minh, chỉ được lấy khi bạn yêu cầu. Cả hai điện thoại đều lưu tệp ở dạng mã hóa, và khi mở một tệp, nó được giải mã từng phần, không ghi ra bộ nhớ lưu trữ.</p>
+    <h2>Khi có gì thay đổi hoặc thất bại</h2>
+    <p>Khi địa chỉ hoặc ảnh của bạn thay đổi, các liên hệ của bạn được báo theo cùng cách đó. Địa chỉ IP của bạn chỉ được gửi đến những liên hệ bạn cho phép.</p>
+    <p>Nếu bất kỳ bước nào thất bại, ứng dụng thử lại, đầu tiên sau vài giây và sau đó cứ mười phút một lần. Tin nhắn từ những người bạn chưa chấp nhận sẽ bị từ chối.</p>

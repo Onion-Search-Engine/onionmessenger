@@ -1,0 +1,54 @@
+    <h1>Segurtasun-eredua</h1>
+    {warning}
+    <h2>Zifratzea</h2>
+    <p>Konexio bakoitza osorik zifratzen da aldi baterako X25519 eta ML-KEM-768 gakoekin, eta horrek ezkutatzen du nor ari den hitz egiten, berez hori egiten ez duten sareetan. Haren barruan, bi pertsonek saio bat dute, Signal-ek argitaratutako Double Ratchet-a bezala dabilena, aplikazio honetarako hutsetik idatzia:</p>
+    <ul>
+      <li><strong>Mezu bakoitzak bere AES-256-GCM gakoa du.</strong> Gakoak aurrekotik sortzen dira eta gero ezabatu egiten dira, beraz kopiatutako saio batek ez ditu lehenago irakurritako mezuak irekitzen.</li>
+      <li><strong>Norabide-aldaketa bakoitzak gako berriak dakartza.</strong> Saio bat kopiatu duena kanpoan geratzen da berriz truke baten ondoren.</li>
+      <li><strong>Bi gako motak aldi bakoitzean.</strong> Zehaztapenak X25519 erabiltzen duen tokian, aplikazio honek ML-KEM-768 ere nahasten du, etorkizuneko ordenagailu kuantikoei eusteko.</li>
+    </ul>
+    <p>Saio bat hartzailearen telefonoak unean bertan sortzen dituen erabilera bakarreko gakoekin hasten da, bi aldeen epe luzeko gakoekin batera. Fitxategi bakoitza bere ausazko gakoarekin zifratzen da, eta gako hori mezu baten barruan doa.</p>
+    <h2>Zer dagoen babestuta</h2>
+    <ul>
+      <li>Tor edo I2P bidez, zure sarea zelatatzen duen norbaitek ikusten du erabiltzen duzula, baina ez norekin hitz egiten duzun edo zer esaten duzun.</li>
+      <li>Grabatutako mezuak irakurtezinak dira X25519 eta ML-KEM-768 biak hausten ez badira, baita telefonoaren epe luzeko gakoak geroago lapurtzen badira ere.</li>
+      <li>Zure kodea duen ezezagun batek eskaera bat bidali besterik ezin du egin, eta ez du ezer jakiten zuk onartu arte. Ezin du zure kontaktuetako bat dela itxuratu, ez baititu haien gakoak.</li>
+      <li>Egiaztatu ez dituzun kontaktuen fitxategiak eta irudiak ez dira inoiz deskargatzen edo erakusten zuk eskatu ezean.</li>
+      <li>Gakoak, kontaktuak, irudiak, ezarpenak eta mezuak bi aldiz zifratzen dira telefonoan: Android Keystore-k gordetzen duen gako batekin, eta aukerako aplikazio-pasahitz batek Argon2id-rekin babesten duen datu-gako batekin. «Blokeatu orain» edo berrabiarazi ondoren, ezin da ezer irakurri pasahitzik gabe.</li>
+      <li>Aukerako larrialdiko PIN batek, pasahitzaren ordez idatzita, aplikazioko dena ezabatzen du berehala eta berriki instalatuta dagoela ematen du. Gauza bera egin dezakete segidan gaizki idatzitako pasahitz gehiegik, muga bat aukeratzen baduzu.</li>
+      <li>Ezarpen bizkorretako izu-lauza batek, eta Ripple bezalako izu-aplikazioek, aplikazioa itxi eta blokeatzen dute berehala, edo, hala aukeratzen baduzu, mozorrotu edo dena ezabatzen dute. Gauza bera gerta daiteke aplikazioa zuk aukeratutako egunetan ireki ezean, aurretik idatzitako mezu bat aukeratutako kontaktuei bidali ondoren.</li>
+      <li>Estalki-profil bat, bere kontaktuekin, bigarren pasahitz batekin irekitzen da, aplikazioa irekitzera behartzen zaituzten kasuetarako.</li>
+      <li>Kalkulagailu, ohar edo eguraldi-aplikazio gisa mozorrotuta, aplikazioak benetan horrela funtzionatzen du, eta kode zuzena toki egokian idazten denean bakarrik irekitzen da.</li>
+      <li>Teklatuari eskatzen zaio aplikazioan idazten duzunetik ez ikasteko, zure hitzak ez daitezen haren hiztegian edo haren egilearen hodeian amaitu.</li>
+      <li>Pantaila-argazkiak eta azken aplikazioetako aurrebista blokeatuta daude, eta aplikazioa hasierako pantailan kalkulagailu, ohar edo eguraldi-aplikazio gisa ager daiteke.</li>
+      <li>Mezuak bi telefonoetatik desager daitezke txat bakoitzean adostutako denbora baten ondoren, eta txatak kode baten atzean ezkuta daitezke. Aplikazioak ez du inoiz esaten kode bat zuzena den.</li>
+      <li>Aplikazioak ohartarazten du kontaktu batek saio berri bat hasten duenean zaharra oraindik erabiltzen ari zela, eta horrek esan dezake beste norbaitek dituela haren gakoak.</li>
+      <li>Lekua, ordua, gailua eta beste ezkutuko datu batzuk irudietatik kentzen dira bidali aurretik. Horrek huts egiten badu, irudia ez da bidaltzen.</li>
+      <li>Irudiak aplikazioan atera daitezke, galeriatik pasatu gabe, eta aurpegiak telefonoan bilatu eta estaltzen dira bidali aurretik; beste edozer eskuz estal daiteke.</li>
+      <li>Telefonoek grabatzen dituzten bezalako bideoek (MP4, MOV, 3GP) ere lekua, gailua eta datak galtzen dituzte, eta GPS bezalako pistak kentzen dira. Bideo bat ezin bada garbitu, aplikazioak galdetzen du dagoen bezala bidali aurretik.</li>
+      <li>Jasotako fitxategiak ez dira inoiz beren kabuz irekitzen beste aplikazio batean. Irudiak bakarrik erakusten dira, txiki, txatean.</li>
+      <li>Jakinarazpenek mezu bat iritsi dela bakarrik esaten dute, zuk izenak eta testua erakustea aukeratzen ez baduzu.</li>
+      <li>Esportatutako profil bat AES-256-GCM bidez zifratzen da, zure pasahitzetik Argon2id-rekin eratorritako gako batekin, eta horrek asmatzea motel bihurtzen du.</li>
+    </ul>
+    <h2>Oraindik babestuta ez dagoena</h2>
+    <ul>
+      <li><strong>Lapurtutako epe luzeko gakoak.</strong> Ratchet-a kopiatutako saio batetik berreskuratzen da, baina ez honetatik: telefono baten epe luzeko gakoak dituenak saio berriak has ditzake haren jabearen izenean, profila ordezkatu arte. Aplikazioak ohartarazten du hori gertatzen denean saio zahar bat erabiltzen ari zela, baina ezin du lapur bat instalazio berri batetik bereizi.</li>
+      <li><strong>Beste fitxategi batzuetako ezkutuko datuak.</strong> Beste bideo, PDF, GIF eta dokumentu batzuk dauden bezala bidaltzen dira. Aplikazioak hala esaten du bidali aurretik.</li>
+      <li><strong>Irekitzen edo gordetzen dituzun fitxategiak.</strong> Fitxategi bat irekitzeko erabiltzen duzun aplikazioak gorde dezake, eta gordetako kopia bat ez dago zifratuta.</li>
+      <li><strong>Eskaerak gainezka daitezke.</strong> Zure kodea duen norbaitek nahi adina bidaltzaile asma ditzake eta mugak agortu, besteek eskatu ez dezaten. Hori gertatzen bada, desaktibatu eskaera irekiak eta banatu gonbidapenak.</li>
+      <li><strong>Egiaztatutako kontaktuen irudiak iristean deskodetzen dira.</strong> Androiden irudi-deskodetzailearen akats bat kontaktu batek zure aurka erabil lezake. Deskarga automatikoak «Inoiz ez» aukeran jartzeak fitxategi bakoitzerako erabakitzen uzten dizu.</li>
+      <li><strong>Izenak eta irudiak imita daitezke.</strong> Kontaktu batek berea alda dezake edozein unetan, baita ezagutzen duzun beste norbaitenera ere. Gakoaren hatz-marka ezin da kopiatu, eta zuk zeuk kontaktu bati ematen diozun izena mantendu egiten da.</li>
+      <li><strong>Zure mezuen historia.</strong> Elkarrizketak telefonoan geratzen dira kontaktua kendu arte, mezuak desagertzeko ezarrita ez badaude. Aplikazioa bere blokeo-pantailaren atzean dabilen bitartean, haren gakoa memorian dago, eta beraz telefonoaren memoria irakur dezakeen norbaitek irakur ditzake. «Blokeatu orain» edo berrabiarazteak bakarrik kentzen du gakoa.</li>
+      <li><strong>Aplikazio mozorrotua ez da ikusezina.</strong> Sistemaren ezarpenek bere benetako izenarekin zerrendatzen dute oraindik, eta larrialdiko PINak ez du ezer egiten lehenago ateratako kopia baten aurka.</li>
+      <li><strong>Beste konexioek Tor-ek baino gehiago agerian uzten dute.</strong> Wi-Fi-k eta Bluetooth-ek inguruko jendeari erakusten diote aplikazioa erabiltzen ari dela. Konexio zuzenek zure IP helbidea erakusten diete zure kontaktuari eta sare-operadoreei. Erabili Tor bakarrik hori arrisku bat bada zuretzat.</li>
+      <li><strong>Bidaltzailearen autentifikazioa ez da post-kuantikoa.</strong> Etorkizuneko ordenagailu kuantiko batek mezuak faltsifika litzake.</li>
+      <li><strong>Zure lineako egoera ikusgai dago</strong> zure onion edo I2P helbidea ezagutzen duen edonorentzat.</li>
+      <li><strong>Mezuen luzera eta unea partzialki bakarrik ezkutatzen dira.</strong> Betegarriak luzera zehatza ezkutatzen du, baina ez mezu bat luzea den edo noiz bidali zen.</li>
+      <li><strong>Zure Tor helbidearen gakoa zifratze gehigarri hori gabe gordetzen da</strong>, Tor-ek irakurri behar duelako. Androidek beste aplikazioetatik urrun gordetzen du. Lortzen duenak zure helbidea har dezake, baina ezin ditu zure mezuak irakurri ez zu zarela itxuratu.</li>
+      <li><strong>Esportatutako profil bat bere pasahitza bezain segurua da soilik.</strong> Fitxategia eta pasahitza dituen edonork irakur dezake eta zu bazina bezala jardun.</li>
+      <li><strong>Telefono kaltetu batek</strong> aplikazioak erakuts dezakeen guztia agerian utz dezake.</li>
+      <li><strong>Eskuz pasatutako aplikazio bat</strong> kopia aldatu bat izan daiteke, konfiantzazko telefono batetik zuzenean ez badator. Alderatu haren ziurtagiria deskarga-orrikoarekin.</li>
+    </ul>
+    <h2>Kontaktuak modu seguruan gehitzea</h2>
+    <p>Kontaktu bat egiaztatu gabekotzat hartzen da gakoen atzean nor dagoen egiaztatu arte. Eskaneatu kodea zuzenean haren telefonotik elkarrekin zaudetenean, edo alderatu segurtasun-zenbakia aurrez aurre edo dei batean: bidean kode bat ordezka dezakeenak haren atzeko pertsona ordezka dezake.</p>
+    <p>Geroago beste gako batzuk dituen kode bat eskaneatzen baduzu, edo egiaztatutako kontaktu baten helbidea erabiltzen duen norbait gehitzen baduzu, aplikazioak ohartarazi egiten dizu eta kontaktua berriz egiaztatu gabe geratzen da.</p>

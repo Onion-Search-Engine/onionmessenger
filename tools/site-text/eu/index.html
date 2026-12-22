@@ -1,0 +1,63 @@
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Mezu pribatuak, zuzenean telefonotik telefonora</h1>
+          <p>Onion Messenger Androiderako mezulari bat da, puntutik puntura (peer-to-peer) dabilena. Testuak, irudiak eta fitxategiak Tor bidez doaz zuzenean beste pertsonarengana. Tartean zerbitzaririk gabe, telefono-zenbakirik gabe, konturik gabe.</p>
+          <p class="actions"><a class="button" href="download.html">Lortu beta</a> <a class="button" href="{play}">Eskuratu Google Play-n</a> <a class="quiet" href="app.html">Ikusi aplikazioa</a> <a class="quiet" href="security.html">Nola babesten zaituen</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Beste edozein mezulari bezala, baina bitartekaririk gabe</h2>
+        <p class="lead">Aplikazio gehienek enpresa baten zerbitzariari ematen dizkiote zure mezuak. Hemen bi telefonoek elkar aurkitzen dute eta zuzenean hitz egiten dute. Zure kontaktua konektatu gabe badago, mezuak zure telefonoan itxaroten du, eta hura itzultzean irteten da.</p>
+        <p>Aplikazioa software librea da, <a href="{repository}">iturburu-kodea GitHub-en</a> duela. Hamaika hizkuntzatan dago: ingelesa, alemana, frantsesa, gaztelania, portugesa, errusiera, txinera, koreera, japoniera, arabiera eta persiera. Itzulpenak oraindik jatorrizko hiztunek berrikusi behar dituzte.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Zer egiten duen</h2>
+      <dl class="features">
+        <div><dt>Non zauden ezkutatzen du</dt><dd>Tor bidez, alde batek ez du bestearen IP helbidea ezagutzen. Zubiek laguntzen dute Tor blokeatuta dagoen tokietan, eta I2P-k bigarren bide bat eskaintzen du.</dd></div>
+        <div><dt>Internetik gabe dabil</dt><dd>Wi-Fi sare berean dauden telefonoek, edo Bluetooth bidez metro gutxira daudenek, zuzenean hitz egin dezakete.</dd></div>
+        <div><dt>Bi metodorekin zifratzen du aldi berean</dt><dd>X25519 eta ML-KEM-768 post-kuantikoa elkarrekin dabiltza. Erasotzaile batek biak hautsi behar ditu mezu bat irakurtzeko.</dd></div>
+        <div><dt>Gakoak etengabe aldatzen ditu</dt><dd>Double Ratchet batek mezu bakoitzari bere gakoa ematen dio, eta horrela kopiatutako gako batek ez du gainerako elkarrizketa irekitzen.</dd></div>
+        <div><dt>Edozein motatako fitxategiak bidaltzen ditu</dt><dd>100 MB arte, zifratuta, eta berriz hasten da konexioa eteten bada. Lekua eta beste ezkutuko datu batzuk irudietatik kentzen dira lehenik.</dd></div>
+        <div><dt>Ahots- eta bideo-deiak egiten ditu</dt><dd>Zuzenean beste telefonora, baita Tor bidez ere. Zure ahotsa alda dezakezu, eta aurpegiak estali egiten dira grabatzen diren bitartean.</dd></div>
+        <div><dt>Nor den egiaztatzen uzten dizu</dt><dd>Jendea QR kode batekin gehitzen duzu, haien gakoen hatz-marka duena. Segurtasun-zenbaki batek, bi telefonoetan berdina, baieztatzen du inor ez dagoela tartean.</dd></div>
+        <div><dt>Ezezagunak atean uzten ditu</dt><dd>Pertsona berriek eskaera bat bidaltzen dute eta ez dute ezer jakiten zuk onartu arte. Nahiago baduzu, onartu soilik gonbidatu dituzunak, eta blokeatu edonor betiko.</dd></div>
+        <div><dt>Zure profila zurea izaten jarraitzen du</dt><dd>Esportatu fitxategi zifratu batera eta jarraitu berriz instalatu ondoren edo telefono berri batean, kontaktu eta helbide berekin.</dd></div>
+        <div><dt>Zuzenean doa zuk eskatzen baduzu</dt><dd>Konexio zuzenak azkarragoak dira, baina zure IP helbidea agerian uzten dute. Desaktibatuta daude zuk baimendu arte, kontaktuz kontaktu.</dd></div>
+        <div><dt>Eskutik eskura pasatzen da</dt><dd>Webgunea blokeatuta dagoen tokietan, lagun baten telefonoak aplikazioa bidal diezazuke internetik gabe, Quick Share edo Bluetooth bidez.</dd></div>
+        <div><dt>Isilik egoten da</dt><dd>Jakinarazpenek mezu bat iritsi dela bakarrik esaten dute, zuk izenak eta testua erakustea aukeratzen ez baduzu.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Hiru urrats lehen mezura arte</h2>
+        <ol class="steps">
+          <li><strong>Aukeratu izen bat.</strong> Aplikazioak zure gakoak eta zure onion helbide propioa sortzen ditu telefonoan.</li>
+          <li><strong>Partekatu zure kodea.</strong> Beste pertsonak eskaneatzen du, eta zuk haren eskaera onartzen duzu. Inork ezin dizu idatzi hori baino lehen.</li>
+          <li><strong>Idatzi.</strong> Aplikazioak dabilen konexio bat aukeratzen du, mezua zifratzen du eta entregatzen du.</li>
+        </ol>
+        <p><a href="architecture.html">Jarraitu mezu bati xehetasunez</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Galderak</h2>
+      <div class="faq">
+        <details open><summary>Bi telefonoek konektatuta egon behar dute?</summary><p>Bai, aldi berean, ez baitago mezua gordetzen duen zerbitzaririk. Tor bidez konektatzeak segundo gutxi batzuetatik minutu pare batera iraun dezake. Aplikazioa konektatuta geratzen da atzeko planoan, eta horrek bateria pixka bat kontsumitzen du.</p></details>
+        <details><summary>Zergatik iristen dira mezuak berandu pantaila itzalita dagoenean?</summary><p>Ziurrenik zure telefonoak aplikazioa lokartu du bateria aurrezteko. Ireki Ezarpenak, «Atzeko planoan exekutatzen», eta baimendu aplikazioari esna egotea. Samsung telefonoetan, gehitu ere inoiz lokartzen ez diren aplikazioetara, bateriaren ezarpenetako atzeko planoko erabilera-mugetan.</p></details>
+        <details><summary>Beste aplikazio bat behar dut Tor edo I2P erabiltzeko?</summary><p>Ez. Biak barnean daude. Tor blokeatuta dagoen tokietan, aukeratu zubi automatikoak ezarpenetan: aplikazioak Tor Project-i galdetzen dio zein dabiltzan zure herrialdean, eta txaten zerrendan esaten dizu Tor ezin denean konektatu. obfs4 edo Snowflake ere aukera ditzakezu, edo zureak sartu.</p></details>
+        <details><summary>Deskarga dezaket?</summary><p>Bai, beta esperimental gisa, Android 8.0 edo berriagorako. <a href="download.html">Deskarga-orriak</a> azaltzen du nola instalatu, eta <a href="roadmap.html">bide-orriak</a> zer falta den zerrendatzen du. Aplikazioa software librea da GNU General Public License lizentziapean, 3. bertsioa.</p></details>
+        <details><summary>Fida naiteke sekretua funtsezkoa bada?</summary><p>Ez. Inork modu independentean ez du berrikusi orain arte. <a href="security.html">Segurtasun-orriak</a> esaten du zer dagoen babestuta eta zer ez.</p></details>
+      </div>
+    </section>

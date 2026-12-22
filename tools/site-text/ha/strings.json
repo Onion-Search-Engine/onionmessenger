@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Bayani gaba ɗaya",
+    "download.html": "Zazzagewa",
+    "app.html": "Manhajar",
+    "architecture.html": "Yadda take aiki",
+    "security.html": "Tsaro",
+    "roadmap.html": "Shirin gaba",
+    "contact.html": "Tuntuɓa"
+  },
+  "nav_label": "Babban menu",
+  "language_label": "Harshe",
+  "skip": "Tsallaka zuwa abin ciki",
+  "warning": "<strong>Sigar gwaji ta beta, ba a bincike ta ba.</strong> Babu wani mai zaman kansa da ya duba wannan manhaja, har da ɓoyewarta. Kada ku yi amfani da ita inda tsaronku ya dogara da sirri.",
+  "translation_note": "Wannan fassara ce. Idan ta saɓa da sigar Turanci, sigar Turanci ce ake bi.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Manhaja kyauta ƙarƙashin GPL, siga ta 3: <a href=\"{repository}\">lambar tushe</a>.<br>Ba ta da alaƙa da Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Tuntuɓa da bayanan shari'a</a> · <a href=\"privacy.html\">Manufar sirri</a><br>Wannan shafin ba ya gudanar da wani rubutun kwamfuta (script), ba ya ajiye kukis, kuma ba ya ɗauko komai daga wani wuri.</p>",
+  "rings_title": "Saƙo a cikin matakai uku: hanyar sadarwa, ɓoyayyen haɗi da Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi ko Bluetooth",
+  "phones": {
+    "chats": "Jerin hirarraki a Onion Messenger, an haɗa ta Tor",
+    "chat": "Hira mai saƙonni, takarda da hoto",
+    "connections": "Saitunan haɗi: Tor, I2P, IP kai tsaye, Bluetooth da Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger don Android, allo: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Farawa", "lead": "Babu lambar waya, babu asusu. Suna kawai ya isa."},
+      {"title": "Tattaunawa", "lead": "Rubutu, hotuna da fayiloli har zuwa MB 100."},
+      {"title": "Idan an ƙwace wayarku", "lead": "Kariya don lokacin da wani ke riƙe da ita."},
+      {"title": "Mai da ita taku", "lead": "Kowane zaɓi yana faɗin abin da yake nufi ga sirrinku."}
+    ],
+    "captions": {
+      "welcome": ["Barka da zuwa", "Ku zaɓi suna, ko ku shigo da bayanin martaba da kuka fitar a baya."],
+      "my-code": ["Lambata", "Ku nuna lambar QR ɗinku ga abokin hulɗa, ko ku raba ta a matsayin rubutu."],
+      "add-contact": ["Ƙara abokin hulɗa", "Ku duba ko ku liƙa lambarsa, kuma ku aika 'yan kalmomi tare da buƙatarku."],
+      "requests": ["Buƙatun hulɗa", "Karɓa, ƙi ko toshe. Ɗayan ba zai san komai ba har sai kun karɓa."],
+      "invitation": ["Gayyata", "Lambar da ke aiki don buƙata ɗaya, cikin awa 24."],
+      "verify": ["Tabbatar da abokin hulɗa", "Ku kwatanta lamba a wayoyin biyu don ku tabbata da wanda kuke magana."],
+      "chats": ["Hirarraki", "Abokan hulɗarku tare da saƙonsu na ƙarshe, da haɗin da ake amfani da su a sama."],
+      "chat": ["Hira", "Kowane saƙo yana nuna ko yana jira ko an isar da shi. Hotunan da kuka karɓa suna bayyana a cikin hirar."],
+      "send-file": ["Aika fayil", "Manhajar tana faɗin abin da zai faru da ɓoyayyun bayanai kafin wani abu ya bar wayar."],
+      "open-file": ["Buɗe fayil", "Ba a buɗe komai a wata manhaja ba sai kun ce haka."],
+      "emoji": ["Emoji", "Ku zaɓe su daga wurin rubuta saƙo. Suna bayyana iri ɗaya a kowace waya, kuma ba a zazzage komai."],
+      "chats-dark": ["Jigo mai duhu", "Yana bin saitin wayarku."],
+      "contact": ["Bayanan abokin hulɗa", "Sake suna, tabbatarwa ko cire abokin hulɗa."],
+      "disappearing": ["Saƙonni masu ɓacewa", "Ana yarda da abokin hulɗa a kan kowace hira. Ana iya kuma ɓoye hira ƙarƙashin lamba."],
+      "voice": ["Saƙonnin murya", "Ku canza muryarku a waya kafin aikawa: mace, namiji, yaro, murya mai zurfi ko mutum-mutumi. Ku saurara da farko."],
+      "call": ["Kiran murya", "Kai tsaye zuwa ɗayar wayar, har ta Tor ma. Ana iya canza muryarku yayin kiran."],
+      "video-call": ["Kiran bidiyo", "Kyamarar tana kashe har sai kun kunna ta. Ana rufe fuskoki kafin hoton ya bar wayar."],
+      "privacy": ["Kulle da sirri", "Kalmar sirrin manhaja, PIN na gaggawa da ke goge komai, da toshe hoton allo."],
+      "disguise": ["Alamar da aka ɓad da kama", "Manhajar za ta iya bayyana kamar na'urar lissafi, manhajar rubutu ko ta yanayi."],
+      "lock": ["A kulle", "Babu abin da ke kan allon kulle da ke nuna menene manhajar."],
+      "settings": ["Saituna", "Komai a menu ɗaya, tare da zaɓin yanzu a kan kowane abu."],
+      "connections": ["Haɗi", "Kowanne yana faɗin abin da yake bayyanawa. Tor kaɗai ke kunne da farko."],
+      "profile": ["Bayanin martaba", "Hoto na zaɓi, ana aika shi a ɓoye ga abokan hulɗarku."],
+      "background": ["Aiki a bango", "Dalilin da ya sa manhajar dole ta kasance a farke, da yadda za ku ba ta izini."],
+      "data": ["Bayanai da zazzagewa", "Ana rage girman hotuna, bidiyo da murya a waya kafin aikawa, kuma ana cire ɓoyayyun bayanai."],
+      "check": ["Duba haɗi", "Abin da zai iya hana saƙonni, daga abin da wayar ta riga ta sani. Ba a aika komai don dubawa."],
+      "guide": ["Jagorar tsaro", "Gajeriyar shawara ga mutanen da ke cikin haɗari, ana iya karanta ta ba tare da intanet ba, cikin harsuna goma sha ɗaya."],
+      "backup": ["Ajiyar madadi", "Ku fitar da bayanin martabarku zuwa fayil mai kariyar kalmar sirri, kuma ku shigo da shi a wata waya."],
+      "share-app": ["Raba manhajar", "Ku miƙa fayil ɗin shigarwa ba tare da intanet ba, ko ku nuna hanyar zuwa wannan shafin."],
+      "calculator": ["Na'urar lissafi mai aiki", "Idan an ɓad da kama, manhajar tana buɗewa a matsayin na'urar lissafi ta gaske. Lambar da ta dace, sannan “=”, tana buɗe hirarrakinku."],
+      "cover": ["Rufe fuskoki", "Ana gano fuskoki a waya kuma a dusashe su; ku ja yatsa a kan kowane abu don rufe shi."],
+      "updates": ["Sababbin sigogi", "Idan kuna so, manhajar tana nemansu ta Tor sau ɗaya a rana. Ba a zazzage komai."],
+      "chats-arabic": ["Harsuna goma sha ɗaya", "Ana karanta Larabci da Farisanci daga dama zuwa hagu."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: manhajar saƙo ta sirri daga waya zuwa waya ta Tor",
+      "description": "Manhajar saƙo ta sirri don Android ba tare da sabar, asusu ko lambar waya ba. Ɓoyayyun saƙonni da fayiloli suna tafiya daga waya zuwa waya ta Tor, I2P ko Bluetooth."
+    },
+    "download.html": {
+      "title": "Zazzage sigar beta don Android | Onion Messenger",
+      "description": "Ku zazzage sigar beta ta Onion Messenger don Android 8.0 ko sama da haka, ku shigar da ita, kuma ku duba fayil ɗin da SHA-256 ɗinsa da takardar shaidar sa hannunsa."
+    },
+    "app.html": {
+      "title": "Hotunan allo da fasaloli | Onion Messenger don Android",
+      "description": "Ku ga Onion Messenger don Android: hirarraki, aika fayiloli, lambobin QR na abokan hulɗa, haɗin Tor da I2P, ɓoyayyen ajiyar madadi da harsuna goma sha ɗaya."
+    },
+    "architecture.html": {
+      "title": "Yadda saƙo daga waya zuwa waya ta Tor ke aiki | Onion Messenger",
+      "description": "Yadda Onion Messenger ke isar da saƙonni da fayiloli tsakanin wayoyi biyu ba tare da sabar ba, ta Tor, I2P, Wi-Fi, Bluetooth ko IP kai tsaye."
+    },
+    "security.html": {
+      "title": "Tsaro: Double Ratchet tare da ML-KEM-768 | Onion Messenger",
+      "description": "Abin da Onion Messenger ke karewa da abin da ba ta karewa: Double Ratchet, X25519 tare da ML-KEM-768 mai jure kwamfutocin quantum, ɓoyayyen ajiya da iyakokin da aka sani."
+    },
+    "roadmap.html": {
+      "title": "Shirin gaba | Onion Messenger",
+      "description": "Abin da ke aiki a Onion Messenger a yau, abin da dole ya faru kafin wani ya dogara da ita, da abin da aka tsara don nan gaba."
+    },
+    "contact.html": {
+      "title": "Tuntuɓa da bayanan shari'a | Onion Messenger",
+      "description": "Ku tuntuɓi Onion Search Engine LLC, kamfanin da ke bayan Onion Messenger, ko ku ba da rahoton rauni na tsaro."
+    },
+    "privacy.html": {
+      "title": "Manufar sirri | Onion Messenger",
+      "description": "Onion Messenger ba ta da sabar, asusu ko masu bin diddigi. Abin da ke zama a wayarku, abin da wasu ke karɓa da abin da kowane izini yake yi."
+    }
+  },
+  "not_found": {
+    "title": "Ba a sami shafin ba | Onion Messenger",
+    "description": "Wannan shafin babu shi.",
+    "body": "\n    <div class=\"page-head\"><h1>Ba a sami shafin ba</h1>\n    <p class=\"lead\">Babu komai a wannan adireshin. Ku je <a href=\"index.html\">bayani gaba ɗaya</a> ko <a href=\"download.html\">shafin zazzagewa</a>.</p></div>\n"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Apžvalga",
+    "download.html": "Atsisiųsti",
+    "app.html": "Programėlė",
+    "architecture.html": "Kaip tai veikia",
+    "security.html": "Saugumas",
+    "roadmap.html": "Planai",
+    "contact.html": "Kontaktai"
+  },
+  "nav_label": "Pagrindinis meniu",
+  "language_label": "Kalba",
+  "skip": "Pereiti prie turinio",
+  "warning": "<strong>Eksperimentinė beta versija, neaudituota.</strong> Niekas nepriklausomai nepatikrino šios programinės įrangos, įskaitant jos šifravimą. Nenaudokite jos ten, kur jūsų saugumas priklauso nuo paslapties išlaikymo.",
+  "translation_note": "Tai vertimas. Jei jis skiriasi nuo versijos anglų kalba, galioja versija anglų kalba.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Laisvoji programinė įranga pagal GPL 3 versiją: <a href=\"{repository}\">pirminis kodas</a>.<br>Nesusijusi su Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontaktai ir teisinė informacija</a> · <a href=\"privacy.html\">Privatumo politika</a><br>Ši svetainė nevykdo jokių scenarijų, nenaudoja slapukų ir nieko neįkelia iš kitur.</p>",
+  "rings_title": "Žinutė trijuose sluoksniuose: tinklas, šifruotas ryšys ir Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi arba Bluetooth",
+  "phones": {
+    "chats": "Pokalbių sąrašas Onion Messenger, prisijungus per Tor",
+    "chat": "Pokalbis su žinutėmis, dokumentu ir nuotrauka",
+    "connections": "Ryšių nustatymai: Tor, I2P, tiesioginis IP, Bluetooth ir Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger, skirta Android, ekranas: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Pradžia", "lead": "Jokio telefono numerio, jokios paskyros. Užtenka vardo."},
+      {"title": "Bendravimas", "lead": "Tekstas, nuotraukos ir failai iki 100 MB."},
+      {"title": "Jei jūsų telefoną atima", "lead": "Apsauga tai akimirkai, kai jį laiko kažkas kitas."},
+      {"title": "Pagal save", "lead": "Kiekvienas pasirinkimas pasako, ką jis reiškia jūsų privatumui."}
+    ],
+    "captions": {
+      "welcome": ["Sveiki", "Pasirinkite vardą arba importuokite anksčiau eksportuotą profilį."],
+      "my-code": ["Mano kodas", "Parodykite savo QR kodą kontaktui arba bendrinkite jį kaip tekstą."],
+      "add-contact": ["Pridėti kontaktą", "Nuskenuokite arba įklijuokite jo kodą ir prie užklausos pridėkite kelis žodžius."],
+      "requests": ["Kontaktų užklausos", "Priimkite, atmeskite arba užblokuokite. Kitas asmuo nieko nesužino, kol nepriimate."],
+      "invitation": ["Pakvietimai", "Kodas, tinkantis vienai užklausai per 24 valandas."],
+      "verify": ["Patvirtinti kontaktą", "Palyginkite skaičių abiejuose telefonuose, kad būtumėte tikri, su kuo kalbate."],
+      "chats": ["Pokalbiai", "Jūsų kontaktai su paskutine žinute, o viršuje – naudojami ryšiai."],
+      "chat": ["Pokalbis", "Kiekviena žinutė rodo, ar ji laukia, ar jau pristatyta. Gautos nuotraukos rodomos pokalbyje."],
+      "send-file": ["Failo siuntimas", "Programėlė pasako, kas nutiks paslėptiems duomenims, prieš kam nors paliekant telefoną."],
+      "open-file": ["Failo atidarymas", "Niekas neatidaroma kitoje programėlėje, kol jūs to nepasakote."],
+      "emoji": ["Jaustukai", "Pasirinkite juos žinutės lauke. Visuose telefonuose jie atrodo vienodai, ir nieko neatsisiunčiama."],
+      "chats-dark": ["Tamsi tema", "Atitinka jūsų telefono nustatymą."],
+      "contact": ["Kontakto informacija", "Pervardykite, patvirtinkite arba pašalinkite kontaktą."],
+      "disappearing": ["Dingstančios žinutės", "Su kontaktu sutariama kiekvienam pokalbiui. Pokalbį taip pat galima paslėpti po kodu."],
+      "voice": ["Balso žinutės", "Pakeiskite balsą telefone prieš siųsdami: moteris, vyras, vaikas, žemas arba robotas. Pirmiausia pasiklausykite."],
+      "call": ["Balso skambučiai", "Tiesiai į kitą telefoną, taip pat per Tor. Jūsų balsą galima pakeisti skambučio metu."],
+      "video-call": ["Vaizdo skambučiai", "Kamera lieka išjungta, kol ją įjungiate. Veidai uždengiami, prieš vaizdui paliekant telefoną."],
+      "privacy": ["Užraktas ir privatumas", "Programėlės slaptažodis, viską ištrinantis avarinis PIN ir užblokuotos ekrano kopijos."],
+      "disguise": ["Užmaskuota piktograma", "Programėlė gali atrodyti kaip skaičiuotuvas, užrašų ar orų programėlė."],
+      "lock": ["Užrakinta", "Niekas užrakinimo ekrane neatskleidžia, kokia tai programėlė."],
+      "settings": ["Nustatymai", "Viskas viename meniu, prie kiekvieno punkto – dabartinis pasirinkimas."],
+      "connections": ["Ryšiai", "Kiekvienas pasako, ką atskleidžia. Iš pradžių įjungtas tik Tor."],
+      "profile": ["Profilis", "Neprivaloma nuotrauka, šifruotai siunčiama jūsų kontaktams."],
+      "background": ["Veikimas fone", "Kodėl programėlė turi likti aktyvi ir kaip tai leisti."],
+      "data": ["Duomenys ir atsisiuntimai", "Nuotraukos, vaizdo įrašai ir balsas prieš siunčiant sumažinami telefone, o paslėpti duomenys pašalinami."],
+      "check": ["Ryšio patikra", "Kas gali trukdyti žinutėms, remiantis tuo, ką telefonas jau žino. Patikrai nieko nesiunčiama."],
+      "guide": ["Saugumo vadovas", "Trumpi patarimai pavojuje esantiems žmonėms, skaitomi be interneto, vienuolika kalbų."],
+      "backup": ["Atsarginė kopija", "Eksportuokite profilį į slaptažodžiu apsaugotą failą ir importuokite jį kitame telefone."],
+      "share-app": ["Bendrinti programėlę", "Perduokite diegimo failą be interneto arba parodykite kelią į šią svetainę."],
+      "calculator": ["Veikiantis skaičiuotuvas", "Užmaskuota programėlė atsidaro kaip tikras skaičiuotuvas. Teisingas kodas, o tada „=“ atidaro jūsų pokalbius."],
+      "cover": ["Uždengti veidus", "Veidai surandami telefone ir suliejami; braukite pirštu per bet ką kita, kad tai uždengtumėte."],
+      "updates": ["Naujos versijos", "Jei norite, programėlė kartą per dieną ieško jų per Tor. Nieko neatsisiunčiama."],
+      "chats-arabic": ["Vienuolika kalbų", "Arabų ir persų kalbos skaitomos iš dešinės į kairę."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: privati lygiarangė (peer-to-peer) pokalbių programėlė per Tor",
+      "description": "Privati pokalbių programėlė, skirta Android, be serverių, paskyrų ar telefono numerių. Šifruotos žinutės ir failai keliauja iš telefono į telefoną per Tor, I2P arba Bluetooth."
+    },
+    "download.html": {
+      "title": "Atsisiųskite beta versiją, skirtą Android | Onion Messenger",
+      "description": "Atsisiųskite Onion Messenger beta versiją, skirtą Android 8.0 ar naujesnei, įdiekite ją ir patikrinkite failą pagal jo SHA-256 ir pasirašymo sertifikatą."
+    },
+    "app.html": {
+      "title": "Ekrano kopijos ir funkcijos | Onion Messenger, skirta Android",
+      "description": "Pamatykite Onion Messenger, skirtą Android: pokalbiai, failų siuntimas, kontaktų QR kodai, Tor ir I2P ryšiai, šifruota atsarginė kopija ir vienuolika kalbų."
+    },
+    "architecture.html": {
+      "title": "Kaip veikia lygiarangis susirašinėjimas per Tor | Onion Messenger",
+      "description": "Kaip Onion Messenger pristato žinutes ir failus tarp dviejų telefonų be serverio, per Tor, I2P, Wi-Fi, Bluetooth arba tiesioginį IP."
+    },
+    "security.html": {
+      "title": "Saugumas: Double Ratchet su ML-KEM-768 | Onion Messenger",
+      "description": "Ką Onion Messenger apsaugo, o ko ne: Double Ratchet, X25519 su postkvantiniu ML-KEM-768, šifruota saugykla ir žinomi apribojimai."
+    },
+    "roadmap.html": {
+      "title": "Planai | Onion Messenger",
+      "description": "Kas Onion Messenger veikia šiandien, kas turi įvykti, kol kas nors galės ja pasikliauti, ir kas planuojama vėliau."
+    },
+    "contact.html": {
+      "title": "Kontaktai ir teisinė informacija | Onion Messenger",
+      "description": "Susisiekite su Onion Search Engine LLC, įmone, kuriančia Onion Messenger, arba praneškite apie pažeidžiamumą."
+    },
+    "privacy.html": {
+      "title": "Privatumo politika | Onion Messenger",
+      "description": "Onion Messenger neturi serverio, paskyros ar sekiklių. Kas lieka jūsų telefone, ką gauna kiti ir kam reikalingas kiekvienas leidimas."
+    }
+  },
+  "not_found": {
+    "title": "Puslapis nerastas | Onion Messenger",
+    "description": "Šio puslapio nėra.",
+    "body": "\n    <div class=\"page-head\"><h1>Puslapis nerastas</h1>\n    <p class=\"lead\">Šiuo adresu nieko nėra. Eikite į <a href=\"index.html\">apžvalgą</a> arba į <a href=\"download.html\">atsisiuntimo puslapį</a>.</p></div>\n"
+  }
+}

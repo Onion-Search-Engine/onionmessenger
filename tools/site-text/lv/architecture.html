@@ -1,0 +1,45 @@
+
+    <h1>Kā tas darbojas</h1>
+    <p class="lead">Lietotne ir veidota slāņos. Tikai zemākais zina par tīklu, tāpēc citus tīklus var pievienot, nemainot šifrēšanu, kontaktus vai saskarni.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Slānis</th><th>Ko tas dara</th></tr></thead>
+      <tbody>
+        <tr><td>Saskarne</td><td>Profils, kontakti, QR kodi un sarunas</td></tr>
+        <tr><td>Ziņojumapmaiņa</td><td>Ievieto rindā, šifrē, sūta, mēģina vēlreiz, saņem un glabā ziņojumus un failus</td></tr>
+        <tr><td>Šifrēšana</td><td>Identitātes atslēgas, šifrēti savienojumi un Double Ratchet sesija ar katru kontaktu</td></tr>
+        <tr><td>Transports</td><td>Pārvieto baitus starp divām ierīcēm: Tor, I2P, Wi-Fi, Bluetooth vai tiešais IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Savienojumi</h2>
+    <p>Sākumā ieslēgts ir tikai Tor. Ja kontaktu sasniedz vairāki savienojumi, lietotne tos mēģina šādā secībā.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Savienojums</th><th>Kur tas darbojas</th><th>Ko var redzēt citi</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Tajā pašā tīklā, pat bez interneta</td><td>Citi tīklā redz, ka jūs izmantojat lietotni</td></tr>
+        <tr><td>Bluetooth</td><td>Dažu metru attālumā, Android 10 vai jaunākā</td><td>Cilvēki tuvumā redz, ka kāds izmanto lietotni</td></tr>
+        <tr><td>Tiešais IP</td><td>Ja vismaz viena puse ir sasniedzama no interneta</td><td>Jūsu kontakts un starpā esošie tīkli redz abas IP adreses</td></tr>
+        <tr><td>Tor</td><td>Visur, kur ir internets</td><td>Jūsu tīkls redz, ka jūs izmantojat Tor</td></tr>
+        <tr><td>I2P</td><td>Visur, kur ir internets</td><td>Jūsu tīkls un I2P maršrutētāji, ar kuriem savienojaties, redz, ka jūs izmantojat I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Kur Tor ir bloķēts, lietotne var izmantot tiltus. Ar automātiskajiem tiltiem tā, tāpat kā Tor Browser, jautā Tor Project pakalpojumam Moat, kuri tilti darbojas jūsu valstī: obfs4, Snowflake, WebTunnel vai meek. Pieprasījums tiek maskēts kā vietnes apmeklējums satura piegādes tīklā un šifrēts visā ceļā līdz Tor Project. Ja kāda veida tilts dažu minūšu laikā nesavienojas, lietotne mēģina nākamo. Darbojas arī iebūvētie obfs4 un Snowflake tilti, kā arī jūsu pašu tiltu rindas. Ja neviens tilts neatbild, lietotne gaida un nekad nesavienojas ar Tor bez tilta.</p>
+    <p>I2P nav vajadzīga cita lietotne: tā maršrutētājs darbojas šajā lietotnē. Tas nepublicē jūsu IP adresi I2P katalogā un nepārraida citu datplūsmu.</p>
+    <h2>Kontaktu kodi</h2>
+    <p>Kontakta kodā ir vārds, adrešu saraksts ar norādītu veidu, piemēram, <code>tor:….onion</code>, un abu publisko atslēgu SHA-256 pirkstu nospiedums. ML-KEM atslēga vien ir lielāka par kilobaitu, kas padarītu QR kodu neērtu, tāpēc atslēgas tiek lejupielādētas pirmajā saziņas reizē un pirms lietošanas pārbaudītas pret pirkstu nospiedumu.</p>
+    <h2>Kontaktu pieprasījumi</h2>
+    <p>Tas, kurš pievieno jūsu kodu, sūta jums pieprasījumu ar savu vārdu, adresēm, atslēgām un, ja vēlas, īsu ziņojumu. Tas ir šifrēts jums un pierāda, ka atslēgas ir viņa. Jūsu tālrunis apstiprina, ka tas ir pienācis, un sniedz to pašu atbildi neatkarīgi no tā, vai pieprasījums tiek saglabāts, ignorēts vai bloķēts.</p>
+    <p>Viens sūtītājs var pieprasīt trīs reizes dienā, bet visi kopā – desmit reizes stundā, un gaidīt var ne vairāk kā trīsdesmit. Ielūgums ir kods ar nejaušu marķieri, kas vienu reizi 24 stundu laikā apiet šos ierobežojumus. Pieprasījumus bez ielūguma varat izslēgt.</p>
+    <h2>Ziņojuma sūtīšana</h2>
+    <ol>
+      <li>Ziņojums tiek saglabāts šifrētā rindā sūtītāja tālrunī.</li>
+      <li>Lietotne savienojas ar saņēmēju pa pirmo strādājošo savienojumu un šifrē šo savienojumu ar pagaidu atslēgām.</li>
+      <li>Pirmajā saziņas reizē lietotne lejupielādē saņēmēja publiskās atslēgas un pārbauda to pirkstu nospiedumu. Saņēmējs pierāda, ka tam ir atbilstošās privātās atslēgas, pirms sūtītājs pasaka, kas viņš ir.</li>
+      <li>Ziņojums tiek šifrēts ar nākamo abu sesijas atslēgu un nosūtīts. Ja sesijas vēl nav vai viena puse to ir zaudējusi, šeit sākas jauna.</li>
+      <li>Saņēmēja lietotne to atšifrē, saglabā un apstiprina. Tikai tad tas atstāj rindu.</li>
+    </ol>
+    <h2>Faila sūtīšana</h2>
+    <p>Sūtītāja tālrunis izveido šifrētu kopiju ar nejaušu atslēgu un piedāvā to ziņojumā, kurā ir atslēga, nosaukums un izmērs. Pēc tam saņēmēja lietotne ielādē failu 64 KiB blokos un pārbauda katru. Ja savienojums pārtrūkst, tā turpina ar nākamo trūkstošo bloku. Teksta ziņojumi tiek piegādāti starp blokiem.</p>
+    <p>Faili, kas lielāki par jūsu izvēlēto izmēru, un visi faili no nepārbaudītiem kontaktiem tiek ielādēti tikai tad, kad jūs to lūdzat. Abi tālruņi glabā failus šifrētus, un faila atvēršana to atšifrē pa daļām, neierakstot to diskā.</p>
+    <h2>Kad kaut kas mainās vai neizdodas</h2>
+    <p>Kad mainās jūsu pašu adreses vai attēls, jūsu kontaktiem par to tiek paziņots tādā pašā veidā. Jūsu IP adrese nonāk tikai pie tiem kontaktiem, kuriem to atļaujat.</p>
+    <p>Ja kāds solis neizdodas, lietotne mēģina vēlreiz – vispirms pēc dažām sekundēm, vēlāk ik pēc desmit minūtēm. Ziņojumi no cilvēkiem, kurus neesat pieņēmuši, tiek noraidīti.</p>

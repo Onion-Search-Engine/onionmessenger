@@ -1,0 +1,55 @@
+
+    <h1>Varnostni model</h1>
+    {warning}
+    <h2>Šifriranje</h2>
+    <p>Vsaka povezava je v celoti šifrirana z začasnima ključema X25519 in ML-KEM-768, kar v omrežjih, ki tega ne počnejo sama, skrije, kdo se pogovarja. Znotraj nje imata osebi sejo, ki deluje kot objavljeni Double Ratchet podjetja Signal, napisano na novo za to aplikacijo:</p>
+    <ul>
+      <li><strong>Vsako sporočilo ima lasten ključ AES-256-GCM.</strong> Ključi nastanejo iz prejšnjega in se nato izbrišejo, zato kopirana seja ne odpre prej prebranih sporočil.</li>
+      <li><strong>Vsaka sprememba smeri prinese nove ključe.</strong> Kdor je kopiral sejo, po eni izmenjavi spet izgubi dostop.</li>
+      <li><strong>Vsakič obe vrsti ključev.</strong> Kjer specifikacija uporablja X25519, ta aplikacija primeša še ML-KEM-768, da bi zdržala prihodnje kvantne računalnike.</li>
+    </ul>
+    <p>Seja se začne z enkratnimi ključi, ki jih prejemnikov telefon ustvari na mestu, skupaj z dolgoročnimi ključi obeh strani. Vsaka datoteka je šifrirana z lastnim naključnim ključem, ki potuje znotraj sporočila.</p>
+    <h2>Kaj je zaščiteno</h2>
+    <ul>
+      <li>Prek Tor ali I2P nekdo, ki opazuje vaše omrežje, vidi, da ga uporabljate, ne pa, s kom se pogovarjate ali kaj rečete.</li>
+      <li>Posneta sporočila ostanejo neberljiva, razen če sta razbita tako X25519 kot ML-KEM-768, tudi če so dolgoročni ključi telefona pozneje ukradeni.</li>
+      <li>Neznanec, ki ima vašo kodo, lahko le pošlje prošnjo in ne izve ničesar, dokler je ne sprejmete. Ne more se izdajati za nobenega od vaših stikov, saj nima njihovih ključev.</li>
+      <li>Datoteke in slike od stikov, ki jih niste preverili, se nikoli ne prenesejo ali prikažejo, razen če to zahtevate.</li>
+      <li>Ključi, stiki, slike, nastavitve in sporočila so na telefonu šifrirani dvakrat: s ključem, ki ga hrani Android Keystore, in s podatkovnim ključem, ki ga neobvezno geslo aplikacije ščiti z Argon2id. Po „Zakleni zdaj“ ali ponovnem zagonu brez gesla ni mogoče prebrati ničesar.</li>
+      <li>Neobvezni PIN za nujne primere, vnesen namesto gesla, takoj izbriše vse v aplikaciji in jo pusti videti kot na novo nameščeno. Enako lahko stori preveč napačnih gesel zapored, če nastavite omejitev.</li>
+      <li>Ploščica za paniko v hitrih nastavitvah in aplikacije za paniko, kot je Ripple, aplikacijo takoj zaprejo in zaklenejo ali, če tako izberete, prikrijejo ali izbrišejo vse. Enako se lahko zgodi, če aplikacije ne odprete toliko dni, kot ste izbrali, potem ko izbranim stikom pošlje vnaprej napisano sporočilo.</li>
+      <li>Nadomestni profil z lastnimi stiki se odpre z drugim geslom, za primer, ko vas nekdo prisili, da odprete aplikacijo.</li>
+      <li>Prikrita kot kalkulator, beležke ali vreme aplikacija tudi res tako deluje in se odpre le s pravo kodo, vneseno na pravem mestu.</li>
+      <li>Tipkovnico aplikacija prosi, naj se ne uči iz tega, kar v njej tipkate, da vaše besede ne končajo v njenem slovarju ali v oblaku njenega izdelovalca.</li>
+      <li>Posnetki zaslona in predogled med nedavnimi aplikacijami so blokirani, aplikacija pa se lahko na začetnem zaslonu pokaže kot kalkulator, beležke ali vreme.</li>
+      <li>Sporočila lahko izginejo z obeh telefonov po času, dogovorjenem za vsak klepet, klepete pa je mogoče skriti pod kodo. Aplikacija nikoli ne pove, ali je koda pravilna.</li>
+      <li>Aplikacija opozori, ko stik začne novo sejo, medtem ko je bila stara še v uporabi, kar lahko pomeni, da ima njegove ključe nekdo drug.</li>
+      <li>Kraj, čas, naprava in drugi skriti podatki se iz slik odstranijo pred pošiljanjem. Če to ne uspe, slika ni poslana.</li>
+      <li>Slike lahko posnamete v aplikaciji, mimo galerije, obrazi pa se pred pošiljanjem najdejo in zakrijejo na telefonu; vse drugo lahko zakrijete ročno.</li>
+      <li>Tudi videi v oblikah, kot jih snemajo telefoni (MP4, MOV, 3GP), izgubijo kraj, napravo in datume, sledi, kot je GPS, pa se zavržejo. Če videa ni mogoče očistiti, aplikacija vpraša, preden ga pošlje takšnega, kot je.</li>
+      <li>Prejete datoteke se nikoli same ne odprejo v drugi aplikaciji. Samo slike so prikazane, pomanjšane, v klepetu.</li>
+      <li>Obvestila povedo le, da je prispelo sporočilo, razen če izberete prikaz imen in besedila.</li>
+      <li>Izvoženi profil je šifriran z AES-256-GCM s ključem, izpeljanim iz vašega gesla z Argon2id, kar ugibanje upočasni.</li>
+    </ul>
+    <h2>Kaj še ni zaščiteno</h2>
+    <ul>
+      <li><strong>Ukradeni dolgoročni ključi.</strong> Ratchet si opomore od kopirane seje, od tega pa ne: kdor ima dolgoročne ključe telefona, lahko v imenu lastnika začenja nove seje, dokler profil ni zamenjan. Aplikacija opozori, ko se to zgodi, medtem ko je bila stara seja v uporabi, ne more pa ločiti tatu od nove namestitve.</li>
+      <li><strong>Skriti podatki v drugih datotekah.</strong> Drugi videi, datoteke PDF, GIF in dokumenti so poslani takšni, kot so. Aplikacija to pove pred pošiljanjem.</li>
+      <li><strong>Datoteke, ki jih odprete ali shranite.</strong> Aplikacija, s katero odprete datoteko, jo lahko obdrži, shranjena kopija pa ni šifrirana.</li>
+      <li><strong>Prošnje je mogoče preplaviti.</strong> Nekdo z vašo kodo si lahko izmisli poljubno število pošiljateljev in porabi omejitve, kar drugim prepreči pošiljanje prošenj. Če se to zgodi, izklopite odprte prošnje in delite povabila.</li>
+      <li><strong>Slike od preverjenih stikov se dekodirajo ob prihodu.</strong> Napako v Androidovem dekoderju slik bi lahko stik izrabil proti vam. Nastavitev samodejnih prenosov na „Nikoli“ vam omogoči odločati za vsako datoteko.</li>
+      <li><strong>Imena in slike je mogoče posnemati.</strong> Stik lahko svoje kadar koli spremeni, tudi v tiste nekoga drugega, ki ga poznate. Prstnega odtisa ključa ni mogoče kopirati, ime, ki ga stiku date sami, pa ostane.</li>
+      <li><strong>Vaša zgodovina sporočil.</strong> Pogovori ostanejo na telefonu, dokler stika ne odstranite, razen če so sporočila nastavljena, da izginejo. Ko aplikacija teče za svojim zaklenjenim zaslonom, je njen ključ v pomnilniku, zato jih lahko prebere nekdo, ki zna brati pomnilnik telefona. Ključ odstrani samo „Zakleni zdaj“ ali ponovni zagon.</li>
+      <li><strong>Prikrita aplikacija ni nevidna.</strong> Sistemske nastavitve jo še vedno navajajo pod pravim imenom, PIN za nujne primere pa ne pomaga proti kopiji, narejeni prej.</li>
+      <li><strong>Druge povezave razkrijejo več kot Tor.</strong> Wi-Fi in Bluetooth ljudem v bližini pokažeta, da je aplikacija v uporabi. Neposredne povezave pokažejo vaš naslov IP vašemu stiku in upravljavcem omrežij. Če je to za vas tveganje, uporabljajte samo Tor.</li>
+      <li><strong>Overjanje pošiljatelja ni postkvantno.</strong> Prihodnji kvantni računalnik bi lahko ponaredil sporočila.</li>
+      <li><strong>Vaše stanje na spletu je vidno</strong> vsakomur, ki pozna vaš naslov onion ali I2P.</li>
+      <li><strong>Dolžina in čas sporočil sta skrita le delno.</strong> Zapolnjevanje skrije natančno dolžino, ne pa, ali je sporočilo dolgo ali kdaj je bilo poslano.</li>
+      <li><strong>Ključ vašega naslova Tor je shranjen brez tega dodatnega šifriranja</strong>, ker ga mora Tor brati. Android ga ščiti pred drugimi aplikacijami. Kdor ga dobi, lahko prevzame vaš naslov, ne more pa brati vaših sporočil ali se izdajati za vas.</li>
+      <li><strong>Izvoženi profil je varen le toliko kot njegovo geslo.</strong> Kdor ima datoteko in geslo, ga lahko prebere in nastopa kot vi.</li>
+      <li><strong>Ogrožen telefon</strong> lahko razkrije vse, kar lahko aplikacija pokaže.</li>
+      <li><strong>Aplikacija, predana iz rok v roke,</strong> je lahko spremenjena kopija, če ne prihaja naravnost s telefona, ki mu zaupate. Primerjajte njeno potrdilo s tistim na strani za prenos.</li>
+    </ul>
+    <h2>Varno dodajanje stikov</h2>
+    <p>Stik velja za nepreverjenega, dokler ne preverite, kdo stoji za ključi. Kodo skenirajte neposredno z njegovega telefona, ko sta skupaj, ali primerjajte varnostno številko osebno ali med klicem: kdor lahko kodo med potjo zamenja, lahko zamenja tudi osebo za njo.</p>
+    <p>Če pozneje skenirate kodo z drugimi ključi ali dodate nekoga, ki uporablja naslov preverjenega stika, vas aplikacija opozori in stik spet postane nepreverjen.</p>

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Private Nachrichten, direkt von Telefon zu Telefon</h1>
+          <p>Onion Messenger ist ein Peer-to-Peer-Messenger für Android. Text, Bilder und Dateien gehen über Tor direkt zur anderen Person. Kein Server dazwischen, keine Telefonnummer, kein Konto.</p>
+          <p class="actions"><a class="button" href="download.html">Die Beta holen</a> <a class="button" href="{play}">Bei Google Play holen</a> <a class="quiet" href="app.html">Die App ansehen</a> <a class="quiet" href="security.html">Wie sie dich schützt</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Wie jeder Messenger, nur ohne Mittelsmann</h2>
+        <p class="lead">Die meisten Apps geben deine Nachrichten an den Server eines Unternehmens. Hier finden sich die beiden Telefone und sprechen direkt miteinander. Ist dein Kontakt offline, wartet die Nachricht auf deinem Telefon und geht los, sobald er wieder da ist.</p>
+        <p>Die App ist freie Software, ihr <a href="{repository}">Quellcode liegt auf GitHub</a>. Es gibt sie in elf Sprachen: Englisch, Deutsch, Französisch, Spanisch, Portugiesisch, Russisch, Chinesisch, Koreanisch, Japanisch, Arabisch und Persisch. Die Übersetzungen müssen noch von Muttersprachlern geprüft werden.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Was sie kann</h2>
+      <dl class="features">
+        <div><dt>Verbirgt, wo du bist</dt><dd>Über Tor erfährt keine Seite die IP-Adresse der anderen. Brücken helfen, wo Tor blockiert ist, und I2P bietet einen zweiten Weg.</dd></div>
+        <div><dt>Funktioniert ohne Internet</dt><dd>Telefone im selben Wi-Fi-Netz oder über Bluetooth in wenigen Metern Abstand können direkt miteinander sprechen.</dd></div>
+        <div><dt>Verschlüsselt mit zwei Verfahren zugleich</dt><dd>X25519 und das Post-Quanten-Verfahren ML-KEM-768 arbeiten zusammen. Ein Angreifer muss beide brechen, um eine Nachricht zu lesen.</dd></div>
+        <div><dt>Wechselt die Schlüssel ständig</dt><dd>Ein Double Ratchet gibt jeder Nachricht ihren eigenen Schlüssel, sodass ein kopierter Schlüssel nicht den Rest des Gesprächs öffnet.</dd></div>
+        <div><dt>Sendet Dateien jeder Art</dt><dd>Bis 100 MB, verschlüsselt und fortgesetzt, wenn die Verbindung abbricht. Der Ort und andere versteckte Angaben werden vorher aus Bildern entfernt.</dd></div>
+        <div><dt>Telefoniert mit Ton und Video</dt><dd>Direkt zum anderen Telefon, auch über Tor. Du kannst deine Stimme verändern, und Gesichter werden schon beim Filmen verdeckt.</dd></div>
+        <div><dt>Lässt dich prüfen, wer es ist</dt><dd>Du fügst Menschen mit einem QR-Code hinzu, der einen Fingerabdruck ihrer Schlüssel enthält. Eine Sicherheitsnummer, auf beiden Telefonen gleich, bestätigt, dass niemand dazwischen ist.</dd></div>
+        <div><dt>Hält Fremde vor der Tür</dt><dd>Neue Menschen senden eine Anfrage und erfahren nichts, bis du annimmst. Lass auf Wunsch nur die herein, die du eingeladen hast, und blockiere jeden dauerhaft.</dd></div>
+        <div><dt>Dein Profil bleibt deins</dt><dd>Exportiere es in eine verschlüsselte Datei und mach nach einer Neuinstallation oder auf einem neuen Telefon weiter, mit denselben Kontakten und derselben Adresse.</dd></div>
+        <div><dt>Geht direkt, wenn du willst</dt><dd>Direkte Verbindungen sind schneller, verraten aber deine IP-Adresse. Sie sind aus, bis du sie erlaubst, Kontakt für Kontakt.</dd></div>
+        <div><dt>Geht von Hand zu Hand</dt><dd>Wo die Website blockiert ist, kann dir das Telefon eines Freundes die App ohne Internet schicken, mit Quick Share oder Bluetooth.</dd></div>
+        <div><dt>Bleibt diskret</dt><dd>Benachrichtigungen sagen nur, dass eine Nachricht angekommen ist, außer du entscheidest, Namen und Text zu zeigen.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Drei Schritte bis zur ersten Nachricht</h2>
+        <ol class="steps">
+          <li><strong>Wähle einen Namen.</strong> Die App erzeugt deine Schlüssel und deine eigene Onion-Adresse auf dem Telefon.</li>
+          <li><strong>Teile deinen Code.</strong> Die andere Person scannt ihn, und du nimmst ihre Anfrage an. Vorher kann dir niemand schreiben.</li>
+          <li><strong>Schreib.</strong> Die App wählt eine Verbindung, die funktioniert, verschlüsselt die Nachricht und stellt sie zu.</li>
+        </ol>
+        <p><a href="architecture.html">Eine Nachricht im Detail verfolgen</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Fragen</h2>
+      <div class="faq">
+        <details open><summary>Müssen beide Telefone online sein?</summary><p>Ja, gleichzeitig, denn kein Server bewahrt die Nachricht auf. Die Verbindung über Tor kann ein paar Sekunden bis einige Minuten dauern. Die App bleibt im Hintergrund verbunden, was etwas Akku verbraucht.</p></details>
+        <details><summary>Warum kommen Nachrichten spät an, wenn der Bildschirm aus ist?</summary><p>Dein Telefon hat die App wahrscheinlich in den Ruhezustand versetzt, um Akku zu sparen. Öffne Einstellungen, „Betrieb im Hintergrund“, und erlaube der App, aktiv zu bleiben. Auf Samsung-Telefonen füge sie außerdem zu den Apps hinzu, die nie in den Ruhezustand gehen, unter den Grenzen für die Hintergrundnutzung in den Akkueinstellungen.</p></details>
+        <details><summary>Brauche ich eine andere App für Tor oder I2P?</summary><p>Nein. Beide sind eingebaut. Wo Tor blockiert ist, wähle in den Einstellungen automatische Brücken: Die App fragt das Tor Project, welche in deinem Land funktionieren, und sagt dir in der Chatliste, wenn Tor keine Verbindung herstellen kann. Du kannst auch obfs4 oder Snowflake wählen oder eigene eingeben.</p></details>
+        <details><summary>Kann ich sie herunterladen?</summary><p>Ja, als experimentelle Beta für Android 8.0 oder neuer. Die <a href="download.html">Download-Seite</a> erklärt, wie du sie installierst, und die <a href="roadmap.html">Roadmap</a> zeigt, was noch fehlt. Die App ist freie Software unter der GNU General Public License, Version 3.</p></details>
+        <details><summary>Kann ich mich darauf verlassen, wenn Geheimhaltung lebenswichtig ist?</summary><p>Nein. Bisher hat sie niemand unabhängig geprüft. Die <a href="security.html">Sicherheitsseite</a> sagt, was geschützt ist und was nicht.</p></details>
+      </div>
+    </section>

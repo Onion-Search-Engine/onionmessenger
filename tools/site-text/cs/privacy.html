@@ -1,0 +1,36 @@
+
+    <h1>Zásady ochrany soukromí</h1>
+    <p class="lead">Aplikace nemá žádný náš server ani účty a nic nám neposílá. Nejsou tu žádné statistiky, reklamy, sledovací prvky ani automatická hlášení o pádech.</p>
+    <p>Pro aplikaci Onion Messenger pro Android a její web onionmessenger.org. Naposledy změněno 18. prosince 2026, pro verzi 0.20.0.</p>
+    <h2>Co zůstává ve vašem telefonu</h2>
+    <p>Vaše jméno, obrázek, klíče, kontakty, zprávy, soubory a nastavení se ukládají jen ve vašem telefonu. Aplikace je šifruje, s výjimkou klíče vaší adresy Tor, mezipaměti Tor a I2P a zvoleného jazyka, které ostatní aplikace nemohou číst. Pokud nastavíte heslo aplikace, šifrování závisí i na něm. Vlastní záloha Androidu je pro tuto aplikaci vypnutá. Nouzový PIN, pokud ho nastavíte, to vše smaže, stejně jako, pokud to zvolíte, příliš mnoho špatných hesel za sebou, panické tlačítko nebo neotevření aplikace po zvolený počet dní. Krycí profil se ukládá stejným způsobem, odděleně od vašeho. Poznámky v maskované aplikaci poznámek a město v maskované aplikaci počasí jsou šifrovány jen pomocí Keystore telefonu, protože se zobrazují před heslem; aplikace počasí se nikoho neptá a její hodnoty jsou vymyšlené. Zprávy nastavené jako mizející se po uplynutí jejich času smažou z vašeho telefonu a z telefonu vašeho kontaktu jeho aplikací.</p>
+    <p>Odebrání kontaktu smaže konverzaci z vašeho telefonu. Odinstalování aplikace smaže vše. Exportované profily a soubory uložené jinde zůstanou tam, kam jste je dali.</p>
+    <p>Obrázky, videa a hlasové zprávy se před odesláním ve vašem telefonu zmenší, pokud nezvolíte odeslání originálu. Video, které se zmenšuje, je po dobu zmenšování uloženo nešifrované, čitelné jen pro aplikaci, a hned potom smazáno, nebo při příštím spuštění, pokud byla aplikace mezitím zastavena. Totéž platí pro video natočené fotoaparátem aplikace: nikdy se neukládá do galerie a smaže se po odeslání nebo zahození. Obličeje ve videích se hledají a zakrývají jen ve vašem telefonu. Kontrola připojení a bezpečnostní průvodce používají jen to, co je ve vašem telefonu: kontrola čte, co Android už ví o síti, nastavení baterie a hodinách, a nic neodesílá.</p>
+    <h2>Co dostávají ostatní</h2>
+    <ul>
+      <li><strong>Vaše kontakty</strong> dostávají vaše jméno, váš obrázek, pokud jste nějaký zvolili, vaše adresy, veřejné klíče a to, co jim pošlete. Ponechají si svou kopii. Nemůžete ji smazat vy ani my.</li>
+      <li><strong>Někdo, jehož kód přidáte,</strong> dostane žádost s vaším jménem, adresami, veřejnými klíči a zprávou, kterou k ní napíšete, i když ji nepřijme. Dozvíte se jen to, zda ji přijme.</li>
+      <li><strong>Sítě, které používáte,</strong> přenášejí šifrovaná data. Přes Tor nebo I2P váš poskytovatel internetu vidí, že tu síť používáte, ale ne s kým mluvíte. Dobrovolníci, kteří tyto sítě a mosty provozují, jsou na nás nezávislí. Při prvním spuštění I2P stáhne seznam routerů ze svých veřejných serverů.</li>
+      <li><strong>S automatickými mosty</strong> se aplikace každých několik dní nebo když se žádný nepřipojí ptá služby mostů Tor Project, které mosty fungují ve vaší zemi, a s jakýmkoli mostem jednou týdně stáhne čerstvou kopii veřejných mostů. Dotaz jde přes síť pro doručování obsahu, která vidí vaši IP adresu, ale ne obsah. Tor Project vidí vaši IP adresu a druhy mostů, které aplikace může použít, a nic o vás ani vašich kontaktech.</li>
+      <li><strong>Pokud zapnete hledání nových verzí</strong>, které je na začátku vypnuté, aplikace se jednou denně přes Tor zeptá GitHub, které verze byly vydány. GitHub vidí dotaz ze sítě Tor, ne vaši IP adresu. Nic se nestahuje.</li>
+      <li><strong>Pokud předáte své mosty</strong>, osoba nebo aplikace, které je dáte, dostane řádky mostů.</li>
+      <li><strong>Přes Wi-Fi a Bluetooth</strong> mohou lidé poblíž vidět, že někdo aplikaci používá.</li>
+      <li><strong>Při přímých spojeních</strong>, která jsou vypnutá, dokud je pro kontakt nepovolíte, vidí tento kontakt a sítě mezi vámi vaši IP adresu.</li>
+      <li><strong>Aplikace, ve kterých otevřete soubor,</strong> tento soubor dostanou.</li>
+    </ul>
+    <h2>Oprávnění</h2>
+    <ul>
+      <li><strong>Mikrofon:</strong> jen při nahrávání hlasové zprávy nebo během hovoru. Nahrávka zůstává v paměti, změní se, pokud jste zvolili jiný hlas, a uloží se jen to, co odešlete, šifrované jako každý odesílaný soubor. Zvuk hovoru se posílá průběžně, jak se mluví, šifrovaně, a nikdy se neukládá; chat si ponechá jen to, kdy hovor proběhl a jak dlouho trval. Během hovoru Android ukazuje, že se mikrofon používá, aby fungoval i při vypnuté obrazovce.</li>
+      <li><strong>Fotoaparát:</strong> ke skenování kódů kontaktů a k pořizování fotek v chatu, když o to požádáte. Zůstávají v paměti, dokud je neodešlete, pak se ukládají šifrované jako každý odesílaný soubor a nikdy nejdou do galerie. Při hovoru jen poté, co kameru zapnete, a jen dokud je aplikace na obrazovce: obraz se zakryje, jak jste zvolili, posílá se průběžně při natáčení, šifrovaně, a nikdy se neukládá.</li>
+      <li><strong>Bluetooth</strong> a na Androidu 11 a starším <strong>poloha</strong>, kterou tyto verze vyžadují pro hledání zařízení Bluetooth: jen pokud zapnete Bluetooth. Aplikace vaši polohu nezjišťuje.</li>
+      <li><strong>Oznámení:</strong> aby vám dala vědět o nových zprávách a hovorech. Vyzvánějící hovor se může zobrazit přes zamykací obrazovku, bez jména volajícího, dokud není přijat nebo neskončí.</li>
+      <li><strong>Spuštění s telefonem:</strong> jen aby se dál kontrolovalo, zda aplikace nebyla otevřena po zvolený počet dní. Bez této volby nedělá nic.</li>
+      <li><strong>Síť a použití na pozadí:</strong> k odesílání a přijímání zpráv. Aplikace se zeptá, než bude vyjmuta z optimalizace baterie, a funguje i bez toho, i když zprávy pak mohou chodit pozdě.</li>
+    </ul>
+    <h2>Web</h2>
+    <p>Web nespouští žádné vlastní skripty, neukládá cookies a nic nenačítá z jiných webů. Doručuje ho Cloudflare, který dostává IP adresy návštěvníků a stránky, o které žádají, a předává je našemu serveru. Pokud Cloudflare tuší útok, může zobrazit vlastní kontrolu se skriptem a cookie.</p>
+    <p>Soubory ke stažení a zdrojový kód jsou na GitHub, který dostává stejný druh údajů, když otevřete jeho stránky. Stejně tak Google, pokud kliknete na odkaz na Google Play, a pokud odtud aplikaci nainstalujete, ví o tom.</p>
+    <h2>Pokud nám napíšete</h2>
+    <p>Dostaneme vaši e-mailovou adresu a to, co napíšete, a použijeme je k odpovědi.</p>
+    <h2>Kontakt</h2>
+    <p>{company}, {street}, New York, NY 10016, United States. E-mailová adresa je na <a href="contact.html">stránce kontaktu</a>.</p>

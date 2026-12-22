@@ -1,0 +1,45 @@
+
+    <h1>Cara kerjanya</h1>
+    <p class="lead">Aplikasi ini dibangun berlapis. Hanya lapisan terbawah yang mengenal jaringan, sehingga jaringan lain bisa ditambahkan tanpa mengubah enkripsi, kontak, atau antarmuka.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Lapisan</th><th>Apa yang dilakukannya</th></tr></thead>
+      <tbody>
+        <tr><td>Antarmuka</td><td>Profil, kontak, kode QR, dan obrolan</td></tr>
+        <tr><td>Messenger</td><td>Mengantrekan, mengenkripsi, mengirim, mencoba ulang, menerima, dan menyimpan pesan dan file</td></tr>
+        <tr><td>Enkripsi</td><td>Kunci identitas, koneksi terenkripsi, dan sesi Double Ratchet dengan setiap kontak</td></tr>
+        <tr><td>Transport</td><td>Memindahkan byte antara dua perangkat: Tor, I2P, Wi-Fi, Bluetooth, atau IP langsung</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Koneksi</h2>
+    <p>Awalnya hanya Tor yang aktif. Jika beberapa koneksi bisa menjangkau sebuah kontak, aplikasi mencobanya dalam urutan ini.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Koneksi</th><th>Di mana berfungsi</th><th>Apa yang bisa dilihat orang lain</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Di jaringan yang sama, bahkan tanpa internet</td><td>Orang lain di jaringan itu melihat bahwa Anda memakai aplikasi ini</td></tr>
+        <tr><td>Bluetooth</td><td>Dalam jarak beberapa meter, di Android 10 atau lebih baru</td><td>Orang di sekitar melihat bahwa seseorang memakai aplikasi ini</td></tr>
+        <tr><td>IP langsung</td><td>Jika setidaknya satu pihak bisa dijangkau dari internet</td><td>Kontak Anda dan jaringan di antaranya melihat kedua alamat IP</td></tr>
+        <tr><td>Tor</td><td>Di mana saja yang ada internet</td><td>Jaringan Anda melihat bahwa Anda memakai Tor</td></tr>
+        <tr><td>I2P</td><td>Di mana saja yang ada internet</td><td>Jaringan Anda dan router I2P yang Anda hubungi melihat bahwa Anda memakai I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Di tempat Tor diblokir, aplikasi bisa memakai bridge. Dengan bridge otomatis, aplikasi menanyakan kepada layanan Moat milik Tor Project, seperti yang dilakukan Tor Browser, bridge mana yang berfungsi di negara Anda: obfs4, Snowflake, WebTunnel, atau meek. Permintaan ini disamarkan sebagai kunjungan ke situs di jaringan pengiriman konten, dan dienkripsi sepanjang jalan sampai ke Tor Project. Jika satu jenis bridge tidak terhubung dalam beberapa menit, aplikasi mencoba jenis berikutnya. Bridge obfs4 dan Snowflake bawaan serta baris bridge Anda sendiri juga berfungsi. Jika tidak ada bridge yang menjawab, aplikasi menunggu, dan tidak pernah terhubung ke Tor tanpa bridge.</p>
+    <p>I2P tidak memerlukan aplikasi lain: router-nya berjalan di dalam aplikasi ini. Router ini tidak memublikasikan alamat IP Anda di direktori I2P, dan tidak membawa lalu lintas untuk orang lain.</p>
+    <h2>Kode kontak</h2>
+    <p>Kode kontak berisi nama, daftar alamat bertipe seperti <code>tor:….onion</code>, dan sidik jari SHA-256 dari kedua kunci publik. Kunci ML-KEM saja lebih dari satu kilobyte, yang membuat kode QR sulit dipakai, jadi kunci diunduh pada kontak pertama dan dicocokkan dengan sidik jari sebelum dipakai.</p>
+    <h2>Permintaan kontak</h2>
+    <p>Siapa pun yang menambahkan kode Anda mengirimi Anda permintaan dengan nama, alamat, kunci mereka, dan, jika mau, pesan singkat. Permintaan ini dienkripsi untuk Anda dan membuktikan bahwa kunci itu milik mereka. Ponsel Anda mengonfirmasi bahwa permintaan sudah tiba, dan memberi jawaban yang sama baik permintaan itu disimpan, diabaikan, maupun diblokir.</p>
+    <p>Satu pengirim bisa meminta tiga kali sehari, dan semuanya bersama-sama sepuluh kali per jam, dengan paling banyak tiga puluh yang menunggu. Undangan adalah kode dengan token acak yang melewati batas ini satu kali, dalam 24 jam. Anda bisa mematikan permintaan tanpa undangan.</p>
+    <h2>Mengirim pesan</h2>
+    <ol>
+      <li>Pesan disimpan dalam antrean terenkripsi di ponsel pengirim.</li>
+      <li>Aplikasi terhubung ke penerima melalui koneksi pertama yang berfungsi, dan mengenkripsi koneksi itu dengan kunci sementara.</li>
+      <li>Pada kontak pertama, aplikasi mengunduh kunci publik penerima dan memeriksa sidik jarinya. Penerima membuktikan bahwa ia memegang kunci privat yang cocok sebelum pengirim menyebutkan siapa dirinya.</li>
+      <li>Pesan dienkripsi dengan kunci berikutnya dari sesi antara keduanya, lalu dikirim. Jika belum ada sesi, atau salah satu pihak kehilangannya, sesi baru dimulai di sini.</li>
+      <li>Aplikasi penerima mendekripsinya, menyimpannya, dan mengonfirmasi. Baru setelah itu pesan keluar dari antrean.</li>
+    </ol>
+    <h2>Mengirim file</h2>
+    <p>Ponsel pengirim membuat salinan terenkripsi dengan kunci acak, dan menawarkannya dalam pesan yang berisi kunci, nama, dan ukuran. Aplikasi penerima lalu mengambil file dalam blok 64 KiB dan memeriksa setiap blok. Jika koneksi terputus, aplikasi melanjutkan dengan blok berikutnya yang belum ada. Pesan teks tetap diantarkan di sela-sela blok.</p>
+    <p>File yang melebihi ukuran yang Anda pilih, dan semua file dari kontak yang belum terverifikasi, hanya diambil jika Anda memintanya. Kedua ponsel menyimpan file dalam keadaan terenkripsi, dan membukanya akan mendekripsi sepotong demi sepotong, tanpa menulisnya ke penyimpanan.</p>
+    <h2>Saat sesuatu berubah atau gagal</h2>
+    <p>Saat alamat atau foto Anda berubah, kontak Anda diberi tahu dengan cara yang sama. Alamat IP Anda hanya dikirim ke kontak yang Anda izinkan.</p>
+    <p>Jika ada langkah yang gagal, aplikasi mencoba lagi, mula-mula setelah beberapa detik dan kemudian setiap sepuluh menit. Pesan dari orang yang belum Anda terima ditolak.</p>

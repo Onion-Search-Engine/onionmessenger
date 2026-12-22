@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Umumiy koʻrinish",
+    "download.html": "Yuklab olish",
+    "app.html": "Ilova",
+    "architecture.html": "Qanday ishlaydi",
+    "security.html": "Xavfsizlik",
+    "roadmap.html": "Yoʻl xaritasi",
+    "contact.html": "Aloqa"
+  },
+  "nav_label": "Asosiy menyu",
+  "language_label": "Til",
+  "skip": "Mazmunga oʻtish",
+  "warning": "<strong>Tajribaviy beta, tekshirilmagan.</strong> Bu dasturni, jumladan uning shifrlashini hech kim mustaqil ravishda tekshirmagan. Xavfsizligingiz maxfiylikka bogʻliq boʻlgan joyda undan foydalanmang.",
+  "translation_note": "Bu tarjima. Agar u inglizcha versiyadan farq qilsa, inglizcha versiya amal qiladi.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>GPL, 3-versiya ostidagi erkin dasturiy taʼminot: <a href=\"{repository}\">manba kodi</a>.<br>Tor Project bilan bogʻliq emas.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Aloqa va huquqiy maʼlumotlar</a> · <a href=\"privacy.html\">Maxfiylik siyosati</a><br>Bu sayt hech qanday skript ishga tushirmaydi, cookie-fayllar saqlamaydi va boshqa joydan hech narsa yuklamaydi.</p>",
+  "rings_title": "Uch qatlam ichidagi xabar: tarmoq, shifrlangan ulanish va Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi yoki Bluetooth",
+  "phones": {
+    "chats": "Onion Messenger’dagi chatlar roʻyxati, Tor orqali ulangan",
+    "chat": "Xabarlar, hujjat va rasm bor suhbat",
+    "connections": "Ulanish sozlamalari: Tor, I2P, toʻgʻridan-toʻgʻri IP, Bluetooth va Wi-Fi"
+  },
+  "shot_alt": "Android uchun Onion Messenger, ekran: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Boshlash", "lead": "Telefon raqami yoʻq, hisob yoʻq. Bitta ism yetarli."},
+      {"title": "Suhbatlashish", "lead": "Matn, rasmlar va 100 MB gacha fayllar."},
+      {"title": "Telefoningiz olib qoʻyilsa", "lead": "Telefon boshqa birovning qoʻlida boʻlgan payt uchun himoya."},
+      {"title": "Oʻzingizga moslang", "lead": "Har bir tanlov maxfiyligingiz uchun nimani anglatishini aytadi."}
+    ],
+    "captions": {
+      "welcome": ["Xush kelibsiz", "Ism tanlang yoki avval eksport qilgan profilingizni import qiling."],
+      "my-code": ["Mening kodim", "QR kodingizni kontaktga koʻrsating yoki uni matn sifatida ulashing."],
+      "add-contact": ["Kontakt qoʻshish", "Uning kodini skanerlang yoki joylang va soʻrovingiz bilan bir necha soʻz yuboring."],
+      "requests": ["Kontakt soʻrovlari", "Qabul qiling, rad eting yoki bloklang. Siz qabul qilmaguningizcha boshqa odam hech narsa bilmaydi."],
+      "invitation": ["Taklifnomalar", "24 soat ichida bitta soʻrov uchun ishlaydigan kod."],
+      "verify": ["Kontaktni tasdiqlash", "Kim bilan gaplashayotganingizga ishonch hosil qilish uchun ikkala telefondagi raqamni solishtiring."],
+      "chats": ["Chatlar", "Kontaktlaringiz va ularning soʻnggi xabari, yuqorida esa foydalanilayotgan ulanishlar."],
+      "chat": ["Suhbat", "Har bir xabar kutayotganini yoki yetkazilganini koʻrsatadi. Siz olgan rasmlar suhbatda koʻrinadi."],
+      "send-file": ["Fayl yuborish", "Telefondan biror narsa chiqishidan oldin ilova yashirin maʼlumotlar bilan nima boʻlishini aytadi."],
+      "open-file": ["Faylni ochish", "Siz aytmaguningizcha hech narsa boshqa ilovada ochilmaydi."],
+      "emoji": ["Emoji", "Ularni xabar maydonidan tanlang. Ular har bir telefonda bir xil koʻrinadi va hech narsa yuklanmaydi."],
+      "chats-dark": ["Toʻq mavzu", "Telefoningiz sozlamasiga amal qiladi."],
+      "contact": ["Kontakt maʼlumotlari", "Kontakt nomini oʻzgartiring, uni tasdiqlang yoki oʻchiring."],
+      "disappearing": ["Yoʻqoladigan xabarlar", "Har bir chat uchun kontakt bilan kelishiladi. Chatni kod ortida yashirish ham mumkin."],
+      "voice": ["Ovozli xabarlar", "Yuborishdan oldin ovozingizni telefonda oʻzgartiring: ayol, erkak, bola, yoʻgʻon yoki robot. Avval tinglab koʻring."],
+      "call": ["Ovozli qoʻngʻiroqlar", "Toʻgʻridan-toʻgʻri boshqa telefonga, Tor orqali ham. Qoʻngʻiroq paytida ovozingizni oʻzgartirish mumkin."],
+      "video-call": ["Video qoʻngʻiroqlar", "Siz yoqmaguningizcha kamera oʻchiq turadi. Tasvir telefondan chiqishidan oldin yuzlar yopiladi."],
+      "privacy": ["Qulf va maxfiylik", "Ilova paroli, hamma narsani oʻchiradigan favqulodda PIN va bloklangan skrinshotlar."],
+      "disguise": ["Niqoblangan belgi", "Ilova kalkulyator, qaydlar yoki ob-havo ilovasi boʻlib koʻrinishi mumkin."],
+      "lock": ["Qulflangan", "Qulf ekranidagi hech narsa bu qaysi ilova ekanini aytmaydi."],
+      "settings": ["Sozlamalar", "Hammasi bitta menyuda, har bir bandda joriy tanlov bilan."],
+      "connections": ["Ulanishlar", "Har biri nimani oshkor qilishini aytadi. Boshida faqat Tor yoqilgan."],
+      "profile": ["Profil", "Ixtiyoriy rasm, kontaktlaringizga shifrlangan holda yuboriladi."],
+      "background": ["Fonda ishlash", "Nega ilova uygʻoq turishi kerakligi va bunga qanday ruxsat berish."],
+      "data": ["Maʼlumotlar va yuklab olishlar", "Rasmlar, videolar va ovoz yuborishdan oldin telefonda kichraytiriladi, yashirin maʼlumotlar olib tashlanadi."],
+      "check": ["Ulanishni tekshirish", "Telefon allaqachon biladigan narsalarga koʻra xabarlarga nima xalaqit berayotgan boʻlishi mumkin. Tekshirish uchun hech narsa yuborilmaydi."],
+      "guide": ["Xavfsizlik qoʻllanmasi", "Xavf ostidagi odamlar uchun qisqa maslahatlar, internetsiz oʻqiladi, oʻn bir tilda."],
+      "backup": ["Zaxira nusxa", "Profilingizni parol bilan himoyalangan faylga eksport qiling va boshqa telefonda import qiling."],
+      "share-app": ["Ilovani ulashish", "Oʻrnatish faylini internetsiz uzating yoki bu saytga yoʻlni koʻrsating."],
+      "calculator": ["Ishlaydigan kalkulyator", "Niqoblanganda ilova haqiqiy kalkulyator boʻlib ochiladi. Toʻgʻri kod, keyin «=» chatlaringizni ochadi."],
+      "cover": ["Yuzlarni yopish", "Yuzlar telefonda topiladi va xiralashtiriladi; boshqa istalgan narsani yopish uchun ustidan barmogʻingizni suring."],
+      "updates": ["Yangi versiyalar", "Xohlasangiz, ilova ularni kuniga bir marta Tor orqali qidiradi. Hech narsa yuklab olinmaydi."],
+      "chats-arabic": ["Oʻn bir til", "Arab va fors tillari oʻngdan chapga oʻqiladi."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: Tor orqali shaxsiy peer-to-peer messenjer",
+      "description": "Serverlarsiz, hisoblarsiz va telefon raqamlarisiz Android uchun shaxsiy messenjer. Shifrlangan xabarlar va fayllar Tor, I2P yoki Bluetooth orqali telefondan telefonga boradi."
+    },
+    "download.html": {
+      "title": "Android uchun betani yuklab oling | Onion Messenger",
+      "description": "Android 8.0 yoki undan yangi versiya uchun Onion Messenger betasini yuklab oling, oʻrnating va faylni uning SHA-256 qiymati hamda imzo sertifikati bilan tekshiring."
+    },
+    "app.html": {
+      "title": "Skrinshotlar va imkoniyatlar | Android uchun Onion Messenger",
+      "description": "Android uchun Onion Messenger’ni koʻring: chatlar, fayl yuborish, kontaktlarning QR kodlari, Tor va I2P ulanishlari, shifrlangan zaxira nusxa va oʻn bir til."
+    },
+    "architecture.html": {
+      "title": "Tor orqali peer-to-peer xabar almashish qanday ishlaydi | Onion Messenger",
+      "description": "Onion Messenger xabarlar va fayllarni serversiz, Tor, I2P, Wi-Fi, Bluetooth yoki toʻgʻridan-toʻgʻri IP orqali ikki telefon oʻrtasida qanday yetkazadi."
+    },
+    "security.html": {
+      "title": "Xavfsizlik: ML-KEM-768 bilan Double Ratchet | Onion Messenger",
+      "description": "Onion Messenger nimani himoya qiladi va nimani himoya qilmaydi: Double Ratchet, postkvant ML-KEM-768 bilan X25519, shifrlangan saqlash va maʼlum cheklovlar."
+    },
+    "roadmap.html": {
+      "title": "Yoʻl xaritasi | Onion Messenger",
+      "description": "Onion Messenger’da bugun nima ishlaydi, kimdir unga tayanishidan oldin nima boʻlishi kerak va keyinroq nima rejalashtirilgan."
+    },
+    "contact.html": {
+      "title": "Aloqa va huquqiy maʼlumotlar | Onion Messenger",
+      "description": "Onion Messenger ortidagi kompaniya Onion Search Engine LLC bilan bogʻlaning yoki zaiflik haqida xabar bering."
+    },
+    "privacy.html": {
+      "title": "Maxfiylik siyosati | Onion Messenger",
+      "description": "Onion Messenger’ning serveri, hisobi va kuzatuvchilari yoʻq. Telefoningizda nima qoladi, boshqalar nima oladi va har bir ruxsat nima uchun."
+    }
+  },
+  "not_found": {
+    "title": "Sahifa topilmadi | Onion Messenger",
+    "description": "Bu sahifa mavjud emas.",
+    "body": "\n    <div class=\"page-head\"><h1>Sahifa topilmadi</h1>\n    <p class=\"lead\">Bu manzilda hech narsa yoʻq. <a href=\"index.html\">Umumiy koʻrinishga</a> yoki <a href=\"download.html\">yuklab olish sahifasiga</a> oʻting.</p></div>\n"
+  }
+}

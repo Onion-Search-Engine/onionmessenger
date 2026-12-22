@@ -1,0 +1,55 @@
+
+    <h1>Drošības modelis</h1>
+    {warning}
+    <h2>Šifrēšana</h2>
+    <p>Katrs savienojums kopumā tiek šifrēts ar pagaidu X25519 un ML-KEM-768 atslēgām, kas slēpj, kurš runā, tīklos, kas paši to nedara. Tā iekšpusē abiem cilvēkiem ir sesija, kas darbojas kā Signal publicētais Double Ratchet, šai lietotnei uzrakstīta no nulles:</p>
+    <ul>
+      <li><strong>Katram ziņojumam ir sava AES-256-GCM atslēga.</strong> Atslēgas tiek atvasinātas no iepriekšējās un pēc tam izdzēstas, tāpēc nokopēta sesija neatver agrāk izlasītus ziņojumus.</li>
+      <li><strong>Katra virziena maiņa atnes jaunas atslēgas.</strong> Tas, kurš nokopēja sesiju, pēc vienas apmaiņas atkal paliek ārpusē.</li>
+      <li><strong>Katru reizi abu veidu atslēgas.</strong> Kur specifikācija izmanto X25519, šī lietotne papildus iejauc arī ML-KEM-768, lai izturētu nākotnes kvantu datorus.</li>
+    </ul>
+    <p>Sesija sākas ar vienreizējām atslēgām, kuras saņēmēja tālrunis izveido uz vietas, kopā ar abu pušu ilgtermiņa atslēgām. Katrs fails tiek šifrēts ar savu nejaušu atslēgu, kas ceļo ziņojuma iekšpusē.</p>
+    <h2>Kas ir aizsargāts</h2>
+    <ul>
+      <li>Caur Tor vai I2P tas, kurš vēro jūsu tīklu, redz, ka jūs to izmantojat, bet ne to, ar ko runājat vai ko sakāt.</li>
+      <li>Ierakstītie ziņojumi paliek nesalasāmi, ja vien netiek uzlauzti gan X25519, gan ML-KEM-768, pat ja tālruņa ilgtermiņa atslēgas vēlāk tiek nozagtas.</li>
+      <li>Svešinieks, kuram ir jūsu kods, var tikai nosūtīt pieprasījumu un neko neuzzina, kamēr jūs to nepieņemat. Viņš nevar uzdoties par kādu no jūsu kontaktiem, jo viņam nav to atslēgu.</li>
+      <li>Faili un attēli no kontaktiem, kurus neesat pārbaudījuši, nekad netiek lejupielādēti vai parādīti, ja vien to nelūdzat.</li>
+      <li>Atslēgas, kontakti, attēli, iestatījumi un ziņojumi tālrunī tiek šifrēti divreiz: ar atslēgu, ko glabā Android Keystore, un ar datu atslēgu, ko neobligāta lietotnes parole aizsargā ar Argon2id. Pēc „Bloķēt tūlīt” vai restartēšanas bez paroles neko nevar izlasīt.</li>
+      <li>Neobligāts ārkārtas PIN, kas tiek ievadīts paroles vietā, uzreiz izdzēš visu lietotnē un atstāj to izskatāmies kā tikko instalētu. To pašu var izdarīt pārāk daudz nepareizu paroļu pēc kārtas, ja izvēlaties ierobežojumu.</li>
+      <li>Panikas elements ātrajos iestatījumos un panikas lietotnes, piemēram, Ripple, uzreiz aizver un bloķē lietotni vai, ja izvēlaties, to maskē vai izdzēš visu. Tas pats var notikt, ja neatverat lietotni jūsu izvēlēto dienu skaitu, pēc tam, kad izvēlētajiem kontaktiem nosūtīts jūsu iepriekš uzrakstīts ziņojums.</li>
+      <li>Aizsegprofils ar saviem kontaktiem atveras ar otru paroli – gadījumam, ja jūs piespiež atvērt lietotni.</li>
+      <li>Maskēta kā kalkulators, piezīmju vai laika apstākļu lietotne, tā patiešām tā arī darbojas un atveras tikai tad, ja pareizajā vietā ievadīts pareizais kods.</li>
+      <li>Tastatūrai tiek lūgts nemācīties no tā, ko rakstāt lietotnē, lai jūsu vārdi nenonāktu tās vārdnīcā vai tās ražotāja mākonī.</li>
+      <li>Ekrānuzņēmumi un priekšskatījums nesen izmantoto lietotņu sarakstā ir bloķēti, un sākuma ekrānā lietotne var izskatīties kā kalkulators, piezīmju vai laika apstākļu lietotne.</li>
+      <li>Ziņojumi var pazust no abiem tālruņiem pēc katrai sarunai saskaņota laika, un sarunas var paslēpt aiz koda. Lietotne nekad nepasaka, vai kods ir pareizs.</li>
+      <li>Lietotne brīdina, kad kontakts sāk jaunu sesiju, kamēr vecā vēl tika izmantota, kas var nozīmēt, ka kādam citam ir viņa atslēgas.</li>
+      <li>Atrašanās vieta, laiks, ierīce un citi slēptie dati pirms sūtīšanas tiek noņemti no attēliem. Ja tas neizdodas, attēls netiek nosūtīts.</li>
+      <li>Attēlus var uzņemt lietotnē, tiem nenonākot galerijā, un sejas pirms sūtīšanas tiek atrastas un aizsegtas tālrunī; jebko citu var aizsegt manuāli.</li>
+      <li>Video tādā formātā, kādā tos ieraksta tālruņi (MP4, MOV, 3GP), arī zaudē atrašanās vietu, ierīci un datumus, un tādi celiņi kā GPS tiek izmesti. Ja video nevar attīrīt, lietotne pajautā, pirms to nosūta tādu, kāds tas ir.</li>
+      <li>Saņemtie faili nekad netiek paši atvērti citā lietotnē. Sarunā tiek rādīti tikai attēli, mazā izmērā.</li>
+      <li>Paziņojumi tikai pasaka, ka ir pienācis ziņojums, ja vien neizvēlaties rādīt vārdus un tekstu.</li>
+      <li>Eksportēts profils tiek šifrēts ar AES-256-GCM ar atslēgu, kas atvasināta no jūsu paroles ar Argon2id, kas padara minēšanu lēnu.</li>
+    </ul>
+    <h2>Kas vēl nav aizsargāts</h2>
+    <ul>
+      <li><strong>Nozagtas ilgtermiņa atslēgas.</strong> Ratchet atgūstas no nokopētas sesijas, bet ne no šī: tas, kuram ir tālruņa ilgtermiņa atslēgas, var sākt jaunas sesijas īpašnieka vārdā, līdz profils tiek aizstāts. Lietotne brīdina, kad tas notiek, kamēr tika izmantota veca sesija, bet nevar atšķirt zagli no jaunas instalācijas.</li>
+      <li><strong>Slēptie dati citos failos.</strong> Citi video, PDF, GIF un dokumenti tiek sūtīti tādi, kādi tie ir. Lietotne to pasaka pirms sūtīšanas.</li>
+      <li><strong>Faili, kurus atverat vai saglabājat.</strong> Lietotne, ar kuru atverat failu, var to paturēt, un saglabāta kopija nav šifrēta.</li>
+      <li><strong>Pieprasījumus var pārpludināt.</strong> Kāds, kam ir jūsu kods, var izdomāt jebkādu skaitu sūtītāju un izsmelt ierobežojumus, kas neļauj citiem sūtīt pieprasījumus. Ja tā notiek, izslēdziet atvērtos pieprasījumus un izsniedziet ielūgumus.</li>
+      <li><strong>Attēli no pārbaudītiem kontaktiem tiek dekodēti, tiklīdz tie pienāk.</strong> Kontakts varētu izmantot Android attēlu dekodētāja kļūdu pret jums. Iestatot automātiskās lejupielādes uz „Nekad”, jūs izlemjat par katru failu.</li>
+      <li><strong>Vārdus un attēlus var atdarināt.</strong> Kontakts jebkurā brīdī var mainīt savējos, pat uz kāda cita jūsu paziņas. Atslēgas pirkstu nospiedumu nokopēt nevar, un vārds, ko kontaktam piešķirat paši, saglabājas.</li>
+      <li><strong>Jūsu ziņojumu vēsture.</strong> Sarunas paliek tālrunī, līdz noņemat kontaktu, ja vien ziņojumi nav iestatīti pazust. Kamēr lietotne darbojas aiz sava bloķēšanas ekrāna, tās atslēga ir atmiņā, tāpēc kāds, kurš var nolasīt tālruņa atmiņu, var tās izlasīt. Tikai „Bloķēt tūlīt” vai restartēšana noņem atslēgu.</li>
+      <li><strong>Maskēta lietotne nav neredzama.</strong> Sistēmas iestatījumos tā joprojām redzama ar savu īsto nosaukumu, un ārkārtas PIN neko nevar izdarīt pret agrāk izveidotu kopiju.</li>
+      <li><strong>Citi savienojumi atklāj vairāk nekā Tor.</strong> Wi-Fi un Bluetooth parāda tuvumā esošiem cilvēkiem, ka lietotne tiek izmantota. Tiešie savienojumi parāda jūsu IP adresi jūsu kontaktam un tīkla operatoriem. Ja tas jums ir risks, izmantojiet tikai Tor.</li>
+      <li><strong>Sūtītāja autentifikācija nav postkvantu.</strong> Nākotnes kvantu dators varētu viltot ziņojumus.</li>
+      <li><strong>Jūsu tiešsaistes statuss ir redzams</strong> ikvienam, kurš zina jūsu onion vai I2P adresi.</li>
+      <li><strong>Ziņojumu garums un laiks ir slēpti tikai daļēji.</strong> Papildinājums slēpj precīzu garumu, bet ne to, vai ziņojums ir garš vai kad tas nosūtīts.</li>
+      <li><strong>Jūsu Tor adreses atslēga tiek glabāta bez šīs papildu šifrēšanas</strong>, jo Tor tā jānolasa. Android to sargā no citām lietotnēm. Tas, kurš to iegūst, var pārņemt jūsu adresi, bet nevar lasīt jūsu ziņojumus vai uzdoties par jums.</li>
+      <li><strong>Eksportēts profils ir tik drošs, cik droša ir tā parole.</strong> Ikviens, kam ir fails un parole, var to izlasīt un rīkoties jūsu vārdā.</li>
+      <li><strong>Kompromitēts tālrunis</strong> var atklāt visu, ko lietotne var parādīt.</li>
+      <li><strong>No rokas rokā nodota lietotne</strong> var būt mainīta kopija, ja tā nenāk tieši no tālruņa, kuram uzticaties. Salīdziniet tās sertifikātu ar to, kas norādīts lejupielādes lapā.</li>
+    </ul>
+    <h2>Droša kontaktu pievienošana</h2>
+    <p>Kontakts tiek uzskatīts par nepārbaudītu, līdz esat pārbaudījuši, kurš ir aiz atslēgām. Noskenējiet kodu tieši no viņa tālruņa, kad esat kopā, vai salīdziniet drošības numuru klātienē vai zvanā: tas, kurš var nomainīt kodu ceļā, var nomainīt arī cilvēku aiz tā.</p>
+    <p>Ja vēlāk noskenējat kodu ar citām atslēgām vai pievienojat kādu, kurš izmanto pārbaudīta kontakta adresi, lietotne jūs brīdina, un kontakts atkal kļūst nepārbaudīts.</p>

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Private messages, straight from phone to phone</h1>
+          <p>Onion Messenger is a peer-to-peer messenger for Android. Text, pictures and files travel through Tor directly to the other person. No server in between, no phone number, no account.</p>
+          <p class="actions"><a class="button" href="download.html">Get the beta</a> <a class="button" href="{play}">Get it on Google Play</a> <a class="quiet" href="app.html">See the app</a> <a class="quiet" href="security.html">How it protects you</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Like any messenger, minus the middleman</h2>
+        <p class="lead">Most apps hand your messages to a company's server. Here the two phones find each other and talk directly. If your contact is offline, the message waits on your phone and leaves when they are back.</p>
+        <p>The app is free software, with its <a href="{repository}">source code on GitHub</a>. It comes in eleven languages: English, German, French, Spanish, Portuguese, Russian, Chinese, Korean, Japanese, Arabic and Persian. The translations still need review by native speakers.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>What it does</h2>
+      <dl class="features">
+        <div><dt>Hides where you are</dt><dd>Over Tor, neither side learns the other's IP address. Bridges help where Tor is blocked, and I2P offers a second way.</dd></div>
+        <div><dt>Works without internet</dt><dd>Phones on the same Wi-Fi network, or within a few metres over Bluetooth, can talk directly.</dd></div>
+        <div><dt>Encrypts with two methods at once</dt><dd>X25519 and the post-quantum ML-KEM-768 work together. An attacker has to break both to read a message.</dd></div>
+        <div><dt>Changes keys all the time</dt><dd>A Double Ratchet gives every message its own key, so a copied key does not open the rest of the conversation.</dd></div>
+        <div><dt>Sends files of any kind</dt><dd>Up to 100 MB, encrypted, and resumed if the connection drops. The place and other hidden details are removed from pictures first.</dd></div>
+        <div><dt>Calls with voice and video</dt><dd>Straight to the other phone, over Tor too. You can change your voice, and faces are covered as they are filmed.</dd></div>
+        <div><dt>Lets you check who it is</dt><dd>You add people with a QR code that contains a fingerprint of their keys. A safety number, the same on both phones, confirms that nobody is in between.</dd></div>
+        <div><dt>Keeps strangers at the door</dt><dd>New people send a request and learn nothing until you accept. Let in only those you invited, if you prefer, and block anyone for good.</dd></div>
+        <div><dt>Keeps your profile yours</dt><dd>Export it to an encrypted file and carry on after a reinstall or on a new phone, with the same contacts and address.</dd></div>
+        <div><dt>Goes direct if you ask</dt><dd>Direct connections are faster but reveal your IP address. They are off until you allow them, contact by contact.</dd></div>
+        <div><dt>Passes from hand to hand</dt><dd>Where the site is blocked, a friend's phone can send you the app without internet, with Quick Share or Bluetooth.</dd></div>
+        <div><dt>Keeps quiet</dt><dd>Notifications only say that a message has arrived, unless you choose to show names and text.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Three steps to the first message</h2>
+        <ol class="steps">
+          <li><strong>Choose a name.</strong> The app makes your keys and your own onion address on the phone.</li>
+          <li><strong>Share your code.</strong> The other person scans it, and you accept their request. Nobody can write to you before that.</li>
+          <li><strong>Write.</strong> The app picks a connection that works, encrypts the message and delivers it.</li>
+        </ol>
+        <p><a href="architecture.html">Follow a message in detail</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Do both phones have to be online?</summary><p>Yes, at the same time, because no server keeps the message. Connecting through Tor can take from a few seconds to a couple of minutes. The app stays connected in the background, which uses some battery.</p></details>
+        <details><summary>Why do messages arrive late when the screen is off?</summary><p>Your phone has probably put the app to sleep to save battery. Open Settings, “Running in the background”, and allow the app to stay awake. On Samsung phones, also add it to the apps that never sleep, under the background usage limits in the battery settings.</p></details>
+        <details><summary>Do I need another app for Tor or I2P?</summary><p>No. Both are built in. Where Tor is blocked, choose automatic bridges in the settings: the app asks the Tor Project which ones work in your country, and tells you on the chat list when Tor cannot connect. You can also pick obfs4 or Snowflake, or enter your own.</p></details>
+        <details><summary>Can I download it?</summary><p>Yes, as an experimental beta for Android 8.0 or later. The <a href="download.html">download page</a> explains how to install it, and the <a href="roadmap.html">roadmap</a> lists what is missing. The app is free software under the GNU General Public License, version 3.</p></details>
+        <details><summary>Can I rely on it if secrecy is vital?</summary><p>No. Nobody independent has reviewed it so far. The <a href="security.html">security page</a> says what is protected and what is not.</p></details>
+      </div>
+    </section>

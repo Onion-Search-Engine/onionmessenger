@@ -1,0 +1,27 @@
+
+    <h1>Betayı indirin</h1>
+    <p class="lead">Android 8.0 veya üstü için {version} sürümü, yaklaşık {apk_size}. Her iki kişinin de uygulamaya ihtiyacı var.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">APK'yı indirin</a> <a class="button" href="{play}">Google Play'den edinin</a> <a href="{release}">Sürüm notları</a> <a href="{repository}">Kaynak kodu</a></p>
+    <h2>Hangisini seçmeli</h2>
+    <p>APK her zaman en yeni sürümdür ve ne Google Play ne de bir Google hesabı gerektirir. Google Play'de uygulama açık testtedir: her uygulama gibi kurulur ve güncellenir, ancak yeni sürümler oraya Google'ın incelemesinden sonra, daha geç ulaşır ve Google uygulamayı kurduğunuzu bilir. İkisi de aynı sertifikayla imzalanmıştır; bu yüzden yenisi daha eski olmadığı sürece verilerinizi kaybetmeden birinden diğerine geçebilirsiniz.</p>
+    <h2>APK'yı kurun</h2>
+    <ol>
+      <li><strong>Dosyayı telefonunuza indirin.</strong> Bu sayfayı telefonda açın ve “APK'yı indirin”e dokunun. Dosya GitHub'dan gelir. Tarayıcınız bu dosya türü hakkında uyarabilir. Nasıl denetleyeceğinizi aşağıda okuyabilirsiniz.</li>
+      <li><strong>Dosyayı açın</strong>: bildirimden veya İndirilenler klasöründen.</li>
+      <li><strong>Kuruluma izin verin.</strong> Dosya Play Store'dan gelmediği için Android, tarayıcınızın veya dosya yöneticinizin uygulama kurup kuramayacağını sorar. Açılan ayarlarda bunu etkinleştirin, sonra geri dönün. Daha sonra yeniden kapatabilirsiniz.</li>
+      <li><strong>Android geliştiricinin doğrulanmadığı konusunda uyarırsa</strong>, önce bir ayarı değiştirmenizi ve bir gün beklemenizi isteyebilir. Ekranda söylenenleri izleyin.</li>
+      <li><strong>Onion Messenger'ı açın ve bir profil oluşturun.</strong> Arka planda çalışmayla ilgili ekranı izleyin, yoksa mesajlar geç gelir. Samsung telefonlarda uygulamayı hiç uyumayan uygulamalara da ekleyin.</li>
+    </ol>
+    <h2>Güncel tutun</h2>
+    <p>APK'dan kurulduğunda uygulama kendini güncellemez. Ayarlar'da “Yeni sürümler”, hiçbir şey indirmeden günde bir kez Tor üzerinden yeni sürümleri arayıp size haber verebilir; aksi halde ara sıra <a href="{repository}/releases">sürümler sayfasına</a> bakın. Yeni bir sürüm eskisinin üzerine kurulur ve verilerinizi korur. Yine de profilinizi zaman zaman dışa aktarın.</p>
+    <h2>Dosyayı denetleyin</h2>
+    <p>İndirdiğiniz dosyanın SHA-256 değeri şu olmalıdır:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Tüm sürümlerimiz aynı sertifikayla imzalanır. Onun SHA-256 değeri:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android, başka bir sertifikayla imzalanmış bir güncellemeyi reddeder.</p>
+    <h2>Uygulamaya sahip birinden alın</h2>
+    <p>Bu sitenin veya GitHub'ın engellendiği yerlerde, uygulamaya zaten sahip olan biri onu internet olmadan size iletebilir: Ayarlar'da “Uygulamayı paylaş”, kurulum dosyasını Quick Share, Bluetooth veya bir sohbet aracılığıyla gönderir. Yalnızca güvendiğiniz birinden kabul edin ve yukarıdaki sertifikayı onun ekranında görünenle karşılaştırın. Yukarıda anlatıldığı gibi, 2. adımdan itibaren kurun.</p>
+    <h2>Ne olduğunu bize anlatın</h2>
+    <p>Bu sürüm iki telefonda denendi. Sizin telefonunuzda bir şey çalışmıyorsa telefon modeli ve Android sürümüyle birlikte <a href="{repository}/issues">bir issue açın</a>. Herkes okuyabildiği için kişi kodlarını, adları ve mesajları eklemeyin. Güvenlik açıkları için <a href="contact.html">iletişim sayfasındaki</a> adresi kullanın.</p>

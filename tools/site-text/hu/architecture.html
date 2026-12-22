@@ -1,0 +1,45 @@
+
+    <h1>Hogyan működik</h1>
+    <p class="lead">Az alkalmazás rétegekből épül fel. Csak a legalsó tud a hálózatról, így más hálózatok is hozzáadhatók a titkosítás, a névjegyek vagy a felület megváltoztatása nélkül.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Réteg</th><th>Mit csinál</th></tr></thead>
+      <tbody>
+        <tr><td>Felület</td><td>Profil, névjegyek, QR-kódok és csevegés</td></tr>
+        <tr><td>Üzenetküldő</td><td>Sorba állítja, titkosítja, elküldi, újrapróbálja, fogadja és tárolja az üzeneteket és fájlokat</td></tr>
+        <tr><td>Titkosítás</td><td>Identitáskulcsok, titkosított kapcsolatok és egy Double Ratchet-munkamenet minden névjeggyel</td></tr>
+        <tr><td>Átvitel</td><td>Bájtokat mozgat két eszköz között: Tor, I2P, Wi-Fi, Bluetooth vagy közvetlen IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Kapcsolatok</h2>
+    <p>Kezdetben csak a Tor van bekapcsolva. Ha több kapcsolat is eléri a partnert, az alkalmazás ebben a sorrendben próbálja őket.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Kapcsolat</th><th>Hol működik</th><th>Mit láthatnak mások</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Ugyanazon a hálózaton, internet nélkül is</td><td>A hálózaton lévők látják, hogy használod az alkalmazást</td></tr>
+        <tr><td>Bluetooth</td><td>Néhány méteren belül, Android 10-en vagy újabbon</td><td>A közelben lévők látják, hogy valaki használja az alkalmazást</td></tr>
+        <tr><td>Közvetlen IP</td><td>Ha legalább az egyik fél elérhető az internetről</td><td>A partnered és a köztetek lévő hálózatok mindkét IP-címet látják</td></tr>
+        <tr><td>Tor</td><td>Bárhol, ahol van internet</td><td>A hálózatod látja, hogy Tort használsz</td></tr>
+        <tr><td>I2P</td><td>Bárhol, ahol van internet</td><td>A hálózatod és az I2P-routerek, amelyekhez csatlakozol, látják, hogy I2P-t használsz</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ahol a Tor tiltva van, az alkalmazás hidakat használhat. Automatikus hidakkal megkérdezi a Tor Project Moat szolgáltatását, ahogy a Tor Browser is, hogy mely hidak működnek az országodban: obfs4, Snowflake, WebTunnel vagy meek. A kérés egy tartalomszolgáltató hálózaton lévő webhely látogatásának álcázza magát, és egészen a Tor Projectig titkosított. Ha egy hídtípus néhány percen belül nem kapcsolódik, az alkalmazás a következővel próbálkozik. A beépített obfs4- és Snowflake-hidak és a saját hídsoraid is működnek. Ha egyetlen híd sem válaszol, vár, és híd nélkül soha nem csatlakozik a Torhoz.</p>
+    <p>Az I2P-hez nem kell másik alkalmazás: a routere ebben fut. Nem teszi közzé az IP-címedet az I2P-címtárban, és nem továbbít forgalmat másoknak.</p>
+    <h2>Névjegykódok</h2>
+    <p>Egy névjegykód egy nevet, típussal ellátott címek listáját, például <code>tor:….onion</code>, és mindkét nyilvános kulcs SHA-256 ujjlenyomatát tartalmazza. Már az ML-KEM kulcs egymagában is több mint egy kilobájt, ami kényelmetlen QR-kódot eredményezne, ezért a kulcsok az első kapcsolatfelvételkor töltődnek le, és használat előtt az ujjlenyomattal ellenőrzi őket.</p>
+    <h2>Kapcsolatfelvételi kérések</h2>
+    <p>Aki hozzáadja a kódodat, kérést küld neked a nevével, a címeivel, a kulcsaival és, ha szeretné, egy rövid üzenettel. A kérés neked van titkosítva, és bizonyítja, hogy a kulcsok az övéi. A telefonod visszaigazolja, hogy megérkezett, és ugyanazt a választ adja, akár megtartja, figyelmen kívül hagyja vagy letiltja a kérést.</p>
+    <p>Egy feladó naponta háromszor kérhet, mindenki együtt óránként tízszer, és legfeljebb harminc várakozhat. A meghívó egy véletlenszerű tokent tartalmazó kód, amely egyszer átjut ezeken a korlátokon, 24 órán belül. A meghívó nélküli kéréseket kikapcsolhatod.</p>
+    <h2>Üzenet küldése</h2>
+    <ol>
+      <li>Az üzenet egy titkosított sorba kerül a küldő telefonján.</li>
+      <li>Az alkalmazás az első működő kapcsolaton csatlakozik a címzetthez, és ideiglenes kulcsokkal titkosítja azt a kapcsolatot.</li>
+      <li>Az első kapcsolatfelvételkor az alkalmazás letölti a címzett nyilvános kulcsait, és ellenőrzi az ujjlenyomatukat. A címzett bizonyítja, hogy nála vannak a hozzájuk tartozó privát kulcsok, mielőtt a küldő elárulná, ki ő.</li>
+      <li>Az üzenetet a kettejük közötti munkamenet következő kulcsával titkosítja, és elküldi. Ha még nincs munkamenet, vagy az egyik fél elvesztette, itt indul egy új.</li>
+      <li>A címzett alkalmazása visszafejti, tárolja és visszaigazolja. Csak ekkor kerül ki a sorból.</li>
+    </ol>
+    <h2>Fájl küldése</h2>
+    <p>A küldő telefonja titkosított másolatot készít egy véletlenszerű kulccsal, és egy üzenetben felajánlja, amely tartalmazza a kulcsot, a nevet és a méretet. A címzett alkalmazása ezután 64 KiB-os blokkokban letölti a fájlt, és mindegyiket ellenőrzi. Ha megszakad a kapcsolat, a következő hiányzó blokkal folytatja. A szöveges üzenetek a blokkok között érkeznek meg.</p>
+    <p>Az általad választott méret feletti fájlokat és az ellenőrizetlen partnerektől érkező összes fájlt csak akkor tölti le, ha kéred. Mindkét telefon titkosítva tárolja a fájlokat, és egy fájl megnyitása darabonként fejti vissza, anélkül hogy lemezre írná.</p>
+    <h2>Ha valami megváltozik vagy nem sikerül</h2>
+    <p>Ha a saját címeid vagy a képed megváltozik, a névjegyeid ugyanígy értesülnek róla. Az IP-címed csak azokhoz a partnerekhez jut el, akiknek engedélyezed.</p>
+    <p>Ha bármelyik lépés nem sikerül, az alkalmazás újrapróbálja, először néhány másodperc múlva, később tízpercenként. Azoktól, akiket nem fogadtál el, az üzeneteket elutasítja.</p>

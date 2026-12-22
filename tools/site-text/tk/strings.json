@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Umumy syn",
+    "download.html": "Ýükläp almak",
+    "app.html": "Programma",
+    "architecture.html": "Nähili işleýär",
+    "security.html": "Howpsuzlyk",
+    "roadmap.html": "Ýol kartasy",
+    "contact.html": "Habarlaşmak"
+  },
+  "nav_label": "Esasy menýu",
+  "language_label": "Dil",
+  "skip": "Mazmuna geçmek",
+  "warning": "<strong>Synag beta wersiýasy, barlanmadyk.</strong> Bu programmany, şol sanda onuň şifrlemesini, hiç kim garaşsyz barlamady. Howpsuzlygyňyz gizlinlige bagly bolan ýerde ony ulanmaň.",
+  "translation_note": "Bu terjime. Eger iňlis dilindäki wersiýadan tapawutlanýan bolsa, iňlis dilindäki wersiýa güýje eýedir.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>GPL, 3-nji wersiýa boýunça erkin programma üpjünçiligi: <a href=\"{repository}\">çeşme kody</a>.<br>Tor Project bilen baglanyşykly däl.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Habarlaşmak we hukuk maglumatlary</a> · <a href=\"privacy.html\">Gizlinlik syýasaty</a><br>Bu saýt hiç hili skript işletmeýär, kuki goýmaýar we başga ýerden hiç zat ýüklemeýär.</p>",
+  "rings_title": "Üç gatlagyň içindäki hat: ulgam, şifrlenen birikme we Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi ýa-da Bluetooth",
+  "phones": {
+    "chats": "Onion Messenger-de söhbetdeşlikleriň sanawy, Tor arkaly birikdirilen",
+    "chat": "Hatlar, bir resminama we bir surat bolan söhbetdeşlik",
+    "connections": "Birikme sazlamalary: Tor, I2P, gönüden-göni IP, Bluetooth we Wi-Fi"
+  },
+  "shot_alt": "Android üçin Onion Messenger, ekran: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Başlamak", "lead": "Telefon belgisi ýok, hasap ýok. Bir at ýeterlik."},
+      {"title": "Gürleşmek", "lead": "Tekst, suratlar we 100 MB-a çenli faýllar."},
+      {"title": "Telefonyňyz elinizden alynsa", "lead": "Telefon başga biriniň elindäki pursat üçin gorag."},
+      {"title": "Özüňize laýyklaşdyryň", "lead": "Her saýlaw gizlinligiňiz üçin nämäni aňladýandygyny aýdýar."}
+    ],
+    "captions": {
+      "welcome": ["Hoş geldiňiz", "Bir at saýlaň ýa-da öň eksport eden profiliňizi import ediň."],
+      "my-code": ["Meniň kodum", "QR koduňyzy kontakta görkeziň ýa-da tekst hökmünde paýlaşyň."],
+      "add-contact": ["Kontakt goşmak", "Onuň koduny skanirläň ýa-da goýuň we haýyşyňyz bilen birnäçe söz iberiň."],
+      "requests": ["Kontakt haýyşlary", "Kabul ediň, ret ediň ýa-da bloklaň. Siz kabul edýänçäňiz beýleki adam hiç zat bilmeýär."],
+      "invitation": ["Çakylyklar", "24 sagadyň içinde bir haýyş üçin işleýän kod."],
+      "verify": ["Kontakty tassyklamak", "Kim bilen gürleşýändigiňize ynanmak üçin iki telefondaky belgini deňeşdiriň."],
+      "chats": ["Söhbetdeşlikler", "Kontaktlaryňyz we olaryň soňky haty, ýokarda bolsa ulanylýan birikmeler."],
+      "chat": ["Söhbetdeşlik", "Her hat garaşýandygyny ýa-da gowşurylandygyny görkezýär. Alan suratlaryňyz söhbetdeşlikde görünýär."],
+      "send-file": ["Faýl ibermek", "Telefondan bir zat çykmazdan öň programma gizlin maglumatlara näme boljakdygyny aýdýar."],
+      "open-file": ["Faýly açmak", "Siz aýtmasaňyz, hiç zat başga programmada açylmaýar."],
+      "emoji": ["Emoji", "Olary hat meýdanyndan saýlaň. Olar her telefonda birmeňzeş görünýär we hiç zat ýüklenmeýär."],
+      "chats-dark": ["Garaňky tema", "Telefonyňyzyň sazlamasyna eýerýär."],
+      "contact": ["Kontakt maglumatlary", "Kontaktyň adyny üýtgediň, ony tassyklaň ýa-da aýyryň."],
+      "disappearing": ["Ýitýän hatlar", "Her söhbetdeşlik üçin kontakt bilen ylalaşylýar. Söhbetdeşligi kodyň aňyrsynda gizläp hem bolýar."],
+      "voice": ["Sesli hatlar", "Ibermezden öň sesiňizi telefonda üýtgediň: aýal, erkek, çaga, ýogyn ýa-da robot. Ilki diňläň."],
+      "call": ["Sesli jaňlar", "Gönüden-göni beýleki telefona, Tor arkaly hem. Jaň wagtynda sesiňizi üýtgedip bolýar."],
+      "video-call": ["Wideo jaňlar", "Siz açýançaňyz kamera öçük durýar. Şekil telefondan çykmazdan öň ýüzler ýapylýar."],
+      "privacy": ["Gulp we gizlinlik", "Programmanyň paroly, hemme zady pozýan gyssagly PIN we bloklanan ekran suratlary."],
+      "disguise": ["Gizlenen nyşan", "Programma kalkulýator, bellikler ýa-da howa maglumaty programmasy bolup görünip biler."],
+      "lock": ["Gulply", "Gulp ekranynda hiç zat munuň haýsy programmadygyny aýtmaýar."],
+      "settings": ["Sazlamalar", "Hemme zat bir menýuda, her bölümde häzirki saýlaw bilen."],
+      "connections": ["Birikmeler", "Her biri nämäni açýandygyny aýdýar. Başda diňe Tor açyk."],
+      "profile": ["Profil", "Islege bagly surat, kontaktlaryňyza şifrlenip iberilýär."],
+      "background": ["Fonda işlemek", "Programmanyň näme üçin oýa durmalydygy we muňa nähili rugsat bermelidigi."],
+      "data": ["Maglumatlar we ýüklemeler", "Suratlar, wideolar we ses ibermezden öň telefonda kiçeldilýär, gizlin maglumatlar aýrylýar."],
+      "check": ["Birikmäni barlamak", "Telefonyň eýýäm bilýänlerine görä hatlara näme päsgel berip biler. Barlag üçin hiç zat iberilmeýär."],
+      "guide": ["Howpsuzlyk gollanmasy", "Howp astyndaky adamlar üçin gysga maslahatlar, internetsiz okalýar, on bir dilde."],
+      "backup": ["Ätiýaçlyk nusga", "Profiliňizi parol bilen goralýan faýla eksport ediň we başga telefonda import ediň."],
+      "share-app": ["Programmany paýlaşmak", "Gurnama faýlyny internetsiz beriň ýa-da bu saýta ýoly görkeziň."],
+      "calculator": ["Işleýän kalkulýator", "Gizlenende programma hakyky kalkulýator bolup açylýar. Dogry kod, soňra “=” söhbetdeşlikleriňizi açýar."],
+      "cover": ["Ýüzleri ýapmak", "Ýüzler telefonda tapylýar we bulançaklandyrylýar; başga islendik zady ýapmak üçin barmagyňyzy onuň üstünden süýşüriň."],
+      "updates": ["Täze wersiýalar", "Isleseňiz, programma olary günde bir gezek Tor arkaly gözleýär. Hiç zat ýüklenmeýär."],
+      "chats-arabic": ["On bir dil", "Arap we pars dilleri sagdan çepe okalýar."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: Tor arkaly şahsy peer-to-peer messenjer",
+      "description": "Serwersiz, hasapsyz we telefon belgisiz Android üçin şahsy messenjer. Şifrlenen hatlar we faýllar Tor, I2P ýa-da Bluetooth arkaly telefondan telefona barýar."
+    },
+    "download.html": {
+      "title": "Android üçin beta wersiýany ýükläp alyň | Onion Messenger",
+      "description": "Android 8.0 ýa-da täzeräk üçin Onion Messenger-iň beta wersiýasyny ýükläp alyň, gurnaň we faýly onuň SHA-256 bahasy hem gol çekiş sertifikaty bilen barlaň."
+    },
+    "app.html": {
+      "title": "Ekran suratlary we mümkinçilikler | Android üçin Onion Messenger",
+      "description": "Android üçin Onion Messenger-i görüň: söhbetdeşlikler, faýl ibermek, kontaktlaryň QR kodlary, Tor we I2P birikmeleri, şifrlenen ätiýaçlyk nusga we on bir dil."
+    },
+    "architecture.html": {
+      "title": "Tor arkaly peer-to-peer habarlaşma nähili işleýär | Onion Messenger",
+      "description": "Onion Messenger hatlary we faýllary serwersiz, Tor, I2P, Wi-Fi, Bluetooth ýa-da gönüden-göni IP arkaly iki telefonyň arasynda nähili gowşurýar."
+    },
+    "security.html": {
+      "title": "Howpsuzlyk: ML-KEM-768 bilen Double Ratchet | Onion Messenger",
+      "description": "Onion Messenger nämäni goraýar we nämäni goramaýar: Double Ratchet, kwantdan soňky ML-KEM-768 bilen X25519, şifrlenen saklamak we belli çäklendirmeler."
+    },
+    "roadmap.html": {
+      "title": "Ýol kartasy | Onion Messenger",
+      "description": "Onion Messenger-de şu gün näme işleýär, kimdir biri oňa bil baglamazdan öň näme bolmaly we soňra näme meýilleşdirilýär."
+    },
+    "contact.html": {
+      "title": "Habarlaşmak we hukuk maglumatlary | Onion Messenger",
+      "description": "Onion Messenger-iň aňyrsyndaky kompaniýa Onion Search Engine LLC bilen habarlaşyň ýa-da gowşaklyk barada habar beriň."
+    },
+    "privacy.html": {
+      "title": "Gizlinlik syýasaty | Onion Messenger",
+      "description": "Onion Messenger-iň serweri, hasaby we yzarlaýjylary ýok. Telefonyňyzda näme galýar, beýlekiler näme alýar we her rugsat näme üçin."
+    }
+  },
+  "not_found": {
+    "title": "Sahypa tapylmady | Onion Messenger",
+    "description": "Bu sahypa ýok.",
+    "body": "\n    <div class=\"page-head\"><h1>Sahypa tapylmady</h1>\n    <p class=\"lead\">Bu salgyda hiç zat ýok. <a href=\"index.html\">Umumy syna</a> ýa-da <a href=\"download.html\">ýükläp almak sahypasyna</a> geçiň.</p></div>\n"
+  }
+}

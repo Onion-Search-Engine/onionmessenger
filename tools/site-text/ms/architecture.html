@@ -1,0 +1,45 @@
+
+    <h1>Cara ia berfungsi</h1>
+    <p class="lead">Aplikasi ini dibina secara berlapis. Hanya lapisan paling bawah yang mengenali rangkaian, jadi rangkaian lain boleh ditambah tanpa mengubah penyulitan, kenalan atau antara muka.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Lapisan</th><th>Apa yang ia lakukan</th></tr></thead>
+      <tbody>
+        <tr><td>Antara muka</td><td>Profil, kenalan, kod QR dan sembang</td></tr>
+        <tr><td>Pesanan</td><td>Membuat baris gilir, menyulitkan, menghantar, mencuba semula, menerima dan menyimpan mesej dan fail</td></tr>
+        <tr><td>Penyulitan</td><td>Kunci identiti, sambungan yang disulitkan, dan sesi Double Ratchet dengan setiap kenalan</td></tr>
+        <tr><td>Pengangkutan</td><td>Memindahkan bait antara dua peranti: Tor, I2P, Wi-Fi, Bluetooth atau IP langsung</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Sambungan</h2>
+    <p>Pada mulanya hanya Tor yang hidup. Apabila beberapa sambungan dapat mencapai seorang kenalan, aplikasi mencubanya mengikut susunan ini.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Sambungan</th><th>Di mana ia berfungsi</th><th>Apa yang orang lain boleh lihat</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Pada rangkaian yang sama, walaupun tanpa internet</td><td>Orang lain pada rangkaian itu melihat bahawa anda menggunakan aplikasi ini</td></tr>
+        <tr><td>Bluetooth</td><td>Dalam jarak beberapa meter, pada Android 10 atau lebih baharu</td><td>Orang berdekatan melihat bahawa seseorang menggunakan aplikasi ini</td></tr>
+        <tr><td>IP langsung</td><td>Jika sekurang-kurangnya satu pihak boleh dicapai dari internet</td><td>Kenalan anda dan rangkaian di antaranya melihat kedua-dua alamat IP</td></tr>
+        <tr><td>Tor</td><td>Di mana-mana sahaja yang ada internet</td><td>Rangkaian anda melihat bahawa anda menggunakan Tor</td></tr>
+        <tr><td>I2P</td><td>Di mana-mana sahaja yang ada internet</td><td>Rangkaian anda dan penghala I2P yang anda sambungi melihat bahawa anda menggunakan I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Di tempat Tor disekat, aplikasi boleh menggunakan jambatan. Dengan jambatan automatik, ia bertanya kepada perkhidmatan Moat milik Tor Project, seperti yang dilakukan Tor Browser, jambatan mana yang berfungsi di negara anda: obfs4, Snowflake, WebTunnel atau meek. Permintaan ini disamarkan sebagai lawatan ke laman pada rangkaian penghantaran kandungan, dan disulitkan sepanjang jalan hingga ke Tor Project. Jika satu jenis jambatan tidak bersambung dalam beberapa minit, aplikasi mencuba jenis seterusnya. Jambatan obfs4 dan Snowflake terbina dalam serta baris jambatan anda sendiri juga berfungsi. Jika tiada jambatan yang menjawab, ia menunggu, dan tidak pernah bersambung ke Tor tanpa jambatan.</p>
+    <p>I2P tidak memerlukan aplikasi lain: penghalanya berjalan di dalam aplikasi ini. Ia tidak menerbitkan alamat IP anda dalam direktori I2P, dan tidak membawa trafik untuk orang lain.</p>
+    <h2>Kod kenalan</h2>
+    <p>Kod kenalan mengandungi nama, senarai alamat bertaip seperti <code>tor:….onion</code>, dan cap jari SHA-256 bagi kedua-dua kunci awam. Kunci ML-KEM sahaja melebihi satu kilobait, yang menjadikan kod QR sukar digunakan, jadi kunci dimuat turun pada hubungan pertama dan disemak dengan cap jari sebelum digunakan.</p>
+    <h2>Permintaan kenalan</h2>
+    <p>Sesiapa yang menambah kod anda menghantar permintaan kepada anda dengan nama, alamat, kunci mereka dan, jika mahu, mesej ringkas. Permintaan ini disulitkan untuk anda dan membuktikan bahawa kunci itu milik mereka. Telefon anda mengesahkan bahawa ia telah tiba, dan memberi jawapan yang sama sama ada permintaan itu disimpan, diabaikan atau disekat.</p>
+    <p>Seorang penghantar boleh meminta tiga kali sehari, dan kesemuanya bersama sepuluh kali sejam, dengan paling banyak tiga puluh yang menunggu. Jemputan ialah kod dengan token rawak yang melepasi had ini sekali, dalam masa 24 jam. Anda boleh mematikan permintaan tanpa jemputan.</p>
+    <h2>Menghantar mesej</h2>
+    <ol>
+      <li>Mesej disimpan dalam baris gilir yang disulitkan pada telefon penghantar.</li>
+      <li>Aplikasi bersambung kepada penerima melalui sambungan pertama yang berfungsi, dan menyulitkan sambungan itu dengan kunci sementara.</li>
+      <li>Pada hubungan pertama, aplikasi memuat turun kunci awam penerima dan menyemak cap jarinya. Penerima membuktikan bahawa ia memegang kunci peribadi yang sepadan sebelum penghantar menyatakan siapa dirinya.</li>
+      <li>Mesej disulitkan dengan kunci seterusnya dalam sesi antara kedua-duanya, lalu dihantar. Jika belum ada sesi, atau satu pihak telah kehilangannya, sesi baharu bermula di sini.</li>
+      <li>Aplikasi penerima menyahsulitkannya, menyimpannya dan mengesahkan. Hanya selepas itu ia keluar dari baris gilir.</li>
+    </ol>
+    <h2>Menghantar fail</h2>
+    <p>Telefon penghantar membuat salinan yang disulitkan dengan kunci rawak, dan menawarkannya dalam mesej yang mengandungi kunci, nama dan saiz. Aplikasi penerima kemudian mengambil fail dalam blok 64 KiB dan menyemak setiap satu. Jika sambungan terputus, ia meneruskan dengan blok seterusnya yang belum ada. Mesej teks dihantar di antara blok.</p>
+    <p>Fail yang melebihi saiz yang anda pilih, dan semua fail daripada kenalan yang belum disahkan, hanya diambil apabila anda memintanya. Kedua-dua telefon menyimpan fail dalam keadaan disulitkan, dan membukanya akan menyahsulitkannya sedikit demi sedikit, tanpa menulisnya ke storan.</p>
+    <h2>Apabila sesuatu berubah atau gagal</h2>
+    <p>Apabila alamat atau gambar anda berubah, kenalan anda dimaklumkan dengan cara yang sama. Alamat IP anda hanya dihantar kepada kenalan yang anda benarkan.</p>
+    <p>Jika mana-mana langkah gagal, aplikasi mencuba lagi, mula-mula selepas beberapa saat dan kemudian setiap sepuluh minit. Mesej daripada orang yang belum anda terima akan ditolak.</p>

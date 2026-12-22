@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Missatges privats, directament de telèfon a telèfon</h1>
+          <p>Onion Messenger és una aplicació de missatgeria d’igual a igual per a Android. Els textos, les imatges i els fitxers viatgen per Tor directament fins a l’altra persona. Cap servidor entremig, cap número de telèfon, cap compte.</p>
+          <p class="actions"><a class="button" href="download.html">Aconsegueix la beta</a> <a class="button" href="{play}">Disponible a Google Play</a> <a class="quiet" href="app.html">Mira l’aplicació</a> <a class="quiet" href="security.html">Com et protegeix</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Com qualsevol missatgeria, però sense intermediaris</h2>
+        <p class="lead">La majoria d’aplicacions lliuren els teus missatges al servidor d’una empresa. Aquí els dos telèfons es troben i parlen directament. Si el teu contacte no està connectat, el missatge espera al teu telèfon i surt quan torna.</p>
+        <p>L’aplicació és programari lliure, amb el seu <a href="{repository}">codi font a GitHub</a>. Està disponible en onze llengües: anglès, alemany, francès, castellà, portuguès, rus, xinès, coreà, japonès, àrab i persa. Les traduccions encara les han de revisar parlants nadius.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Què fa</h2>
+      <dl class="features">
+        <div><dt>Amaga on ets</dt><dd>Per Tor, cap de les dues parts no coneix l’adreça IP de l’altra. Els ponts ajuden on Tor està bloquejat, i I2P ofereix un segon camí.</dd></div>
+        <div><dt>Funciona sense internet</dt><dd>Els telèfons a la mateixa xarxa Wi-Fi, o a pocs metres per Bluetooth, poden parlar directament.</dd></div>
+        <div><dt>Xifra amb dos mètodes alhora</dt><dd>X25519 i el postquàntic ML-KEM-768 treballen junts. Un atacant ha de trencar tots dos per llegir un missatge.</dd></div>
+        <div><dt>Canvia de claus contínuament</dt><dd>Un Double Ratchet dona a cada missatge la seva pròpia clau, de manera que una clau copiada no obre la resta de la conversa.</dd></div>
+        <div><dt>Envia fitxers de qualsevol tipus</dt><dd>Fins a 100 MB, xifrats, i es reprenen si la connexió cau. Abans es treuen de les imatges el lloc i altres dades amagades.</dd></div>
+        <div><dt>Truca amb veu i vídeo</dt><dd>Directament a l’altre telèfon, també per Tor. Pots canviar la veu, i les cares es tapen mentre es filmen.</dd></div>
+        <div><dt>Et deixa comprovar qui és</dt><dd>Afegeixes les persones amb un codi QR que conté una empremta de les seves claus. Un número de seguretat, igual als dos telèfons, confirma que ningú no s’ha posat entremig.</dd></div>
+        <div><dt>Deixa els desconeguts a la porta</dt><dd>Les persones noves envien una sol·licitud i no en saben res fins que acceptes. Si ho prefereixes, deixa entrar només qui has convidat, i bloqueja qui vulguis per sempre.</dd></div>
+        <div><dt>El teu perfil continua sent teu</dt><dd>Exporta’l a un fitxer xifrat i continua després de reinstal·lar o en un telèfon nou, amb els mateixos contactes i la mateixa adreça.</dd></div>
+        <div><dt>Va directe si ho demanes</dt><dd>Les connexions directes són més ràpides però revelen la teva adreça IP. Estan desactivades fins que les permets, contacte per contacte.</dd></div>
+        <div><dt>Passa de mà en mà</dt><dd>On el web està bloquejat, el telèfon d’un amic et pot enviar l’aplicació sense internet, amb Quick Share o Bluetooth.</dd></div>
+        <div><dt>És discreta</dt><dd>Les notificacions només diuen que ha arribat un missatge, tret que triïs mostrar noms i text.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tres passos fins al primer missatge</h2>
+        <ol class="steps">
+          <li><strong>Tria un nom.</strong> L’aplicació crea les teves claus i la teva pròpia adreça onion al telèfon.</li>
+          <li><strong>Comparteix el teu codi.</strong> L’altra persona l’escaneja, i tu acceptes la seva sol·licitud. Abans d’això ningú no et pot escriure.</li>
+          <li><strong>Escriu.</strong> L’aplicació tria una connexió que funcioni, xifra el missatge i el lliura.</li>
+        </ol>
+        <p><a href="architecture.html">Segueix un missatge en detall</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Preguntes</h2>
+      <div class="faq">
+        <details open><summary>Cal que tots dos telèfons estiguin connectats?</summary><p>Sí, alhora, perquè cap servidor no guarda el missatge. Connectar-se per Tor pot trigar des d’uns segons fins a un parell de minuts. L’aplicació continua connectada en segon pla, cosa que gasta una mica de bateria.</p></details>
+        <details><summary>Per què els missatges arriben tard quan la pantalla està apagada?</summary><p>Probablement el telèfon ha posat l’aplicació en repòs per estalviar bateria. Obre Configuració, «Funcionament en segon pla», i permet que l’aplicació continuï activa. Als telèfons Samsung, afegeix-la també a les aplicacions que no entren mai en repòs, als límits d’ús en segon pla de la configuració de la bateria.</p></details>
+        <details><summary>Necessito una altra aplicació per a Tor o I2P?</summary><p>No. Tots dos hi vénen integrats. On Tor està bloquejat, tria els ponts automàtics a la configuració: l’aplicació pregunta al Tor Project quins funcionen al teu país, i t’avisa a la llista de xats quan Tor no es pot connectar. També pots triar obfs4 o Snowflake, o introduir els teus.</p></details>
+        <details><summary>La puc baixar?</summary><p>Sí, com a beta experimental per a Android 8.0 o posterior. La <a href="download.html">pàgina de baixada</a> explica com instal·lar-la, i el <a href="roadmap.html">full de ruta</a> enumera què hi falta. L’aplicació és programari lliure sota la GNU General Public License, versió 3.</p></details>
+        <details><summary>M’hi puc refiar si el secret és vital?</summary><p>No. Fins ara ningú d’independent no l’ha revisada. La <a href="security.html">pàgina de seguretat</a> diu què està protegit i què no.</p></details>
+      </div>
+    </section>

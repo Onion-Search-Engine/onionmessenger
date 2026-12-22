@@ -1,0 +1,27 @@
+
+    <h1>Baixe o beta</h1>
+    <p class="lead">Versão {version} para Android 8.0 ou mais recente, cerca de {apk_size}. As duas pessoas precisam do app.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Baixar o APK</a> <a class="button" href="{play}">Disponível no Google Play</a> <a href="{release}">Notas da versão</a> <a href="{repository}">Código-fonte</a></p>
+    <h2>Qual escolher</h2>
+    <p>O APK é sempre a versão mais nova, e não precisa do Google Play nem de uma conta Google. No Google Play o app está em teste aberto: ele é instalado e atualizado como qualquer outro app, mas as novas versões chegam lá mais tarde, depois da análise do Google, e o Google fica sabendo que você o instalou. Os dois são assinados com o mesmo certificado, então você pode trocar de um para o outro sem perder os seus dados, desde que o novo não seja mais antigo.</p>
+    <h2>Instale o APK</h2>
+    <ol>
+      <li><strong>Baixe o arquivo no seu celular.</strong> Abra esta página nele e toque em “Baixar o APK”. O arquivo vem do GitHub. O seu navegador pode avisar sobre esse tipo de arquivo. Mais abaixo você pode ler como conferi-lo.</li>
+      <li><strong>Abra-o</strong> pela notificação ou pela pasta Downloads.</li>
+      <li><strong>Permita a instalação.</strong> O arquivo não vem da Play Store, então o Android pergunta se o seu navegador ou gerenciador de arquivos pode instalar apps. Ative isso nas configurações que se abrem e depois volte. Você pode desativar de novo depois.</li>
+      <li><strong>Se o Android avisar que o desenvolvedor não está verificado</strong>, ele pode pedir primeiro que você mude uma configuração e espere um dia. Siga o que aparece na tela.</li>
+      <li><strong>Abra o Onion Messenger e crie um perfil.</strong> Siga a tela sobre o funcionamento em segundo plano, senão as mensagens vão chegar atrasadas. Nos celulares Samsung, adicione também o app aos que nunca dormem.</li>
+    </ol>
+    <h2>Mantenha-o atualizado</h2>
+    <p>Instalado pelo APK, o app não se atualiza sozinho. Em Configurações, “Novas versões” pode procurá-las uma vez por dia pelo Tor e avisar você, sem baixar nada; caso contrário, dê uma olhada de vez em quando na <a href="{repository}/releases">página de versões</a>. Uma versão nova é instalada por cima da antiga e mantém os seus dados. Mesmo assim, exporte o seu perfil de vez em quando.</p>
+    <h2>Confira o arquivo</h2>
+    <p>O SHA-256 do arquivo que você baixou deve ser:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Todas as nossas versões são assinadas com o mesmo certificado. O SHA-256 dele é:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>O Android recusa uma atualização assinada com outro certificado.</p>
+    <h2>Receba de alguém que já tem</h2>
+    <p>Onde este site ou o GitHub estiverem bloqueados, alguém que já tem o app pode passá-lo para você sem internet: em Configurações, “Compartilhar o aplicativo” envia o arquivo de instalação por Quick Share, Bluetooth ou uma conversa. Aceite só de alguém em quem você confia, e compare o certificado acima com o que aparece na tela da pessoa. Instale como descrito acima, a partir do passo 2.</p>
+    <h2>Conte para nós o que acontece</h2>
+    <p>Esta versão foi testada em dois celulares. Se algo não funcionar no seu, <a href="{repository}/issues">abra uma issue</a> com o modelo do celular e a versão do Android. Não inclua códigos de contato, nomes nem mensagens, porque todo mundo pode ler. Para vulnerabilidades, use o endereço da <a href="contact.html">página de contato</a>.</p>

@@ -1,0 +1,36 @@
+
+    <h1>Pravilnik o zasebnosti</h1>
+    <p class="lead">Aplikacija nima našega strežnika in nima računov ter nam ne pošilja ničesar. Ni statistike, oglasov, sledilnikov ali samodejnih poročil o zrušitvah.</p>
+    <p>Velja za aplikacijo Onion Messenger za Android in njeno spletno mesto onionmessenger.org. Nazadnje spremenjeno 18. decembra 2026, za različico 0.20.0.</p>
+    <h2>Kaj ostane na vašem telefonu</h2>
+    <p>Vaše ime, slika, ključi, stiki, sporočila, datoteke in nastavitve so shranjeni samo na vašem telefonu. Aplikacija jih šifrira, razen ključa vašega naslova Tor, predpomnilnikov Tor in I2P ter izbranega jezika, ki jih druge aplikacije ne morejo brati. Če nastavite geslo aplikacije, je šifriranje odvisno tudi od njega. Androidova lastna varnostna kopija je za to aplikacijo izklopljena. PIN za nujne primere, če ga nastavite, vse to izbriše, prav tako, če tako izberete, preveč napačnih gesel zapored, gumb za paniko ali neodpiranje aplikacije toliko dni, kot ste izbrali. Nadomestni profil je shranjen na enak način, ločeno od vašega. Beležke v prikriti aplikaciji za beležke in mesto v prikriti aplikaciji za vreme so šifrirani samo s Keystore telefona, ker so prikazani pred geslom; aplikacija za vreme nikogar ne sprašuje, njene vrednosti pa so izmišljene. Sporočila, nastavljena, da izginejo, se z vašega telefona izbrišejo, ko jim poteče čas, s telefona vašega stika pa jih izbriše njegova aplikacija.</p>
+    <p>Odstranitev stika izbriše pogovor z vašega telefona. Odstranitev aplikacije izbriše vse. Izvoženi profili in datoteke, shranjene drugje, ostanejo tam, kamor ste jih dali.</p>
+    <p>Slike, videi in glasovna sporočila se pred pošiljanjem zmanjšajo na vašem telefonu, razen če izberete pošiljanje izvirnika. Video, ki se zmanjšuje, je ves čas zmanjševanja shranjen nešifriran, berljiv samo za aplikacijo, in takoj zatem izbrisan, ali ob naslednjem zagonu, če je bila aplikacija medtem ustavljena. Enako velja za video, posnet s kamero aplikacije: nikoli ni shranjen v galerijo in se izbriše, ko je poslan ali zavržen. Obrazi v videih se iščejo in zakrivajo samo na vašem telefonu. Preverjanje povezave in varnostni vodnik uporabljata samo to, kar je na vašem telefonu: preverjanje bere, kar Android že ve o omrežju, nastavitvah baterije in uri, in ne pošlje ničesar.</p>
+    <h2>Kaj prejmejo drugi</h2>
+    <ul>
+      <li><strong>Vaši stiki</strong> prejmejo vaše ime, vašo sliko, če ste jo izbrali, vaše naslove, javne ključe in to, kar jim pošljete. Obdržijo svojo kopijo. Ne vi ne mi je ne moremo izbrisati.</li>
+      <li><strong>Nekdo, čigar kodo dodate,</strong> prejme prošnjo z vašim imenom, naslovi, javnimi ključi in sporočilom, ki ga napišete zraven, tudi če je ne sprejme. Izveste le, če jo sprejme.</li>
+      <li><strong>Omrežja, ki jih uporabljate,</strong> prenašajo šifrirane podatke. Prek Tor ali I2P vaš ponudnik interneta vidi, da uporabljate to omrežje, ne pa, s kom se pogovarjate. Prostovoljci, ki upravljajo ta omrežja in mostove, so od nas neodvisni. Ob prvem zagonu I2P prenese seznam usmerjevalnikov s svojih javnih strežnikov.</li>
+      <li><strong>Pri samodejnih mostovih</strong> aplikacija vsakih nekaj dni ali ko se noben ne poveže vpraša storitev mostov Tor Project, kateri mostovi delujejo v vaši državi, in pri katerem koli mostu enkrat na teden prenese svežo kopijo javnih mostov. Zahteva gre prek omrežja za dostavo vsebin, ki vidi vaš naslov IP, ne pa vsebine. Tor Project vidi vaš naslov IP in vrste mostov, ki jih aplikacija lahko uporabi, nič pa o vas ali vaših stikih.</li>
+      <li><strong>Če vklopite iskanje novih različic</strong>, ki je na začetku izklopljeno, aplikacija enkrat na dan prek Tor vpraša GitHub, katere različice so bile objavljene. GitHub vidi zahtevo iz omrežja Tor, ne vašega naslova IP. Nič se ne prenese.</li>
+      <li><strong>Če predate svoje mostove</strong>, oseba ali aplikacija, ki ji jih date, prejme vrstice mostov.</li>
+      <li><strong>Prek Wi-Fi in Bluetooth</strong> ljudje v bližini lahko vidijo, da nekdo uporablja aplikacijo.</li>
+      <li><strong>Pri neposrednih povezavah</strong>, ki so izklopljene, dokler jih za stik ne dovolite, ta stik in omrežja vmes vidijo vaš naslov IP.</li>
+      <li><strong>Aplikacije, s katerimi odprete datoteko,</strong> prejmejo to datoteko.</li>
+    </ul>
+    <h2>Dovoljenja</h2>
+    <ul>
+      <li><strong>Mikrofon:</strong> samo med snemanjem glasovnega sporočila ali med klicem. Posnetek ostane v pomnilniku, spremeni se, če ste izbrali drug glas, shrani pa se samo to, kar pošljete, šifrirano kot vsaka poslana datoteka. Zvok klica se pošilja sproti, kot se govori, šifriran, in se nikoli ne shrani; klepet ohrani samo, kdaj je bil klic in koliko časa je trajal. Med klicem Android kaže, da je mikrofon v uporabi, da deluje tudi pri izklopljenem zaslonu.</li>
+      <li><strong>Kamera:</strong> za skeniranje kod stikov in za fotografiranje v klepetu, ko to zahtevate. Slike ostanejo v pomnilniku, dokler jih ne pošljete, nato so shranjene šifrirane kot vsaka poslana datoteka in nikoli ne gredo v galerijo. Med klicem samo potem, ko vklopite kamero, in samo dokler je aplikacija na zaslonu: slika je zakrita, kot ste izbrali, poslana sproti med snemanjem, šifrirana, in se nikoli ne shrani.</li>
+      <li><strong>Bluetooth</strong> in na Androidu 11 ali starejšem <strong>lokacija</strong>, ki jo te različice zahtevajo za iskanje naprav Bluetooth: samo če vklopite Bluetooth. Aplikacija ne ugotavlja vaše lokacije.</li>
+      <li><strong>Obvestila:</strong> da vam sporočijo nova sporočila in klice. Dohodni klic se lahko pokaže čez zaklenjeni zaslon, brez imena klicatelja, dokler ni sprejet ali se ne konča.</li>
+      <li><strong>Zagon ob vklopu telefona:</strong> samo za nadaljnje preverjanje, ali aplikacija ni bila odprta toliko dni, kot ste izbrali. Brez te izbire ne počne ničesar.</li>
+      <li><strong>Omrežje in uporaba v ozadju:</strong> za pošiljanje in prejemanje sporočil. Aplikacija vpraša, preden je izvzeta iz optimizacije baterije, in deluje tudi brez tega, čeprav lahko sporočila takrat zamujajo.</li>
+    </ul>
+    <h2>Spletno mesto</h2>
+    <p>Spletno mesto ne izvaja lastnih skriptov, ne nastavlja piškotkov in ne nalaga ničesar z drugih mest. Dostavlja ga Cloudflare, ki prejme naslove IP obiskovalcev in strani, ki jih zahtevajo, ter jih posreduje našemu strežniku. Če Cloudflare sumi napad, lahko pokaže lastno preverjanje, s skriptom in piškotkom.</p>
+    <p>Prenosi in izvorna koda so na GitHub, ki prejme enake vrste podatkov, ko odprete njegove strani. Enako Google, če sledite povezavi na Google Play, in če aplikacijo namestite od tam, ve, da ste jo namestili.</p>
+    <h2>Če nam pišete</h2>
+    <p>Prejmemo vaš e-poštni naslov in to, kar napišete, in ju uporabimo, da vam odgovorimo.</p>
+    <h2>Stik</h2>
+    <p>{company}, {street}, New York, NY 10016, United States. E-poštni naslov je na <a href="contact.html">strani za stik</a>.</p>

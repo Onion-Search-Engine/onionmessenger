@@ -1,0 +1,45 @@
+
+    <h1>Hvernig það virkar</h1>
+    <p class="lead">Appið er byggt í lögum. Aðeins neðsta lagið veit af netinu, svo hægt er að bæta við öðrum netum án þess að breyta dulkóðun, tengiliðum eða viðmóti.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Lag</th><th>Hvað það gerir</th></tr></thead>
+      <tbody>
+        <tr><td>Viðmót</td><td>Prófíll, tengiliðir, QR-kóðar og spjall</td></tr>
+        <tr><td>Skilaboð</td><td>Setur í biðröð, dulkóðar, sendir, reynir aftur, tekur við og geymir skilaboð og skrár</td></tr>
+        <tr><td>Dulkóðun</td><td>Auðkennislyklar, dulkóðaðar tengingar og Double Ratchet-lota við hvern tengilið</td></tr>
+        <tr><td>Flutningur</td><td>Flytur bæti milli tveggja tækja: Tor, I2P, Wi-Fi, Bluetooth eða beint IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Tengingar</h2>
+    <p>Í fyrstu er aðeins kveikt á Tor. Þegar fleiri en ein tenging nær til tengiliðar reynir appið þær í þessari röð.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Tenging</th><th>Hvar hún virkar</th><th>Hvað aðrir geta séð</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Á sama neti, jafnvel án internets</td><td>Aðrir á netinu sjá að þú notar appið</td></tr>
+        <tr><td>Bluetooth</td><td>Innan nokkurra metra, á Android 10 eða nýrra</td><td>Fólk í grenndinni sér að einhver notar appið</td></tr>
+        <tr><td>Beint IP</td><td>Ef ná má til að minnsta kosti annars aðilans af internetinu</td><td>Tengiliðurinn þinn og netin á milli sjá báðar IP-tölurnar</td></tr>
+        <tr><td>Tor</td><td>Alls staðar þar sem er internet</td><td>Netið þitt sér að þú notar Tor</td></tr>
+        <tr><td>I2P</td><td>Alls staðar þar sem er internet</td><td>Netið þitt og I2P-beinarnir sem þú tengist sjá að þú notar I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Þar sem lokað er á Tor getur appið notað brýr. Með sjálfvirkum brúm spyr það Moat-þjónustu Tor Project, eins og Tor Browser gerir, hvaða brýr virka í þínu landi: obfs4, Snowflake, WebTunnel eða meek. Beiðnin er dulbúin sem heimsókn á vef á efnisdreifineti (CDN) og dulkóðuð alla leið til Tor Project. Ef ein tegund brúar tengist ekki innan nokkurra mínútna reynir appið þá næstu. Innbyggðar obfs4- og Snowflake-brýr og þínar eigin brúarlínur virka líka. Ef engin brú svarar bíður appið, og tengist aldrei Tor án brúar.</p>
+    <p>I2P þarf ekkert annað app: beinir þess keyrir inni í þessu appi. Hann birtir ekki IP-töluna þína í I2P-skránni og flytur enga umferð fyrir aðra.</p>
+    <h2>Tengiliðakóðar</h2>
+    <p>Tengiliðakóði inniheldur nafn, lista yfir vistföng með tegund, svo sem <code>tor:….onion</code>, og SHA-256-fingrafar beggja opinberu lyklanna. ML-KEM-lykillinn einn er yfir eitt kílóbæti, sem gerir QR-kóðann óþjálan, svo lyklunum er hlaðið niður við fyrstu snertingu og þeir bornir saman við fingrafarið fyrir notkun.</p>
+    <h2>Tengiliðabeiðnir</h2>
+    <p>Sá sem bætir kóðanum þínum við sendir þér beiðni með nafni sínu, vistföngum, lyklum og, ef viðkomandi vill, stuttum skilaboðum. Hún er dulkóðuð til þín og sannar að lyklarnir tilheyri sendandanum. Síminn þinn staðfestir að hún hafi borist, og gefur sama svar hvort sem beiðnin er geymd, hunsuð eða útilokuð.</p>
+    <p>Einn sendandi getur spurt þrisvar á dag, og allir saman tíu sinnum á klukkustund, með í mesta lagi þrjátíu í bið. Boð er kóði með handahófskenndu tóki sem kemst einu sinni fram hjá þessum takmörkunum, innan 24 klukkustunda. Þú getur slökkt á beiðnum án boðs.</p>
+    <h2>Að senda skilaboð</h2>
+    <ol>
+      <li>Skilaboðin eru vistuð í dulkóðaðri biðröð í síma sendandans.</li>
+      <li>Appið tengist viðtakandanum um fyrstu tengingu sem virkar og dulkóðar þá tengingu með tímabundnum lyklum.</li>
+      <li>Við fyrstu snertingu sækir appið opinbera lykla viðtakandans og athugar fingrafar þeirra. Viðtakandinn sannar að hann hafi samsvarandi einkalykla áður en sendandinn segir hver hann er.</li>
+      <li>Skilaboðin eru dulkóðuð með næsta lykli lotunnar milli aðilanna tveggja og send. Ef engin lota er til enn, eða annar aðilinn hefur glatað henni, hefst ný hér.</li>
+      <li>App viðtakandans afkóðar þau, geymir þau og staðfestir. Fyrst þá fara þau úr biðröðinni.</li>
+    </ol>
+    <h2>Að senda skrá</h2>
+    <p>Sími sendandans býr til dulkóðað afrit undir handahófskenndum lykli og býður það í skilaboðum sem innihalda lykilinn, nafnið og stærðina. App viðtakandans sækir svo skrána í 64 KiB bútum og athugar hvern og einn. Ef tengingin rofnar heldur það áfram með næsta bút sem vantar. Textaskilaboð berast á milli bútanna.</p>
+    <p>Skrár yfir stærð sem þú velur, og allar skrár frá óstaðfestum tengiliðum, eru aðeins sóttar þegar þú biður um þær. Báðir símar geyma skrár dulkóðaðar, og þegar ein er opnuð er hún afkóðuð bút fyrir bút, án þess að vera skrifuð á diskinn.</p>
+    <h2>Þegar eitthvað breytist eða bregst</h2>
+    <p>Þegar þín eigin vistföng eða myndin þín breytast fá tengiliðir þínir að vita það á sama hátt. IP-talan þín fer aðeins til tengiliða sem þú leyfir.</p>
+    <p>Ef eitthvert skref mistekst reynir appið aftur, fyrst eftir nokkrar sekúndur og síðar á tíu mínútna fresti. Skilaboðum frá fólki sem þú hefur ekki samþykkt er hafnað.</p>

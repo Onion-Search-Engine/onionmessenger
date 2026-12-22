@@ -1,0 +1,55 @@
+
+    <h1>Mô hình bảo mật</h1>
+    {warning}
+    <h2>Mã hóa</h2>
+    <p>Mỗi kết nối được mã hóa toàn bộ bằng các khóa X25519 và ML-KEM-768 tạm thời, giúp giấu ai đang nói chuyện với ai trên những mạng không tự làm việc đó. Bên trong, hai người có một phiên hoạt động giống Double Ratchet mà Signal đã công bố, được viết lại từ đầu cho ứng dụng này:</p>
+    <ul>
+      <li><strong>Mỗi tin nhắn có khóa AES-256-GCM riêng.</strong> Khóa được tạo từ khóa trước đó rồi bị xóa, nên một phiên bị sao chép không mở được các tin nhắn đã đọc trước đó.</li>
+      <li><strong>Mỗi lần đổi chiều mang lại khóa mới.</strong> Ai đã sao chép một phiên sẽ lại bị khóa ngoài sau một lượt trao đổi.</li>
+      <li><strong>Cả hai loại khóa mỗi lần.</strong> Ở chỗ đặc tả dùng X25519, ứng dụng này trộn thêm ML-KEM-768, để chống chịu được máy tính lượng tử trong tương lai.</li>
+    </ul>
+    <p>Một phiên bắt đầu với các khóa dùng một lần mà điện thoại người nhận tạo ngay tại chỗ, cùng với các khóa dài hạn của cả hai bên. Mỗi tệp được mã hóa bằng một khóa ngẫu nhiên riêng, khóa này được gửi bên trong một tin nhắn.</p>
+    <h2>Những gì được bảo vệ</h2>
+    <ul>
+      <li>Qua Tor hoặc I2P, người theo dõi mạng của bạn thấy rằng bạn dùng nó, nhưng không thấy bạn nói chuyện với ai hay nói gì.</li>
+      <li>Tin nhắn bị ghi lại vẫn không đọc được trừ khi cả X25519 và ML-KEM-768 đều bị phá, ngay cả khi các khóa dài hạn của điện thoại bị đánh cắp sau này.</li>
+      <li>Người lạ có mã của bạn chỉ có thể gửi yêu cầu, và không biết gì cho đến khi bạn chấp nhận. Họ không thể giả làm một trong các liên hệ của bạn, vì họ không có khóa của người đó.</li>
+      <li>Tệp và ảnh từ các liên hệ bạn chưa xác minh không bao giờ được tải về hay hiển thị trừ khi bạn yêu cầu.</li>
+      <li>Khóa, liên hệ, ảnh, cài đặt và tin nhắn được mã hóa hai lần trên điện thoại: bằng một khóa do Android Keystore giữ, và bằng một khóa dữ liệu được bảo vệ bởi mật khẩu ứng dụng tùy chọn thông qua Argon2id. Sau “Khóa ngay” hoặc khởi động lại, không có gì đọc được nếu không có mật khẩu.</li>
+      <li>Mã PIN khẩn cấp tùy chọn, nhập thay cho mật khẩu, xóa ngay mọi thứ trong ứng dụng và khiến nó trông như vừa được cài đặt. Nhập sai mật khẩu quá nhiều lần liên tiếp cũng vậy, nếu bạn chọn một giới hạn.</li>
+      <li>Một ô hoảng loạn trong cài đặt nhanh, và các ứng dụng hoảng loạn như Ripple, đóng và khóa ứng dụng ngay lập tức, hoặc, nếu bạn chọn, ngụy trang nó hay xóa mọi thứ. Việc không mở ứng dụng trong số ngày bạn chọn cũng vậy, sau khi gửi một tin nhắn bạn đã viết sẵn đến những liên hệ được chọn.</li>
+      <li>Một hồ sơ che chắn, với các liên hệ riêng, mở bằng mật khẩu thứ hai, cho trường hợp bạn bị buộc phải mở ứng dụng.</li>
+      <li>Khi ngụy trang thành máy tính, ghi chú hoặc ứng dụng thời tiết, ứng dụng hoạt động đúng như vậy, và chỉ mở khi nhập đúng mã vào đúng chỗ.</li>
+      <li>Bàn phím được yêu cầu không học từ những gì bạn gõ trong ứng dụng, để lời của bạn không lọt vào từ điển của nó hay đám mây của hãng làm ra nó.</li>
+      <li>Ảnh chụp màn hình và bản xem trước trong danh sách ứng dụng gần đây bị chặn, và ứng dụng có thể hiện trên màn hình chính như máy tính, ghi chú hoặc ứng dụng thời tiết.</li>
+      <li>Tin nhắn có thể biến mất khỏi cả hai điện thoại sau một khoảng thời gian thỏa thuận cho từng cuộc trò chuyện, và cuộc trò chuyện có thể được giấu sau một mã. Ứng dụng không bao giờ cho biết một mã có đúng hay không.</li>
+      <li>Ứng dụng cảnh báo khi một liên hệ bắt đầu phiên mới trong khi phiên cũ vẫn đang dùng, điều này có thể có nghĩa là người khác đang có khóa của họ.</li>
+      <li>Vị trí, thời gian, thiết bị và các chi tiết ẩn khác được xóa khỏi ảnh trước khi gửi. Nếu việc đó thất bại, ảnh sẽ không được gửi.</li>
+      <li>Có thể chụp ảnh ngay trong ứng dụng, không đi qua thư viện ảnh, và khuôn mặt được tìm và che trên điện thoại trước khi gửi; bất cứ chỗ nào khác có thể được che bằng tay.</li>
+      <li>Video như điện thoại quay (MP4, MOV, 3GP) cũng bị xóa vị trí, thiết bị và ngày tháng, và các track như GPS bị loại bỏ. Nếu một video không thể làm sạch, ứng dụng hỏi trước khi gửi nó nguyên trạng.</li>
+      <li>Tệp nhận được không bao giờ tự mở trong ứng dụng khác. Chỉ ảnh được hiển thị, ở kích thước nhỏ, trong cuộc trò chuyện.</li>
+      <li>Thông báo chỉ cho biết có tin nhắn đến, trừ khi bạn chọn hiển thị tên và nội dung.</li>
+      <li>Hồ sơ đã xuất được mã hóa bằng AES-256-GCM với một khóa được tạo từ mật khẩu của bạn bằng Argon2id, khiến việc đoán mật khẩu trở nên chậm.</li>
+    </ul>
+    <h2>Những gì chưa được bảo vệ</h2>
+    <ul>
+      <li><strong>Khóa dài hạn bị đánh cắp.</strong> Ratchet phục hồi được khi một phiên bị sao chép, nhưng không phải trường hợp này: ai có khóa dài hạn của một điện thoại có thể bắt đầu phiên mới dưới danh nghĩa chủ nhân cho đến khi hồ sơ được thay thế. Ứng dụng cảnh báo khi điều đó xảy ra lúc một phiên cũ đang được dùng, nhưng không phân biệt được kẻ trộm với một bản cài đặt mới.</li>
+      <li><strong>Chi tiết ẩn trong các tệp khác.</strong> Các video khác, PDF, GIF và tài liệu được gửi nguyên trạng. Ứng dụng báo điều này trước khi gửi.</li>
+      <li><strong>Tệp bạn mở hoặc lưu.</strong> Ứng dụng bạn dùng để mở tệp có thể giữ lại nó, và bản sao đã lưu không được mã hóa.</li>
+      <li><strong>Yêu cầu có thể bị gửi dồn dập.</strong> Ai có mã của bạn có thể tạo ra bao nhiêu người gửi giả cũng được và dùng hết các giới hạn, khiến người khác không thể gửi yêu cầu. Khi đó, hãy tắt yêu cầu mở và phát lời mời.</li>
+      <li><strong>Ảnh từ các liên hệ đã xác minh được giải mã khi đến nơi.</strong> Một lỗi trong bộ giải mã ảnh của Android có thể bị một liên hệ dùng để chống lại bạn. Đặt tải về tự động thành “Không bao giờ” cho phép bạn quyết định với từng tệp.</li>
+      <li><strong>Tên và ảnh có thể bị giả mạo.</strong> Một liên hệ có thể đổi tên và ảnh của họ bất cứ lúc nào, kể cả thành của một người khác mà bạn quen. Dấu vân tay của khóa thì không sao chép được, và tên do chính bạn đặt cho một liên hệ sẽ được giữ nguyên.</li>
+      <li><strong>Lịch sử tin nhắn của bạn.</strong> Các cuộc trò chuyện vẫn nằm trên điện thoại cho đến khi bạn xóa liên hệ, trừ khi tin nhắn được đặt để tự hủy. Khi ứng dụng chạy phía sau màn hình khóa của nó, khóa của nó nằm trong bộ nhớ, nên ai đọc được bộ nhớ điện thoại có thể đọc được chúng. Chỉ “Khóa ngay” hoặc khởi động lại mới xóa khóa đó.</li>
+      <li><strong>Ứng dụng ngụy trang không phải là vô hình.</strong> Cài đặt hệ thống vẫn liệt kê nó bằng tên thật, và mã PIN khẩn cấp không có tác dụng với một bản sao đã được lấy từ trước.</li>
+      <li><strong>Các kết nối khác để lộ nhiều hơn Tor.</strong> Wi-Fi và Bluetooth cho người ở gần thấy rằng ứng dụng đang được dùng. Kết nối trực tiếp để lộ địa chỉ IP của bạn với liên hệ và với các nhà vận hành mạng. Chỉ dùng Tor nếu đó là rủi ro với bạn.</li>
+      <li><strong>Xác thực người gửi chưa phải là hậu lượng tử.</strong> Một máy tính lượng tử trong tương lai có thể giả mạo tin nhắn.</li>
+      <li><strong>Trạng thái trực tuyến của bạn hiển thị</strong> với bất kỳ ai biết địa chỉ onion hoặc I2P của bạn.</li>
+      <li><strong>Độ dài và thời điểm của tin nhắn chỉ được giấu một phần.</strong> Phần đệm giấu độ dài chính xác, nhưng không giấu được tin nhắn dài hay ngắn và được gửi lúc nào.</li>
+      <li><strong>Khóa của địa chỉ Tor của bạn được lưu mà không có lớp mã hóa bổ sung đó</strong>, vì Tor cần đọc nó. Android giữ nó tránh xa các ứng dụng khác. Ai lấy được nó có thể chiếm địa chỉ của bạn, nhưng không đọc được tin nhắn của bạn hay giả làm bạn.</li>
+      <li><strong>Hồ sơ đã xuất chỉ an toàn bằng mật khẩu của nó.</strong> Ai có tệp và mật khẩu đều có thể đọc nó và hành động như bạn.</li>
+      <li><strong>Một điện thoại bị xâm nhập</strong> có thể để lộ mọi thứ mà ứng dụng có thể hiển thị.</li>
+      <li><strong>Ứng dụng được chuyển tay</strong> có thể là một bản sao đã bị sửa nếu nó không đến thẳng từ một điện thoại bạn tin tưởng. Hãy so sánh chứng chỉ của nó với chứng chỉ trên trang tải về.</li>
+    </ul>
+    <h2>Thêm liên hệ một cách an toàn</h2>
+    <p>Một liên hệ được coi là chưa xác minh cho đến khi bạn kiểm tra ai đứng sau các khóa. Hãy quét mã trực tiếp từ điện thoại của họ khi hai người ở cùng nhau, hoặc so sánh mã số an toàn khi gặp mặt hay qua một cuộc gọi: người có thể thay mã khi nó đang được chuyển đi cũng có thể thay người đứng sau mã đó.</p>
+    <p>Nếu sau này bạn quét một mã có khóa khác, hoặc thêm một người dùng địa chỉ của một liên hệ đã xác minh, ứng dụng sẽ cảnh báo bạn và liên hệ đó trở lại trạng thái chưa xác minh.</p>

@@ -1,0 +1,55 @@
+
+    <h1>Beveiligingsmodel</h1>
+    {warning}
+    <h2>Versleuteling</h2>
+    <p>Elke verbinding wordt als geheel versleuteld met tijdelijke X25519- en ML-KEM-768-sleutels, wat verbergt wie er praat op netwerken die dat zelf niet doen. Daarbinnen hebben de twee mensen een sessie die werkt zoals de gepubliceerde Double Ratchet van Signal, voor deze app vanaf nul geschreven:</p>
+    <ul>
+      <li><strong>Elk bericht heeft een eigen AES-256-GCM-sleutel.</strong> Sleutels worden afgeleid van de vorige en daarna gewist, zodat een gekopieerde sessie eerder gelezen berichten niet opent.</li>
+      <li><strong>Elke wisseling van richting brengt nieuwe sleutels.</strong> Wie een sessie heeft gekopieerd, is na één uitwisseling weer buitengesloten.</li>
+      <li><strong>Elke keer beide soorten sleutels.</strong> Waar de specificatie X25519 gebruikt, mengt deze app er ook ML-KEM-768 bij, om stand te houden tegen toekomstige quantumcomputers.</li>
+    </ul>
+    <p>Een sessie begint met eenmalige sleutels die de telefoon van de ontvanger ter plekke maakt, samen met de langetermijnsleutels van beide kanten. Elk bestand wordt versleuteld met een eigen willekeurige sleutel, die binnen een bericht meereist.</p>
+    <h2>Wat beschermd is</h2>
+    <ul>
+      <li>Via Tor of I2P ziet iemand die je netwerk in de gaten houdt dat je het gebruikt, maar niet met wie je praat of wat je zegt.</li>
+      <li>Opgenomen berichten blijven onleesbaar tenzij zowel X25519 als ML-KEM-768 gekraakt zijn, zelfs als de langetermijnsleutels van de telefoon later worden gestolen.</li>
+      <li>Een vreemde die je code heeft, kan alleen een verzoek sturen, en komt niets te weten tot je het accepteert. Diegene kan zich niet voordoen als een van je contacten, want hun sleutels heeft hij niet.</li>
+      <li>Bestanden en foto's van contacten die je niet hebt geverifieerd, worden nooit gedownload of getoond tenzij je erom vraagt.</li>
+      <li>Sleutels, contacten, foto's, instellingen en berichten zijn op de telefoon twee keer versleuteld: met een sleutel die de Android Keystore bewaart, en met een datasleutel die een optioneel app-wachtwoord met Argon2id beschermt. Na “Nu vergrendelen” of een herstart is niets leesbaar zonder het wachtwoord.</li>
+      <li>Een optionele nood-PIN, ingetypt in plaats van het wachtwoord, wist meteen alles in de app en laat hem eruitzien alsof hij net geïnstalleerd is. Te veel verkeerde wachtwoorden achter elkaar kunnen dat ook, als je een limiet kiest.</li>
+      <li>Een paniektegel in de snelle instellingen, en paniek-apps zoals Ripple, sluiten en vergrendelen de app meteen, of, als je dat kiest, vermommen hem of wissen alles. Dat kan ook gebeuren als je de app het gekozen aantal dagen niet opent, nadat een vooraf geschreven bericht naar gekozen contacten is gestuurd.</li>
+      <li>Een dekmantelprofiel, met eigen contacten, opent met een tweede wachtwoord, voor als je gedwongen wordt de app te openen.</li>
+      <li>Vermomd als rekenmachine, notitie-app of weer-app werkt de app ook echt zo, en opent alleen met de juiste code op de juiste plek.</li>
+      <li>Het toetsenbord wordt gevraagd niet te leren van wat je in de app typt, zodat je woorden niet in zijn woordenboek of de cloud van de maker belanden.</li>
+      <li>Schermafbeeldingen en de voorvertoning bij recente apps zijn geblokkeerd, en de app kan op het startscherm verschijnen als rekenmachine, notitie-app of weer-app.</li>
+      <li>Berichten kunnen van beide telefoons verdwijnen na een tijd die per chat wordt afgesproken, en chats kunnen achter een code verborgen worden. De app zegt nooit of een code juist is.</li>
+      <li>De app waarschuwt als een contact een nieuwe sessie begint terwijl de oude nog in gebruik was, wat kan betekenen dat iemand anders hun sleutels heeft.</li>
+      <li>De locatie, de tijd, het apparaat en andere verborgen gegevens worden uit foto's verwijderd voordat ze worden verstuurd. Als dat mislukt, wordt de foto niet verstuurd.</li>
+      <li>Foto's kunnen in de app worden gemaakt, zonder via de galerij te gaan, en gezichten worden voor het versturen op de telefoon gevonden en bedekt; al het andere kan met de hand worden bedekt.</li>
+      <li>Video's zoals telefoons ze opnemen (MP4, MOV, 3GP) verliezen ook de locatie, het apparaat en de datums, en sporen zoals GPS worden weggelaten. Als een video niet kan worden opgeschoond, vraagt de app het voordat hij hem ongewijzigd verstuurt.</li>
+      <li>Ontvangen bestanden worden nooit vanzelf in een andere app geopend. Alleen foto's worden getoond, klein, in de chat.</li>
+      <li>Meldingen zeggen alleen dat er een bericht is binnengekomen, tenzij je kiest om namen en tekst te tonen.</li>
+      <li>Een geëxporteerd profiel is versleuteld met AES-256-GCM met een sleutel die met Argon2id van je wachtwoord is afgeleid, wat raden traag maakt.</li>
+    </ul>
+    <h2>Wat nog niet beschermd is</h2>
+    <ul>
+      <li><strong>Gestolen langetermijnsleutels.</strong> De ratchet herstelt zich van een gekopieerde sessie, niet hiervan: wie de langetermijnsleutels van een telefoon heeft, kan in naam van de eigenaar nieuwe sessies beginnen tot het profiel wordt vervangen. De app waarschuwt als dat gebeurt terwijl een oude sessie in gebruik was, maar kan een dief niet onderscheiden van een nieuwe installatie.</li>
+      <li><strong>Verborgen gegevens in andere bestanden.</strong> Andere video's, PDF's, GIF's en documenten worden ongewijzigd verstuurd. De app zegt dat voor het versturen.</li>
+      <li><strong>Bestanden die je opent of opslaat.</strong> De app waarmee je een bestand opent kan het bewaren, en een opgeslagen kopie is niet versleuteld.</li>
+      <li><strong>Verzoeken kunnen worden overspoeld.</strong> Iemand met je code kan willekeurig veel afzenders verzinnen en de limieten opmaken, waardoor anderen niet meer kunnen vragen. Zet open verzoeken dan uit en geef uitnodigingen.</li>
+      <li><strong>Foto's van geverifieerde contacten worden gedecodeerd zodra ze binnenkomen.</strong> Een fout in de fotodecoder van Android kan door een contact tegen je worden gebruikt. Zet automatische downloads op “Nooit”, dan beslis je per bestand.</li>
+      <li><strong>Namen en foto's kunnen worden nagebootst.</strong> Een contact kan die van zichzelf op elk moment veranderen, zelfs in die van iemand anders die je kent. De vingerafdruk van de sleutel kan niet worden gekopieerd, en een naam die je zelf aan een contact geeft, blijft.</li>
+      <li><strong>Je berichtgeschiedenis.</strong> Gesprekken blijven op de telefoon tot je het contact verwijdert, tenzij berichten zijn ingesteld om te verdwijnen. Zolang de app achter het vergrendelscherm draait, staat de sleutel in het geheugen, dus iemand die het geheugen van de telefoon kan uitlezen, kan ze lezen. Alleen “Nu vergrendelen” of een herstart verwijdert de sleutel.</li>
+      <li><strong>Een vermomde app is niet onzichtbaar.</strong> De systeeminstellingen tonen hem nog steeds onder zijn echte naam, en de nood-PIN doet niets tegen een kopie die eerder is gemaakt.</li>
+      <li><strong>Andere verbindingen onthullen meer dan Tor.</strong> Wi-Fi en Bluetooth laten mensen in de buurt zien dat de app in gebruik is. Directe verbindingen tonen je IP-adres aan je contact en aan netwerkbeheerders. Gebruik alleen Tor als dat voor jou een risico is.</li>
+      <li><strong>De authenticatie van de afzender is niet post-quantum.</strong> Een toekomstige quantumcomputer zou berichten kunnen vervalsen.</li>
+      <li><strong>Je online-status is zichtbaar</strong> voor iedereen die je onion- of I2P-adres kent.</li>
+      <li><strong>Lengte en tijdstip van berichten zijn maar deels verborgen.</strong> Opvulling verbergt de precieze lengte, maar niet of een bericht lang is of wanneer het is verstuurd.</li>
+      <li><strong>De sleutel van je Tor-adres wordt zonder die extra versleuteling opgeslagen</strong>, omdat Tor hem moet kunnen lezen. Android houdt hem weg van andere apps. Wie hem in handen krijgt, kan je adres overnemen, maar kan je berichten niet lezen en zich niet als jou voordoen.</li>
+      <li><strong>Een geëxporteerd profiel is maar zo veilig als het wachtwoord.</strong> Wie het bestand en het wachtwoord heeft, kan het lezen en zich als jou gedragen.</li>
+      <li><strong>Een gecompromitteerde telefoon</strong> kan alles onthullen wat de app kan tonen.</li>
+      <li><strong>Een app die met de hand is doorgegeven</strong> kan een gewijzigde kopie zijn als hij niet rechtstreeks van een telefoon komt die je vertrouwt. Vergelijk het certificaat met dat op de downloadpagina.</li>
+    </ul>
+    <h2>Contacten veilig toevoegen</h2>
+    <p>Een contact geldt als niet geverifieerd tot je hebt gecontroleerd wie er achter de sleutels zit. Scan de code rechtstreeks van hun telefoon als jullie samen zijn, of vergelijk het veiligheidsnummer persoonlijk of tijdens een gesprek: wie een code onderweg kan vervangen, kan ook de persoon erachter vervangen.</p>
+    <p>Als je later een code met andere sleutels scant, of iemand toevoegt die het adres van een geverifieerd contact gebruikt, waarschuwt de app je en wordt het contact weer niet geverifieerd.</p>

@@ -1,0 +1,55 @@
+
+    <h1>Modelul de securitate</h1>
+    {warning}
+    <h2>Criptarea</h2>
+    <p>Fiecare conexiune este criptată în întregime cu chei temporare X25519 și ML-KEM-768, ceea ce ascunde cine vorbește în rețelele care nu fac asta singure. În interiorul ei, cele două persoane au o sesiune care funcționează ca Double Ratchet publicat de Signal, scrisă de la zero pentru această aplicație:</p>
+    <ul>
+      <li><strong>Fiecare mesaj are propria cheie AES-256-GCM.</strong> Cheile sunt derivate din cea dinainte și apoi șterse, așa că o sesiune copiată nu deschide mesajele citite anterior.</li>
+      <li><strong>Fiecare schimbare de direcție aduce chei noi.</strong> Cine a copiat o sesiune este blocat din nou după un schimb.</li>
+      <li><strong>Ambele tipuri de chei de fiecare dată.</strong> Acolo unde specificația folosește X25519, această aplicație adaugă și ML-KEM-768, ca să reziste viitoarelor computere cuantice.</li>
+    </ul>
+    <p>O sesiune începe cu chei de unică folosință pe care telefonul destinatarului le creează pe loc, împreună cu cheile pe termen lung ale ambelor părți. Fiecare fișier este criptat cu propria cheie aleatorie, care călătorește într-un mesaj.</p>
+    <h2>Ce este protejat</h2>
+    <ul>
+      <li>Prin Tor sau I2P, cine îți urmărește rețeaua vede că o folosești, dar nu cu cine vorbești sau ce spui.</li>
+      <li>Mesajele înregistrate rămân ilizibile dacă nu sunt sparte atât X25519, cât și ML-KEM-768, chiar dacă cheile pe termen lung ale telefonului sunt furate mai târziu.</li>
+      <li>Un străin care are codul tău poate doar să trimită o cerere și nu află nimic până nu o accepți. Nu se poate da drept unul dintre contactele tale, ale căror chei nu le are.</li>
+      <li>Fișierele și imaginile de la contacte pe care nu le-ai verificat nu sunt niciodată descărcate sau afișate dacă nu ceri.</li>
+      <li>Cheile, contactele, imaginile, setările și mesajele sunt criptate pe telefon de două ori: cu o cheie păstrată de Android Keystore și cu o cheie de date pe care o parolă opțională a aplicației o protejează cu Argon2id. După „Blochează acum” sau o repornire, nimic nu poate fi citit fără parolă.</li>
+      <li>Un PIN de urgență opțional, tastat în locul parolei, șterge imediat tot din aplicație și o lasă să arate ca nou instalată. La fel pot face prea multe parole greșite la rând, dacă alegi o limită.</li>
+      <li>O dală de panică în setările rapide și aplicații de panică precum Ripple închid și blochează imediat aplicația sau, dacă alegi, o deghizează ori șterg tot. La fel se poate întâmpla dacă nu deschizi aplicația timp de câte zile alegi, după trimiterea unui mesaj scris dinainte către contactele alese.</li>
+      <li>Un profil de acoperire, cu propriile contacte, se deschide cu o a doua parolă, pentru cazul în care ești obligat să deschizi aplicația.</li>
+      <li>Deghizată ca un calculator, o aplicație de notițe sau de vreme, aplicația chiar funcționează ca atare și se deschide doar cu codul corect tastat în locul corect.</li>
+      <li>Tastaturii i se cere să nu învețe din ce tastezi în aplicație, ca să nu-ți ajungă cuvintele în dicționarul ei sau în cloudul producătorului.</li>
+      <li>Capturile de ecran și previzualizarea în aplicațiile recente sunt blocate, iar aplicația poate apărea pe ecranul principal ca un calculator, o aplicație de notițe sau de vreme.</li>
+      <li>Mesajele pot dispărea de pe ambele telefoane după un timp stabilit pentru fiecare conversație, iar conversațiile pot fi ascunse sub un cod. Aplicația nu spune niciodată dacă un cod este corect.</li>
+      <li>Aplicația avertizează când un contact începe o sesiune nouă în timp ce cea veche era încă folosită, ceea ce poate însemna că altcineva îi are cheile.</li>
+      <li>Locul, ora, dispozitivul și alte detalii ascunse sunt eliminate din imagini înainte de trimitere. Dacă asta eșuează, imaginea nu este trimisă.</li>
+      <li>Imaginile pot fi făcute în aplicație, fără să treacă prin galerie, iar fețele sunt găsite și acoperite pe telefon înainte de trimitere; orice altceva poate fi acoperit manual.</li>
+      <li>Videoclipurile în formatul în care le înregistrează telefoanele (MP4, MOV, 3GP) pierd și ele locul, dispozitivul și datele, iar pistele precum GPS sunt eliminate. Dacă un videoclip nu poate fi curățat, aplicația întreabă înainte să-l trimită așa cum este.</li>
+      <li>Fișierele primite nu sunt niciodată deschise singure în altă aplicație. Doar imaginile sunt afișate, mici, în conversație.</li>
+      <li>Notificările spun doar că a sosit un mesaj, dacă nu alegi să arăți nume și text.</li>
+      <li>Un profil exportat este criptat cu AES-256-GCM cu o cheie derivată din parola ta cu Argon2id, ceea ce face ghicirea lentă.</li>
+    </ul>
+    <h2>Ce nu este încă protejat</h2>
+    <ul>
+      <li><strong>Cheile pe termen lung furate.</strong> Ratchet-ul își revine după o sesiune copiată, nu și după asta: cine are cheile pe termen lung ale unui telefon poate începe sesiuni noi în numele proprietarului până când profilul este înlocuit. Aplicația avertizează când se întâmplă asta în timp ce era folosită o sesiune veche, dar nu poate deosebi un hoț de o instalare nouă.</li>
+      <li><strong>Detaliile ascunse din alte fișiere.</strong> Alte videoclipuri, fișiere PDF, GIF și documente sunt trimise așa cum sunt. Aplicația spune asta înainte de trimitere.</li>
+      <li><strong>Fișierele pe care le deschizi sau le salvezi.</strong> Aplicația cu care deschizi un fișier îl poate păstra, iar o copie salvată nu este criptată.</li>
+      <li><strong>Cererile pot fi inundate.</strong> Cineva cu codul tău poate inventa oricâți expeditori și poate epuiza limitele, ceea ce îi împiedică pe alții să ceară. Dacă se întâmplă asta, dezactivează cererile deschise și dă invitații.</li>
+      <li><strong>Imaginile de la contactele verificate sunt decodate când sosesc.</strong> O eroare în decodorul de imagini din Android ar putea fi folosită împotriva ta de un contact. Dacă setezi descărcările automate la „Niciodată”, decizi pentru fiecare fișier.</li>
+      <li><strong>Numele și imaginile pot fi imitate.</strong> Un contact și le poate schimba oricând, chiar și cu ale altcuiva pe care îl cunoști. Amprenta cheii nu poate fi copiată, iar un nume pe care îl dai tu unui contact rămâne.</li>
+      <li><strong>Istoricul mesajelor.</strong> Conversațiile rămân pe telefon până elimini contactul, dacă mesajele nu sunt setate să dispară. Cât timp aplicația rulează în spatele ecranului ei de blocare, cheia ei este în memorie, așa că cineva care poate citi memoria telefonului le poate citi. Doar „Blochează acum” sau o repornire elimină cheia.</li>
+      <li><strong>O aplicație deghizată nu este invizibilă.</strong> Setările sistemului o arată în continuare cu numele ei real, iar PIN-ul de urgență nu face nimic împotriva unei copii făcute înainte.</li>
+      <li><strong>Alte conexiuni dezvăluie mai mult decât Tor.</strong> Wi-Fi și Bluetooth arată oamenilor din apropiere că aplicația este folosită. Conexiunile directe îți arată adresa IP contactului tău și operatorilor de rețea. Folosește doar Tor dacă asta este un risc pentru tine.</li>
+      <li><strong>Autentificarea expeditorului nu este post-cuantică.</strong> Un viitor computer cuantic ar putea falsifica mesaje.</li>
+      <li><strong>Starea ta online este vizibilă</strong> pentru oricine îți știe adresa onion sau I2P.</li>
+      <li><strong>Lungimea și momentul mesajelor sunt ascunse doar parțial.</strong> Completarea ascunde lungimea exactă, dar nu și dacă un mesaj este lung sau când a fost trimis.</li>
+      <li><strong>Cheia adresei tale Tor este stocată fără acea criptare suplimentară</strong>, pentru că Tor trebuie să o citească. Android o ține departe de alte aplicații. Cine o obține îți poate prelua adresa, dar nu îți poate citi mesajele și nu se poate da drept tine.</li>
+      <li><strong>Un profil exportat este la fel de sigur ca parola lui.</strong> Oricine are fișierul și parola îl poate citi și poate acționa în locul tău.</li>
+      <li><strong>Un telefon compromis</strong> poate dezvălui tot ce poate arăta aplicația.</li>
+      <li><strong>O aplicație dată din mână în mână</strong> poate fi o copie modificată dacă nu vine direct de pe un telefon în care ai încredere. Compară certificatul ei cu cel de pe pagina de descărcare.</li>
+    </ul>
+    <h2>Adăugarea sigură a contactelor</h2>
+    <p>Un contact este considerat neverificat până când ai verificat cine se află în spatele cheilor. Scanează codul direct de pe telefonul lui când sunteți împreună sau comparați numărul de siguranță în persoană ori într-un apel: cine poate înlocui un cod pe drum poate înlocui și persoana din spatele lui.</p>
+    <p>Dacă mai târziu scanezi un cod cu alte chei sau adaugi pe cineva care folosește adresa unui contact verificat, aplicația te avertizează, iar contactul devine din nou neverificat.</p>

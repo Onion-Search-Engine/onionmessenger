@@ -1,0 +1,27 @@
+
+    <h1>下載測試版</h1>
+    <p class="lead">版本 {version}，Android 8.0 或以上用，大約 {apk_size}。兩個人都要裝呢個 App。</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">下載 APK</a> <a class="button" href="{play}">喺 Google Play 下載</a> <a href="{release}">版本說明</a> <a href="{repository}">原始碼</a></p>
+    <h2>應該揀邊個</h2>
+    <p>APK 永遠係最新版本，唔使 Google Play，亦唔使 Google 戶口。喺 Google Play，個 App 係公開測試緊：佢安裝同更新同其他 App 一樣，不過新版本要等 Google 審查完先會遲啲喺嗰度出，而且 Google 會知道你裝咗佢。兩個都係用同一張證書簽署，所以你可以由一個轉去另一個而唔會冇咗啲資料，只要新裝嗰個唔係舊過原本嗰個就得。</p>
+    <h2>安裝 APK</h2>
+    <ol>
+      <li><strong>喺手機度下載個檔案。</strong>喺手機度打開呢版，撳「下載 APK」。個檔案係由 GitHub 嚟。你個瀏覽器可能會對呢類檔案發出警告。下面有講點樣檢查佢。</li>
+      <li><strong>打開個檔案</strong>，可以喺通知或者「下載」資料夾度開。</li>
+      <li><strong>允許安裝。</strong>個檔案唔係由 Play Store 嚟，所以 Android 會問你准唔准你個瀏覽器或者檔案管理員裝 App。喺佢開出嚟嘅設定度開咗佢，然後返轉頭。之後你可以再閂返佢。</li>
+      <li><strong>如果 Android 警告話開發者未經驗證</strong>，佢可能會要你先改一個設定再等一日。跟住畫面上講嘅做就得。</li>
+      <li><strong>打開 Onion Messenger 再建立個人檔案。</strong>跟住講喺背景執行嗰個畫面做，唔係啲訊息會遲到。Samsung 手機嘅話，仲要將個 App 加入永不休眠嘅 App。</li>
+    </ol>
+    <h2>保持最新</h2>
+    <p>用 APK 裝嘅話，個 App 唔會自己更新。喺「設定」度，「新版本」可以每日經 Tor 搵一次再話你知，唔會下載任何嘢；唔係嘅話，就要間唔中睇吓<a href="{repository}/releases">發佈頁</a>。新版本會裝喺舊版本上面，保留你啲資料。不過都係要間唔中匯出你嘅個人檔案。</p>
+    <h2>檢查個檔案</h2>
+    <p>你下載嗰個檔案嘅 SHA-256 應該係：</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>我哋所有版本都係用同一張證書簽署。佢嘅 SHA-256 係：</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>如果更新係用另一張證書簽署，Android 會拒絕安裝。</p>
+    <h2>問已經有呢個 App 嘅人攞</h2>
+    <p>喺呢個網站或者 GitHub 俾人封鎖咗嘅地方，已經有呢個 App 嘅人可以唔使上網傳俾你：喺「設定」度，「分享 App」會用 Quick Share、Bluetooth 或者對話 send 個安裝檔出去。淨係接受你信得過嘅人傳嚟嘅檔案，仲要將上面嘅證書同對方畫面顯示嗰張對吓。然後跟上面講嘅，由第 2 步開始裝。</p>
+    <h2>話我哋知發生咩事</h2>
+    <p>呢個版本淨係喺兩部手機度試過。如果喺你部手機有啲嘢用唔到，請<a href="{repository}/issues">開一個 issue</a>，寫低手機型號同 Android 版本。唔好寫聯絡人代碼、名同訊息，因為人人都睇到。如果係安全漏洞，請用<a href="contact.html">聯絡頁</a>上面嘅地址。</p>

@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Gambaran keseluruhan",
+    "download.html": "Muat turun",
+    "app.html": "Aplikasi",
+    "architecture.html": "Cara ia berfungsi",
+    "security.html": "Keselamatan",
+    "roadmap.html": "Pelan hala tuju",
+    "contact.html": "Hubungi"
+  },
+  "nav_label": "Utama",
+  "language_label": "Bahasa",
+  "skip": "Langkau ke kandungan",
+  "warning": "<strong>Beta percubaan, belum diaudit.</strong> Tiada pihak bebas yang telah menyemak perisian ini, termasuk penyulitannya. Jangan gunakannya jika keselamatan anda bergantung pada kerahsiaan.",
+  "translation_note": "Ini ialah terjemahan. Jika ia berbeza daripada versi bahasa Inggeris, versi bahasa Inggeris yang terpakai.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Perisian bebas di bawah GPL, versi 3: <a href=\"{repository}\">kod sumber</a>.<br>Tidak bergabung dengan Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Hubungi dan maklumat undang-undang</a> · <a href=\"privacy.html\">Dasar privasi</a><br>Laman ini tidak menjalankan skrip, tidak menetapkan kuki dan tidak memuatkan apa-apa dari tempat lain.</p>",
+  "rings_title": "Mesej di dalam tiga lapisan: rangkaian, sambungan yang disulitkan dan Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi atau Bluetooth",
+  "phones": {
+    "chats": "Senarai sembang dalam Onion Messenger, bersambung melalui Tor",
+    "chat": "Perbualan dengan mesej, dokumen dan gambar",
+    "connections": "Tetapan sambungan: Tor, I2P, IP langsung, Bluetooth dan Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger untuk Android, skrin: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Bermula", "lead": "Tiada nombor telefon, tiada akaun. Sebuah nama sudah memadai."},
+      {"title": "Berbual", "lead": "Teks, gambar dan fail sehingga 100 MB."},
+      {"title": "Jika telefon anda diambil", "lead": "Perlindungan untuk saat orang lain memegangnya."},
+      {"title": "Jadikan milik anda", "lead": "Setiap pilihan menerangkan maksudnya bagi privasi anda."}
+    ],
+    "captions": {
+      "welcome": ["Selamat datang", "Pilih nama, atau import profil yang anda eksport sebelum ini."],
+      "my-code": ["Kod saya", "Tunjukkan kod QR anda kepada kenalan, atau kongsikannya sebagai teks."],
+      "add-contact": ["Tambah kenalan", "Imbas atau tampal kod mereka, dan hantar beberapa patah kata bersama permintaan anda."],
+      "requests": ["Permintaan kenalan", "Terima, tolak atau sekat. Orang itu tidak tahu apa-apa sehingga anda menerima."],
+      "invitation": ["Jemputan", "Kod yang sah untuk satu permintaan, dalam masa 24 jam."],
+      "verify": ["Sahkan kenalan", "Bandingkan satu nombor pada kedua-dua telefon untuk memastikan dengan siapa anda bercakap."],
+      "chats": ["Sembang", "Kenalan anda dengan mesej terbaharu mereka, dan sambungan yang digunakan di bahagian atas."],
+      "chat": ["Perbualan", "Setiap mesej menunjukkan sama ada ia sedang menunggu atau sudah dihantar. Gambar yang anda terima muncul dalam sembang."],
+      "send-file": ["Menghantar fail", "Aplikasi menerangkan apa yang berlaku kepada butiran tersembunyi sebelum apa-apa keluar dari telefon."],
+      "open-file": ["Membuka fail", "Tiada apa-apa dibuka dalam aplikasi lain sehingga anda membenarkannya."],
+      "emoji": ["Emoji", "Pilih dari ruangan mesej. Rupanya sama pada setiap telefon, dan tiada apa-apa dimuat turun."],
+      "chats-dark": ["Tema gelap", "Mengikut tetapan telefon anda."],
+      "contact": ["Butiran kenalan", "Namakan semula, sahkan atau buang kenalan."],
+      "disappearing": ["Mesej hilang", "Dipersetujui dengan kenalan bagi setiap sembang. Sembang juga boleh disembunyikan di sebalik kod."],
+      "voice": ["Mesej suara", "Ubah suara anda pada telefon sebelum menghantar: wanita, lelaki, kanak-kanak, garau atau robot. Dengar dahulu."],
+      "call": ["Panggilan suara", "Terus ke telefon pihak lain, juga melalui Tor. Suara anda boleh diubah semasa panggilan."],
+      "video-call": ["Panggilan video", "Kamera kekal mati sehingga anda menghidupkannya. Wajah ditutup sebelum gambar keluar dari telefon."],
+      "privacy": ["Kunci dan privasi", "Kata laluan aplikasi, PIN kecemasan yang memadam segala-galanya, dan tangkapan skrin yang disekat."],
+      "disguise": ["Ikon penyamaran", "Aplikasi boleh muncul sebagai kalkulator, nota atau aplikasi cuaca."],
+      "lock": ["Dikunci", "Tiada apa-apa pada skrin kunci yang menunjukkan aplikasi apakah ini."],
+      "settings": ["Tetapan", "Semuanya dalam satu menu, dengan pilihan semasa pada setiap entri."],
+      "connections": ["Sambungan", "Setiap satu menerangkan apa yang didedahkannya. Pada mulanya hanya Tor yang hidup."],
+      "profile": ["Profil", "Gambar pilihan, dihantar secara disulitkan kepada kenalan anda."],
+      "background": ["Berjalan di latar belakang", "Mengapa aplikasi perlu kekal berjaga, dan cara membenarkannya."],
+      "data": ["Data dan muat turun", "Gambar, video dan suara dikecilkan pada telefon sebelum dihantar, dan butiran tersembunyi dibuang."],
+      "check": ["Semakan sambungan", "Apa yang mungkin menghalang mesej, berdasarkan apa yang telefon sudah tahu. Tiada apa-apa dihantar untuk menyemak."],
+      "guide": ["Panduan keselamatan", "Nasihat ringkas untuk orang yang berisiko, boleh dibaca tanpa internet, dalam sebelas bahasa."],
+      "backup": ["Sandaran", "Eksport profil anda ke fail yang dilindungi kata laluan, dan importnya pada telefon lain."],
+      "share-app": ["Kongsi aplikasi", "Serahkan fail pemasangan tanpa internet, atau tunjukkan jalan ke laman web ini."],
+      "calculator": ["Kalkulator yang berfungsi", "Apabila disamarkan, aplikasi dibuka sebagai kalkulator sebenar. Kod yang betul, kemudian “=”, membuka sembang anda."],
+      "cover": ["Tutup wajah", "Wajah dikesan pada telefon dan dikaburkan; seret di atas bahagian lain untuk menutupnya."],
+      "updates": ["Versi baharu", "Jika anda mahu, aplikasi mencarinya melalui Tor sekali sehari. Tiada apa-apa dimuat turun."],
+      "chats-arabic": ["Sebelas bahasa", "Bahasa Arab dan Parsi dibaca dari kanan ke kiri."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: aplikasi pesanan peribadi rakan ke rakan melalui Tor",
+      "description": "Aplikasi pesanan peribadi untuk Android tanpa pelayan, akaun atau nombor telefon. Mesej dan fail yang disulitkan bergerak dari telefon ke telefon melalui Tor, I2P atau Bluetooth."
+    },
+    "download.html": {
+      "title": "Muat turun beta untuk Android | Onion Messenger",
+      "description": "Muat turun beta Onion Messenger untuk Android 8.0 atau lebih baharu, pasangnya, dan semak fail dengan SHA-256 dan sijil tandatangannya."
+    },
+    "app.html": {
+      "title": "Tangkapan skrin dan ciri | Onion Messenger untuk Android",
+      "description": "Lihat Onion Messenger untuk Android: sembang, penghantaran fail, kod QR kenalan, sambungan Tor dan I2P, sandaran yang disulitkan dan sebelas bahasa."
+    },
+    "architecture.html": {
+      "title": "Cara pesanan rakan ke rakan melalui Tor berfungsi | Onion Messenger",
+      "description": "Cara Onion Messenger menghantar mesej dan fail antara dua telefon tanpa pelayan, melalui Tor, I2P, Wi-Fi, Bluetooth atau IP langsung."
+    },
+    "security.html": {
+      "title": "Keselamatan: Double Ratchet dengan ML-KEM-768 | Onion Messenger",
+      "description": "Apa yang dilindungi oleh Onion Messenger dan apa yang tidak: Double Ratchet, X25519 dengan ML-KEM-768 pascakuantum, storan yang disulitkan dan had yang diketahui."
+    },
+    "roadmap.html": {
+      "title": "Pelan hala tuju | Onion Messenger",
+      "description": "Apa yang berfungsi dalam Onion Messenger hari ini, apa yang mesti berlaku sebelum sesiapa bergantung padanya, dan apa yang dirancang untuk kemudian."
+    },
+    "contact.html": {
+      "title": "Hubungi dan maklumat undang-undang | Onion Messenger",
+      "description": "Hubungi Onion Search Engine LLC, syarikat di sebalik Onion Messenger, atau laporkan kerentanan."
+    },
+    "privacy.html": {
+      "title": "Dasar privasi | Onion Messenger",
+      "description": "Onion Messenger tidak mempunyai pelayan, akaun atau penjejak. Apa yang kekal pada telefon anda, apa yang diterima orang lain dan tujuan setiap kebenaran."
+    }
+  },
+  "not_found": {
+    "title": "Halaman tidak ditemui | Onion Messenger",
+    "description": "Halaman ini tidak wujud.",
+    "body": "\n    <div class=\"page-head\"><h1>Halaman tidak ditemui</h1>\n    <p class=\"lead\">Tiada apa-apa di alamat ini. Pergi ke <a href=\"index.html\">gambaran keseluruhan</a> atau <a href=\"download.html\">halaman muat turun</a>.</p></div>\n"
+  }
+}

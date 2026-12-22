@@ -1,0 +1,55 @@
+
+    <h1>Bezpečnostný model</h1>
+    {warning}
+    <h2>Šifrovanie</h2>
+    <p>Každé spojenie je ako celok šifrované dočasnými kľúčmi X25519 a ML-KEM-768, čo v sieťach, ktoré to samy nerobia, skrýva, kto spolu hovorí. Vnútri neho majú obaja ľudia reláciu, ktorá funguje ako zverejnený Double Ratchet od Signal, napísanú pre túto aplikáciu od začiatku:</p>
+    <ul>
+      <li><strong>Každá správa má vlastný kľúč AES-256-GCM.</strong> Kľúče vznikajú z predchádzajúceho a potom sa mažú, takže skopírovaná relácia neotvorí skôr prečítané správy.</li>
+      <li><strong>Každá zmena smeru prináša nové kľúče.</strong> Kto skopíroval reláciu, po jednej výmene opäť stratí prístup.</li>
+      <li><strong>Zakaždým oba druhy kľúčov.</strong> Kde špecifikácia používa X25519, táto aplikácia primiešava aj ML-KEM-768, aby odolala budúcim kvantovým počítačom.</li>
+    </ul>
+    <p>Relácia začína jednorazovými kľúčmi, ktoré telefón príjemcu vytvorí na mieste, spolu s dlhodobými kľúčmi oboch strán. Každý súbor je šifrovaný vlastným náhodným kľúčom, ktorý putuje vnútri správy.</p>
+    <h2>Čo je chránené</h2>
+    <ul>
+      <li>Cez Tor alebo I2P niekto, kto sleduje vašu sieť, vidí, že ju používate, ale nie, s kým hovoríte ani čo hovoríte.</li>
+      <li>Zaznamenané správy zostanú nečitateľné, kým nebude prelomený X25519 aj ML-KEM-768, aj keby boli dlhodobé kľúče telefónu neskôr ukradnuté.</li>
+      <li>Cudzí človek, ktorý má váš kód, môže len poslať žiadosť a nič sa nedozvie, kým ju neprijmete. Nemôže sa vydávať za žiadny z vašich kontaktov, ktorých kľúče nemá.</li>
+      <li>Súbory a obrázky od kontaktov, ktoré ste neoverili, sa nikdy nesťahujú ani nezobrazujú, pokiaľ o to nepožiadate.</li>
+      <li>Kľúče, kontakty, obrázky, nastavenia a správy sú v telefóne šifrované dvakrát: kľúčom, ktorý drží Android Keystore, a dátovým kľúčom, ktorý voliteľné heslo aplikácie chráni pomocou Argon2id. Po „Zamknúť teraz“ alebo reštarte sa bez hesla nedá nič prečítať.</li>
+      <li>Voliteľný núdzový PIN, zadaný namiesto hesla, okamžite vymaže všetko v aplikácii a nechá ju vyzerať ako čerstvo nainštalovanú. To isté môže urobiť príliš veľa nesprávnych hesiel za sebou, ak nastavíte limit.</li>
+      <li>Panická dlaždica v rýchlych nastaveniach a panické aplikácie, ako je Ripple, aplikáciu okamžite zatvoria a zamknú, alebo ju, ak zvolíte, zamaskujú či všetko vymažú. To isté sa môže stať, keď aplikáciu neotvoríte počas zvoleného počtu dní, po odoslaní vopred napísanej správy vybraným kontaktom.</li>
+      <li>Krycí profil s vlastnými kontaktmi sa otvára druhým heslom, pre prípad, že vás niekto donúti aplikáciu otvoriť.</li>
+      <li>Aplikácia maskovaná ako kalkulačka, poznámky alebo počasie naozaj tak funguje a otvorí sa len po zadaní správneho kódu na správnom mieste.</li>
+      <li>Klávesnica je požiadaná, aby sa neučila z toho, čo v aplikácii píšete, aby vaše slová neskončili v jej slovníku alebo v cloude jej výrobcu.</li>
+      <li>Snímky obrazovky a náhľad v nedávnych aplikáciách sú blokované a aplikácia sa môže na domovskej obrazovke zobraziť ako kalkulačka, poznámky alebo počasie.</li>
+      <li>Správy môžu zmiznúť z oboch telefónov po čase dohodnutom pre každý čet a čety sa dajú skryť pod kód. Aplikácia nikdy neprezradí, či je kód správny.</li>
+      <li>Aplikácia varuje, keď kontakt začne novú reláciu, zatiaľ čo stará sa ešte používala, čo môže znamenať, že jeho kľúče má niekto iný.</li>
+      <li>Miesto, čas, zariadenie a ďalšie skryté údaje sa z obrázkov pred odoslaním odstránia. Ak sa to nepodarí, obrázok sa neodošle.</li>
+      <li>Fotky sa dajú robiť v aplikácii, bez prechodu cez galériu, a tváre sa pred odoslaním nájdu a zakryjú v telefóne; čokoľvek iné sa dá zakryť ručne.</li>
+      <li>Videá vo formátoch, ktoré telefóny nahrávajú (MP4, MOV, 3GP), tiež stratia miesto, zariadenie a dátumy a stopy ako GPS sa zahodia. Ak sa video nedá vyčistiť, aplikácia sa spýta, skôr než ho odošle tak, ako je.</li>
+      <li>Prijaté súbory sa nikdy samy neotvoria v inej aplikácii. Len obrázky sa zobrazujú, zmenšené, v čete.</li>
+      <li>Upozornenia hovoria len to, že prišla správa, ak nezvolíte zobrazovanie mien a textu.</li>
+      <li>Exportovaný profil je šifrovaný AES-256-GCM kľúčom odvodeným z vášho hesla pomocou Argon2id, čo hádanie spomaľuje.</li>
+    </ul>
+    <h2>Čo zatiaľ chránené nie je</h2>
+    <ul>
+      <li><strong>Ukradnuté dlhodobé kľúče.</strong> Ratchet sa zotaví zo skopírovanej relácie, ale nie z tohto: kto má dlhodobé kľúče telefónu, môže začínať nové relácie v mene jeho majiteľa, kým sa profil nenahradí. Aplikácia varuje, keď sa to stane, zatiaľ čo sa používala stará relácia, ale nedokáže rozlíšiť zlodeja od novej inštalácie.</li>
+      <li><strong>Skryté údaje v iných súboroch.</strong> Ostatné videá, súbory PDF, GIF a dokumenty sa odosielajú tak, ako sú. Aplikácia na to pred odoslaním upozorní.</li>
+      <li><strong>Súbory, ktoré otvoríte alebo uložíte.</strong> Aplikácia, v ktorej súbor otvoríte, si ho môže ponechať, a uložená kópia nie je šifrovaná.</li>
+      <li><strong>Žiadosti sa dajú zahltiť.</strong> Niekto s vaším kódom si môže vymyslieť ľubovoľný počet odosielateľov a vyčerpať limity, takže ostatní nemôžu žiadať. Ak sa to stane, vypnite otvorené žiadosti a rozdávajte pozvánky.</li>
+      <li><strong>Obrázky od overených kontaktov sa dekódujú hneď po prijatí.</strong> Chybu v dekodéri obrázkov Androidu by mohol kontakt zneužiť proti vám. Nastavenie automatického sťahovania na „Nikdy“ vám umožní rozhodnúť o každom súbore.</li>
+      <li><strong>Mená a obrázky sa dajú napodobniť.</strong> Kontakt môže svoje kedykoľvek zmeniť, aj na tie, ktoré patria niekomu inému, koho poznáte. Odtlačok kľúča sa skopírovať nedá a meno, ktoré kontaktu dáte sami, zostane.</li>
+      <li><strong>Vaša história správ.</strong> Konverzácie zostávajú v telefóne, kým kontakt neodstránite, ak správy nie sú nastavené ako miznúce. Keď aplikácia beží za svojou uzamknutou obrazovkou, jej kľúč je v pamäti, takže kto vie čítať pamäť telefónu, môže ich prečítať. Kľúč odstráni len „Zamknúť teraz“ alebo reštart.</li>
+      <li><strong>Maskovaná aplikácia nie je neviditeľná.</strong> Systémové nastavenia ju stále uvádzajú pod skutočným názvom a núdzový PIN nič nezmôže proti kópii vytvorenej predtým.</li>
+      <li><strong>Iné pripojenia prezradia viac než Tor.</strong> Wi-Fi a Bluetooth ukazujú ľuďom nablízku, že sa aplikácia používa. Priame spojenia ukazujú vašu IP adresu vášmu kontaktu a prevádzkovateľom sietí. Ak je to pre vás riziko, používajte len Tor.</li>
+      <li><strong>Overenie odosielateľa nie je postkvantové.</strong> Budúci kvantový počítač by mohol správy falšovať.</li>
+      <li><strong>Váš stav online je viditeľný</strong> pre každého, kto pozná vašu onion alebo I2P adresu.</li>
+      <li><strong>Dĺžka a čas správ sú skryté len čiastočne.</strong> Výplň skrýva presnú dĺžku, ale nie to, či je správa dlhá, ani kedy bola odoslaná.</li>
+      <li><strong>Kľúč vašej adresy Tor je uložený bez tohto dodatočného šifrovania</strong>, pretože ho Tor musí čítať. Android ho chráni pred ostatnými aplikáciami. Kto ho získa, môže prevziať vašu adresu, ale nemôže čítať vaše správy ani sa za vás vydávať.</li>
+      <li><strong>Exportovaný profil je len taký bezpečný ako jeho heslo.</strong> Ktokoľvek so súborom a heslom ho môže prečítať a vystupovať ako vy.</li>
+      <li><strong>Napadnutý telefón</strong> môže prezradiť všetko, čo aplikácia dokáže zobraziť.</li>
+      <li><strong>Aplikácia odovzdaná z ruky do ruky</strong> môže byť pozmenená kópia, ak nepochádza priamo z telefónu, ktorému dôverujete. Porovnajte jej certifikát s tým na stránke na stiahnutie.</li>
+    </ul>
+    <h2>Bezpečné pridávanie kontaktov</h2>
+    <p>Kontakt sa považuje za neoverený, kým neskontrolujete, kto stojí za kľúčmi. Naskenujte kód priamo z jeho telefónu, keď ste spolu, alebo porovnajte bezpečnostné číslo osobne či počas hovoru: kto dokáže kód cestou vymeniť, môže vymeniť aj osobu za ním.</p>
+    <p>Ak neskôr naskenujete kód s inými kľúčmi alebo pridáte niekoho, kto používa adresu overeného kontaktu, aplikácia vás upozorní a kontakt bude znova neoverený.</p>

@@ -1,0 +1,45 @@
+
+    <h1>Hoe het werkt</h1>
+    <p class="lead">De app is in lagen opgebouwd. Alleen de onderste weet van het netwerk, zodat andere netwerken kunnen worden toegevoegd zonder de versleuteling, de contacten of de interface te veranderen.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Laag</th><th>Wat ze doet</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Profiel, contacten, QR-codes en chat</td></tr>
+        <tr><td>Messenger</td><td>Zet berichten en bestanden in de wachtrij, versleutelt, verstuurt, probeert opnieuw, ontvangt en slaat ze op</td></tr>
+        <tr><td>Versleuteling</td><td>Identiteitssleutels, versleutelde verbindingen en een Double Ratchet-sessie met elk contact</td></tr>
+        <tr><td>Transport</td><td>Verplaatst bytes tussen twee apparaten: Tor, I2P, Wi-Fi, Bluetooth of direct IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Verbindingen</h2>
+    <p>Eerst staat alleen Tor aan. Als meerdere verbindingen een contact bereiken, probeert de app ze in deze volgorde.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Verbinding</th><th>Waar ze werkt</th><th>Wat anderen kunnen zien</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Op hetzelfde netwerk, ook zonder internet</td><td>Anderen op het netwerk zien dat je de app gebruikt</td></tr>
+        <tr><td>Bluetooth</td><td>Binnen een paar meter, op Android 10 of nieuwer</td><td>Mensen in de buurt zien dat iemand de app gebruikt</td></tr>
+        <tr><td>Direct IP</td><td>Als ten minste één kant bereikbaar is vanaf het internet</td><td>Je contact en de netwerken ertussen zien beide IP-adressen</td></tr>
+        <tr><td>Tor</td><td>Overal met internet</td><td>Je netwerk ziet dat je Tor gebruikt</td></tr>
+        <tr><td>I2P</td><td>Overal met internet</td><td>Je netwerk en de I2P-routers waarmee je verbindt zien dat je I2P gebruikt</td></tr>
+      </tbody>
+    </table></div>
+    <p>Waar Tor geblokkeerd is, kan de app bridges gebruiken. Met automatische bridges vraagt hij de Moat-dienst van het Tor Project, zoals Tor Browser doet, welke bridges in jouw land werken: obfs4, Snowflake, WebTunnel of meek. Het verzoek is vermomd als een bezoek aan een site op een content delivery network, en helemaal tot aan het Tor Project versleuteld. Als een soort bridge binnen een paar minuten geen verbinding maakt, probeert de app de volgende. Ingebouwde obfs4- en Snowflake-bridges en je eigen bridge-regels werken ook. Als geen bridge antwoordt, wacht hij, en verbindt hij nooit zonder bridge met Tor.</p>
+    <p>I2P heeft geen andere app nodig: de router draait binnen deze app. Hij publiceert je IP-adres niet in de I2P-directory, en stuurt geen verkeer voor anderen door.</p>
+    <h2>Contactcodes</h2>
+    <p>Een contactcode bevat een naam, een lijst adressen met hun type, zoals <code>tor:….onion</code>, en een SHA-256-vingerafdruk van beide publieke sleutels. Alleen al de ML-KEM-sleutel is groter dan een kilobyte, wat een onhandige QR-code zou geven, dus de sleutels worden bij het eerste contact gedownload en vóór gebruik met de vingerafdruk vergeleken.</p>
+    <h2>Contactverzoeken</h2>
+    <p>Wie je code toevoegt, stuurt je een verzoek met hun naam, hun adressen, hun sleutels en, als ze willen, een kort bericht. Het is voor jou versleuteld en bewijst dat de sleutels van hen zijn. Je telefoon bevestigt dat het is aangekomen, en geeft hetzelfde antwoord of het verzoek nu bewaard, genegeerd of geblokkeerd wordt.</p>
+    <p>Eén afzender kan drie keer per dag vragen, en alle samen tien keer per uur, met hoogstens dertig wachtende verzoeken. Een uitnodiging is een code met een willekeurig token dat één keer langs deze limieten komt, binnen 24 uur. Je kunt verzoeken zonder uitnodiging uitzetten.</p>
+    <h2>Een bericht versturen</h2>
+    <ol>
+      <li>Het bericht wordt opgeslagen in een versleutelde wachtrij op de telefoon van de afzender.</li>
+      <li>De app maakt verbinding met de ontvanger via de eerste verbinding die werkt, en versleutelt die verbinding met tijdelijke sleutels.</li>
+      <li>Bij het eerste contact downloadt de app de publieke sleutels van de ontvanger en controleert hun vingerafdruk. De ontvanger bewijst dat hij de bijbehorende privésleutels heeft voordat de afzender zegt wie hij is.</li>
+      <li>Het bericht wordt versleuteld met de volgende sleutel van de sessie tussen de twee, en verstuurd. Is er nog geen sessie, of is één kant die kwijt, dan begint hier een nieuwe.</li>
+      <li>De app van de ontvanger ontsleutelt het, slaat het op en bevestigt. Pas dan verlaat het de wachtrij.</li>
+    </ol>
+    <h2>Een bestand versturen</h2>
+    <p>De telefoon van de afzender maakt een versleutelde kopie met een willekeurige sleutel, en biedt die aan in een bericht met de sleutel, de naam en de grootte. De app van de ontvanger haalt het bestand dan op in blokken van 64 KiB en controleert elk blok. Valt de verbinding weg, dan gaat hij verder met het volgende ontbrekende blok. Tekstberichten worden tussen de blokken door afgeleverd.</p>
+    <p>Bestanden boven een grootte die je kiest, en alle bestanden van niet-geverifieerde contacten, worden alleen opgehaald als je erom vraagt. Beide telefoons slaan bestanden versleuteld op, en bij het openen wordt een bestand stukje voor stukje ontsleuteld, zonder het naar de opslag te schrijven.</p>
+    <h2>Als er iets verandert of misgaat</h2>
+    <p>Als je eigen adressen of je foto veranderen, krijgen je contacten dat op dezelfde manier te horen. Je IP-adres gaat alleen naar contacten die je dat toestaat.</p>
+    <p>Als een stap mislukt, probeert de app het opnieuw, eerst na een paar seconden en later elke tien minuten. Berichten van mensen die je niet hebt geaccepteerd worden geweigerd.</p>

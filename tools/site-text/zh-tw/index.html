@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>私密訊息，從手機直達手機</h1>
+          <p>Onion Messenger 是一款適用於 Android 的點對點通訊軟體。文字、圖片和檔案透過 Tor 直接傳給對方。中間沒有伺服器，不需要手機號碼，也不需要帳號。</p>
+          <p class="actions"><a class="button" href="download.html">取得測試版</a> <a class="button" href="{play}">在 Google Play 上取得</a> <a class="quiet" href="app.html">看看這個應用程式</a> <a class="quiet" href="security.html">它如何保護您</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>和其他通訊軟體一樣，只是少了中間人</h2>
+        <p class="lead">大多數應用程式會把您的訊息交給某家公司的伺服器。在這裡，兩支手機會找到彼此並直接交談。如果您的聯絡人不在線上，訊息會在您的手機上等待，等對方回來後再送出。</p>
+        <p>這個應用程式是自由軟體，<a href="{repository}">原始碼放在 GitHub 上</a>。它提供十一種語言：英文、德文、法文、西班牙文、葡萄牙文、俄文、中文、韓文、日文、阿拉伯文和波斯文。這些翻譯仍需要以該語言為母語的人審閱。</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>它能做什麼</h2>
+      <dl class="features">
+        <div><dt>隱藏您的所在位置</dt><dd>透過 Tor 連線時，雙方都不會知道對方的 IP 位址。在 Tor 被封鎖的地方，橋接器可以幫忙，I2P 則提供另一條途徑。</dd></div>
+        <div><dt>沒有網路也能用</dt><dd>連上同一個 Wi-Fi 網路的手機，或透過 Bluetooth 相距幾公尺以內的手機，可以直接交談。</dd></div>
+        <div><dt>同時使用兩種加密方法</dt><dd>X25519 和後量子的 ML-KEM-768 一起運作。攻擊者必須兩者都破解，才能讀取訊息。</dd></div>
+        <div><dt>不斷更換金鑰</dt><dd>Double Ratchet 讓每則訊息都有自己的金鑰，所以一把被複製的金鑰打不開對話的其他部分。</dd></div>
+        <div><dt>傳送任何類型的檔案</dt><dd>最大 100 MB，經過加密，連線中斷後可以續傳。圖片中的地點和其他隱藏資訊會先被移除。</dd></div>
+        <div><dt>語音和視訊通話</dt><dd>直接連到對方的手機，也可以透過 Tor。您可以改變自己的聲音，拍攝時臉部會被遮住。</dd></div>
+        <div><dt>讓您確認對方是誰</dt><dd>您用 QR 碼新增聯絡人，QR 碼中包含對方金鑰的指紋。兩支手機上相同的安全號碼，可以確認中間沒有其他人。</dd></div>
+        <div><dt>把陌生人擋在門外</dt><dd>新的人必須送出請求，在您接受之前什麼都不會知道。如果您願意，可以只讓您邀請的人進來，也可以永久封鎖任何人。</dd></div>
+        <div><dt>您的個人檔案屬於您</dt><dd>把它匯出成加密檔案，重新安裝後或在新手機上繼續使用，聯絡人和位址都不變。</dd></div>
+        <div><dt>依您的要求直接連線</dt><dd>直接連線比較快，但會透露您的 IP 位址。在您逐一為聯絡人允許之前，它們都是關閉的。</dd></div>
+        <div><dt>可以手手相傳</dt><dd>在本網站被封鎖的地方，朋友的手機可以用 Quick Share 或 Bluetooth 把應用程式傳給您，不需要網路。</dd></div>
+        <div><dt>保持低調</dt><dd>通知只會說有新訊息，除非您選擇顯示名字和內容。</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>三個步驟送出第一則訊息</h2>
+        <ol class="steps">
+          <li><strong>選擇一個名字。</strong>應用程式會在手機上產生您的金鑰和您自己的 onion 位址。</li>
+          <li><strong>分享您的代碼。</strong>對方掃描後，您接受對方的請求。在那之前，沒有人能傳訊息給您。</li>
+          <li><strong>開始寫吧。</strong>應用程式會挑選一種可用的連線方式，加密訊息並送達。</li>
+        </ol>
+        <p><a href="architecture.html">詳細了解一則訊息的旅程</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>常見問題</h2>
+      <div class="faq">
+        <details open><summary>兩支手機都必須在線上嗎？</summary><p>是的，而且要同時在線上，因為沒有伺服器保存訊息。透過 Tor 連線可能需要幾秒到幾分鐘。應用程式會在背景保持連線，這會消耗一些電力。</p></details>
+        <details><summary>為什麼螢幕關閉時訊息會延遲？</summary><p>您的手機可能為了省電而讓應用程式進入休眠。開啟「設定」中的「在背景執行」，允許應用程式保持執行。在 Samsung 手機上，還要在電池設定的背景使用限制中，把它加入永不休眠的應用程式。</p></details>
+        <details><summary>我需要為 Tor 或 I2P 另外安裝應用程式嗎？</summary><p>不需要。兩者都已內建。在 Tor 被封鎖的地方，請在設定中選擇自動橋接器：應用程式會詢問 Tor Project 哪些橋接器在您所在的國家可用，並在 Tor 無法連線時於聊天列表上告訴您。您也可以選擇 obfs4 或 Snowflake，或輸入您自己的橋接器。</p></details>
+        <details><summary>我可以下載嗎？</summary><p>可以，它是適用於 Android 8.0 以上版本的實驗性測試版。<a href="download.html">下載頁面</a>說明了如何安裝，<a href="roadmap.html">發展藍圖</a>列出了還缺少的功能。這個應用程式是以 GNU General Public License 第 3 版發布的自由軟體。</p></details>
+        <details><summary>如果保密攸關重大，我可以依賴它嗎？</summary><p>不行。到目前為止，還沒有獨立的人審查過它。<a href="security.html">安全性頁面</a>說明了哪些受到保護、哪些沒有。</p></details>
+      </div>
+    </section>

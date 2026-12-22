@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Oversigt",
+    "download.html": "Download",
+    "app.html": "Appen",
+    "architecture.html": "Sådan virker det",
+    "security.html": "Sikkerhed",
+    "roadmap.html": "Køreplan",
+    "contact.html": "Kontakt"
+  },
+  "nav_label": "Hovedmenu",
+  "language_label": "Sprog",
+  "skip": "Gå til indholdet",
+  "warning": "<strong>Eksperimentel beta, ikke revideret.</strong> Ingen har uafhængigt gennemgået denne software, heller ikke krypteringen. Brug den ikke, hvor din sikkerhed afhænger af hemmeligholdelse.",
+  "translation_note": "Dette er en oversættelse. Hvis den afviger fra den engelske version, gælder den engelske version.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Fri software under GPL, version 3: <a href=\"{repository}\">kildekode</a>.<br>Ikke tilknyttet Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontakt og juridisk</a> · <a href=\"privacy.html\">Privatlivspolitik</a><br>Dette websted kører ingen scripts, sætter ingen cookies og indlæser intet fra andre steder.</p>",
+  "rings_title": "En besked i tre lag: netværket, den krypterede forbindelse og Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi eller Bluetooth",
+  "phones": {
+    "chats": "Liste over chats i Onion Messenger, forbundet via Tor",
+    "chat": "En samtale med beskeder, et dokument og et billede",
+    "connections": "Forbindelsesindstillinger: Tor, I2P, direkte IP, Bluetooth og Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger til Android, skærm: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Kom i gang", "lead": "Intet telefonnummer, ingen konto. Et navn er nok."},
+      {"title": "Tal sammen", "lead": "Tekst, billeder og filer på op til 100 MB."},
+      {"title": "Hvis nogen tager din telefon", "lead": "Beskyttelse til det øjeblik, hvor en anden har den i hånden."},
+      {"title": "Gør den til din egen", "lead": "Hvert valg fortæller, hvad det betyder for dit privatliv."}
+    ],
+    "captions": {
+      "welcome": ["Velkommen", "Vælg et navn, eller importér en profil, du har eksporteret tidligere."],
+      "my-code": ["Min kode", "Vis din QR-kode til en kontakt, eller del den som tekst."],
+      "add-contact": ["Tilføj kontakt", "Scan eller indsæt deres kode, og send et par ord med din anmodning."],
+      "requests": ["Kontaktanmodninger", "Acceptér, afvis eller bloker. Den anden person får intet at vide, før du accepterer."],
+      "invitation": ["Invitationer", "En kode, der virker til én anmodning, inden for 24 timer."],
+      "verify": ["Bekræft kontakt", "Sammenlign et nummer på begge telefoner for at være sikker på, hvem du taler med."],
+      "chats": ["Chats", "Dine kontakter med deres seneste besked, og de forbindelser, der er i brug, øverst."],
+      "chat": ["En samtale", "Hver besked viser, om den venter eller er leveret. Billeder, du modtager, vises i chatten."],
+      "send-file": ["Send en fil", "Appen fortæller, hvad der sker med skjulte oplysninger, før noget forlader telefonen."],
+      "open-file": ["Åbn en fil", "Intet åbnes i en anden app, før du siger til."],
+      "emoji": ["Emoji", "Vælg dem fra beskedfeltet. De ser ens ud på alle telefoner, og intet bliver downloadet."],
+      "chats-dark": ["Mørkt tema", "Følger indstillingen på din telefon."],
+      "contact": ["Kontaktoplysninger", "Omdøb, bekræft eller fjern en kontakt."],
+      "disappearing": ["Forsvindende beskeder", "Aftalt med kontakten for hver chat. En chat kan også skjules bag en kode."],
+      "voice": ["Talebeskeder", "Skift din stemme på telefonen, før du sender: kvinde, mand, barn, dyb eller robot. Lyt først."],
+      "call": ["Taleopkald", "Direkte til den anden telefon, også via Tor. Din stemme kan ændres under opkaldet."],
+      "video-call": ["Videoopkald", "Kameraet er slukket, indtil du tænder det. Ansigter dækkes, før billedet forlader telefonen."],
+      "privacy": ["Lås og privatliv", "En app-adgangskode, en nød-PIN, der sletter alt, og blokerede skærmbilleder."],
+      "disguise": ["Et forklædt ikon", "Appen kan vises som en lommeregner, en note-app eller en vejr-app."],
+      "lock": ["Låst", "Intet på låseskærmen viser, hvad appen er."],
+      "settings": ["Indstillinger", "Alt i én menu, med det aktuelle valg ved hvert punkt."],
+      "connections": ["Forbindelser", "Hver enkelt fortæller, hvad den afslører. Kun Tor er slået til fra start."],
+      "profile": ["Profil", "Et billede, hvis du vil, sendt krypteret til dine kontakter."],
+      "background": ["Kører i baggrunden", "Hvorfor appen skal holdes vågen, og hvordan du tillader det."],
+      "data": ["Data og downloads", "Billeder, videoer og tale gøres mindre på telefonen, før de sendes, og skjulte oplysninger fjernes."],
+      "check": ["Forbindelsestjek", "Hvad der kan stoppe beskeder, ud fra hvad telefonen allerede ved. Intet sendes for at tjekke."],
+      "guide": ["Sikkerhedsguide", "Korte råd til mennesker i fare, som kan læses uden internet, på elleve sprog."],
+      "backup": ["Sikkerhedskopi", "Eksportér din profil til en fil, der er beskyttet med en adgangskode, og importér den på en anden telefon."],
+      "share-app": ["Del appen", "Giv installationsfilen videre uden internet, eller vis vejen til dette websted."],
+      "calculator": ["En lommeregner, der virker", "Forklædt åbner appen som en rigtig lommeregner. Den rigtige kode og derefter »=« åbner dine chats."],
+      "cover": ["Dæk ansigter", "Ansigter findes på telefonen og sløres; træk hen over alt andet for at dække det."],
+      "updates": ["Nye versioner", "Hvis du vil, leder appen efter dem via Tor én gang om dagen. Intet bliver downloadet."],
+      "chats-arabic": ["Elleve sprog", "Arabisk og persisk læses fra højre mod venstre."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: privat peer-to-peer-beskedapp via Tor",
+      "description": "En privat beskedapp til Android uden servere, konti eller telefonnumre. Krypterede beskeder og filer går fra telefon til telefon via Tor, I2P eller Bluetooth."
+    },
+    "download.html": {
+      "title": "Download betaen til Android | Onion Messenger",
+      "description": "Download betaen af Onion Messenger til Android 8.0 eller nyere, installér den, og tjek filen med dens SHA-256 og signeringscertifikat."
+    },
+    "app.html": {
+      "title": "Skærmbilleder og funktioner | Onion Messenger til Android",
+      "description": "Se Onion Messenger til Android: chats, afsendelse af filer, QR-koder til kontakter, forbindelser via Tor og I2P, krypteret sikkerhedskopi og elleve sprog."
+    },
+    "architecture.html": {
+      "title": "Sådan virker peer-to-peer-beskeder via Tor | Onion Messenger",
+      "description": "Hvordan Onion Messenger leverer beskeder og filer mellem to telefoner uden en server, via Tor, I2P, Wi-Fi, Bluetooth eller direkte IP."
+    },
+    "security.html": {
+      "title": "Sikkerhed: Double Ratchet med ML-KEM-768 | Onion Messenger",
+      "description": "Hvad Onion Messenger beskytter, og hvad den ikke beskytter: Double Ratchet, X25519 med post-kvante-ML-KEM-768, krypteret lagring og kendte begrænsninger."
+    },
+    "roadmap.html": {
+      "title": "Køreplan | Onion Messenger",
+      "description": "Hvad der virker i Onion Messenger i dag, hvad der skal ske, før nogen stoler på den, og hvad der er planlagt til senere."
+    },
+    "contact.html": {
+      "title": "Kontakt og juridisk | Onion Messenger",
+      "description": "Kontakt Onion Search Engine LLC, virksomheden bag Onion Messenger, eller anmeld en sårbarhed."
+    },
+    "privacy.html": {
+      "title": "Privatlivspolitik | Onion Messenger",
+      "description": "Onion Messenger har ingen server, ingen konto og ingen trackere. Hvad der bliver på din telefon, hvad andre modtager, og hvad hver tilladelse bruges til."
+    }
+  },
+  "not_found": {
+    "title": "Siden blev ikke fundet | Onion Messenger",
+    "description": "Denne side findes ikke.",
+    "body": "\n    <div class=\"page-head\"><h1>Siden blev ikke fundet</h1>\n    <p class=\"lead\">Der er intet på denne adresse. Gå til <a href=\"index.html\">oversigten</a> eller <a href=\"download.html\">downloadsiden</a>.</p></div>\n"
+  }
+}

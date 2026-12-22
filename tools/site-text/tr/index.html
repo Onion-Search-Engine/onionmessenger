@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Özel mesajlar, doğrudan telefondan telefona</h1>
+          <p>Onion Messenger, Android için eşler arası (peer-to-peer) bir mesajlaşma uygulamasıdır. Metin, resimler ve dosyalar Tor üzerinden doğrudan karşı tarafa gider. Arada sunucu yok, telefon numarası yok, hesap yok.</p>
+          <p class="actions"><a class="button" href="download.html">Betayı edinin</a> <a class="button" href="{play}">Google Play'den edinin</a> <a class="quiet" href="app.html">Uygulamayı görün</a> <a class="quiet" href="security.html">Sizi nasıl korur</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Her mesajlaşma uygulaması gibi, ama aracı olmadan</h2>
+        <p class="lead">Çoğu uygulama mesajlarınızı bir şirketin sunucusuna verir. Burada iki telefon birbirini bulur ve doğrudan konuşur. Kişiniz çevrimdışıysa mesaj telefonunuzda bekler ve o geri döndüğünde yola çıkar.</p>
+        <p>Uygulama özgür yazılımdır; <a href="{repository}">kaynak kodu GitHub'da</a>. On bir dilde sunulur: İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, Rusça, Çince, Korece, Japonca, Arapça ve Farsça. Çevirilerin hâlâ anadili konuşanlarca gözden geçirilmesi gerekiyor.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Ne yapar</h2>
+      <dl class="features">
+        <div><dt>Nerede olduğunuzu gizler</dt><dd>Tor üzerinden hiçbir taraf diğerinin IP adresini öğrenmez. Tor'un engellendiği yerlerde köprüler yardımcı olur, I2P de ikinci bir yol sunar.</dd></div>
+        <div><dt>İnternet olmadan çalışır</dt><dd>Aynı Wi-Fi ağındaki ya da Bluetooth ile birkaç metre yakındaki telefonlar doğrudan konuşabilir.</dd></div>
+        <div><dt>Aynı anda iki yöntemle şifreler</dt><dd>X25519 ve kuantum sonrası ML-KEM-768 birlikte çalışır. Bir saldırgan bir mesajı okumak için ikisini de kırmak zorundadır.</dd></div>
+        <div><dt>Anahtarları sürekli değiştirir</dt><dd>Double Ratchet her mesaja kendi anahtarını verir; böylece kopyalanmış bir anahtar sohbetin geri kalanını açmaz.</dd></div>
+        <div><dt>Her türlü dosyayı gönderir</dt><dd>100 MB'a kadar, şifreli olarak; bağlantı koparsa kaldığı yerden devam eder. Konum ve diğer gizli ayrıntılar önce resimlerden kaldırılır.</dd></div>
+        <div><dt>Sesli ve görüntülü arar</dt><dd>Doğrudan diğer telefona, Tor üzerinden de. Sesinizi değiştirebilirsiniz ve yüzler çekilirken kapatılır.</dd></div>
+        <div><dt>Kim olduğunu denetlemenizi sağlar</dt><dd>İnsanları, anahtarlarının parmak izini içeren bir QR koduyla eklersiniz. İki telefonda da aynı olan bir güvenlik numarası arada kimsenin olmadığını doğrular.</dd></div>
+        <div><dt>Yabancıları kapıda tutar</dt><dd>Yeni kişiler bir istek gönderir ve siz kabul edene kadar hiçbir şey öğrenmez. İsterseniz yalnızca davet ettiklerinizi içeri alın, istediğiniz kişiyi kalıcı olarak engelleyin.</dd></div>
+        <div><dt>Profiliniz sizde kalır</dt><dd>Onu şifreli bir dosyaya aktarın ve yeniden kurulumdan sonra ya da yeni bir telefonda aynı kişiler ve aynı adresle devam edin.</dd></div>
+        <div><dt>İsterseniz doğrudan bağlanır</dt><dd>Doğrudan bağlantılar daha hızlıdır ama IP adresinizi açığa çıkarır. Siz kişi kişi izin verene kadar kapalıdırlar.</dd></div>
+        <div><dt>Elden ele geçer</dt><dd>Sitenin engellendiği yerlerde bir arkadaşın telefonu uygulamayı size internet olmadan, Quick Share veya Bluetooth ile gönderebilir.</dd></div>
+        <div><dt>Sessiz kalır</dt><dd>Bildirimler, siz adları ve metni göstermeyi seçmedikçe yalnızca bir mesaj geldiğini söyler.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>İlk mesaja üç adım</h2>
+        <ol class="steps">
+          <li><strong>Bir ad seçin.</strong> Uygulama anahtarlarınızı ve size ait onion adresinizi telefonda oluşturur.</li>
+          <li><strong>Kodunuzu paylaşın.</strong> Karşı taraf onu tarar, siz de isteğini kabul edersiniz. Bundan önce kimse size yazamaz.</li>
+          <li><strong>Yazın.</strong> Uygulama çalışan bir bağlantı seçer, mesajı şifreler ve teslim eder.</li>
+        </ol>
+        <p><a href="architecture.html">Bir mesajı ayrıntılı olarak izleyin</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Sorular</h2>
+      <div class="faq">
+        <details open><summary>İki telefonun da çevrimiçi olması gerekir mi?</summary><p>Evet, aynı anda, çünkü mesajı hiçbir sunucu saklamaz. Tor üzerinden bağlanmak birkaç saniyeden birkaç dakikaya kadar sürebilir. Uygulama arka planda bağlı kalır ve bu biraz pil kullanır.</p></details>
+        <details><summary>Ekran kapalıyken mesajlar neden geç geliyor?</summary><p>Telefonunuz pil tasarrufu için uygulamayı büyük olasılıkla uyutmuştur. Ayarlar'da “Arka planda çalışma”yı açın ve uygulamanın uyanık kalmasına izin verin. Samsung telefonlarda, pil ayarlarındaki arka plan kullanım sınırları altında, uygulamayı hiç uyumayan uygulamalara da ekleyin.</p></details>
+        <details><summary>Tor veya I2P için başka bir uygulama gerekir mi?</summary><p>Hayır. İkisi de yerleşiktir. Tor'un engellendiği yerlerde ayarlardan otomatik köprüleri seçin: uygulama, ülkenizde hangilerinin çalıştığını Tor Project'e sorar ve Tor bağlanamadığında bunu sohbet listesinde size bildirir. obfs4 veya Snowflake de seçebilir ya da kendi köprülerinizi girebilirsiniz.</p></details>
+        <details><summary>İndirebilir miyim?</summary><p>Evet, Android 8.0 veya üstü için deneysel bir beta olarak. <a href="download.html">İndirme sayfası</a> nasıl kurulacağını açıklar, <a href="roadmap.html">yol haritası</a> da neyin eksik olduğunu listeler. Uygulama, GNU General Public License sürüm 3 kapsamında özgür yazılımdır.</p></details>
+        <details><summary>Gizlilik hayati önemdeyse ona güvenebilir miyim?</summary><p>Hayır. Şimdiye kadar hiçbir bağımsız kişi onu incelemedi. <a href="security.html">Güvenlik sayfası</a> neyin korunduğunu ve neyin korunmadığını anlatır.</p></details>
+      </div>
+    </section>

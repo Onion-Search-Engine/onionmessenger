@@ -1,0 +1,45 @@
+
+    <h1>Nähili işleýär</h1>
+    <p class="lead">Programma gatlaklardan gurlan. Ulgam barada diňe iň aşaky gatlak bilýär, şonuň üçin şifrlemäni, kontaktlary ýa-da interfeýsi üýtgetmän başga ulgamlary goşup bolýar.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Gatlak</th><th>Näme edýär</th></tr></thead>
+      <tbody>
+        <tr><td>Interfeýs</td><td>Profil, kontaktlar, QR kodlar we söhbetdeşlik</td></tr>
+        <tr><td>Messenjer</td><td>Hatlary we faýllary nobata goýýar, şifrleýär, iberýär, gaýtadan synanyşýar, kabul edýär we saklaýar</td></tr>
+        <tr><td>Şifrleme</td><td>Şahsyýet açarlary, şifrlenen birikmeler we her kontakt bilen Double Ratchet sessiýasy</td></tr>
+        <tr><td>Daşama</td><td>Iki enjamyň arasynda baýtlary daşaýar: Tor, I2P, Wi-Fi, Bluetooth ýa-da gönüden-göni IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Birikmeler</h2>
+    <p>Başda diňe Tor açyk. Bir kontakta birnäçe birikme ýetende, programma olary şu tertipde synap görýär.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Birikme</th><th>Nirede işleýär</th><th>Beýlekiler nämäni görüp biler</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Şol bir ulgamda, hatda internetsiz hem</td><td>Ulgamdaky beýlekiler programmany ulanýandygyňyzy görýär</td></tr>
+        <tr><td>Bluetooth</td><td>Birnäçe metriň içinde, Android 10 ýa-da täzeräkde</td><td>Golaýdaky adamlar kimdir biriniň programmany ulanýandygyny görýär</td></tr>
+        <tr><td>Gönüden-göni IP</td><td>Iň bolmanda bir tarapa internetden ýetip bolýan bolsa</td><td>Kontaktyňyz we aradaky ulgamlar iki IP salgyny hem görýär</td></tr>
+        <tr><td>Tor</td><td>Internet bar bolan islendik ýerde</td><td>Ulgamyňyz Tor ulanýandygyňyzy görýär</td></tr>
+        <tr><td>I2P</td><td>Internet bar bolan islendik ýerde</td><td>Ulgamyňyz we birikýän I2P marşrutizatorlaryňyz I2P ulanýandygyňyzy görýär</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tor bloklanan ýerlerde programma köprüleri ulanyp biler. Awtomatik köprüler bilen ol, Tor Browser ýaly, ýurduňyzda haýsy köprüleriň işleýändigini Tor Project-iň Moat hyzmatyndan soraýar: obfs4, Snowflake, WebTunnel ýa-da meek. Haýyş mazmun ýaýradyş ulgamyndaky bir saýta girmek ýaly gizlenýär we Tor Project-e çenli tutuş ýol boýy şifrlenýär. Eger köpriniň bir görnüşi birnäçe minudyň içinde birikmese, programma indikisini synap görýär. Içine gurlan obfs4 we Snowflake köprüleri hem-de öz köpri setirleriňiz hem işleýär. Hiç bir köpri jogap bermese, ol garaşýar we hiç haçan köprüsiz Tor-a birikmeýär.</p>
+    <p>I2P-e başga programma gerek däl: onuň marşrutizatory şu programmanyň içinde işleýär. Ol IP salgyňyzy I2P katalogynda çap etmeýär we beýlekiler üçin trafik daşamaýar.</p>
+    <h2>Kontakt kodlary</h2>
+    <p>Kontakt kody bir ady, <code>tor:….onion</code> ýaly görnüşi görkezilen salgylaryň sanawyny we iki açyk açaryň SHA-256 barmak yzyny saklaýar. Diňe ML-KEM açarynyň özi bir kilobaýtdan uly, bu bolsa QR kody amatsyz ederdi, şonuň üçin açarlar ilkinji habarlaşmada ýüklenýär we ulanylmazdan öň barmak yzy boýunça barlanýar.</p>
+    <h2>Kontakt haýyşlary</h2>
+    <p>Koduňyzy goşan adam size öz ady, salgylary, açarlary we islese gysga haty bolan haýyş iberýär. Ol siziň üçin şifrlenýär we açarlaryň onuňkydygyny subut edýär. Telefonyňyz onuň gelendigini tassyklaýar we haýyş saklansa-da, äsgerilmese-de, bloklansa-da şol bir jogaby berýär.</p>
+    <p>Bir iberiji günde üç gezek, hemmesi bilelikde sagatda on gezek haýyş iberip biler, iň köp otuz haýyş garaşyp biler. Çakylyk bu çäklendirmeleri 24 sagadyň içinde bir gezek geçýän tötänleýin belgili koddur. Çakylyksyz haýyşlary öçürip bilersiňiz.</p>
+    <h2>Hat ibermek</h2>
+    <ol>
+      <li>Hat iberijiniň telefonynda şifrlenen nobatda saklanýar.</li>
+      <li>Programma alyja işleýän ilkinji birikme arkaly birikýär we bu birikmäni wagtlaýyn açarlar bilen şifrleýär.</li>
+      <li>Ilkinji habarlaşmada programma alyjynyň açyk açarlaryny ýükleýär we olaryň barmak yzyny barlaýar. Iberiji özüniň kimdigini aýtmazdan öň alyjy degişli ýapyk açarlaryň özünde bardygyny subut edýär.</li>
+      <li>Hat ikisiniň arasyndaky sessiýanyň indiki açary bilen şifrlenýär we iberilýär. Eger entek sessiýa ýok bolsa ýa-da taraplaryň biri ony ýitiren bolsa, bu ýerde täzesi başlaýar.</li>
+      <li>Alyjynyň programmasy ony şifrden açýar, saklaýar we tassyklaýar. Diňe şondan soň ol nobatdan çykýar.</li>
+    </ol>
+    <h2>Faýl ibermek</h2>
+    <p>Iberijiniň telefony tötänleýin açar bilen şifrlenen nusga taýýarlaýar we ony açary, ady we ölçegi saklaýan hatda hödürleýär. Soňra alyjynyň programmasy faýly 64 KiB-lyk böleklerde alýar we olaryň her birini barlaýar. Birikme kesilse, ýetmeýän indiki bölekden dowam edýär. Tekst hatlary bölekleriň arasynda gowşurylýar.</p>
+    <p>Siz saýlan ölçegden uly faýllar we tassyklanmadyk kontaktlardan gelýän ähli faýllar diňe siz soranyňyzda alynýar. Iki telefon hem faýllary şifrlenen görnüşde saklaýar we faýly açmak ony diske ýazmazdan bölekme-bölek şifrden açýar.</p>
+    <h2>Bir zat üýtgände ýa-da şowsuz bolanda</h2>
+    <p>Öz salgylaryňyz ýa-da suratyňyz üýtgände kontaktlaryňyza şol bir ýol bilen habar berilýär. IP salgyňyz diňe rugsat beren kontaktlaryňyza barýar.</p>
+    <p>Islendik ädim şowsuz bolsa, programma gaýtadan synanyşýar, ilki birnäçe sekuntdan soň, soňra bolsa her on minutdan. Kabul etmedik adamlaryňyzdan gelýän hatlar ret edilýär.</p>

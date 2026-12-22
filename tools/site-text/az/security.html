@@ -1,0 +1,55 @@
+
+    <h1>Təhlükəsizlik modeli</h1>
+    {warning}
+    <h2>Şifrələmə</h2>
+    <p>Hər bağlantı müvəqqəti X25519 və ML-KEM-768 açarları ilə bütövlükdə şifrələnir; bu, özləri bunu etməyən şəbəkələrdə kimin danışdığını gizlədir. Onun daxilində iki şəxsin Signal-ın dərc etdiyi Double Ratchet kimi işləyən, bu tətbiq üçün sıfırdan yazılmış sessiyası olur:</p>
+    <ul>
+      <li><strong>Hər mesajın öz AES-256-GCM açarı var.</strong> Açarlar əvvəlkindən yaradılır və sonra silinir, buna görə kopyalanmış sessiya əvvəl oxunmuş mesajları açmır.</li>
+      <li><strong>İstiqamətin hər dəyişməsi yeni açarlar gətirir.</strong> Sessiyanı kopyalayan şəxs bir mübadilədən sonra yenidən kənarda qalır.</li>
+      <li><strong>Hər dəfə hər iki növ açar.</strong> Spesifikasiyanın X25519 istifadə etdiyi yerdə bu tətbiq gələcək kvant kompüterlərinə qarşı dayanmaq üçün ML-KEM-768-i də qatır.</li>
+    </ul>
+    <p>Sessiya alıcının telefonunun yerindəcə yaratdığı birdəfəlik açarlarla, hər iki tərəfin uzunmüddətli açarları ilə birlikdə başlayır. Hər fayl öz təsadüfi açarı ilə şifrələnir və bu açar mesajın içində ötürülür.</p>
+    <h2>Nə qorunur</h2>
+    <ul>
+      <li>Tor və ya I2P üzərindən şəbəkənizi izləyən şəxs ondan istifadə etdiyinizi görür, amma kiminlə danışdığınızı və nə dediyinizi görmür.</li>
+      <li>Qeydə alınmış mesajlar, telefonun uzunmüddətli açarları sonradan oğurlansa belə, həm X25519, həm də ML-KEM-768 sındırılmadıqca oxunmaz qalır.</li>
+      <li>Kodunuz olan yad şəxs yalnız sorğu göndərə bilər və siz qəbul edənə qədər heç nə öyrənmir. O, açarlarına sahib olmadığı kontaktlarınızdan biri kimi özünü təqdim edə bilməz.</li>
+      <li>Təsdiqləmədiyiniz kontaktlardan gələn fayllar və şəkillər siz istəməyincə heç vaxt yüklənmir və göstərilmir.</li>
+      <li>Açarlar, kontaktlar, şəkillər, ayarlar və mesajlar telefonda iki dəfə şifrələnir: Android Keystore-un saxladığı açarla və istəyə bağlı tətbiq parolunun Argon2id ilə qoruduğu məlumat açarı ilə. «İndi kilidlə» və ya yenidən başlatmadan sonra parolsuz heç nə oxunmur.</li>
+      <li>İstəyə bağlı təcili PIN, parol əvəzinə yazıldıqda tətbiqdəki hər şeyi dərhal silir və onu yeni quraşdırılmış kimi saxlayır. Limit təyin etsəniz, ardıcıl çoxlu yanlış parol da bunu edə bilər.</li>
+      <li>Sürətli ayarlardakı panika plitəsi və Ripple kimi panika tətbiqləri tətbiqi dərhal bağlayır və kilidləyir, ya da seçsəniz, onu maskalayır və ya hər şeyi silir. Seçdiyiniz günlər ərzində tətbiqi açmamaq da, əvvəlcədən yazdığınız mesaj seçilmiş kontaktlara göndərildikdən sonra, bunu edə bilər.</li>
+      <li>Öz kontaktları olan örtük profil, tətbiqi açmağa məcbur edildiyiniz hal üçün ikinci parolla açılır.</li>
+      <li>Kalkulyator, qeydlər və ya hava proqnozu tətbiqi kimi maskalanan tətbiq həqiqətən belə işləyir və yalnız düzgün yerdə yazılan düzgün kodla açılır.</li>
+      <li>Klaviaturadan tətbiqdə yazdıqlarınızdan öyrənməməsi xahiş olunur ki, sözləriniz onun lüğətinə və ya istehsalçısının buluduna düşməsin.</li>
+      <li>Ekran şəkilləri və son tətbiqlərdəki önbaxış bloklanır, tətbiq isə əsas ekranda kalkulyator, qeydlər və ya hava proqnozu tətbiqi kimi görünə bilər.</li>
+      <li>Mesajlar hər söhbət üçün razılaşdırılmış vaxtdan sonra hər iki telefondan yox ola bilər, söhbətlər isə kodun arxasında gizlədilə bilər. Tətbiq heç vaxt kodun düzgün olub-olmadığını demir.</li>
+      <li>Kontakt köhnə sessiya hələ istifadədə ikən yeni sessiya başladanda tətbiq xəbərdarlıq edir; bu, başqasının onun açarlarına sahib olması demək ola bilər.</li>
+      <li>Yer, vaxt, cihaz və digər gizli detallar şəkillər göndərilməzdən əvvəl silinir. Bu alınmasa, şəkil göndərilmir.</li>
+      <li>Şəkilləri qalereyadan keçmədən tətbiqin içində çəkmək olar, üzlər isə göndərilməzdən əvvəl telefonda tapılır və örtülür; başqa hər şeyi əllə örtmək olar.</li>
+      <li>Telefonların çəkdiyi kimi videolar (MP4, MOV, 3GP) da yeri, cihazı və tarixləri itirir, GPS kimi izlər isə atılır. Video təmizlənə bilmirsə, tətbiq onu olduğu kimi göndərməzdən əvvəl soruşur.</li>
+      <li>Alınan fayllar heç vaxt öz-özünə başqa tətbiqdə açılmır. Söhbətdə yalnız şəkillər, kiçik ölçüdə göstərilir.</li>
+      <li>Bildirişlər, adları və mətni göstərməyi seçməsəniz, yalnız mesajın gəldiyini deyir.</li>
+      <li>İxrac edilmiş profil parolunuzdan Argon2id ilə əldə edilən açarla AES-256-GCM vasitəsilə şifrələnir və bu, təxmin etməyi yavaşladır.</li>
+    </ul>
+    <h2>Hələ nə qorunmur</h2>
+    <ul>
+      <li><strong>Oğurlanmış uzunmüddətli açarlar.</strong> Ratchet kopyalanmış sessiyadan bərpa olunur, bundan isə yox: telefonun uzunmüddətli açarlarına sahib olan şəxs profil dəyişdirilənə qədər sahibinin adından yeni sessiyalar başlada bilər. Tətbiq köhnə sessiya istifadədə ikən bu baş verəndə xəbərdarlıq edir, amma oğrunu yeni quraşdırmadan ayıra bilmir.</li>
+      <li><strong>Digər fayllardakı gizli detallar.</strong> Digər videolar, PDF-lər, GIF-lər və sənədlər olduğu kimi göndərilir. Tətbiq bunu göndərməzdən əvvəl deyir.</li>
+      <li><strong>Açdığınız və ya saxladığınız fayllar.</strong> Faylı açdığınız tətbiq onu saxlaya bilər, saxlanılmış nüsxə isə şifrələnmir.</li>
+      <li><strong>Sorğularla doldurula bilərsiniz.</strong> Kodunuz olan şəxs istədiyi qədər göndərən uydurub limitləri tükədə bilər və bu, başqalarının sorğu göndərməsinə mane olur. Belə olarsa, açıq sorğuları söndürün və dəvətlər paylayın.</li>
+      <li><strong>Təsdiqlənmiş kontaktlardan gələn şəkillər çatan kimi dekod edilir.</strong> Android-in şəkil dekoderindəki qüsurdan kontakt sizə qarşı istifadə edə bilər. Avtomatik yükləmələri «Heç vaxt» olaraq təyin etmək hər fayl üçün özünüzə qərar verməyə imkan verir.</li>
+      <li><strong>Adları və şəkilləri təqlid etmək olar.</strong> Kontakt özününkiləri istənilən vaxt, hətta tanıdığınız başqa birininkilərə dəyişə bilər. Açarın barmaq izini kopyalamaq olmaz və kontakta özünüzün verdiyiniz ad qalır.</li>
+      <li><strong>Mesaj tarixçəniz.</strong> Mesajlar yox olmağa təyin edilməyibsə, söhbətlər siz kontaktı silənə qədər telefonda qalır. Tətbiq öz kilid ekranının arxasında işləyərkən onun açarı yaddaşdadır, buna görə telefonun yaddaşını oxuya bilən şəxs onları oxuya bilər. Açarı yalnız «İndi kilidlə» və ya yenidən başlatma silir.</li>
+      <li><strong>Maskalanmış tətbiq görünməz deyil.</strong> Sistem ayarları onu hələ də əsl adı ilə göstərir və təcili PIN əvvəlcədən götürülmüş nüsxəyə qarşı heç nə etmir.</li>
+      <li><strong>Digər bağlantılar Tor-dan çox şey üzə çıxarır.</strong> Wi-Fi və Bluetooth yaxınlıqdakı insanlara tətbiqin istifadə olunduğunu göstərir. Birbaşa bağlantılar IP ünvanınızı kontaktınıza və şəbəkə operatorlarına göstərir. Bu sizin üçün riskdirsə, yalnız Tor-dan istifadə edin.</li>
+      <li><strong>Göndərənin autentifikasiyası post-kvant deyil.</strong> Gələcəkdə kvant kompüteri mesajları saxtalaşdıra bilər.</li>
+      <li><strong>Onlayn statusunuz görünür</strong>: onion və ya I2P ünvanınızı bilən hər kəs onu görə bilər.</li>
+      <li><strong>Mesajın uzunluğu və vaxtı yalnız qismən gizlədilir.</strong> Doldurma (padding) dəqiq uzunluğu gizlədir, amma mesajın uzun olub-olmadığını və ya nə vaxt göndərildiyini gizlətmir.</li>
+      <li><strong>Tor ünvanınızın açarı bu əlavə şifrələmə olmadan saxlanılır</strong>, çünki Tor onu oxumalıdır. Android onu digər tətbiqlərdən uzaq saxlayır. Onu əldə edən şəxs ünvanınızı ələ keçirə bilər, amma mesajlarınızı oxuya və ya özünü siz kimi təqdim edə bilməz.</li>
+      <li><strong>İxrac edilmiş profil yalnız parolu qədər təhlükəsizdir.</strong> Fayla və parola sahib olan hər kəs onu oxuya və sizin adınızdan hərəkət edə bilər.</li>
+      <li><strong>Ələ keçirilmiş telefon</strong> tətbiqin göstərə bildiyi hər şeyi üzə çıxara bilər.</li>
+      <li><strong>Əldən-ələ ötürülən tətbiq</strong>, etibar etdiyiniz telefondan birbaşa gəlmirsə, dəyişdirilmiş nüsxə ola bilər. Onun sertifikatını yükləmə səhifəsindəki ilə müqayisə edin.</li>
+    </ul>
+    <h2>Kontaktları təhlükəsiz əlavə etmək</h2>
+    <p>Açarların arxasında kimin olduğunu yoxlayana qədər kontakt təsdiqlənməmiş sayılır. Birlikdə olanda kodu birbaşa onun telefonundan skan edin və ya təhlükəsizlik nömrəsini üzbəüz, ya da zəng zamanı müqayisə edin: yolda kodu dəyişə bilən şəxs onun arxasındakı insanı da dəyişə bilər.</p>
+    <p>Sonradan başqa açarlı kodu skan etsəniz və ya təsdiqlənmiş kontaktın ünvanından istifadə edən birini əlavə etsəniz, tətbiq sizə xəbərdarlıq edir və kontakt yenidən təsdiqlənməmiş olur.</p>

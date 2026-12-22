@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Forléargas",
+    "download.html": "Íoslódáil",
+    "app.html": "An aip",
+    "architecture.html": "Conas a oibríonn sé",
+    "security.html": "Slándáil",
+    "roadmap.html": "Treochlár",
+    "contact.html": "Teagmháil"
+  },
+  "nav_label": "Príomhroghchlár",
+  "language_label": "Teanga",
+  "skip": "Léim go dtí an t-ábhar",
+  "warning": "<strong>Leagan béite turgnamhach, gan iniúchadh.</strong> Níor athbhreithnigh aon duine neamhspleách na bogearraí seo, an criptiúchán san áireamh. Ná húsáid iad más ar rúndacht atá do shábháilteacht ag brath.",
+  "translation_note": "Is aistriúchán é seo. Má tá difríocht idir é agus an leagan Béarla, is é an leagan Béarla atá i bhfeidhm.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Bogearraí saora faoin GPL, leagan 3: <a href=\"{repository}\">cód foinseach</a>.<br>Níl baint aige leis an Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Teagmháil agus cúrsaí dlí</a> · <a href=\"privacy.html\">Beartas príobháideachta</a><br>Ní ritheann an suíomh seo aon script, ní shocraíonn sé fianáin agus ní lódálann sé faic ó áit ar bith eile.</p>",
+  "rings_title": "Teachtaireacht laistigh de thrí shraith: an líonra, an nasc criptithe agus an Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi nó Bluetooth",
+  "phones": {
+    "chats": "Liosta comhráite in Onion Messenger, ceangailte thar Tor",
+    "chat": "Comhrá le teachtaireachtaí, doiciméad agus pictiúr",
+    "connections": "Socruithe ceangail: Tor, I2P, IP díreach, Bluetooth agus Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger do Android, scáileán: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Ag tosú", "lead": "Gan uimhir ghutháin, gan chuntas. Is leor ainm."},
+      {"title": "Ag caint", "lead": "Téacs, pictiúir agus comhaid suas le 100 MB."},
+      {"title": "Má thógtar do ghuthán", "lead": "Cosaint don nóiméad a bhíonn sé i lámh duine eile."},
+      {"title": "Déan do chuid féin de", "lead": "Insíonn gach rogha cad is ciall di do do phríobháideachas."}
+    ],
+    "captions": {
+      "welcome": ["Fáilte", "Roghnaigh ainm, nó iompórtáil próifíl a d'easpórtáil tú roimhe seo."],
+      "my-code": ["Mo chód", "Taispeáin do chód QR do theagmhálaí, nó roinn é mar théacs."],
+      "add-contact": ["Cuir teagmhálaí leis", "Scan nó greamaigh cód an duine eile, agus seol cúpla focal le d'iarratas."],
+      "requests": ["Iarratais teagmhála", "Glac leo, diúltaigh dóibh nó cuir bac orthu. Ní fhaigheann an duine eile aon eolas go nglacann tú leis an iarratas."],
+      "invitation": ["Cuirí", "Cód a oibríonn d'iarratas amháin, laistigh de 24 uair an chloig."],
+      "verify": ["Fíoraigh teagmhálaí", "Cuir uimhir ar an dá ghuthán i gcomparáid lena chinntiú cé leis a bhfuil tú ag caint."],
+      "chats": ["Comhráite", "Do theagmhálaithe lena dteachtaireacht is déanaí, agus na naisc atá in úsáid ag an mbarr."],
+      "chat": ["Comhrá", "Léiríonn gach teachtaireacht an bhfuil sí ag fanacht nó an bhfuil sí seachadta. Feictear na pictiúir a fhaigheann tú sa chomhrá."],
+      "send-file": ["Comhad a sheoladh", "Insíonn an aip cad a tharlaíonn do shonraí ceilte sula bhfágann aon rud an guthán."],
+      "open-file": ["Comhad a oscailt", "Ní osclaítear aon rud in aip eile go dtí go n-iarrann tú é."],
+      "emoji": ["Emoji", "Roghnaigh iad ón réimse teachtaireachta. Tá an chuma chéanna orthu ar gach guthán, agus ní íoslódáiltear faic."],
+      "chats-dark": ["Téama dorcha", "Leanann sé socrú do ghutháin."],
+      "contact": ["Sonraí teagmhálaí", "Athainmnigh, fíoraigh nó bain teagmhálaí."],
+      "disappearing": ["Teachtaireachtaí a imíonn", "Socraítear iad leis an teagmhálaí do gach comhrá. Is féidir comhrá a cheilt faoi chód freisin."],
+      "voice": ["Teachtaireachtaí gutha", "Athraigh do ghuth ar an nguthán sula seolann tú: bean, fear, páiste, guth domhain nó róbat. Éist leis ar dtús."],
+      "call": ["Glaonna gutha", "Díreach chuig an nguthán eile, thar Tor freisin. Is féidir do ghuth a athrú le linn an ghlao."],
+      "video-call": ["Físghlaonna", "Fanann an ceamara múchta go dtí go gcasann tú air é. Clúdaítear aghaidheanna sula bhfágann an pictiúr an guthán."],
+      "privacy": ["Glas agus príobháideachas", "Pasfhocal don aip, PIN éigeandála a scriosann gach rud, agus gabhálacha scáileáin bactha."],
+      "disguise": ["Deilbhín faoi cheilt", "Is féidir leis an aip a bheith le feiceáil mar áireamhán, nótaí nó aip aimsire."],
+      "lock": ["Faoi ghlas", "Ní insíonn aon rud ar an scáileán glais cén aip í."],
+      "settings": ["Socruithe", "Gach rud in aon roghchlár amháin, leis an rogha reatha ar gach iontráil."],
+      "connections": ["Naisc", "Insíonn gach ceann acu cad a nochtann sé. Níl ach Tor ar siúl ar dtús."],
+      "profile": ["Próifíl", "Pictiúr roghnach, seolta criptithe chuig do theagmhálaithe."],
+      "background": ["Ag rith sa chúlra", "Cén fáth a gcaithfidh an aip fanacht ina dúiseacht, agus conas é sin a cheadú."],
+      "data": ["Sonraí agus íoslódálacha", "Déantar pictiúir, físeáin agus guth níos lú ar an nguthán roimh sheoladh, agus baintear sonraí ceilte astu."],
+      "check": ["Seiceáil ceangail", "Cad a d'fhéadfadh a bheith ag cur bac ar theachtaireachtaí, as an méid atá ar eolas ag an nguthán cheana. Ní sheoltar faic le seiceáil."],
+      "guide": ["Treoir sábháilteachta", "Comhairle ghearr do dhaoine i mbaol, inléite gan idirlíon, in aon teanga déag."],
+      "backup": ["Cúltaca", "Easpórtáil do phróifíl chuig comhad atá cosanta le pasfhocal, agus iompórtáil ar ghuthán eile í."],
+      "share-app": ["Roinn an aip", "Tabhair an comhad suiteála ar aghaidh gan idirlíon, nó taispeáin an bealach chuig an suíomh seo."],
+      "calculator": ["Áireamhán a oibríonn", "Faoi cheilt, osclaíonn an aip mar fhíor-áireamhán. An cód ceart, ansin “=”, agus osclaítear do chomhráite."],
+      "cover": ["Clúdaigh aghaidheanna", "Aimsítear aghaidheanna ar an nguthán agus déantar doiléir iad; tarraing thar aon rud eile chun é a chlúdach."],
+      "updates": ["Leaganacha nua", "Más mian leat, lorgaíonn an aip iad thar Tor uair sa lá. Ní íoslódáiltear faic."],
+      "chats-arabic": ["Aon teanga déag", "Léitear Araibis agus Peirsis ó dheis go clé."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: aip teachtaireachtaí phríobháideach piara go piara thar Tor",
+      "description": "Aip teachtaireachtaí phríobháideach do Android gan fhreastalaithe, gan chuntais agus gan uimhreacha gutháin. Téann teachtaireachtaí agus comhaid chriptithe ó ghuthán go guthán thar Tor, I2P nó Bluetooth."
+    },
+    "download.html": {
+      "title": "Íoslódáil an leagan béite do Android | Onion Messenger",
+      "description": "Íoslódáil leagan béite Onion Messenger do Android 8.0 nó níos déanaí, suiteáil é, agus seiceáil an comhad lena SHA-256 agus lena theastas sínithe."
+    },
+    "app.html": {
+      "title": "Gabhálacha scáileáin agus gnéithe | Onion Messenger do Android",
+      "description": "Féach ar Onion Messenger do Android: comhráite, comhaid a sheoladh, cóid QR teagmhálaithe, naisc Tor agus I2P, cúltaca criptithe agus aon teanga déag."
+    },
+    "architecture.html": {
+      "title": "Conas a oibríonn teachtaireachtaí piara go piara thar Tor | Onion Messenger",
+      "description": "Conas a sheachadann Onion Messenger teachtaireachtaí agus comhaid idir dhá ghuthán gan freastalaí, thar Tor, I2P, Wi-Fi, Bluetooth nó IP díreach."
+    },
+    "security.html": {
+      "title": "Slándáil: Double Ratchet le ML-KEM-768 | Onion Messenger",
+      "description": "Cad a chosnaíonn Onion Messenger agus cad nach gcosnaíonn: Double Ratchet, X25519 le ML-KEM-768 iar-chandamach, stóráil chriptithe agus teorainneacha aitheanta."
+    },
+    "roadmap.html": {
+      "title": "Treochlár | Onion Messenger",
+      "description": "Cad a oibríonn in Onion Messenger inniu, cad a chaithfidh tarlú sula mbeidh muinín ag aon duine as, agus cad atá beartaithe níos déanaí."
+    },
+    "contact.html": {
+      "title": "Teagmháil agus cúrsaí dlí | Onion Messenger",
+      "description": "Déan teagmháil le Onion Search Engine LLC, an comhlacht taobh thiar de Onion Messenger, nó tuairiscigh leochaileacht."
+    },
+    "privacy.html": {
+      "title": "Beartas príobháideachta | Onion Messenger",
+      "description": "Níl freastalaí, cuntas ná rianaitheoirí ag Onion Messenger. Cad a fhanann ar do ghuthán, cad a fhaigheann daoine eile agus cén fáth a bhfuil gach cead ann."
+    }
+  },
+  "not_found": {
+    "title": "Níor aimsíodh an leathanach | Onion Messenger",
+    "description": "Níl an leathanach seo ann.",
+    "body": "\n    <div class=\"page-head\"><h1>Níor aimsíodh an leathanach</h1>\n    <p class=\"lead\">Níl aon rud ag an seoladh seo. Téigh chuig an <a href=\"index.html\">bhforléargas</a> nó chuig an <a href=\"download.html\">leathanach íoslódála</a>.</p></div>\n"
+  }
+}

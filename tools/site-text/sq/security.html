@@ -1,0 +1,55 @@
+
+    <h1>Modeli i sigurisë</h1>
+    {warning}
+    <h2>Fshehtëzimi</h2>
+    <p>Çdo lidhje fshehtëzohet e tëra me çelësa të përkohshëm X25519 dhe ML-KEM-768, gjë që fsheh se kush po flet në rrjete që nuk e bëjnë këtë vetë. Brenda saj, dy personat kanë një sesion që funksionon si Double Ratchet i publikuar nga Signal, i shkruar nga e para për këtë aplikacion:</p>
+    <ul>
+      <li><strong>Çdo mesazh ka çelësin e vet AES-256-GCM.</strong> Çelësat krijohen nga i mëparshmi dhe pastaj fshihen, kështu që një sesion i kopjuar nuk hap mesazhet e lexuara më parë.</li>
+      <li><strong>Çdo ndryshim drejtimi sjell çelësa të rinj.</strong> Kushdo që ka kopjuar një sesion mbetet përsëri jashtë pas një shkëmbimi.</li>
+      <li><strong>Të dy llojet e çelësave çdo herë.</strong> Aty ku specifikimi përdor X25519, ky aplikacion përzien edhe ML-KEM-768, për t’u qëndruar kompjuterëve kuantikë të ardhshëm.</li>
+    </ul>
+    <p>Një sesion nis me çelësa njëpërdorimësh që telefoni i marrësit i krijon në vend, së bashku me çelësat afatgjatë të të dy palëve. Çdo skedar fshehtëzohet me një çelës të rastësishëm të vetin, i cili udhëton brenda një mesazhi.</p>
+    <h2>Çfarë mbrohet</h2>
+    <ul>
+      <li>Përmes Tor ose I2P, dikush që vëzhgon rrjetin tuaj sheh që e përdorni, por jo me kë flisni ose çfarë thoni.</li>
+      <li>Mesazhet e regjistruara mbeten të palexueshme, përveç nëse thyhen edhe X25519, edhe ML-KEM-768, edhe nëse çelësat afatgjatë të telefonit vidhen më vonë.</li>
+      <li>Një i panjohur që ka kodin tuaj mund vetëm të dërgojë një kërkesë, dhe nuk mëson asgjë derisa ta pranoni. Ai nuk mund të hiqet si një nga kontaktet tuaja, çelësat e të cilëve nuk i ka.</li>
+      <li>Skedarët dhe fotot nga kontakte që nuk i keni verifikuar nuk shkarkohen dhe nuk shfaqen kurrë, përveç nëse i kërkoni.</li>
+      <li>Çelësat, kontaktet, fotot, cilësimet dhe mesazhet fshehtëzohen në telefon dy herë: me një çelës që mbahet nga Android Keystore, dhe me një çelës të dhënash që një fjalëkalim opsional i aplikacionit e mbron me Argon2id. Pas „Kyç tani” ose një rinisjeje, asgjë nuk mund të lexohet pa fjalëkalimin.</li>
+      <li>Një PIN emergjence opsional, i shkruar në vend të fjalëkalimit, fshin menjëherë gjithçka në aplikacion dhe e lë të duket si i sapoinstaluar. Po kështu mund të bëjnë shumë fjalëkalime të gabuara radhazi, nëse vendosni një kufi.</li>
+      <li>Një pllakë paniku te cilësimet e shpejta, dhe aplikacione paniku si Ripple, e mbyllin dhe e kyçin aplikacionin menjëherë, ose, nëse zgjidhni, e maskojnë ose fshijnë gjithçka. Po kështu edhe moshapja e aplikacionit për ditët që zgjidhni, pasi të dërgohet një mesazh që e keni shkruar paraprakisht për kontaktet e zgjedhura.</li>
+      <li>Një profil mbulues, me kontaktet e veta, hapet me një fjalëkalim të dytë, për rastin kur ju detyrojnë ta hapni aplikacionin.</li>
+      <li>I maskuar si makinë llogaritëse, shënime ose moti, aplikacioni funksionon si i tillë, dhe hapet vetëm me kodin e duhur të shkruar në vendin e duhur.</li>
+      <li>Tastierës i kërkohet të mos mësojë nga ajo që shkruani në aplikacion, që fjalët tuaja të mos përfundojnë në fjalorin e saj ose në cloud-in e prodhuesit të saj.</li>
+      <li>Pamjet e ekranit dhe parapamja te aplikacionet e fundit bllokohen, dhe aplikacioni mund të shfaqet në ekranin kryesor si makinë llogaritëse, shënime ose moti.</li>
+      <li>Mesazhet mund të zhduken nga të dy telefonat pas një kohe të rënë dakord për çdo bisedë, dhe bisedat mund të fshihen nën një kod. Aplikacioni nuk tregon kurrë nëse një kod është i saktë.</li>
+      <li>Aplikacioni paralajmëron kur një kontakt nis një sesion të ri ndërsa i vjetri ishte ende në përdorim, gjë që mund të thotë se dikush tjetër ka çelësat e tij.</li>
+      <li>Vendndodhja, ora, pajisja dhe detaje të tjera të fshehura hiqen nga fotot para se të dërgohen. Nëse kjo dështon, fotoja nuk dërgohet.</li>
+      <li>Fotot mund të bëhen brenda aplikacionit, pa kaluar nga galeria, dhe fytyrat gjenden dhe mbulohen në telefon para dërgimit; çdo gjë tjetër mund të mbulohet me dorë.</li>
+      <li>Videot siç i regjistrojnë telefonat (MP4, MOV, 3GP) humbasin gjithashtu vendndodhjen, pajisjen dhe datat, dhe gjurmët si GPS hiqen. Nëse një video nuk mund të pastrohet, aplikacioni pyet para se ta dërgojë ashtu siç është.</li>
+      <li>Skedarët e marrë nuk hapen kurrë vetvetiu në një aplikacion tjetër. Vetëm fotot shfaqen, të vogla, në bisedë.</li>
+      <li>Njoftimet thonë vetëm se ka mbërritur një mesazh, përveç nëse zgjidhni të shfaqen emrat dhe teksti.</li>
+      <li>Një profil i eksportuar fshehtëzohet me AES-256-GCM me një çelës të nxjerrë nga fjalëkalimi juaj me Argon2id, gjë që e bën hamendësimin të ngadaltë.</li>
+    </ul>
+    <h2>Çfarë nuk mbrohet ende</h2>
+    <ul>
+      <li><strong>Çelësat afatgjatë të vjedhur.</strong> Ratchet-i rimëkëmbet nga një sesion i kopjuar, jo nga kjo: kushdo që ka çelësat afatgjatë të një telefoni mund të nisë sesione të reja në emër të pronarit derisa profili të zëvendësohet. Aplikacioni paralajmëron kur kjo ndodh ndërsa një sesion i vjetër ishte në përdorim, por nuk mund ta dallojë një hajdut nga një instalim i ri.</li>
+      <li><strong>Detajet e fshehura në skedarë të tjerë.</strong> Videot e tjera, PDF-të, GIF-et dhe dokumentet dërgohen ashtu siç janë. Aplikacioni e thotë këtë para dërgimit.</li>
+      <li><strong>Skedarët që hapni ose ruani.</strong> Aplikacioni me të cilin hapni një skedar mund ta mbajë, dhe një kopje e ruajtur nuk është e fshehtëzuar.</li>
+      <li><strong>Kërkesat mund të vërshohen.</strong> Dikush me kodin tuaj mund të sajojë sa të dojë dërgues dhe t’i shterë kufijtë, gjë që i pengon të tjerët të kërkojnë. Nëse ndodh kjo, çaktivizoni kërkesat e hapura dhe jepni ftesa.</li>
+      <li><strong>Fotot nga kontaktet e verifikuara dekodohen kur mbërrijnë.</strong> Një e metë në dekoderin e fotove të Android mund të përdoret kundër jush nga një kontakt. Nëse i vendosni shkarkimet automatike në „Kurrë”, vendosni vetë për çdo skedar.</li>
+      <li><strong>Emrat dhe fotot mund të imitohen.</strong> Një kontakt mund t’i ndryshojë të vetat në çdo kohë, madje edhe me ato të dikujt tjetër që njihni. Gjurma e gishtit e çelësit nuk mund të kopjohet, dhe një emër që ia vini vetë një kontakti mbetet.</li>
+      <li><strong>Historiku i mesazheve tuaja.</strong> Bisedat mbeten në telefon derisa ta hiqni kontaktin, përveç nëse mesazhet janë vendosur të zhduken. Ndërsa aplikacioni punon pas ekranit të vet të kyçjes, çelësi i tij është në memorie, kështu që dikush që mund të lexojë memorien e telefonit mund t’i lexojë ato. Vetëm „Kyç tani” ose një rinisje e heq çelësin.</li>
+      <li><strong>Një aplikacion i maskuar nuk është i padukshëm.</strong> Cilësimet e sistemit e listojnë ende me emrin e tij të vërtetë, dhe PIN-i i emergjencës nuk bën asgjë kundër një kopjeje të marrë më parë.</li>
+      <li><strong>Lidhjet e tjera zbulojnë më shumë se Tor.</strong> Wi-Fi dhe Bluetooth u tregojnë njerëzve afër që aplikacioni është në përdorim. Lidhjet e drejtpërdrejta ia tregojnë adresën tuaj IP kontaktit tuaj dhe operatorëve të rrjetit. Përdorni vetëm Tor nëse kjo është rrezik për ju.</li>
+      <li><strong>Vërtetimi i dërguesit nuk është post-kuantik.</strong> Një kompjuter kuantik i ardhshëm mund të falsifikojë mesazhe.</li>
+      <li><strong>Gjendja juaj në linjë është e dukshme</strong> për këdo që njeh adresën tuaj onion ose I2P.</li>
+      <li><strong>Gjatësia dhe koha e mesazheve fshihen vetëm pjesërisht.</strong> Mbushja (padding) fsheh gjatësinë e saktë, por jo nëse një mesazh është i gjatë apo kur u dërgua.</li>
+      <li><strong>Çelësi i adresës suaj Tor ruhet pa atë fshehtëzim shtesë</strong>, sepse Tor duhet ta lexojë. Android e mban larg aplikacioneve të tjera. Kushdo që e merr mund ta marrë adresën tuaj, por nuk mund t’i lexojë mesazhet tuaja ose të hiqet si ju.</li>
+      <li><strong>Një profil i eksportuar është aq i sigurt sa fjalëkalimi i tij.</strong> Kushdo që ka skedarin dhe fjalëkalimin mund ta lexojë dhe të veprojë si ju.</li>
+      <li><strong>Një telefon i komprometuar</strong> mund të zbulojë gjithçka që aplikacioni mund të tregojë.</li>
+      <li><strong>Një aplikacion i dhënë dorë më dorë</strong> mund të jetë një kopje e ndryshuar nëse nuk vjen drejt nga një telefon që i besoni. Krahasoni certifikatën e tij me atë në faqen e shkarkimit.</li>
+    </ul>
+    <h2>Shtimi i sigurt i kontakteve</h2>
+    <p>Një kontakt konsiderohet i paverifikuar derisa të keni kontrolluar kush është pas çelësave. Skanojeni kodin drejtpërdrejt nga telefoni i tij kur jeni bashkë, ose krahasoni numrin e sigurisë ballë për ballë ose në një thirrje: dikush që mund të zëvendësojë një kod gjatë rrugës mund të zëvendësojë edhe personin pas tij.</p>
+    <p>Nëse më vonë skanoni një kod me çelësa të tjerë, ose shtoni dikë që përdor adresën e një kontakti të verifikuar, aplikacioni ju paralajmëron dhe kontakti bëhet përsëri i paverifikuar.</p>

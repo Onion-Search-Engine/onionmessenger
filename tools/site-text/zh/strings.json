@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "概览",
+    "download.html": "下载",
+    "app.html": "应用",
+    "architecture.html": "工作原理",
+    "security.html": "安全",
+    "roadmap.html": "路线图",
+    "contact.html": "联系"
+  },
+  "nav_label": "主菜单",
+  "language_label": "语言",
+  "skip": "跳到正文",
+  "warning": "<strong>实验性测试版，未经审计。</strong>没有人独立审查过这个软件，包括它的加密。如果您的安全取决于保密，请不要使用它。",
+  "translation_note": "这是译文。如与英文版本有出入，以英文版本为准。",
+  "footer": "      <p><strong>Onion Messenger</strong><br>以 GPL 第 3 版发布的自由软件：<a href=\"{repository}\">源代码</a>。<br>与 Tor Project 无关。</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">联系与法律信息</a> · <a href=\"privacy.html\">隐私政策</a><br>本网站不运行脚本，不设置 Cookie，也不从其他地方加载任何内容。</p>",
+  "rings_title": "一条消息被三层包裹：网络、加密连接和 Double Ratchet",
+  "rings_network": "Tor、I2P、Wi-Fi 或 Bluetooth",
+  "phones": {
+    "chats": "Onion Messenger 中的聊天列表，通过 Tor 连接",
+    "chat": "一段对话，包含消息、一份文档和一张图片",
+    "connections": "连接设置：Tor、I2P、直连 IP、Bluetooth 和 Wi-Fi"
+  },
+  "shot_alt": "Android 版 Onion Messenger，界面：{caption}",
+  "shots": {
+    "sections": [
+      {"title": "开始使用", "lead": "不需要手机号，不需要账号。有一个名字就够了。"},
+      {"title": "交流", "lead": "文字、图片，以及最大 100 MB 的文件。"},
+      {"title": "如果手机被拿走", "lead": "在别人拿着您手机的时候保护您。"},
+      {"title": "按您的需要设置", "lead": "每个选项都说明了它对您的隐私意味着什么。"}
+    ],
+    "captions": {
+      "welcome": ["欢迎", "选择一个名字，或导入您之前导出的个人资料。"],
+      "my-code": ["我的代码", "向联系人出示您的二维码，或以文字形式分享。"],
+      "add-contact": ["添加联系人", "扫描或粘贴对方的代码，并随请求附上几句话。"],
+      "requests": ["联系人请求", "接受、拒绝或屏蔽。在您接受之前，对方什么也不会知道。"],
+      "invitation": ["邀请", "一个只对一次请求有效的代码，24 小时内有效。"],
+      "verify": ["验证联系人", "在两部手机上比对一个号码，确认您在和谁交谈。"],
+      "chats": ["聊天", "您的联系人及其最新消息，顶部显示正在使用的连接方式。"],
+      "chat": ["一段对话", "每条消息都会显示它是在等待中还是已送达。收到的图片会显示在聊天中。"],
+      "send-file": ["发送文件", "在任何内容离开手机之前，应用会说明隐藏信息将如何处理。"],
+      "open-file": ["打开文件", "在您同意之前，不会用其他应用打开任何文件。"],
+      "emoji": ["表情符号", "在消息输入框中选择。它们在每部手机上看起来都一样，而且不需要下载任何内容。"],
+      "chats-dark": ["深色主题", "跟随您手机的设置。"],
+      "contact": ["联系人详情", "重命名、验证或删除联系人。"],
+      "disappearing": ["阅后即焚", "每个聊天都与联系人约定。聊天也可以用代码隐藏起来。"],
+      "voice": ["语音消息", "发送前在手机上改变您的声音：女声、男声、童声、低沉或机器人。可以先试听。"],
+      "call": ["语音通话", "直接连到对方手机，也可以通过 Tor。通话中可以改变您的声音。"],
+      "video-call": ["视频通话", "在您打开之前，摄像头一直关闭。画面离开手机之前，人脸会被遮挡。"],
+      "privacy": ["锁定与隐私", "应用密码、可清除一切的紧急 PIN 码，以及阻止截屏。"],
+      "disguise": ["伪装图标", "应用可以显示为计算器、笔记或天气应用。"],
+      "lock": ["已锁定", "锁定界面上没有任何内容说明这是什么应用。"],
+      "settings": ["设置", "所有内容都在一个菜单里，每一项都显示当前的选择。"],
+      "connections": ["连接方式", "每种方式都说明了它会暴露什么。一开始只打开 Tor。"],
+      "profile": ["个人资料", "可选的头像，以加密方式发送给您的联系人。"],
+      "background": ["后台运行", "为什么应用需要保持运行，以及如何允许它。"],
+      "data": ["流量与下载", "图片、视频和语音在发送前会在手机上压缩，并移除隐藏信息。"],
+      "check": ["连接检查", "根据手机已经知道的信息，找出可能阻碍消息的原因。检查时不会发送任何内容。"],
+      "guide": ["安全指南", "为处境危险的人提供的简短建议，无需联网即可阅读，有十一种语言。"],
+      "backup": ["备份", "将您的个人资料导出到受密码保护的文件中，并在另一部手机上导入。"],
+      "share-app": ["分享应用", "无需联网即可传递安装文件，或者告诉别人如何找到本网站。"],
+      "calculator": ["真正能用的计算器", "伪装后，应用会以真正的计算器打开。输入正确的代码再按“=”，就会打开您的聊天。"],
+      "cover": ["遮挡人脸", "在手机上找到人脸并进行模糊处理；在其他任何地方拖动手指也可以将其遮挡。"],
+      "updates": ["新版本", "如果您愿意，应用每天通过 Tor 查找一次新版本。不会下载任何内容。"],
+      "chats-arabic": ["十一种语言", "阿拉伯语和波斯语从右向左阅读。"]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger：基于 Tor 的私密点对点通讯软件",
+      "description": "一款适用于 Android 的私密通讯软件，没有服务器、账号或手机号。加密的消息和文件通过 Tor、I2P 或 Bluetooth 从手机直接传到手机。"
+    },
+    "download.html": {
+      "title": "下载 Android 测试版 | Onion Messenger",
+      "description": "下载适用于 Android 8.0 或更高版本的 Onion Messenger 测试版，安装它，并用 SHA-256 和签名证书检查文件。"
+    },
+    "app.html": {
+      "title": "截图与功能 | Android 版 Onion Messenger",
+      "description": "了解 Android 版 Onion Messenger：聊天、发送文件、联系人二维码、Tor 和 I2P 连接、加密备份以及十一种语言。"
+    },
+    "architecture.html": {
+      "title": "基于 Tor 的点对点通讯如何运作 | Onion Messenger",
+      "description": "Onion Messenger 如何在没有服务器的情况下，通过 Tor、I2P、Wi-Fi、Bluetooth 或直连 IP 在两部手机之间传送消息和文件。"
+    },
+    "security.html": {
+      "title": "安全：Double Ratchet 结合 ML-KEM-768 | Onion Messenger",
+      "description": "Onion Messenger 能保护什么、不能保护什么：Double Ratchet、X25519 结合后量子 ML-KEM-768、加密存储以及已知的局限。"
+    },
+    "roadmap.html": {
+      "title": "路线图 | Onion Messenger",
+      "description": "Onion Messenger 现在能做什么，在人们可以依赖它之前还需要完成什么，以及之后的计划。"
+    },
+    "contact.html": {
+      "title": "联系与法律信息 | Onion Messenger",
+      "description": "联系 Onion Messenger 背后的公司 Onion Search Engine LLC，或报告漏洞。"
+    },
+    "privacy.html": {
+      "title": "隐私政策 | Onion Messenger",
+      "description": "Onion Messenger 没有服务器、没有账号、没有跟踪器。哪些内容留在您的手机上，别人会收到什么，以及每项权限的用途。"
+    }
+  },
+  "not_found": {
+    "title": "找不到页面 | Onion Messenger",
+    "description": "此页面不存在。",
+    "body": "\n    <div class=\"page-head\"><h1>找不到页面</h1>\n    <p class=\"lead\">这个地址上没有内容。请前往<a href=\"index.html\">概览</a>或<a href=\"download.html\">下载页面</a>。</p></div>\n"
+  }
+}

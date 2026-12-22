@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Mensagens privadas, direto de celular para celular</h1>
+          <p>O Onion Messenger é um mensageiro ponto a ponto para Android. Textos, imagens e arquivos passam pelo Tor direto até a outra pessoa. Nenhum servidor no meio, nenhum número de telefone, nenhuma conta.</p>
+          <p class="actions"><a class="button" href="download.html">Baixe o beta</a> <a class="button" href="{play}">Disponível no Google Play</a> <a class="quiet" href="app.html">Veja o app</a> <a class="quiet" href="security.html">Como ele protege você</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Como qualquer mensageiro, só que sem intermediário</h2>
+        <p class="lead">A maioria dos apps entrega as suas mensagens ao servidor de uma empresa. Aqui os dois celulares se encontram e conversam diretamente. Se o seu contato estiver offline, a mensagem espera no seu celular e sai quando ele voltar.</p>
+        <p>O app é software livre, com o <a href="{repository}">código-fonte no GitHub</a>. Ele está disponível em onze idiomas: inglês, alemão, francês, espanhol, português, russo, chinês, coreano, japonês, árabe e persa. As traduções ainda precisam ser revisadas por falantes nativos.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>O que ele faz</h2>
+      <dl class="features">
+        <div><dt>Esconde onde você está</dt><dd>Pelo Tor, nenhum dos lados fica sabendo o endereço IP do outro. As pontes ajudam onde o Tor está bloqueado, e o I2P oferece um segundo caminho.</dd></div>
+        <div><dt>Funciona sem internet</dt><dd>Celulares na mesma rede Wi-Fi, ou a poucos metros pelo Bluetooth, podem conversar diretamente.</dd></div>
+        <div><dt>Criptografa com dois métodos ao mesmo tempo</dt><dd>O X25519 e o ML-KEM-768, pós-quântico, trabalham juntos. Um atacante precisa quebrar os dois para ler uma mensagem.</dd></div>
+        <div><dt>Troca de chaves o tempo todo</dt><dd>Um Double Ratchet dá a cada mensagem a sua própria chave, então uma chave copiada não abre o resto da conversa.</dd></div>
+        <div><dt>Envia arquivos de qualquer tipo</dt><dd>Até 100 MB, criptografados, e retomados se a conexão cair. Antes, o local e outros dados ocultos são removidos das imagens.</dd></div>
+        <div><dt>Faz chamadas de voz e vídeo</dt><dd>Direto para o outro celular, inclusive pelo Tor. Você pode mudar a sua voz, e os rostos são cobertos enquanto são filmados.</dd></div>
+        <div><dt>Deixa você conferir quem é</dt><dd>Você adiciona pessoas com um código QR que contém uma impressão digital das chaves delas. Um número de segurança, igual nos dois celulares, confirma que ninguém está no meio.</dd></div>
+        <div><dt>Deixa estranhos do lado de fora</dt><dd>Pessoas novas enviam um pedido e não ficam sabendo de nada até você aceitar. Se preferir, deixe entrar só quem você convidou, e bloqueie quem quiser para sempre.</dd></div>
+        <div><dt>O seu perfil continua seu</dt><dd>Exporte-o para um arquivo criptografado e continue depois de reinstalar ou em um celular novo, com os mesmos contatos e o mesmo endereço.</dd></div>
+        <div><dt>Vai direto se você pedir</dt><dd>As conexões diretas são mais rápidas, mas revelam o seu endereço IP. Elas ficam desativadas até você permitir, contato por contato.</dd></div>
+        <div><dt>Passa de mão em mão</dt><dd>Onde o site está bloqueado, o celular de um amigo pode enviar o app para você sem internet, com Quick Share ou Bluetooth.</dd></div>
+        <div><dt>Fica em silêncio</dt><dd>As notificações só dizem que chegou uma mensagem, a menos que você escolha mostrar nomes e texto.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Três passos até a primeira mensagem</h2>
+        <ol class="steps">
+          <li><strong>Escolha um nome.</strong> O app cria as suas chaves e o seu próprio endereço onion no celular.</li>
+          <li><strong>Compartilhe o seu código.</strong> A outra pessoa o escaneia, e você aceita o pedido dela. Ninguém pode escrever para você antes disso.</li>
+          <li><strong>Escreva.</strong> O app escolhe uma conexão que funcione, criptografa a mensagem e a entrega.</li>
+        </ol>
+        <p><a href="architecture.html">Acompanhe uma mensagem em detalhe</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Perguntas</h2>
+      <div class="faq">
+        <details open><summary>Os dois celulares precisam estar online?</summary><p>Sim, ao mesmo tempo, porque nenhum servidor guarda a mensagem. Conectar pelo Tor pode levar de alguns segundos a uns dois minutos. O app fica conectado em segundo plano, o que gasta um pouco de bateria.</p></details>
+        <details><summary>Por que as mensagens chegam atrasadas quando a tela está desligada?</summary><p>Provavelmente o seu celular colocou o app para dormir para economizar bateria. Abra Configurações, “Funcionamento em segundo plano”, e permita que o app fique ativo. Nos celulares Samsung, adicione-o também aos apps que nunca dormem, nos limites de uso em segundo plano das configurações da bateria.</p></details>
+        <details><summary>Preciso de outro app para o Tor ou o I2P?</summary><p>Não. Os dois já vêm integrados. Onde o Tor está bloqueado, escolha as pontes automáticas nas configurações: o app pergunta ao Tor Project quais funcionam no seu país, e avisa você na lista de conversas quando o Tor não consegue se conectar. Você também pode escolher obfs4 ou Snowflake, ou digitar as suas.</p></details>
+        <details><summary>Posso baixá-lo?</summary><p>Sim, como beta experimental para Android 8.0 ou mais recente. A <a href="download.html">página de download</a> explica como instalá-lo, e os <a href="roadmap.html">planos</a> listam o que falta. O app é software livre sob a GNU General Public License, versão 3.</p></details>
+        <details><summary>Posso confiar nele se o sigilo for vital?</summary><p>Não. Até agora ninguém independente o revisou. A <a href="security.html">página de segurança</a> diz o que está protegido e o que não está.</p></details>
+      </div>
+    </section>

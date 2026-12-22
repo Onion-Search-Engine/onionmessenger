@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Private beskeder, direkte fra telefon til telefon</h1>
+          <p>Onion Messenger er en peer-to-peer-beskedapp til Android. Tekst, billeder og filer går via Tor direkte til den anden person. Ingen server imellem, intet telefonnummer, ingen konto.</p>
+          <p class="actions"><a class="button" href="download.html">Hent betaen</a> <a class="button" href="{play}">Hent den på Google Play</a> <a class="quiet" href="app.html">Se appen</a> <a class="quiet" href="security.html">Sådan beskytter den dig</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Som enhver beskedapp, bare uden mellemmand</h2>
+        <p class="lead">De fleste apps giver dine beskeder til en virksomheds server. Her finder de to telefoner hinanden og taler direkte sammen. Hvis din kontakt er offline, venter beskeden på din telefon og sendes, når vedkommende er tilbage.</p>
+        <p>Appen er fri software, med <a href="{repository}">kildekoden på GitHub</a>. Den findes på elleve sprog: engelsk, tysk, fransk, spansk, portugisisk, russisk, kinesisk, koreansk, japansk, arabisk og persisk. Oversættelserne skal stadig gennemgås af personer med sproget som modersmål.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Hvad den gør</h2>
+      <dl class="features">
+        <div><dt>Skjuler, hvor du er</dt><dd>Via Tor får ingen af siderne den andens IP-adresse at vide. Broer hjælper, hvor Tor er blokeret, og I2P giver en anden vej.</dd></div>
+        <div><dt>Virker uden internet</dt><dd>Telefoner på det samme Wi-Fi-netværk, eller inden for få meter via Bluetooth, kan tale direkte sammen.</dd></div>
+        <div><dt>Krypterer med to metoder på én gang</dt><dd>X25519 og post-kvante-metoden ML-KEM-768 arbejder sammen. En angriber skal bryde begge for at læse en besked.</dd></div>
+        <div><dt>Skifter nøgler hele tiden</dt><dd>En Double Ratchet giver hver besked sin egen nøgle, så en kopieret nøgle ikke åbner resten af samtalen.</dd></div>
+        <div><dt>Sender filer af enhver art</dt><dd>Op til 100 MB, krypteret, og genoptaget, hvis forbindelsen falder ud. Stedet og andre skjulte oplysninger fjernes først fra billeder.</dd></div>
+        <div><dt>Ringer med tale og video</dt><dd>Direkte til den anden telefon, også via Tor. Du kan ændre din stemme, og ansigter dækkes, mens de filmes.</dd></div>
+        <div><dt>Lader dig tjekke, hvem det er</dt><dd>Du tilføjer folk med en QR-kode, der indeholder et fingeraftryk af deres nøgler. Et sikkerhedsnummer, det samme på begge telefoner, bekræfter, at ingen står imellem.</dd></div>
+        <div><dt>Holder fremmede uden for døren</dt><dd>Nye personer sender en anmodning og får intet at vide, før du accepterer. Lad kun dem komme ind, du har inviteret, hvis du foretrækker det, og bloker hvem som helst for altid.</dd></div>
+        <div><dt>Din profil forbliver din</dt><dd>Eksportér den til en krypteret fil, og fortsæt efter en geninstallation eller på en ny telefon, med de samme kontakter og den samme adresse.</dd></div>
+        <div><dt>Går direkte, hvis du beder om det</dt><dd>Direkte forbindelser er hurtigere, men afslører din IP-adresse. De er slået fra, indtil du tillader dem, kontakt for kontakt.</dd></div>
+        <div><dt>Går fra hånd til hånd</dt><dd>Hvor webstedet er blokeret, kan en vens telefon sende dig appen uden internet, med Quick Share eller Bluetooth.</dd></div>
+        <div><dt>Holder tæt</dt><dd>Notifikationer siger kun, at der er kommet en besked, medmindre du vælger at vise navne og tekst.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tre trin til den første besked</h2>
+        <ol class="steps">
+          <li><strong>Vælg et navn.</strong> Appen laver dine nøgler og din egen onion-adresse på telefonen.</li>
+          <li><strong>Del din kode.</strong> Den anden person scanner den, og du accepterer vedkommendes anmodning. Ingen kan skrive til dig før det.</li>
+          <li><strong>Skriv.</strong> Appen vælger en forbindelse, der virker, krypterer beskeden og leverer den.</li>
+        </ol>
+        <p><a href="architecture.html">Følg en besked i detaljer</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Spørgsmål</h2>
+      <div class="faq">
+        <details open><summary>Skal begge telefoner være online?</summary><p>Ja, på samme tid, for ingen server gemmer beskeden. At forbinde via Tor kan tage fra nogle få sekunder til et par minutter. Appen holder forbindelsen i baggrunden, hvilket bruger noget batteri.</p></details>
+        <details><summary>Hvorfor kommer beskeder sent, når skærmen er slukket?</summary><p>Din telefon har sandsynligvis lagt appen i dvale for at spare batteri. Åbn Indstillinger, »Kører i baggrunden«, og tillad appen at holde sig vågen. På Samsung-telefoner skal du også tilføje den til de apps, der aldrig går i dvale, under grænserne for baggrundsbrug i batteriindstillingerne.</p></details>
+        <details><summary>Skal jeg bruge en anden app til Tor eller I2P?</summary><p>Nej. Begge er indbygget. Hvor Tor er blokeret, skal du vælge automatiske broer i indstillingerne: appen spørger Tor Project, hvilke der virker i dit land, og fortæller dig i chatlisten, når Tor ikke kan forbinde. Du kan også vælge obfs4 eller Snowflake eller indtaste dine egne.</p></details>
+        <details><summary>Kan jeg downloade den?</summary><p>Ja, som en eksperimentel beta til Android 8.0 eller nyere. <a href="download.html">Downloadsiden</a> forklarer, hvordan du installerer den, og <a href="roadmap.html">køreplanen</a> viser, hvad der mangler. Appen er fri software under GNU General Public License, version 3.</p></details>
+        <details><summary>Kan jeg stole på den, hvis hemmeligholdelse er livsvigtig?</summary><p>Nej. Ingen uafhængig har gennemgået den indtil videre. <a href="security.html">Sikkerhedssiden</a> fortæller, hvad der er beskyttet, og hvad der ikke er.</p></details>
+      </div>
+    </section>

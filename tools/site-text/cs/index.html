@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Soukromé zprávy, přímo z telefonu do telefonu</h1>
+          <p>Onion Messenger je peer-to-peer messenger pro Android. Text, obrázky a soubory putují přes Tor přímo k druhé osobě. Žádný server mezi vámi, žádné telefonní číslo, žádný účet.</p>
+          <p class="actions"><a class="button" href="download.html">Získat betu</a> <a class="button" href="{play}">Stáhnout z Google Play</a> <a class="quiet" href="app.html">Prohlédnout aplikaci</a> <a class="quiet" href="security.html">Jak vás chrání</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Jako každý messenger, jen bez prostředníka</h2>
+        <p class="lead">Většina aplikací předává vaše zprávy na server nějaké firmy. Tady se dva telefony najdou a mluví spolu přímo. Když je váš kontakt offline, zpráva čeká ve vašem telefonu a odejde, jakmile bude zpět.</p>
+        <p>Aplikace je svobodný software a její <a href="{repository}">zdrojový kód je na GitHub</a>. Je k dispozici v jedenácti jazycích: angličtině, němčině, francouzštině, španělštině, portugalštině, ruštině, čínštině, korejštině, japonštině, arabštině a perštině. Překlady ještě musí zkontrolovat rodilí mluvčí.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Co umí</h2>
+      <dl class="features">
+        <div><dt>Skrývá, kde jste</dt><dd>Přes Tor se žádná strana nedozví IP adresu té druhé. Kde je Tor blokovaný, pomohou mosty, a I2P nabízí druhou cestu.</dd></div>
+        <div><dt>Funguje bez internetu</dt><dd>Telefony ve stejné síti Wi-Fi nebo do vzdálenosti několika metrů přes Bluetooth spolu mohou mluvit přímo.</dd></div>
+        <div><dt>Šifruje dvěma metodami najednou</dt><dd>X25519 a postkvantový ML-KEM-768 pracují společně. Útočník musí prolomit obě, aby zprávu přečetl.</dd></div>
+        <div><dt>Neustále mění klíče</dt><dd>Double Ratchet dává každé zprávě vlastní klíč, takže zkopírovaný klíč neotevře zbytek konverzace.</dd></div>
+        <div><dt>Posílá soubory jakéhokoli druhu</dt><dd>Až 100 MB, šifrovaně, a s pokračováním, když spojení spadne. Z obrázků se nejdřív odstraní místo a další skryté údaje.</dd></div>
+        <div><dt>Hlasové hovory a videohovory</dt><dd>Přímo do druhého telefonu, i přes Tor. Můžete si změnit hlas a obličeje se zakrývají už při natáčení.</dd></div>
+        <div><dt>Umožňuje ověřit, kdo to je</dt><dd>Lidi přidáváte QR kódem, který obsahuje otisk jejich klíčů. Bezpečnostní číslo, stejné na obou telefonech, potvrdí, že mezi vámi nikdo není.</dd></div>
+        <div><dt>Nechává cizí za dveřmi</dt><dd>Noví lidé pošlou žádost a nic se nedozví, dokud ji nepřijmete. Pokud chcete, pouštějte dovnitř jen ty, které jste pozvali, a kohokoli zablokujte natrvalo.</dd></div>
+        <div><dt>Váš profil zůstává váš</dt><dd>Exportujte ho do šifrovaného souboru a pokračujte po přeinstalaci nebo na novém telefonu se stejnými kontakty a adresou.</dd></div>
+        <div><dt>Na požádání se připojí přímo</dt><dd>Přímá spojení jsou rychlejší, ale prozradí vaši IP adresu. Jsou vypnutá, dokud je nepovolíte, kontakt po kontaktu.</dd></div>
+        <div><dt>Šíří se z ruky do ruky</dt><dd>Kde je web blokovaný, může vám telefon přítele poslat aplikaci bez internetu, přes Quick Share nebo Bluetooth.</dd></div>
+        <div><dt>Je diskrétní</dt><dd>Oznámení říkají jen to, že přišla zpráva, pokud nezvolíte zobrazování jmen a textu.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tři kroky k první zprávě</h2>
+        <ol class="steps">
+          <li><strong>Zvolte si jméno.</strong> Aplikace v telefonu vytvoří vaše klíče a vaši vlastní onion adresu.</li>
+          <li><strong>Sdílejte svůj kód.</strong> Druhá osoba ho naskenuje a vy přijmete její žádost. Předtím vám nikdo nemůže psát.</li>
+          <li><strong>Pište.</strong> Aplikace vybere fungující připojení, zprávu zašifruje a doručí.</li>
+        </ol>
+        <p><a href="architecture.html">Sledujte cestu zprávy podrobně</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Otázky</h2>
+      <div class="faq">
+        <details open><summary>Musí být oba telefony online?</summary><p>Ano, ve stejnou dobu, protože zprávu neuchovává žádný server. Připojení přes Tor může trvat od několika sekund do pár minut. Aplikace zůstává připojená na pozadí, což spotřebuje trochu baterie.</p></details>
+        <details><summary>Proč zprávy chodí pozdě, když je obrazovka vypnutá?</summary><p>Telefon aplikaci nejspíš uspal, aby šetřil baterii. Otevřete Nastavení, „Běh na pozadí“, a povolte aplikaci zůstat vzhůru. Na telefonech Samsung ji také přidejte mezi aplikace, které se nikdy neuspávají, v omezeních využití na pozadí v nastavení baterie.</p></details>
+        <details><summary>Potřebuji pro Tor nebo I2P jinou aplikaci?</summary><p>Ne. Obojí je vestavěné. Kde je Tor blokovaný, zvolte v nastavení automatické mosty: aplikace se zeptá Tor Project, které fungují ve vaší zemi, a v seznamu chatů vám dá vědět, když se Tor nemůže připojit. Můžete také zvolit obfs4 nebo Snowflake, nebo zadat vlastní.</p></details>
+        <details><summary>Můžu si ji stáhnout?</summary><p>Ano, jako experimentální betu pro Android 8.0 nebo novější. <a href="download.html">Stránka ke stažení</a> vysvětluje, jak ji nainstalovat, a <a href="roadmap.html">plán vývoje</a> uvádí, co chybí. Aplikace je svobodný software pod licencí GNU General Public License, verze 3.</p></details>
+        <details><summary>Můžu se na ni spolehnout, když na utajení závisí život?</summary><p>Ne. Zatím ji nikdo nezávislý neprověřil. <a href="security.html">Stránka o bezpečnosti</a> říká, co je chráněno a co ne.</p></details>
+      </div>
+    </section>

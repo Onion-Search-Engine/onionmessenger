@@ -1,0 +1,55 @@
+
+    <h1>Biztonsági modell</h1>
+    {warning}
+    <h2>Titkosítás</h2>
+    <p>Minden kapcsolat egészében titkosított ideiglenes X25519- és ML-KEM-768-kulcsokkal, ami elrejti, ki beszél, olyan hálózatokon is, amelyek ezt maguktól nem teszik meg. Ezen belül a két embernek van egy munkamenete, amely úgy működik, mint a Signal által közzétett Double Ratchet, és amelyet ehhez az alkalmazáshoz a nulláról írtak meg:</p>
+    <ul>
+      <li><strong>Minden üzenetnek saját AES-256-GCM kulcsa van.</strong> A kulcsok az előzőből készülnek, majd törlődnek, így egy lemásolt munkamenet nem nyitja meg a korábban elolvasott üzeneteket.</li>
+      <li><strong>Minden irányváltás új kulcsokat hoz.</strong> Aki lemásolt egy munkamenetet, egyetlen váltás után ismét kizárva marad.</li>
+      <li><strong>Mindig mindkét kulcsfajta.</strong> Ahol a specifikáció X25519-et használ, ez az alkalmazás ML-KEM-768-at is hozzákever, hogy ellenálljon a jövő kvantumszámítógépeinek.</li>
+    </ul>
+    <p>A munkamenet olyan egyszer használatos kulcsokkal indul, amelyeket a címzett telefonja helyben készít, mindkét fél hosszú távú kulcsaival együtt. Minden fájlt saját véletlenszerű kulccsal titkosít, amely egy üzenetben utazik.</p>
+    <h2>Mi védett</h2>
+    <ul>
+      <li>Toron vagy I2P-n keresztül, aki a hálózatodat figyeli, látja, hogy használod, de azt nem, kivel beszélsz vagy mit mondasz.</li>
+      <li>A rögzített üzenetek olvashatatlanok maradnak, hacsak az X25519-et és az ML-KEM-768-at is fel nem törik, még akkor is, ha a telefon hosszú távú kulcsait később ellopják.</li>
+      <li>Egy idegen, akinél megvan a kódod, csak kérést küldhet, és semmit sem tud meg, amíg el nem fogadod. Nem adhatja ki magát egyik partnerednek sem, mert nincsenek meg a kulcsaik.</li>
+      <li>Az általad nem ellenőrzött partnerektől érkező fájlokat és képeket soha nem tölti le és nem jeleníti meg, hacsak nem kéred.</li>
+      <li>A kulcsokat, névjegyeket, képeket, beállításokat és üzeneteket kétszer titkosítja a telefonon: egy kulccsal, amelyet az Android Keystore őriz, és egy adatkulccsal, amelyet egy választható alkalmazásjelszó véd Argon2id-vel. A „Zárolás most” vagy egy újraindítás után semmi sem olvasható jelszó nélkül.</li>
+      <li>Egy választható vészhelyzeti PIN, amelyet a jelszó helyett írsz be, azonnal mindent töröl az alkalmazásból, és frissen telepítettnek mutatja. Ugyanezt teheti túl sok egymást követő hibás jelszó, ha beállítasz egy korlátot.</li>
+      <li>Egy pánikcsempe a gyorsbeállításokban és az olyan pánikalkalmazások, mint a Ripple, azonnal bezárják és zárolják az alkalmazást, vagy ha így választod, álcázzák, illetve mindent törölnek. Ugyanez történhet, ha az általad választott számú napig nem nyitod meg az alkalmazást, miután elküld egy előre megírt üzenetet a kiválasztott partnereknek.</li>
+      <li>Egy álcaprofil, saját névjegyekkel, egy második jelszóval nyílik meg, arra az esetre, ha kényszerítenek az alkalmazás megnyitására.</li>
+      <li>Számológépnek, jegyzet- vagy időjárás-alkalmazásnak álcázva az alkalmazás valóban úgy is működik, és csak a megfelelő helyen beírt helyes kódra nyílik meg.</li>
+      <li>A billentyűzetet arra kéri, hogy ne tanuljon abból, amit az alkalmazásban gépelsz, hogy a szavaid ne kerüljenek a szótárába vagy a gyártója felhőjébe.</li>
+      <li>A képernyőképek és a legutóbbi alkalmazások előnézete le van tiltva, és az alkalmazás a kezdőképernyőn megjelenhet számológépként, jegyzet- vagy időjárás-alkalmazásként.</li>
+      <li>Az üzenetek eltűnhetnek mindkét telefonról egy csevegésenként megállapított idő után, a csevegések pedig kód mögé rejthetők. Az alkalmazás soha nem árulja el, hogy egy kód helyes-e.</li>
+      <li>Az alkalmazás figyelmeztet, ha egy partner új munkamenetet indít, miközben a régi még használatban volt, ami azt jelentheti, hogy valaki más is birtokolja a kulcsait.</li>
+      <li>A helyet, az időt, az eszközt és más rejtett adatokat küldés előtt eltávolítja a képekből. Ha ez nem sikerül, a képet nem küldi el.</li>
+      <li>A képek az alkalmazásban is elkészíthetők, a galéria érintése nélkül, és az arcokat küldés előtt a telefon megtalálja és eltakarja; bármi más kézzel takarható el.</li>
+      <li>A telefonok által rögzített formátumú videókból (MP4, MOV, 3GP) szintén eltűnik a hely, az eszköz és a dátumok, és az olyan sávok, mint a GPS, kimaradnak. Ha egy videót nem lehet megtisztítani, az alkalmazás megkérdez, mielőtt változatlanul elküldené.</li>
+      <li>A fogadott fájlokat soha nem nyitja meg magától egy másik alkalmazásban. Csak a képek jelennek meg, kicsiben, a csevegésben.</li>
+      <li>Az értesítések csak annyit mondanak, hogy üzenet érkezett, hacsak nem választod a nevek és a szöveg megjelenítését.</li>
+      <li>Az exportált profil AES-256-GCM-mel van titkosítva, egy kulccsal, amelyet Argon2id-vel származtat a jelszavadból, ami lassúvá teszi a találgatást.</li>
+    </ul>
+    <h2>Mi nem védett még</h2>
+    <ul>
+      <li><strong>Ellopott hosszú távú kulcsok.</strong> A ratchet egy lemásolt munkamenetből helyreáll, ebből nem: akinél egy telefon hosszú távú kulcsai vannak, új munkameneteket indíthat a tulajdonos nevében, amíg a profilt le nem cserélik. Az alkalmazás figyelmeztet, ha ez akkor történik, amikor egy régi munkamenet használatban volt, de nem tudja megkülönböztetni a tolvajt egy új telepítéstől.</li>
+      <li><strong>Rejtett adatok más fájlokban.</strong> Más videókat, PDF-eket, GIF-eket és dokumentumokat változatlanul küld el. Az alkalmazás ezt küldés előtt jelzi.</li>
+      <li><strong>Megnyitott vagy mentett fájlok.</strong> Az az alkalmazás, amellyel megnyitsz egy fájlt, megtarthatja, és a mentett másolat nincs titkosítva.</li>
+      <li><strong>A kérések elárasztása.</strong> Valaki, akinél megvan a kódod, tetszőleges számú feladót találhat ki, és kimerítheti a korlátokat, ami megakadályozza, hogy mások kérjenek. Ha ez történik, kapcsold ki a nyitott kéréseket, és ossz ki meghívókat.</li>
+      <li><strong>Az ellenőrzött partnerektől érkező képeket megérkezéskor dekódolja.</strong> Az Android képdekódolójának egy hibáját egy partner felhasználhatja ellened. Ha az automatikus letöltést „Soha” értékre állítod, minden fájlról te döntesz.</li>
+      <li><strong>A nevek és képek utánozhatók.</strong> Egy partner bármikor megváltoztathatja a sajátját, akár egy másik ismerősödére is. A kulcs ujjlenyomata nem másolható, és az a név, amelyet te adsz egy partnernek, megmarad.</li>
+      <li><strong>Az üzenetelőzményeid.</strong> A beszélgetések a telefonon maradnak, amíg el nem távolítod a partnert, hacsak nincsenek eltűnőre állítva az üzenetek. Amíg az alkalmazás a zárolási képernyője mögött fut, a kulcsa a memóriában van, így aki ki tudja olvasni a telefon memóriáját, el tudja olvasni őket. Csak a „Zárolás most” vagy egy újraindítás távolítja el a kulcsot.</li>
+      <li><strong>Az álcázott alkalmazás nem láthatatlan.</strong> A rendszerbeállítások továbbra is a valódi nevén listázzák, és a vészhelyzeti PIN semmit sem tesz egy korábban készült másolat ellen.</li>
+      <li><strong>A többi kapcsolat többet fed fel, mint a Tor.</strong> A Wi-Fi és a Bluetooth megmutatja a közelben lévőknek, hogy az alkalmazás használatban van. A közvetlen kapcsolatok megmutatják az IP-címedet a partnerednek és a hálózatüzemeltetőknek. Ha ez kockázatot jelent számodra, csak Tort használj.</li>
+      <li><strong>A feladó hitelesítése nem kvantumbiztos.</strong> Egy jövőbeli kvantumszámítógép üzeneteket hamisíthatna.</li>
+      <li><strong>Az online állapotod látható</strong> bárki számára, aki ismeri az onion- vagy I2P-címedet.</li>
+      <li><strong>Az üzenetek hossza és időzítése csak részben rejtett.</strong> A kitöltés elrejti a pontos hosszt, de azt nem, hogy egy üzenet hosszú-e, vagy mikor küldték.</li>
+      <li><strong>A Tor-címed kulcsát ezen extra titkosítás nélkül tárolja</strong>, mert a Tornak olvasnia kell. Az Android elzárja a többi alkalmazás elől. Aki megszerzi, átveheti a címedet, de nem olvashatja az üzeneteidet, és nem adhatja ki magát neked.</li>
+      <li><strong>Az exportált profil csak annyira biztonságos, mint a jelszava.</strong> Bárki, akinél megvan a fájl és a jelszó, elolvashatja, és a nevedben léphet fel.</li>
+      <li><strong>Egy feltört telefon</strong> mindent felfedhet, amit az alkalmazás meg tud jeleníteni.</li>
+      <li><strong>A kézről kézre adott alkalmazás</strong> módosított másolat lehet, ha nem közvetlenül egy megbízható telefonról származik. Hasonlítsd össze a tanúsítványát a letöltési oldalon lévővel.</li>
+    </ul>
+    <h2>Partnerek biztonságos hozzáadása</h2>
+    <p>Egy partner ellenőrizetlennek számít, amíg meg nem győződtél arról, ki áll a kulcsok mögött. Olvasd be a kódot közvetlenül az ő telefonjáról, amikor együtt vagytok, vagy hasonlítsátok össze a biztonsági számot személyesen vagy egy hívásban: aki útközben ki tud cserélni egy kódot, ki tudja cserélni a mögötte álló személyt is.</p>
+    <p>Ha később más kulcsokkal rendelkező kódot olvasol be, vagy olyasvalakit adsz hozzá, aki egy ellenőrzött partner címét használja, az alkalmazás figyelmeztet, és a partner ismét ellenőrizetlenné válik.</p>

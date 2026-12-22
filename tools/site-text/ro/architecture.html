@@ -1,0 +1,45 @@
+
+    <h1>Cum funcționează</h1>
+    <p class="lead">Aplicația este construită în straturi. Doar cel mai de jos știe de rețea, așa că se pot adăuga alte rețele fără a schimba criptarea, contactele sau interfața.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Strat</th><th>Ce face</th></tr></thead>
+      <tbody>
+        <tr><td>Interfață</td><td>Profil, contacte, coduri QR și conversații</td></tr>
+        <tr><td>Mesagerie</td><td>Pune în coadă, criptează, trimite, reîncearcă, primește și stochează mesaje și fișiere</td></tr>
+        <tr><td>Criptare</td><td>Chei de identitate, conexiuni criptate și o sesiune Double Ratchet cu fiecare contact</td></tr>
+        <tr><td>Transport</td><td>Mută octeți între două dispozitive: Tor, I2P, Wi-Fi, Bluetooth sau IP direct</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Conexiuni</h2>
+    <p>La început doar Tor este pornit. Când mai multe conexiuni ajung la un contact, aplicația le încearcă în această ordine.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Conexiune</th><th>Unde funcționează</th><th>Ce pot vedea alții</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>În aceeași rețea, chiar și fără internet</td><td>Ceilalți din rețea văd că folosești aplicația</td></tr>
+        <tr><td>Bluetooth</td><td>La câțiva metri, pe Android 10 sau mai nou</td><td>Oamenii din apropiere văd că cineva folosește aplicația</td></tr>
+        <tr><td>IP direct</td><td>Dacă măcar una dintre părți poate fi accesată de pe internet</td><td>Contactul tău și rețelele dintre voi văd ambele adrese IP</td></tr>
+        <tr><td>Tor</td><td>Oriunde există internet</td><td>Rețeaua ta vede că folosești Tor</td></tr>
+        <tr><td>I2P</td><td>Oriunde există internet</td><td>Rețeaua ta și routerele I2P la care te conectezi văd că folosești I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Acolo unde Tor este blocat, aplicația poate folosi punți. Cu punțile automate, întreabă serviciul Moat al Tor Project, la fel ca Tor Browser, ce punți funcționează în țara ta: obfs4, Snowflake, WebTunnel sau meek. Cererea este deghizată ca vizită pe un site dintr-o rețea de livrare de conținut și criptată până la Tor Project. Dacă un tip de punte nu se conectează în câteva minute, aplicația îl încearcă pe următorul. Funcționează și punțile obfs4 și Snowflake incluse, precum și propriile tale linii de punte. Dacă nicio punte nu răspunde, aplicația așteaptă și nu se conectează niciodată la Tor fără una.</p>
+    <p>I2P nu are nevoie de altă aplicație: routerul lui rulează în interiorul acesteia. Nu îți publică adresa IP în directorul I2P și nu transportă trafic pentru alții.</p>
+    <h2>Coduri de contact</h2>
+    <p>Un cod de contact conține un nume, o listă de adrese cu tip, cum ar fi <code>tor:….onion</code>, și o amprentă SHA-256 a ambelor chei publice. Doar cheia ML-KEM are peste un kilooctet, ceea ce ar face un cod QR incomod, așa că cheile sunt descărcate la primul contact și verificate cu amprenta înainte de folosire.</p>
+    <h2>Cereri de contact</h2>
+    <p>Cine îți adaugă codul îți trimite o cerere cu numele, adresele, cheile și, dacă vrea, un mesaj scurt. Ea este criptată pentru tine și dovedește că cheile sunt ale lui. Telefonul tău confirmă că a sosit și dă același răspuns fie că cererea este păstrată, ignorată sau blocată.</p>
+    <p>Un expeditor poate cere de trei ori pe zi, iar toți împreună de zece ori pe oră, cu cel mult treizeci în așteptare. O invitație este un cod cu un jeton aleatoriu care trece o dată peste aceste limite, în 24 de ore. Poți dezactiva cererile fără invitație.</p>
+    <h2>Trimiterea unui mesaj</h2>
+    <ol>
+      <li>Mesajul este salvat într-o coadă criptată pe telefonul expeditorului.</li>
+      <li>Aplicația se conectează la destinatar prin prima conexiune care funcționează și criptează acea conexiune cu chei temporare.</li>
+      <li>La primul contact, aplicația descarcă cheile publice ale destinatarului și le verifică amprenta. Destinatarul dovedește că deține cheile private corespunzătoare înainte ca expeditorul să spună cine este.</li>
+      <li>Mesajul este criptat cu următoarea cheie a sesiunii dintre cei doi și trimis. Dacă nu există încă o sesiune sau una dintre părți a pierdut-o, aici începe una nouă.</li>
+      <li>Aplicația destinatarului îl decriptează, îl stochează și confirmă. Abia atunci iese din coadă.</li>
+    </ol>
+    <h2>Trimiterea unui fișier</h2>
+    <p>Telefonul expeditorului face o copie criptată cu o cheie aleatorie și o oferă într-un mesaj care conține cheia, numele și dimensiunea. Aplicația destinatarului preia apoi fișierul în blocuri de 64 KiB și verifică fiecare bloc. Dacă se întrerupe conexiunea, continuă cu următorul bloc lipsă. Mesajele text sunt livrate între blocuri.</p>
+    <p>Fișierele peste o dimensiune pe care o alegi și toate fișierele de la contacte neverificate sunt preluate doar când le ceri. Ambele telefoane stochează fișierele criptat, iar deschiderea unui fișier îl decriptează bucată cu bucată, fără să-l scrie pe disc.</p>
+    <h2>Când ceva se schimbă sau eșuează</h2>
+    <p>Când adresele tale sau imaginea ta se schimbă, contactele tale sunt anunțate în același mod. Adresa ta IP ajunge doar la contactele cărora le permiți.</p>
+    <p>Dacă vreun pas eșuează, aplicația încearcă din nou, întâi după câteva secunde și apoi la fiecare zece minute. Mesajele de la persoane pe care nu le-ai acceptat sunt refuzate.</p>

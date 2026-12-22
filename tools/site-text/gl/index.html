@@ -1,0 +1,63 @@
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Mensaxes privadas, directamente de teléfono a teléfono</h1>
+          <p>Onion Messenger é unha app de mensaxería entre pares (peer-to-peer) para Android. Os textos, as imaxes e os ficheiros viaxan por Tor directamente ata a outra persoa. Sen servidor no medio, sen número de teléfono, sen conta.</p>
+          <p class="actions"><a class="button" href="download.html">Consegue a beta</a> <a class="button" href="{play}">Dispoñible en Google Play</a> <a class="quiet" href="app.html">Ver a app</a> <a class="quiet" href="security.html">Como te protexe</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Como calquera app de mensaxería, pero sen intermediarios</h2>
+        <p class="lead">A maioría das apps entregan as túas mensaxes ao servidor dunha empresa. Aquí os dous teléfonos atópanse e falan directamente. Se o teu contacto non está conectado, a mensaxe agarda no teu teléfono e sae cando volve.</p>
+        <p>A app é software libre, co seu <a href="{repository}">código fonte en GitHub</a>. Está dispoñible en once idiomas: inglés, alemán, francés, español, portugués, ruso, chinés, coreano, xaponés, árabe e persa. As traducións aínda teñen que ser revisadas por falantes nativos.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Que fai</h2>
+      <dl class="features">
+        <div><dt>Oculta onde estás</dt><dd>A través de Tor, ningunha das partes coñece o enderezo IP da outra. As pontes axudan onde Tor está bloqueado, e I2P ofrece un segundo camiño.</dd></div>
+        <div><dt>Funciona sen internet</dt><dd>Os teléfonos na mesma rede Wi-Fi, ou a poucos metros por Bluetooth, poden falar directamente.</dd></div>
+        <div><dt>Cifra con dous métodos á vez</dt><dd>X25519 e o poscuántico ML-KEM-768 traballan xuntos. Un atacante ten que romper os dous para ler unha mensaxe.</dd></div>
+        <div><dt>Cambia as chaves todo o tempo</dt><dd>Un Double Ratchet dá a cada mensaxe a súa propia chave, así que unha chave copiada non abre o resto da conversa.</dd></div>
+        <div><dt>Envía ficheiros de calquera tipo</dt><dd>Ata 100 MB, cifrados, e retómanse se a conexión se corta. O lugar e outros datos ocultos quítanse antes das imaxes.</dd></div>
+        <div><dt>Fai chamadas de voz e vídeo</dt><dd>Directas ao outro teléfono, tamén a través de Tor. Podes cambiar a túa voz, e as caras cóbrense mentres se graban.</dd></div>
+        <div><dt>Permite comprobar quen é</dt><dd>Engades persoas cun código QR que contén unha pegada dixital das súas chaves. Un número de seguridade, igual nos dous teléfonos, confirma que non hai ninguén no medio.</dd></div>
+        <div><dt>Deixa os descoñecidos na porta</dt><dd>As persoas novas envían unha solicitude e non saben nada ata que aceptes. Se o prefires, deixa entrar só a quen convidaches, e bloquea a quen queiras para sempre.</dd></div>
+        <div><dt>O teu perfil segue sendo teu</dt><dd>Expórtao a un ficheiro cifrado e continúa despois dunha reinstalación ou nun teléfono novo, cos mesmos contactos e o mesmo enderezo.</dd></div>
+        <div><dt>Vai directo se o pides</dt><dd>As conexións directas son máis rápidas, pero revelan o teu enderezo IP. Están desactivadas ata que as permitas, contacto por contacto.</dd></div>
+        <div><dt>Pasa de man en man</dt><dd>Onde o sitio está bloqueado, o teléfono dunha amizade pode enviarche a app sen internet, con Quick Share ou Bluetooth.</dd></div>
+        <div><dt>É discreta</dt><dd>As notificacións só din que chegou unha mensaxe, salvo que escollas amosar nomes e texto.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tres pasos ata a primeira mensaxe</h2>
+        <ol class="steps">
+          <li><strong>Escolle un nome.</strong> A app crea as túas chaves e o teu propio enderezo onion no teléfono.</li>
+          <li><strong>Comparte o teu código.</strong> A outra persoa escanéao e ti aceptas a súa solicitude. Ninguén pode escribirche antes diso.</li>
+          <li><strong>Escribe.</strong> A app escolle unha conexión que funcione, cifra a mensaxe e entrégaa.</li>
+        </ol>
+        <p><a href="architecture.html">Segue unha mensaxe en detalle</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Preguntas</h2>
+      <div class="faq">
+        <details open><summary>Teñen que estar conectados os dous teléfonos?</summary><p>Si, ao mesmo tempo, porque ningún servidor garda a mensaxe. Conectarse por Tor pode levar desde uns segundos ata un par de minutos. A app segue conectada en segundo plano, o que gasta algo de batería.</p></details>
+        <details><summary>Por que as mensaxes chegan tarde coa pantalla apagada?</summary><p>Seguramente o teu teléfono puxo a app en repouso para aforrar batería. Abre Axustes, «Execución en segundo plano», e permite que a app siga esperta. Nos teléfonos Samsung, engádea tamén ás apps que nunca entran en repouso, nos límites de uso en segundo plano dos axustes da batería.</p></details>
+        <details><summary>Necesito outra app para Tor ou I2P?</summary><p>Non. Os dous están integrados. Onde Tor está bloqueado, escolle pontes automáticas nos axustes: a app pregúntalle ao Tor Project cales funcionan no teu país e avísate na lista de conversas cando Tor non pode conectarse. Tamén podes escoller obfs4 ou Snowflake, ou introducir as túas propias.</p></details>
+        <details><summary>Podo descargala?</summary><p>Si, como beta experimental para Android 8.0 ou posterior. A <a href="download.html">páxina de descarga</a> explica como instalala, e a <a href="roadmap.html">folla de ruta</a> enumera o que falta. A app é software libre baixo a GNU General Public License, versión 3.</p></details>
+        <details><summary>Podo confiar nela se o segredo é vital?</summary><p>Non. Ata agora ninguén independente a revisou. A <a href="security.html">páxina de seguridade</a> di o que está protexido e o que non.</p></details>
+      </div>
+    </section>

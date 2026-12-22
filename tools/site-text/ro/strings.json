@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Prezentare",
+    "download.html": "Descărcare",
+    "app.html": "Aplicația",
+    "architecture.html": "Cum funcționează",
+    "security.html": "Securitate",
+    "roadmap.html": "Planuri",
+    "contact.html": "Contact"
+  },
+  "nav_label": "Principal",
+  "language_label": "Limbă",
+  "skip": "Sari la conținut",
+  "warning": "<strong>Versiune beta experimentală, neauditată.</strong> Nimeni nu a verificat independent acest program, nici criptarea lui. Nu-l folosi acolo unde siguranța ta depinde de secret.",
+  "translation_note": "Aceasta este o traducere. Dacă diferă de versiunea în engleză, se aplică versiunea în engleză.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Software liber sub licența GPL, versiunea 3: <a href=\"{repository}\">codul sursă</a>.<br>Nu este afiliat cu Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Contact și informații legale</a> · <a href=\"privacy.html\">Politica de confidențialitate</a><br>Acest site nu rulează scripturi, nu setează cookie-uri și nu încarcă nimic din alte locuri.</p>",
+  "rings_title": "Un mesaj în trei straturi: rețeaua, conexiunea criptată și Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi sau Bluetooth",
+  "phones": {
+    "chats": "Lista conversațiilor în Onion Messenger, conectat prin Tor",
+    "chat": "O conversație cu mesaje, un document și o imagine",
+    "connections": "Setările conexiunilor: Tor, I2P, IP direct, Bluetooth și Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger pentru Android, ecranul: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Primii pași", "lead": "Fără număr de telefon, fără cont. Un nume e de ajuns."},
+      {"title": "Comunicarea", "lead": "Text, imagini și fișiere de până la 100 MB."},
+      {"title": "Dacă îți este luat telefonul", "lead": "Protecție pentru momentul în care altcineva îl ține în mână."},
+      {"title": "Pe gustul tău", "lead": "Fiecare opțiune spune ce înseamnă pentru confidențialitatea ta."}
+    ],
+    "captions": {
+      "welcome": ["Bun venit", "Alege un nume sau importă un profil exportat anterior."],
+      "my-code": ["Codul meu", "Arată codul tău QR unui contact sau trimite-l ca text."],
+      "add-contact": ["Adaugă contact", "Scanează sau lipește codul lui și trimite câteva cuvinte cu cererea ta."],
+      "requests": ["Cereri de contact", "Acceptă, refuză sau blochează. Celălalt nu află nimic până nu accepți."],
+      "invitation": ["Invitații", "Un cod valabil pentru o singură cerere, în 24 de ore."],
+      "verify": ["Verifică contactul", "Compară un număr pe ambele telefoane ca să fii sigur cu cine vorbești."],
+      "chats": ["Conversații", "Contactele tale cu ultimul mesaj, iar sus conexiunile folosite."],
+      "chat": ["O conversație", "Fiecare mesaj arată dacă așteaptă sau a fost livrat. Imaginile primite apar în conversație."],
+      "send-file": ["Trimiterea unui fișier", "Aplicația spune ce se întâmplă cu detaliile ascunse înainte ca ceva să plece de pe telefon."],
+      "open-file": ["Deschiderea unui fișier", "Nimic nu se deschide în altă aplicație până nu spui tu."],
+      "emoji": ["Emoji", "Alege-le din câmpul mesajului. Arată la fel pe orice telefon și nu se descarcă nimic."],
+      "chats-dark": ["Temă întunecată", "Urmează setarea telefonului tău."],
+      "contact": ["Detaliile contactului", "Redenumește, verifică sau elimină un contact."],
+      "disappearing": ["Mesaje temporare", "Stabilite cu contactul pentru fiecare conversație. O conversație poate fi și ascunsă sub un cod."],
+      "voice": ["Mesaje vocale", "Schimbă-ți vocea pe telefon înainte de trimitere: femeie, bărbat, copil, gravă sau robot. Ascultă mai întâi."],
+      "call": ["Apeluri vocale", "Direct spre celălalt telefon, inclusiv prin Tor. Vocea ta poate fi schimbată în timpul apelului."],
+      "video-call": ["Apeluri video", "Camera rămâne oprită până o pornești. Fețele sunt acoperite înainte ca imaginea să plece de pe telefon."],
+      "privacy": ["Blocare și confidențialitate", "O parolă pentru aplicație, un PIN de urgență care șterge tot și capturi de ecran blocate."],
+      "disguise": ["O pictogramă deghizată", "Aplicația poate apărea ca un calculator, o aplicație de notițe sau de vreme."],
+      "lock": ["Blocat", "Nimic pe ecranul de blocare nu spune ce aplicație este."],
+      "settings": ["Setări", "Totul într-un singur meniu, cu alegerea curentă la fiecare element."],
+      "connections": ["Conexiuni", "Fiecare spune ce dezvăluie. La început doar Tor este pornit."],
+      "profile": ["Profil", "O imagine opțională, trimisă criptat contactelor tale."],
+      "background": ["Rulare în fundal", "De ce aplicația trebuie să rămână activă și cum să permiți asta."],
+      "data": ["Date și descărcări", "Imaginile, videoclipurile și vocea sunt micșorate pe telefon înainte de trimitere, fără detaliile ascunse."],
+      "check": ["Verificarea conexiunii", "Ce ar putea opri mesajele, din ce știe deja telefonul. Nu se trimite nimic pentru verificare."],
+      "guide": ["Ghid de siguranță", "Sfaturi scurte pentru persoanele în pericol, care se pot citi fără internet, în unsprezece limbi."],
+      "backup": ["Copie de rezervă", "Exportă profilul într-un fișier protejat cu parolă și importă-l pe alt telefon."],
+      "share-app": ["Distribuie aplicația", "Dă mai departe fișierul de instalare fără internet sau arată calea spre acest site."],
+      "calculator": ["Un calculator care funcționează", "Deghizată, aplicația se deschide ca un calculator adevărat. Codul corect, apoi „=”, îți deschide conversațiile."],
+      "cover": ["Acoperă fețele", "Fețele sunt găsite pe telefon și estompate; trage cu degetul peste orice altceva ca să-l acoperi."],
+      "updates": ["Versiuni noi", "Dacă vrei, aplicația le caută prin Tor o dată pe zi. Nu se descarcă nimic."],
+      "chats-arabic": ["Unsprezece limbi", "Araba și persana se citesc de la dreapta la stânga."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: mesagerie privată peer-to-peer prin Tor",
+      "description": "O aplicație de mesagerie privată pentru Android, fără servere, conturi sau numere de telefon. Mesajele și fișierele criptate merg de la telefon la telefon prin Tor, I2P sau Bluetooth."
+    },
+    "download.html": {
+      "title": "Descarcă versiunea beta pentru Android | Onion Messenger",
+      "description": "Descarcă versiunea beta Onion Messenger pentru Android 8.0 sau mai nou, instaleaz-o și verifică fișierul cu SHA-256 și certificatul de semnare."
+    },
+    "app.html": {
+      "title": "Capturi de ecran și funcții | Onion Messenger pentru Android",
+      "description": "Vezi Onion Messenger pentru Android: conversații, trimitere de fișiere, coduri QR de contact, conexiuni Tor și I2P, copie de rezervă criptată și unsprezece limbi."
+    },
+    "architecture.html": {
+      "title": "Cum funcționează mesageria peer-to-peer prin Tor | Onion Messenger",
+      "description": "Cum livrează Onion Messenger mesaje și fișiere între două telefoane fără server, prin Tor, I2P, Wi-Fi, Bluetooth sau IP direct."
+    },
+    "security.html": {
+      "title": "Securitate: Double Ratchet cu ML-KEM-768 | Onion Messenger",
+      "description": "Ce protejează Onion Messenger și ce nu: Double Ratchet, X25519 cu ML-KEM-768 post-cuantic, stocare criptată și limite cunoscute."
+    },
+    "roadmap.html": {
+      "title": "Planuri | Onion Messenger",
+      "description": "Ce funcționează azi în Onion Messenger, ce trebuie să se întâmple înainte ca cineva să se bazeze pe el și ce este planificat pentru mai târziu."
+    },
+    "contact.html": {
+      "title": "Contact și informații legale | Onion Messenger",
+      "description": "Contactează Onion Search Engine LLC, compania din spatele Onion Messenger, sau raportează o vulnerabilitate."
+    },
+    "privacy.html": {
+      "title": "Politica de confidențialitate | Onion Messenger",
+      "description": "Onion Messenger nu are server, cont sau trackere. Ce rămâne pe telefonul tău, ce primesc alții și la ce servește fiecare permisiune."
+    }
+  },
+  "not_found": {
+    "title": "Pagina nu a fost găsită | Onion Messenger",
+    "description": "Această pagină nu există.",
+    "body": "\n    <div class=\"page-head\"><h1>Pagina nu a fost găsită</h1>\n    <p class=\"lead\">Nu există nimic la această adresă. Mergi la <a href=\"index.html\">prezentare</a> sau la <a href=\"download.html\">pagina de descărcare</a>.</p></div>\n"
+  }
+}

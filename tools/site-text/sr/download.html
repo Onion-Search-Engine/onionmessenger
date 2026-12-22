@@ -1,0 +1,27 @@
+
+    <h1>Preuzmite beta verziju</h1>
+    <p class="lead">Verzija {version} za Android 8.0 ili noviji, oko {apk_size}. Aplikacija je potrebna objema osobama.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Preuzmite APK</a> <a class="button" href="{play}">Preuzmite sa Google Play</a> <a href="{release}">Napomene o izdanju</a> <a href="{repository}">Izvorni kod</a></p>
+    <h2>Šta da izaberete</h2>
+    <p>APK je uvek najnovija verzija i ne zahteva ni Google Play ni Google nalog. Na Google Play-u aplikacija je u otvorenom testiranju: instalira se i ažurira kao svaka druga aplikacija, ali nove verzije tamo stižu kasnije, posle Google-ove provere, i Google zna da ste je instalirali. Obe su potpisane istim sertifikatom, pa možete preći sa jedne na drugu bez gubitka podataka, sve dok nova nije starija.</p>
+    <h2>Instalirajte APK</h2>
+    <ol>
+      <li><strong>Preuzmite fajl na telefon.</strong> Otvorite ovu stranicu na telefonu i dodirnite „Preuzmite APK“. Fajl dolazi sa GitHub-a. Pregledač može da upozori na ovu vrstu fajla. Ispod možete pročitati kako da ga proverite.</li>
+      <li><strong>Otvorite ga</strong> iz obaveštenja ili iz fascikle „Preuzimanja“.</li>
+      <li><strong>Dozvolite instalaciju.</strong> Fajl ne dolazi iz Play Store-a, pa Android pita da li vaš pregledač ili menadžer fajlova sme da instalira aplikacije. Uključite to u podešavanjima koja se otvore, pa se vratite. Posle toga to možete ponovo isključiti.</li>
+      <li><strong>Ako Android upozori da programer nije verifikovan</strong>, možda će prvo tražiti da promenite podešavanje i sačekate jedan dan. Pratite ono što piše na ekranu.</li>
+      <li><strong>Otvorite Onion Messenger i napravite profil.</strong> Pratite ekran o radu u pozadini, inače će poruke kasniti. Na Samsung telefonima dodajte aplikaciju i među one koje nikada ne spavaju.</li>
+    </ol>
+    <h2>Održavajte je ažurnom</h2>
+    <p>Kada je instalirana iz APK-a, aplikacija se ne ažurira sama. U „Podešavanjima“, „Nove verzije“ može da ih traži jednom dnevno preko mreže Tor i da vam javi, bez preuzimanja bilo čega; inače s vremena na vreme pogledajte <a href="{repository}/releases">stranicu sa izdanjima</a>. Nova verzija se instalira preko stare i zadržava vaše podatke. Ipak, s vremena na vreme izvezite svoj profil.</p>
+    <h2>Proverite fajl</h2>
+    <p>SHA-256 preuzetog fajla treba da bude:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Sve naše verzije su potpisane istim sertifikatom. Njegov SHA-256 je:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android odbija ažuriranje koje je potpisano drugim sertifikatom.</p>
+    <h2>Nabavite je od nekoga ko je ima</h2>
+    <p>Tamo gde je ovaj sajt ili GitHub blokiran, neko ko već ima aplikaciju može da je prenese bez interneta: u „Podešavanjima“, „Podeli aplikaciju“ šalje instalacioni fajl preko Quick Share-a, Bluetooth-a ili četa. Prihvatite je samo od nekoga kome verujete i uporedite gornji sertifikat sa onim koji prikazuje njegov ekran. Instalirajte je kako je opisano iznad, od koraka 2.</p>
+    <h2>Javite nam šta se dešava</h2>
+    <p>Ova verzija je isprobana na dva telefona. Ako nešto ne radi na vašem, <a href="{repository}/issues">otvorite issue</a> sa modelom telefona i verzijom Android-a. Ne navodite kodove kontakata, imena i poruke, jer svako može da ga pročita. Za ranjivosti koristite adresu sa <a href="contact.html">stranice za kontakt</a>.</p>

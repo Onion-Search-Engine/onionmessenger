@@ -1,0 +1,27 @@
+
+    <h1>Tải bản beta</h1>
+    <p class="lead">Phiên bản {version} cho Android 8.0 trở lên, khoảng {apk_size}. Cả hai người đều cần có ứng dụng.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Tải APK</a> <a class="button" href="{play}">Tải trên Google Play</a> <a href="{release}">Ghi chú phát hành</a> <a href="{repository}">Mã nguồn</a></p>
+    <h2>Nên chọn cái nào</h2>
+    <p>APK luôn là phiên bản mới nhất, và không cần Google Play hay tài khoản Google. Trên Google Play, ứng dụng đang trong giai đoạn thử nghiệm mở: nó được cài và cập nhật như mọi ứng dụng khác, nhưng các phiên bản mới đến đó muộn hơn, sau khi Google xem xét, và Google biết rằng bạn đã cài nó. Cả hai đều được ký bằng cùng một chứng chỉ, nên bạn có thể chuyển từ bản này sang bản kia mà không mất dữ liệu, miễn là bản mới không cũ hơn.</p>
+    <h2>Cài đặt APK</h2>
+    <ol>
+      <li><strong>Tải tệp về điện thoại của bạn.</strong> Mở trang này trên điện thoại và chạm vào “Tải APK”. Tệp đến từ GitHub. Trình duyệt của bạn có thể cảnh báo về loại tệp này. Bên dưới bạn có thể đọc cách kiểm tra nó.</li>
+      <li><strong>Mở tệp</strong> từ thông báo hoặc từ thư mục Tải xuống.</li>
+      <li><strong>Cho phép cài đặt.</strong> Tệp không đến từ Play Store, nên Android hỏi xem trình duyệt hoặc trình quản lý tệp của bạn có được phép cài ứng dụng không. Bật quyền đó trong phần cài đặt vừa mở, rồi quay lại. Sau đó bạn có thể tắt lại.</li>
+      <li><strong>Nếu Android cảnh báo rằng nhà phát triển chưa được xác minh</strong>, có thể nó sẽ yêu cầu bạn đổi một cài đặt và chờ một ngày trước. Hãy làm theo hướng dẫn trên màn hình.</li>
+      <li><strong>Mở Onion Messenger và tạo hồ sơ.</strong> Làm theo màn hình về việc chạy trong nền, nếu không tin nhắn sẽ đến muộn. Trên điện thoại Samsung, hãy thêm ứng dụng vào các ứng dụng không bao giờ ngủ.</li>
+    </ol>
+    <h2>Giữ ứng dụng luôn mới</h2>
+    <p>Khi cài từ APK, ứng dụng không tự cập nhật. Trong Cài đặt, “Phiên bản mới” có thể tìm phiên bản mới mỗi ngày một lần qua Tor và báo cho bạn, mà không tải gì về; nếu không, thỉnh thoảng hãy xem <a href="{repository}/releases">trang phát hành</a>. Phiên bản mới được cài đè lên bản cũ và giữ lại dữ liệu của bạn. Dù vậy, thỉnh thoảng vẫn nên xuất hồ sơ của bạn.</p>
+    <h2>Kiểm tra tệp</h2>
+    <p>SHA-256 của tệp bạn đã tải về phải là:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Tất cả các phiên bản của chúng tôi đều được ký bằng cùng một chứng chỉ. SHA-256 của chứng chỉ đó là:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android từ chối bản cập nhật được ký bằng chứng chỉ khác.</p>
+    <h2>Nhận từ người đã có ứng dụng</h2>
+    <p>Ở nơi trang này hoặc GitHub bị chặn, người đã có ứng dụng có thể chuyển nó cho bạn mà không cần internet: trong Cài đặt, “Chia sẻ ứng dụng” gửi tệp cài đặt bằng Quick Share, Bluetooth hoặc qua một cuộc trò chuyện. Chỉ nhận từ người bạn tin tưởng, và so sánh chứng chỉ ở trên với chứng chỉ hiện trên màn hình của họ. Cài đặt như hướng dẫn ở trên, bắt đầu từ bước 2.</p>
+    <h2>Cho chúng tôi biết điều gì xảy ra</h2>
+    <p>Phiên bản này đã được thử trên hai điện thoại. Nếu có gì không hoạt động trên điện thoại của bạn, hãy <a href="{repository}/issues">mở một issue</a> kèm theo đời máy và phiên bản Android. Đừng ghi mã liên hệ, tên và tin nhắn, vì ai cũng đọc được. Với các lỗ hổng bảo mật, hãy dùng địa chỉ trên <a href="contact.html">trang liên hệ</a>.</p>

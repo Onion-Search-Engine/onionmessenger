@@ -1,0 +1,36 @@
+
+    <h1>Integritetspolicy</h1>
+    <p class="lead">Appen har ingen server hos oss och inget konto, och den skickar ingenting till oss. Det finns ingen statistik, inga annonser, inga spårare och inga automatiska kraschrapporter.</p>
+    <p>Gäller appen Onion Messenger för Android och dess webbplats onionmessenger.org. Senast ändrad den 18 december 2026, för version 0.20.0.</p>
+    <h2>Vad som stannar på din telefon</h2>
+    <p>Ditt namn, din bild, dina nycklar, kontakter, meddelanden, filer och inställningar lagras bara på din telefon. Appen krypterar dem, utom nyckeln till din Tor-adress, cacheminnena för Tor och I2P och det valda språket, som andra appar inte kan läsa. Om du ställer in ett applösenord beror krypteringen också på det. Androids egen säkerhetskopiering är avstängd för den här appen. Nöd-PIN:en, om du ställer in en, raderar allt detta, liksom för många fel lösenord i rad, panikknappen eller att appen inte öppnas under det antal dagar du valde, om du väljer det. En täckprofil lagras på samma sätt, skild från din egen. Anteckningar i den förklädda anteckningsappen och staden i den förklädda väderappen krypteras bara med telefonens Keystore, eftersom de visas före lösenordet; väderappen frågar ingen, och dess värden är påhittade. Meddelanden som är inställda på att försvinna raderas från din telefon när deras tid har gått ut, och från din kontakts telefon av hens app.</p>
+    <p>Att ta bort en kontakt raderar konversationen från din telefon. Att avinstallera appen raderar allt. Profiler du har exporterat och filer du har sparat någon annanstans stannar där du lade dem.</p>
+    <p>Bilder, videor och röstmeddelanden görs mindre på din telefon innan de skickas, om du inte väljer att skicka originalet. En video som görs mindre sparas okrypterad, läsbar bara för appen, så länge det tar, och raderas direkt efteråt, eller vid nästa start om appen stoppades under tiden. Detsamma gäller en video som spelats in med appens kamera: den sparas aldrig i galleriet, och raderas när den har skickats eller kasserats. Ansikten i videor letas upp och täcks bara på din telefon. Anslutningskontrollen och säkerhetsguiden använder bara det som finns på din telefon: kontrollen läser det Android redan vet om nätverket, batteriinställningarna och klockan, och skickar ingenting.</p>
+    <h2>Vad andra får</h2>
+    <ul>
+      <li><strong>Dina kontakter</strong> får ditt namn, din bild om du valt en, dina adresser, dina publika nycklar och det du skickar till dem. De behåller sin kopia. Varken du eller vi kan radera den.</li>
+      <li><strong>Någon vars kod du lägger till</strong> får en förfrågan med ditt namn, dina adresser, dina publika nycklar och meddelandet du skriver med den, även om hen inte godkänner. Du får bara veta om hen godkänner.</li>
+      <li><strong>Nätverken du använder</strong> bär krypterade data. Via Tor eller I2P kan din internetleverantör se att du använder det nätverket, men inte vem du pratar med. De frivilliga som driver de här nätverken och bryggorna är oberoende av oss. Vid första starten laddar I2P ner en lista över routrar från sina offentliga servrar.</li>
+      <li><strong>Med automatiska bryggor</strong> frågar appen Tor Projects bryggtjänst vilka bryggor som fungerar i ditt land, med några dagars mellanrum eller när ingen ansluter, och med vilken brygga som helst hämtar den en ny kopia av de offentliga bryggorna en gång i veckan. Förfrågan går via ett nätverk för innehållsleverans, som ser din IP-adress men inte innehållet. Tor Project ser din IP-adress och vilka sorters bryggor appen kan använda, och ingenting om dig eller dina kontakter.</li>
+      <li><strong>Om du slår på sökningen efter nya versioner</strong>, som är av från början, frågar appen GitHub en gång om dagen via Tor vilka versioner som har publicerats. GitHub ser en förfrågan från Tor-nätverket, inte din IP-adress. Ingenting laddas ner.</li>
+      <li><strong>Om du skickar vidare dina bryggor</strong> får personen eller appen du ger dem till bryggraderna.</li>
+      <li><strong>Via Wi-Fi och Bluetooth</strong> kan personer i närheten se att någon använder appen.</li>
+      <li><strong>Med direkta anslutningar</strong>, som är av tills du tillåter dem för en kontakt, ser den kontakten och nätverken emellan din IP-adress.</li>
+      <li><strong>Appar som du öppnar en fil med</strong> får den filen.</li>
+    </ul>
+    <h2>Behörigheter</h2>
+    <ul>
+      <li><strong>Mikrofon:</strong> bara medan du spelar in ett röstmeddelande eller är i ett samtal. Inspelningen stannar i minnet, ändras om du valde en annan röst, och bara det du skickar sparas, krypterat som alla filer du skickar. Ljudet i ett samtal skickas medan det talas, krypterat, och sparas aldrig; chatten behåller bara när samtalet var och hur länge det varade. Under ett samtal visar Android att mikrofonen används, så att den fortsätter fungera med skärmen avstängd.</li>
+      <li><strong>Kamera:</strong> för att skanna kontaktkoder, och för att ta bilder i en chatt när du ber om det. De stannar i minnet tills du skickar dem, sparas sedan krypterade som alla filer du skickar, och hamnar aldrig i galleriet. I ett samtal bara efter att du slagit på kameran, och bara medan appen syns på skärmen: bilderna täcks som du valt, skickas medan de filmas, krypterade, och sparas aldrig.</li>
+      <li><strong>Bluetooth</strong>, och på Android 11 och äldre <strong>plats</strong>, som de versionerna kräver för att hitta Bluetooth-enheter: bara om du slår på Bluetooth. Appen tar inte reda på var du befinner dig.</li>
+      <li><strong>Aviseringar:</strong> för att berätta om nya meddelanden och samtal. Ett samtal som ringer kan visas över låsskärmen, utan uppringarens namn, tills det besvaras eller avslutas.</li>
+      <li><strong>Start med telefonen:</strong> bara för att fortsätta kontrollera om appen har varit oöppnad under det antal dagar du valde. Utan det valet gör den ingenting.</li>
+      <li><strong>Nätverk och bakgrundsanvändning:</strong> för att skicka och ta emot meddelanden. Appen frågar innan den undantas från batterioptimering, och fungerar utan det, även om meddelanden då kan komma sent.</li>
+    </ul>
+    <h2>Webbplatsen</h2>
+    <p>Webbplatsen kör inga egna skript, sätter inga kakor och laddar ingenting från andra webbplatser. Den levereras av Cloudflare, som tar emot besökarnas IP-adress och sidorna de begär, och skickar dem vidare till vår server. Om Cloudflare misstänker en attack kan den visa en egen kontroll, med ett skript och en kaka.</p>
+    <p>Nedladdningar och källkoden finns på GitHub, som får samma sorts data när du öppnar dess sidor. Det gör också Google om du följer länken till Google Play, och om du installerar appen därifrån vet Google att du gjorde det.</p>
+    <h2>Om du skriver till oss</h2>
+    <p>Vi får din e-postadress och det du skriver, och använder dem för att svara dig.</p>
+    <h2>Kontakt</h2>
+    <p>{company}, {street}, New York, NY 10016, United States. E-postadressen finns på <a href="contact.html">kontaktsidan</a>.</p>

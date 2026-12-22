@@ -1,0 +1,55 @@
+
+    <h1>Xavfsizlik modeli</h1>
+    {warning}
+    <h2>Shifrlash</h2>
+    <p>Har bir ulanish vaqtinchalik X25519 va ML-KEM-768 kalitlari bilan toʻliq shifrlanadi; bu, buni oʻzi qilmaydigan tarmoqlarda kim gaplashayotganini yashiradi. Uning ichida ikki odamning Signal eʼlon qilgan Double Ratchet kabi ishlaydigan, shu ilova uchun noldan yozilgan seansi bor:</p>
+    <ul>
+      <li><strong>Har bir xabarning oʻz AES-256-GCM kaliti bor.</strong> Kalitlar oldingisidan hosil qilinadi va keyin oʻchiriladi, shuning uchun nusxalangan seans avval oʻqilgan xabarlarni ochmaydi.</li>
+      <li><strong>Yoʻnalishning har bir oʻzgarishi yangi kalitlar olib keladi.</strong> Seansni nusxalagan odam bitta almashinuvdan keyin yana tashqarida qoladi.</li>
+      <li><strong>Har safar ikkala turdagi kalit.</strong> Spetsifikatsiya X25519 ishlatadigan joyda bu ilova kelajakdagi kvant kompyuterlariga bardosh berish uchun ML-KEM-768 ni ham qoʻshadi.</li>
+    </ul>
+    <p>Seans qabul qiluvchining telefoni joyida yaratadigan bir martalik kalitlar bilan, ikkala tomonning uzoq muddatli kalitlari bilan birga boshlanadi. Har bir fayl oʻzining tasodifiy kaliti bilan shifrlanadi, bu kalit xabar ichida yuboriladi.</p>
+    <h2>Nima himoyalangan</h2>
+    <ul>
+      <li>Tor yoki I2P orqali tarmogʻingizni kuzatayotgan odam undan foydalanayotganingizni koʻradi, lekin kim bilan gaplashayotganingizni yoki nima deyotganingizni koʻrmaydi.</li>
+      <li>Yozib olingan xabarlar, telefonning uzoq muddatli kalitlari keyinroq oʻgʻirlansa ham, X25519 ham, ML-KEM-768 ham buzilmaguncha oʻqib boʻlmaydigan boʻlib qoladi.</li>
+      <li>Kodingiz bor begona odam faqat soʻrov yuborishi mumkin va siz qabul qilmaguningizcha hech narsa bilmaydi. U kalitlari unda boʻlmagan kontaktlaringizdan biri boʻlib koʻrina olmaydi.</li>
+      <li>Siz tasdiqlamagan kontaktlardan kelgan fayllar va rasmlar siz soʻramaguningizcha hech qachon yuklab olinmaydi va koʻrsatilmaydi.</li>
+      <li>Kalitlar, kontaktlar, rasmlar, sozlamalar va xabarlar telefonda ikki marta shifrlanadi: Android Keystore saqlaydigan kalit bilan va ixtiyoriy ilova paroli Argon2id bilan himoya qiladigan maʼlumot kaliti bilan. «Hozir qulflash» yoki qayta ishga tushirishdan keyin parolsiz hech narsani oʻqib boʻlmaydi.</li>
+      <li>Ixtiyoriy favqulodda PIN parol oʻrniga kiritilsa, ilovadagi hamma narsani darhol oʻchiradi va uni yangi oʻrnatilgandek qoldiradi. Agar chegara belgilasangiz, ketma-ket juda koʻp notoʻgʻri parol ham shunday qilishi mumkin.</li>
+      <li>Tezkor sozlamalardagi vahima tugmasi va Ripple kabi vahima ilovalari ilovani darhol yopadi va qulflaydi yoki, tanlasangiz, uni niqoblaydi yoki hamma narsani oʻchiradi. Siz tanlagan kunlar davomida ilovani ochmaslik ham, oldindan yozgan xabaringiz tanlangan kontaktlarga yuborilgandan keyin, shunday qilishi mumkin.</li>
+      <li>Oʻz kontaktlari boʻlgan soxta profil, ilovani ochishga majbur qilingan holatingiz uchun ikkinchi parol bilan ochiladi.</li>
+      <li>Kalkulyator, qaydlar yoki ob-havo ilovasi sifatida niqoblangan ilova haqiqatan shunday ishlaydi va faqat toʻgʻri joyda kiritilgan toʻgʻri kod bilan ochiladi.</li>
+      <li>Klaviaturadan ilovada yozganlaringizdan oʻrganmaslik soʻraladi, shunda soʻzlaringiz uning lugʻatiga yoki ishlab chiqaruvchisining bulutiga tushib qolmaydi.</li>
+      <li>Skrinshotlar va soʻnggi ilovalardagi oldindan koʻrish bloklanadi, ilova esa bosh ekranda kalkulyator, qaydlar yoki ob-havo ilovasi boʻlib koʻrinishi mumkin.</li>
+      <li>Xabarlar har bir chat uchun kelishilgan vaqtdan keyin ikkala telefondan ham yoʻqolishi mumkin, chatlar esa kod ortida yashirilishi mumkin. Ilova hech qachon kod toʻgʻri yoki notoʻgʻriligini aytmaydi.</li>
+      <li>Kontakt eski seans hali ishlatilayotgan paytda yangi seans boshlasa, ilova ogohlantiradi; bu boshqa kimdadir uning kalitlari borligini anglatishi mumkin.</li>
+      <li>Joylashuv, vaqt, qurilma va boshqa yashirin maʼlumotlar rasmlar yuborilishidan oldin olib tashlanadi. Bu muvaffaqiyatsiz boʻlsa, rasm yuborilmaydi.</li>
+      <li>Rasmlarni galereyadan oʻtkazmasdan ilova ichida olish mumkin, yuzlar esa yuborishdan oldin telefonda topiladi va yopiladi; boshqa istalgan narsani qoʻlda yopish mumkin.</li>
+      <li>Telefonlar yozib olgandek videolar (MP4, MOV, 3GP) ham joylashuv, qurilma va sanalarni yoʻqotadi, GPS kabi treklar olib tashlanadi. Agar videoni tozalab boʻlmasa, ilova uni boricha yuborishdan oldin soʻraydi.</li>
+      <li>Qabul qilingan fayllar hech qachon oʻz-oʻzidan boshqa ilovada ochilmaydi. Chatda faqat rasmlar, kichik holda koʻrsatiladi.</li>
+      <li>Bildirishnomalar, ismlar va matnni koʻrsatishni tanlamasangiz, faqat xabar kelganini aytadi.</li>
+      <li>Eksport qilingan profil parolingizdan Argon2id bilan olingan kalit yordamida AES-256-GCM bilan shifrlanadi, bu esa taxmin qilishni sekinlashtiradi.</li>
+    </ul>
+    <h2>Hali nima himoyalanmagan</h2>
+    <ul>
+      <li><strong>Oʻgʻirlangan uzoq muddatli kalitlar.</strong> Ratchet nusxalangan seansdan tiklanadi, lekin bundan emas: telefonning uzoq muddatli kalitlari bor odam profil almashtirilmaguncha egasi nomidan yangi seanslar boshlashi mumkin. Eski seans ishlatilayotgan paytda bu yuz bersa, ilova ogohlantiradi, lekin oʻgʻrini yangi oʻrnatishdan farqlay olmaydi.</li>
+      <li><strong>Boshqa fayllardagi yashirin maʼlumotlar.</strong> Boshqa videolar, PDF’lar, GIF’lar va hujjatlar boricha yuboriladi. Ilova buni yuborishdan oldin aytadi.</li>
+      <li><strong>Siz ochadigan yoki saqlaydigan fayllar.</strong> Faylni ochgan ilovangiz uni saqlab qolishi mumkin, saqlangan nusxa esa shifrlanmagan boʻladi.</li>
+      <li><strong>Soʻrovlar bilan toʻldirib tashlash mumkin.</strong> Kodingiz bor odam istalgancha joʻnatuvchi oʻylab topib, cheklovlarni tugatishi mumkin, bu esa boshqalarning soʻrov yuborishiga toʻsqinlik qiladi. Agar shunday boʻlsa, ochiq soʻrovlarni oʻchiring va taklifnomalar tarqating.</li>
+      <li><strong>Tasdiqlangan kontaktlardan kelgan rasmlar yetib kelishi bilan dekodlanadi.</strong> Android’ning rasm dekoderidagi nuqsondan kontakt sizga qarshi foydalanishi mumkin. Avtomatik yuklab olishni «Hech qachon» ga qoʻyish har bir fayl uchun oʻzingiz qaror qilishga imkon beradi.</li>
+      <li><strong>Ismlar va rasmlarga taqlid qilish mumkin.</strong> Kontakt oʻzinikini istalgan vaqtda, hatto siz biladigan boshqa birovnikiga ham oʻzgartirishi mumkin. Kalit barmoq izini nusxalab boʻlmaydi va kontaktga oʻzingiz bergan ism saqlanib qoladi.</li>
+      <li><strong>Xabarlar tarixingiz.</strong> Xabarlar yoʻqolishga sozlanmagan boʻlsa, suhbatlar siz kontaktni oʻchirmaguningizcha telefonda qoladi. Ilova oʻz qulf ekrani ortida ishlayotganda uning kaliti xotirada boʻladi, shuning uchun telefon xotirasini oʻqiy oladigan odam ularni oʻqishi mumkin. Kalitni faqat «Hozir qulflash» yoki qayta ishga tushirish olib tashlaydi.</li>
+      <li><strong>Niqoblangan ilova koʻrinmas emas.</strong> Tizim sozlamalari uni hali ham haqiqiy nomi bilan koʻrsatadi va favqulodda PIN oldin olingan nusxaga qarshi hech narsa qilmaydi.</li>
+      <li><strong>Boshqa ulanishlar Tor’dan koʻproq narsani oshkor qiladi.</strong> Wi-Fi va Bluetooth yaqindagi odamlarga ilovadan foydalanilayotganini koʻrsatadi. Toʻgʻridan-toʻgʻri ulanishlar IP manzilingizni kontaktingizga va tarmoq operatorlariga koʻrsatadi. Agar bu siz uchun xavf boʻlsa, faqat Tor’dan foydalaning.</li>
+      <li><strong>Joʻnatuvchini autentifikatsiya qilish postkvant emas.</strong> Kelajakdagi kvant kompyuteri xabarlarni soxtalashtirishi mumkin.</li>
+      <li><strong>Onlayn holatingiz koʻrinadi</strong>: onion yoki I2P manzilingizni biladigan har kim uni koʻra oladi.</li>
+      <li><strong>Xabar uzunligi va vaqti faqat qisman yashiriladi.</strong> Toʻldirish (padding) aniq uzunlikni yashiradi, lekin xabar uzunmi yoki qachon yuborilganini yashirmaydi.</li>
+      <li><strong>Tor manzilingiz kaliti bu qoʻshimcha shifrlashsiz saqlanadi</strong>, chunki Tor uni oʻqishi kerak. Android uni boshqa ilovalardan uzoqda saqlaydi. Uni qoʻlga kiritgan odam manzilingizni egallab olishi mumkin, lekin xabarlaringizni oʻqiy olmaydi yoki siz boʻlib koʻrina olmaydi.</li>
+      <li><strong>Eksport qilingan profil faqat paroli qadar xavfsiz.</strong> Fayl va parolga ega boʻlgan har kim uni oʻqishi va sizning nomingizdan harakat qilishi mumkin.</li>
+      <li><strong>Buzilgan telefon</strong> ilova koʻrsata oladigan hamma narsani oshkor qilishi mumkin.</li>
+      <li><strong>Qoʻldan-qoʻlga uzatilgan ilova</strong>, agar u siz ishonadigan telefondan toʻgʻridan-toʻgʻri kelmasa, oʻzgartirilgan nusxa boʻlishi mumkin. Uning sertifikatini yuklab olish sahifasidagi bilan solishtiring.</li>
+    </ul>
+    <h2>Kontaktlarni xavfsiz qoʻshish</h2>
+    <p>Kalitlar ortida kim turganini tekshirmaguningizcha kontakt tasdiqlanmagan hisoblanadi. Birga boʻlganingizda kodni toʻgʻridan-toʻgʻri uning telefonidan skanerlang yoki xavfsizlik raqamini yuzma-yuz yoki qoʻngʻiroq orqali solishtiring: yoʻlda kodni almashtira oladigan odam uning ortidagi odamni ham almashtira oladi.</p>
+    <p>Agar keyinroq boshqa kalitli kodni skanerlasangiz yoki tasdiqlangan kontakt manzilidan foydalanadigan odamni qoʻshsangiz, ilova sizni ogohlantiradi va kontakt yana tasdiqlanmagan boʻlib qoladi.</p>

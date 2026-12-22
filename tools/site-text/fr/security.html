@@ -1,0 +1,55 @@
+
+    <h1>Modèle de sécurité</h1>
+    {warning}
+    <h2>Chiffrement</h2>
+    <p>Chaque connexion est chiffrée dans son ensemble avec des clés X25519 et ML-KEM-768 temporaires, ce qui cache qui parle sur les réseaux qui ne le font pas eux-mêmes. À l’intérieur, les deux personnes ont une session qui fonctionne comme le Double Ratchet publié par Signal, écrit de zéro pour cette application :</p>
+    <ul>
+      <li><strong>Chaque message a sa propre clé AES-256-GCM.</strong> Les clés sont dérivées de la précédente puis supprimées : une session copiée n’ouvre donc pas les messages lus auparavant.</li>
+      <li><strong>Chaque changement de sens apporte de nouvelles clés.</strong> Celui qui a copié une session en est de nouveau exclu après un échange.</li>
+      <li><strong>Les deux types de clé à chaque fois.</strong> Là où la spécification utilise X25519, cette application ajoute aussi ML-KEM-768, pour résister aux futurs ordinateurs quantiques.</li>
+    </ul>
+    <p>Une session commence avec des clés à usage unique que le téléphone du destinataire crée sur le moment, en plus des clés à long terme des deux parties. Chaque fichier est chiffré avec sa propre clé aléatoire, qui voyage à l’intérieur d’un message.</p>
+    <h2>Ce qui est protégé</h2>
+    <ul>
+      <li>Via Tor ou I2P, quelqu’un qui surveille votre réseau voit que vous l’utilisez, mais pas à qui vous parlez ni ce que vous dites.</li>
+      <li>Les messages enregistrés restent illisibles tant que X25519 et ML-KEM-768 ne sont pas cassés tous les deux, même si les clés à long terme du téléphone sont volées plus tard.</li>
+      <li>Un inconnu qui a votre code peut seulement envoyer une demande, et n’apprend rien tant que vous ne l’acceptez pas. Il ne peut pas se faire passer pour l’un de vos contacts, dont il n’a pas les clés.</li>
+      <li>Les fichiers et images des contacts que vous n’avez pas vérifiés ne sont jamais téléchargés ni affichés sans votre demande.</li>
+      <li>Clés, contacts, images, réglages et messages sont chiffrés deux fois sur le téléphone : avec une clé gardée par l’Android Keystore, et avec une clé de données qu’un mot de passe facultatif de l’application protège avec Argon2id. Après « Verrouiller maintenant » ou un redémarrage, rien ne peut être lu sans le mot de passe.</li>
+      <li>Un code PIN d’urgence facultatif, saisi à la place du mot de passe, efface tout dans l’application d’un coup et la laisse comme fraîchement installée. Trop de mauvais mots de passe d’affilée peuvent faire de même, si vous choisissez une limite.</li>
+      <li>Une tuile de panique dans les réglages rapides, et les applications de panique comme Ripple, ferment et verrouillent l’application aussitôt, ou, si vous le choisissez, la déguisent ou effacent tout. Ne pas ouvrir l’application pendant le nombre de jours choisi peut faire de même, après l’envoi d’un message écrit à l’avance à des contacts choisis.</li>
+      <li>Un profil de couverture, avec ses propres contacts, s’ouvre avec un second mot de passe, pour le cas où l’on vous force à ouvrir l’application.</li>
+      <li>Déguisée en calculatrice, notes ou météo, l’application fonctionne comme telle, et ne s’ouvre qu’avec le bon code saisi au bon endroit.</li>
+      <li>Le clavier est prié de ne pas apprendre de ce que vous tapez dans l’application, pour que vos mots ne finissent pas dans son dictionnaire ni dans le cloud de son fabricant.</li>
+      <li>Les captures d’écran et l’aperçu dans les applications récentes sont bloqués, et l’application peut apparaître sur l’écran d’accueil comme une calculatrice, des notes ou une météo.</li>
+      <li>Les messages peuvent disparaître des deux téléphones après un délai convenu pour chaque discussion, et les discussions peuvent être cachées derrière un code. L’application ne dit jamais si un code est correct.</li>
+      <li>L’application avertit quand un contact démarre une nouvelle session alors que l’ancienne était encore utilisée, ce qui peut signifier que quelqu’un d’autre a ses clés.</li>
+      <li>Le lieu, l’heure, l’appareil et les autres détails cachés sont retirés des images avant leur envoi. Si cela échoue, l’image n’est pas envoyée.</li>
+      <li>Les photos peuvent être prises dans l’application, sans passer par la galerie, et les visages sont détectés et masqués sur le téléphone avant l’envoi ; tout le reste peut être masqué à la main.</li>
+      <li>Les vidéos telles que les téléphones les enregistrent (MP4, MOV, 3GP) perdent elles aussi le lieu, l’appareil et les dates, et les pistes comme le GPS sont supprimées. Si une vidéo ne peut pas être nettoyée, l’application demande avant de l’envoyer telle quelle.</li>
+      <li>Les fichiers reçus ne s’ouvrent jamais d’eux-mêmes dans une autre application. Seules les images sont affichées, en petit, dans la discussion.</li>
+      <li>Les notifications disent seulement qu’un message est arrivé, sauf si vous choisissez d’afficher les noms et le texte.</li>
+      <li>Un profil exporté est chiffré en AES-256-GCM avec une clé dérivée de votre mot de passe par Argon2id, ce qui ralentit les tentatives de deviner.</li>
+    </ul>
+    <h2>Ce qui n’est pas encore protégé</h2>
+    <ul>
+      <li><strong>Les clés à long terme volées.</strong> Le ratchet se remet d’une session copiée, pas de cela : quiconque possède les clés à long terme d’un téléphone peut démarrer de nouvelles sessions au nom de son propriétaire jusqu’à ce que le profil soit remplacé. L’application avertit quand cela arrive alors qu’une ancienne session était utilisée, mais ne peut pas distinguer un voleur d’une nouvelle installation.</li>
+      <li><strong>Les détails cachés dans les autres fichiers.</strong> Les autres vidéos, les PDF, les GIF et les documents sont envoyés tels quels. L’application le dit avant l’envoi.</li>
+      <li><strong>Les fichiers que vous ouvrez ou enregistrez.</strong> L’application avec laquelle vous ouvrez un fichier peut le garder, et une copie enregistrée n’est pas chiffrée.</li>
+      <li><strong>Les demandes peuvent être submergées.</strong> Quelqu’un qui a votre code peut inventer autant d’expéditeurs qu’il veut et épuiser les limites, ce qui empêche les autres de demander. Si cela arrive, désactivez les demandes ouvertes et distribuez des invitations.</li>
+      <li><strong>Les images des contacts vérifiés sont décodées à leur arrivée.</strong> Une faille dans le décodeur d’images d’Android pourrait être utilisée contre vous par un contact. Régler les téléchargements automatiques sur « Jamais » vous permet de décider pour chaque fichier.</li>
+      <li><strong>Les noms et les photos peuvent être imités.</strong> Un contact peut changer les siens à tout moment, même pour ceux d’une autre personne que vous connaissez. L’empreinte des clés ne peut pas être copiée, et un nom que vous donnez vous-même à un contact reste.</li>
+      <li><strong>Votre historique de messages.</strong> Les conversations restent sur le téléphone jusqu’à ce que vous supprimiez le contact, sauf si les messages sont réglés pour disparaître. Tant que l’application tourne derrière son écran de verrouillage, sa clé est en mémoire : quelqu’un qui peut lire la mémoire du téléphone peut donc les lire. Seuls « Verrouiller maintenant » ou un redémarrage retirent la clé.</li>
+      <li><strong>Une application déguisée n’est pas invisible.</strong> Les paramètres du système l’affichent toujours sous son vrai nom, et le code PIN d’urgence ne peut rien contre une copie faite auparavant.</li>
+      <li><strong>Les autres connexions révèlent plus que Tor.</strong> Le Wi-Fi et le Bluetooth montrent aux personnes à proximité que l’application est utilisée. Les connexions directes montrent votre adresse IP à votre contact et aux opérateurs de réseau. N’utilisez que Tor si c’est un risque pour vous.</li>
+      <li><strong>L’authentification de l’expéditeur n’est pas post-quantique.</strong> Un futur ordinateur quantique pourrait falsifier des messages.</li>
+      <li><strong>Votre présence en ligne est visible</strong> pour quiconque connaît votre adresse onion ou I2P.</li>
+      <li><strong>La longueur et le moment des messages ne sont que partiellement cachés.</strong> Le remplissage cache la longueur exacte, mais pas si un message est long ni quand il a été envoyé.</li>
+      <li><strong>La clé de votre adresse Tor est stockée sans ce chiffrement supplémentaire</strong>, car Tor doit pouvoir la lire. Android la tient à l’écart des autres applications. Celui qui l’obtient peut prendre le contrôle de votre adresse, mais ne peut ni lire vos messages ni se faire passer pour vous.</li>
+      <li><strong>Un profil exporté n’est sûr que si son mot de passe l’est.</strong> Quiconque a le fichier et le mot de passe peut le lire et agir en votre nom.</li>
+      <li><strong>Un téléphone compromis</strong> peut révéler tout ce que l’application peut afficher.</li>
+      <li><strong>Une application transmise de main en main</strong> peut être une copie modifiée si elle ne vient pas directement d’un téléphone de confiance. Comparez son certificat avec celui de la page de téléchargement.</li>
+    </ul>
+    <h2>Ajouter des contacts en sécurité</h2>
+    <p>Un contact est considéré comme non vérifié tant que vous n’avez pas vérifié qui se trouve derrière les clés. Scannez le code directement sur son téléphone quand vous êtes ensemble, ou comparez le numéro de sécurité en personne ou lors d’un appel : quelqu’un qui peut remplacer un code en chemin peut remplacer la personne qui est derrière.</p>
+    <p>Si vous scannez plus tard un code avec d’autres clés, ou ajoutez quelqu’un qui utilise l’adresse d’un contact vérifié, l’application vous avertit et le contact redevient non vérifié.</p>

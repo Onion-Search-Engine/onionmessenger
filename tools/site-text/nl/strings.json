@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Overzicht",
+    "download.html": "Downloaden",
+    "app.html": "De app",
+    "architecture.html": "Hoe het werkt",
+    "security.html": "Beveiliging",
+    "roadmap.html": "Roadmap",
+    "contact.html": "Contact"
+  },
+  "nav_label": "Hoofdmenu",
+  "language_label": "Taal",
+  "skip": "Naar de inhoud",
+  "warning": "<strong>Experimentele bèta, niet geaudit.</strong> Niemand heeft deze software onafhankelijk gecontroleerd, ook de versleuteling niet. Gebruik hem niet als je veiligheid afhangt van geheimhouding.",
+  "translation_note": "Dit is een vertaling. Als die afwijkt van de Engelse versie, geldt de Engelse versie.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Vrije software onder de GPL, versie 3: <a href=\"{repository}\">broncode</a>.<br>Niet verbonden aan het Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Contact en juridisch</a> · <a href=\"privacy.html\">Privacybeleid</a><br>Deze site draait geen scripts, plaatst geen cookies en laadt niets van elders.</p>",
+  "rings_title": "Een bericht in drie lagen: het netwerk, de versleutelde verbinding en de Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi of Bluetooth",
+  "phones": {
+    "chats": "Lijst met chats in Onion Messenger, verbonden via Tor",
+    "chat": "Een gesprek met berichten, een document en een foto",
+    "connections": "Verbindingsinstellingen: Tor, I2P, direct IP, Bluetooth en Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger voor Android, scherm: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Aan de slag", "lead": "Geen telefoonnummer, geen account. Een naam is genoeg."},
+      {"title": "Praten", "lead": "Tekst, foto's en bestanden tot 100 MB."},
+      {"title": "Als je telefoon wordt afgepakt", "lead": "Bescherming voor het moment dat iemand anders hem in handen heeft."},
+      {"title": "Naar jouw wens", "lead": "Elke keuze zegt wat die betekent voor je privacy."}
+    ],
+    "captions": {
+      "welcome": ["Welkom", "Kies een naam, of importeer een profiel dat je eerder hebt geëxporteerd."],
+      "my-code": ["Mijn code", "Laat je QR-code aan een contact zien, of deel hem als tekst."],
+      "add-contact": ["Contact toevoegen", "Scan of plak hun code, en stuur een paar woorden mee met je verzoek."],
+      "requests": ["Contactverzoeken", "Accepteren, weigeren of blokkeren. De ander komt niets te weten tot je accepteert."],
+      "invitation": ["Uitnodigingen", "Een code die werkt voor één verzoek, binnen 24 uur."],
+      "verify": ["Contact verifiëren", "Vergelijk een nummer op beide telefoons om zeker te weten met wie je praat."],
+      "chats": ["Chats", "Je contacten met hun laatste bericht, en bovenaan de verbindingen die in gebruik zijn."],
+      "chat": ["Een gesprek", "Elk bericht laat zien of het wacht of is afgeleverd. Foto's die je ontvangt verschijnen in de chat."],
+      "send-file": ["Een bestand versturen", "De app zegt wat er met verborgen gegevens gebeurt voordat er iets de telefoon verlaat."],
+      "open-file": ["Een bestand openen", "Niets wordt in een andere app geopend tot jij dat zegt."],
+      "emoji": ["Emoji", "Kies ze in het berichtveld. Ze zien er op elke telefoon hetzelfde uit, en er wordt niets gedownload."],
+      "chats-dark": ["Donker thema", "Volgt de instelling van je telefoon."],
+      "contact": ["Contactgegevens", "Een contact hernoemen, verifiëren of verwijderen."],
+      "disappearing": ["Verdwijnende berichten", "Per chat afgesproken met het contact. Een chat kan ook achter een code verborgen worden."],
+      "voice": ["Spraakberichten", "Verander je stem op de telefoon voor het versturen: vrouw, man, kind, laag of robot. Luister eerst."],
+      "call": ["Spraakoproepen", "Rechtstreeks naar de andere telefoon, ook via Tor. Je stem kan tijdens het gesprek veranderd worden."],
+      "video-call": ["Video-oproepen", "De camera blijft uit tot je hem aanzet. Gezichten worden bedekt voordat het beeld de telefoon verlaat."],
+      "privacy": ["Vergrendeling en privacy", "Een app-wachtwoord, een nood-PIN die alles wist, en geblokkeerde schermafbeeldingen."],
+      "disguise": ["Een vermomd pictogram", "De app kan verschijnen als rekenmachine, notitie-app of weer-app."],
+      "lock": ["Vergrendeld", "Niets op het vergrendelscherm zegt wat de app is."],
+      "settings": ["Instellingen", "Alles in één menu, met bij elk onderdeel de huidige keuze."],
+      "connections": ["Verbindingen", "Elke verbinding zegt wat ze prijsgeeft. Eerst staat alleen Tor aan."],
+      "profile": ["Profiel", "Een foto als je wilt, versleuteld naar je contacten gestuurd."],
+      "background": ["Actief op de achtergrond", "Waarom de app wakker moet blijven, en hoe je dat toestaat."],
+      "data": ["Data en downloads", "Foto's, video's en spraak worden op de telefoon kleiner gemaakt voor het versturen, zonder verborgen gegevens."],
+      "check": ["Verbindingscontrole", "Wat berichten kan tegenhouden, op basis van wat de telefoon al weet. Er wordt niets verstuurd om te controleren."],
+      "guide": ["Veiligheidsgids", "Kort advies voor mensen die gevaar lopen, leesbaar zonder internet, in elf talen."],
+      "backup": ["Back-up", "Exporteer je profiel naar een bestand dat met een wachtwoord is beveiligd, en importeer het op een andere telefoon."],
+      "share-app": ["App delen", "Geef het installatiebestand door zonder internet, of wijs de weg naar deze website."],
+      "calculator": ["Een rekenmachine die werkt", "Vermomd opent de app als een echte rekenmachine. De juiste code en dan “=” opent je chats."],
+      "cover": ["Gezichten bedekken", "Gezichten worden op de telefoon gevonden en vervaagd; sleep over iets anders om het te bedekken."],
+      "updates": ["Nieuwe versies", "Als je wilt, zoekt de app er eens per dag naar via Tor. Er wordt niets gedownload."],
+      "chats-arabic": ["Elf talen", "Arabisch en Perzisch lees je van rechts naar links."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: privé peer-to-peer messenger via Tor",
+      "description": "Een privé messenger voor Android zonder servers, accounts of telefoonnummers. Versleutelde berichten en bestanden gaan van telefoon naar telefoon via Tor, I2P of Bluetooth."
+    },
+    "download.html": {
+      "title": "Download de bèta voor Android | Onion Messenger",
+      "description": "Download de bèta van Onion Messenger voor Android 8.0 of nieuwer, installeer hem en controleer het bestand met de SHA-256 en het ondertekeningscertificaat."
+    },
+    "app.html": {
+      "title": "Schermafbeeldingen en functies | Onion Messenger voor Android",
+      "description": "Bekijk Onion Messenger voor Android: chats, bestanden versturen, QR-codes van contacten, verbindingen via Tor en I2P, versleutelde back-up en elf talen."
+    },
+    "architecture.html": {
+      "title": "Hoe peer-to-peer berichten via Tor werken | Onion Messenger",
+      "description": "Hoe Onion Messenger berichten en bestanden zonder server tussen twee telefoons aflevert, via Tor, I2P, Wi-Fi, Bluetooth of direct IP."
+    },
+    "security.html": {
+      "title": "Beveiliging: Double Ratchet met ML-KEM-768 | Onion Messenger",
+      "description": "Wat Onion Messenger beschermt en wat niet: Double Ratchet, X25519 met post-quantum ML-KEM-768, versleutelde opslag en bekende beperkingen."
+    },
+    "roadmap.html": {
+      "title": "Roadmap | Onion Messenger",
+      "description": "Wat er vandaag werkt in Onion Messenger, wat er moet gebeuren voordat iemand erop vertrouwt, en wat er voor later gepland is."
+    },
+    "contact.html": {
+      "title": "Contact en juridisch | Onion Messenger",
+      "description": "Neem contact op met Onion Search Engine LLC, het bedrijf achter Onion Messenger, of meld een kwetsbaarheid."
+    },
+    "privacy.html": {
+      "title": "Privacybeleid | Onion Messenger",
+      "description": "Onion Messenger heeft geen server, geen account en geen trackers. Wat op je telefoon blijft, wat anderen ontvangen en waarvoor elke toestemming dient."
+    }
+  },
+  "not_found": {
+    "title": "Pagina niet gevonden | Onion Messenger",
+    "description": "Deze pagina bestaat niet.",
+    "body": "\n    <div class=\"page-head\"><h1>Pagina niet gevonden</h1>\n    <p class=\"lead\">Op dit adres staat niets. Ga naar het <a href=\"index.html\">overzicht</a> of de <a href=\"download.html\">downloadpagina</a>.</p></div>\n"
+  }
+}

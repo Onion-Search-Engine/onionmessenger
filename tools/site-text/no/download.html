@@ -1,0 +1,27 @@
+
+    <h1>Last ned betaen</h1>
+    <p class="lead">Versjon {version} for Android 8.0 eller nyere, omtrent {apk_size}. Begge personene trenger appen.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Last ned APK-filen</a> <a class="button" href="{play}">Hent den på Google Play</a> <a href="{release}">Versjonsmerknader</a> <a href="{repository}">Kildekode</a></p>
+    <h2>Hvilken du bør velge</h2>
+    <p>APK-filen er alltid den nyeste versjonen, og trenger verken Google Play eller en Google-konto. På Google Play er appen i åpen testing: den installeres og oppdateres som alle andre apper, men nye versjoner kommer dit senere, etter Googles gjennomgang, og Google vet at du har installert den. Begge er signert med det samme sertifikatet, så du kan bytte fra den ene til den andre uten å miste dataene dine, så lenge den nye ikke er eldre.</p>
+    <h2>Installer APK-filen</h2>
+    <ol>
+      <li><strong>Last ned filen på telefonen din.</strong> Åpne denne siden der og trykk på «Last ned APK-filen». Filen kommer fra GitHub. Nettleseren din kan advare mot denne filtypen. Lenger ned kan du lese hvordan du sjekker den.</li>
+      <li><strong>Åpne den</strong> fra varselet eller fra mappen Nedlastinger.</li>
+      <li><strong>Tillat installasjonen.</strong> Filen kommer ikke fra Play Store, så Android spør om nettleseren eller filbehandleren din får installere apper. Slå det på i innstillingene som åpnes, og gå så tilbake. Du kan slå det av igjen etterpå.</li>
+      <li><strong>Hvis Android advarer om at utvikleren ikke er bekreftet</strong>, kan den først ville at du endrer en innstilling og venter en dag. Følg det som står på skjermen.</li>
+      <li><strong>Åpne Onion Messenger og opprett en profil.</strong> Følg skjermen om å kjøre i bakgrunnen, ellers kommer meldinger sent. På Samsung-telefoner legger du også til appen blant dem som aldri går i dvale.</li>
+    </ol>
+    <h2>Hold den oppdatert</h2>
+    <p>Installert fra APK-filen oppdaterer ikke appen seg selv. I Innstillinger kan «Nye versjoner» se etter dem én gang om dagen via Tor og si fra, uten å laste ned noe; ellers kan du ta en titt på <a href="{repository}/releases">siden med utgivelser</a> nå og da. En ny versjon installeres over den gamle og beholder dataene dine. Eksporter likevel profilen din nå og da.</p>
+    <h2>Sjekk filen</h2>
+    <p>SHA-256 for filen du lastet ned, skal være:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Alle versjonene våre er signert med det samme sertifikatet. SHA-256 for det er:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android avviser en oppdatering som er signert med et annet.</p>
+    <h2>Få den fra noen som har den</h2>
+    <p>Der dette nettstedet eller GitHub er blokkert, kan noen som allerede har appen gi den videre uten internett: i Innstillinger sender «Del appen» installasjonsfilen med Quick Share, Bluetooth eller en samtale. Ta bare imot den fra noen du stoler på, og sammenlign sertifikatet ovenfor med det som vises på skjermen deres. Installer den som beskrevet ovenfor, fra trinn 2.</p>
+    <h2>Fortell oss hva som skjer</h2>
+    <p>Denne versjonen er prøvd på to telefoner. Hvis noe ikke virker på din, <a href="{repository}/issues">opprett en sak</a> med telefonmodellen og Android-versjonen. Utelat kontaktkoder, navn og meldinger, fordi alle kan lese den. For sårbarheter bruker du adressen på <a href="contact.html">kontaktsiden</a>.</p>

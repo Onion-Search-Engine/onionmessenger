@@ -1,0 +1,55 @@
+
+    <h1>Modelo ng seguridad</h1>
+    {warning}
+    <h2>Encryption</h2>
+    <p>Ang bawat koneksyon ay naka-encrypt nang buo gamit ang pansamantalang X25519 at ML-KEM-768 na mga key, na nagtatago kung sino ang nag-uusap sa mga network na hindi mismo gumagawa nito. Sa loob nito, may session ang dalawang tao na gumagana gaya ng inilathalang Double Ratchet ng Signal, na isinulat mula sa simula para sa app na ito:</p>
+    <ul>
+      <li><strong>May sariling AES-256-GCM key ang bawat mensahe.</strong> Ginagawa ang mga key mula sa nauna at pagkatapos ay binubura, kaya hindi nabubuksan ng nakopyang session ang mga mensaheng nabasa na dati.</li>
+      <li><strong>Bawat pagpapalit ng direksyon ay may dalang bagong mga key.</strong> Ang sinumang nakakopya ng session ay muling nasasaraduhan pagkatapos ng isang palitan.</li>
+      <li><strong>Parehong uri ng key sa bawat pagkakataon.</strong> Kung saan gumagamit ang specification ng X25519, hinahaluan din ito ng app na ito ng ML-KEM-768, para makatagal laban sa mga quantum computer sa hinaharap.</li>
+    </ul>
+    <p>Nagsisimula ang isang session sa mga one-time key na ginagawa ng phone ng tatanggap sa mismong sandaling iyon, kasama ng mga pangmatagalang key ng dalawang panig. Bawat file ay naka-encrypt gamit ang sarili nitong random na key, na naglalakbay sa loob ng isang mensahe.</p>
+    <h2>Ano ang protektado</h2>
+    <ul>
+      <li>Sa Tor o I2P, nakikita ng sinumang nagmamasid sa network mo na ginagamit mo ito, pero hindi kung sino ang kausap mo o ano ang sinasabi mo.</li>
+      <li>Nananatiling hindi mabasa ang mga naitalang mensahe maliban kung parehong mabasag ang X25519 at ML-KEM-768, kahit manakaw pa sa ibang pagkakataon ang mga pangmatagalang key ng phone.</li>
+      <li>Ang estrangherong may code mo ay makapagpapadala lang ng request, at walang nalalaman hangga't hindi mo ito tinatanggap. Hindi sila makapagpapanggap bilang isa sa mga contact mo, dahil wala sa kanila ang mga key nito.</li>
+      <li>Ang mga file at larawan mula sa mga contact na hindi mo pa na-verify ay hindi kailanman dina-download o ipinapakita maliban kung hihilingin mo.</li>
+      <li>Ang mga key, contact, larawan, setting at mensahe ay dalawang beses na naka-encrypt sa phone: gamit ang key na hawak ng Android Keystore, at gamit ang data key na pinoprotektahan ng opsyonal na password ng app sa pamamagitan ng Argon2id. Pagkatapos ng “I-lock ngayon” o pag-restart, walang mababasa nang walang password.</li>
+      <li>Ang opsyonal na emergency PIN, na itina-type kapalit ng password, ay agad na bumubura sa lahat ng nasa app at ginagawa itong mukhang bagong install. Ganoon din ang nagagawa ng sobrang daming maling password nang sunud-sunod, kung pipili ka ng limitasyon.</li>
+      <li>Ang isang panic tile sa quick settings, at mga panic app gaya ng Ripple, ay agad na nagsasara at naglo-lock ng app, o, kung pipiliin mo, binabalatkayo ito o binubura ang lahat. Ganoon din ang nangyayari kapag hindi nabuksan ang app sa loob ng bilang ng araw na pinili mo, pagkatapos magpadala ng mensaheng isinulat mo nang maaga sa mga piling contact.</li>
+      <li>Ang isang cover profile, na may sarili nitong mga contact, ay bumubukas gamit ang pangalawang password, para sa oras na pinipilit kang buksan ang app.</li>
+      <li>Kapag nakabalatkayo bilang calculator, notes o weather app, gumagana ang app bilang ganoon, at bumubukas lang sa tamang code na itina-type sa tamang lugar.</li>
+      <li>Hinihiling sa keyboard na huwag matuto mula sa itina-type mo sa app, para hindi mapunta ang mga salita mo sa diksyunaryo nito o sa cloud ng gumawa nito.</li>
+      <li>Naka-block ang mga screenshot at ang preview sa mga kamakailang app, at puwedeng lumabas ang app sa home screen bilang calculator, notes o weather app.</li>
+      <li>Puwedeng maglaho ang mga mensahe sa dalawang phone pagkatapos ng oras na napagkasunduan para sa bawat chat, at puwedeng itago ang mga chat sa likod ng isang code. Hindi kailanman sinasabi ng app kung tama ang isang code.</li>
+      <li>Nagbababala ang app kapag nagsimula ang isang contact ng bagong session habang ginagamit pa ang luma, na maaaring mangahulugang may ibang may hawak ng kanilang mga key.</li>
+      <li>Inaalis sa mga larawan ang lokasyon, oras, device at iba pang nakatagong detalye bago ipadala. Kung pumalya iyon, hindi ipapadala ang larawan.</li>
+      <li>Puwedeng kumuha ng larawan sa loob ng app, nang hindi dumadaan sa gallery, at hinahanap at tinatakpan ang mga mukha sa phone bago ipadala; puwedeng takpan nang mano-mano ang iba pa.</li>
+      <li>Ang mga video gaya ng nire-record ng mga phone (MP4, MOV, 3GP) ay nawawalan din ng lokasyon, device at mga petsa, at inaalis ang mga track gaya ng GPS. Kung hindi malinis ang isang video, nagtatanong ang app bago ito ipadala nang ganoon.</li>
+      <li>Hindi kailanman kusang binubuksan sa ibang app ang mga natanggap na file. Mga larawan lang ang ipinapakita, nang maliit, sa chat.</li>
+      <li>Sinasabi lang ng mga notification na may dumating na mensahe, maliban kung pipiliin mong ipakita ang mga pangalan at text.</li>
+      <li>Ang na-export na profile ay naka-encrypt gamit ang AES-256-GCM sa ilalim ng key na hinango sa password mo gamit ang Argon2id, na nagpapabagal sa panghuhula.</li>
+    </ul>
+    <h2>Ano ang hindi pa protektado</h2>
+    <ul>
+      <li><strong>Mga ninakaw na pangmatagalang key.</strong> Nakababawi ang ratchet mula sa nakopyang session, pero hindi mula rito: ang sinumang may hawak ng mga pangmatagalang key ng isang phone ay makapagsisimula ng mga bagong session sa pangalan ng may-ari nito hangga't hindi napapalitan ang profile. Nagbababala ang app kapag nangyari iyon habang may ginagamit na lumang session, pero hindi nito matukoy kung magnanakaw ito o bagong installation.</li>
+      <li><strong>Mga nakatagong detalye sa ibang file.</strong> Ipinapadala nang ganoon ang ibang video, PDF, GIF at dokumento. Sinasabi ito ng app bago ipadala.</li>
+      <li><strong>Mga file na binubuksan o sine-save mo.</strong> Puwedeng itago ng app na ginamit mo para buksan ang file ang file na iyon, at hindi naka-encrypt ang naka-save na kopya.</li>
+      <li><strong>Puwedeng bahain ang mga request.</strong> Ang taong may code mo ay puwedeng gumawa ng kahit ilang pekeng nagpapadala at ubusin ang mga limitasyon, kaya hindi makahiling ang iba. Kung mangyari iyon, i-off ang bukas na mga request at mamigay ng mga imbitasyon.</li>
+      <li><strong>Dine-decode ang mga larawan mula sa mga verified na contact pagdating ng mga ito.</strong> Puwedeng gamitin laban sa iyo ng isang contact ang isang depekto sa picture decoder ng Android. Kapag itinakda ang mga awtomatikong download sa “Hindi kailanman”, ikaw ang magpapasya para sa bawat file.</li>
+      <li><strong>Puwedeng gayahin ang mga pangalan at larawan.</strong> Puwedeng palitan ng isang contact ang sa kanila anumang oras, kahit gawin pang katulad ng sa ibang taong kilala mo. Hindi makokopya ang key fingerprint, at nananatili ang pangalang ikaw mismo ang nagbigay sa isang contact.</li>
+      <li><strong>Ang history ng mga mensahe mo.</strong> Nananatili sa phone ang mga usapan hangga't hindi mo inaalis ang contact, maliban kung nakatakdang maglaho ang mga mensahe. Habang tumatakbo ang app sa likod ng lock screen nito, nasa memory ang key nito, kaya mababasa ang mga ito ng sinumang makababasa ng memory ng phone. Ang “I-lock ngayon” o pag-restart lang ang nag-aalis ng key.</li>
+      <li><strong>Hindi invisible ang nakabalatkayong app.</strong> Nakalista pa rin ito sa mga setting ng system sa tunay nitong pangalan, at walang magagawa ang emergency PIN laban sa kopyang kinuha bago nito.</li>
+      <li><strong>Mas marami ang ibinubunyag ng ibang koneksyon kaysa sa Tor.</strong> Ipinapakita ng Wi-Fi at Bluetooth sa mga tao sa malapit na ginagamit ang app. Ipinapakita ng mga direktang koneksyon ang IP address mo sa contact mo at sa mga operator ng network. Tor lang ang gamitin kung panganib iyon para sa iyo.</li>
+      <li><strong>Hindi pa post-quantum ang authentication ng nagpapadala.</strong> Puwedeng mameke ng mga mensahe ang isang quantum computer sa hinaharap.</li>
+      <li><strong>Nakikita ang online status mo</strong> ng sinumang nakaaalam ng onion o I2P address mo.</li>
+      <li><strong>Bahagya lang natatago ang haba at oras ng mensahe.</strong> Itinatago ng padding ang eksaktong haba, pero hindi kung mahaba ang mensahe o kung kailan ito ipinadala.</li>
+      <li><strong>Iniimbak ang key ng Tor address mo nang wala ang dagdag na encryption na iyon</strong>, dahil kailangan itong basahin ng Tor. Inilalayo ito ng Android sa ibang app. Ang sinumang makakuha nito ay makaaagaw ng address mo, pero hindi mababasa ang mga mensahe mo o makapagpapanggap bilang ikaw.</li>
+      <li><strong>Ang na-export na profile ay kasing-ligtas lang ng password nito.</strong> Ang sinumang may file at password ay mababasa ito at makakikilos bilang ikaw.</li>
+      <li><strong>Ang na-kompromisong phone</strong> ay maaaring magbunyag ng lahat ng maipapakita ng app.</li>
+      <li><strong>Ang app na ipinasa mula kamay sa kamay</strong> ay maaaring binagong kopya kung hindi ito diretsong galing sa phone na pinagkakatiwalaan mo. Ihambing ang certificate nito sa nasa page ng download.</li>
+    </ul>
+    <h2>Ligtas na pagdaragdag ng mga contact</h2>
+    <p>Itinuturing na hindi verified ang isang contact hangga't hindi mo nasusuri kung sino ang nasa likod ng mga key. I-scan ang code nang diretso mula sa phone nila kapag magkasama kayo, o ihambing ang safety number nang personal o sa isang tawag: ang taong kayang palitan ang code habang ipinapadala ay kayang palitan ang taong nasa likod nito.</p>
+    <p>Kung mag-scan ka sa ibang pagkakataon ng code na may ibang mga key, o magdagdag ng taong gumagamit ng address ng isang verified na contact, babalaan ka ng app at magiging hindi verified ulit ang contact.</p>

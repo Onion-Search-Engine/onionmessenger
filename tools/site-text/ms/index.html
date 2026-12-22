@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Mesej peribadi, terus dari telefon ke telefon</h1>
+          <p>Onion Messenger ialah aplikasi pesanan rakan ke rakan (peer-to-peer) untuk Android. Teks, gambar dan fail bergerak melalui Tor terus kepada orang lain. Tiada pelayan di tengah, tiada nombor telefon, tiada akaun.</p>
+          <p class="actions"><a class="button" href="download.html">Dapatkan beta</a> <a class="button" href="{play}">Dapatkan di Google Play</a> <a class="quiet" href="app.html">Lihat aplikasi</a> <a class="quiet" href="security.html">Cara ia melindungi anda</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Seperti aplikasi pesanan lain, tanpa orang tengah</h2>
+        <p class="lead">Kebanyakan aplikasi menyerahkan mesej anda kepada pelayan sebuah syarikat. Di sini kedua-dua telefon mencari satu sama lain dan berhubung secara terus. Jika kenalan anda di luar talian, mesej menunggu pada telefon anda dan dihantar apabila mereka kembali.</p>
+        <p>Aplikasi ini ialah perisian bebas, dengan <a href="{repository}">kod sumber di GitHub</a>. Ia tersedia dalam sebelas bahasa: Inggeris, Jerman, Perancis, Sepanyol, Portugis, Rusia, Cina, Korea, Jepun, Arab dan Parsi. Terjemahannya masih perlu disemak oleh penutur asli.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Apa yang ia lakukan</h2>
+      <dl class="features">
+        <div><dt>Menyembunyikan lokasi anda</dt><dd>Melalui Tor, tiada pihak yang mengetahui alamat IP pihak lain. Jambatan membantu di tempat Tor disekat, dan I2P menawarkan jalan kedua.</dd></div>
+        <div><dt>Berfungsi tanpa internet</dt><dd>Telefon pada rangkaian Wi-Fi yang sama, atau dalam jarak beberapa meter melalui Bluetooth, boleh berhubung secara terus.</dd></div>
+        <div><dt>Menyulitkan dengan dua kaedah sekali gus</dt><dd>X25519 dan ML-KEM-768 pascakuantum bekerja bersama. Penyerang perlu memecahkan kedua-duanya untuk membaca mesej.</dd></div>
+        <div><dt>Sentiasa menukar kunci</dt><dd>Double Ratchet memberi setiap mesej kuncinya sendiri, jadi kunci yang disalin tidak membuka baki perbualan.</dd></div>
+        <div><dt>Menghantar apa-apa jenis fail</dt><dd>Sehingga 100 MB, disulitkan, dan disambung semula jika sambungan terputus. Lokasi dan butiran tersembunyi lain dibuang daripada gambar terlebih dahulu.</dd></div>
+        <div><dt>Panggilan suara dan video</dt><dd>Terus ke telefon pihak lain, juga melalui Tor. Anda boleh mengubah suara anda, dan wajah ditutup semasa dirakam.</dd></div>
+        <div><dt>Membolehkan anda menyemak siapa dia</dt><dd>Anda menambah orang dengan kod QR yang mengandungi cap jari kunci mereka. Nombor keselamatan, yang sama pada kedua-dua telefon, mengesahkan bahawa tiada sesiapa di tengah.</dd></div>
+        <div><dt>Menahan orang asing di pintu</dt><dd>Orang baharu menghantar permintaan dan tidak tahu apa-apa sehingga anda menerima. Jika anda mahu, benarkan hanya mereka yang anda jemput, dan sekat sesiapa sahaja untuk selamanya.</dd></div>
+        <div><dt>Profil anda kekal milik anda</dt><dd>Eksportnya ke fail yang disulitkan dan teruskan selepas pemasangan semula atau pada telefon baharu, dengan kenalan dan alamat yang sama.</dd></div>
+        <div><dt>Bersambung terus jika anda minta</dt><dd>Sambungan terus lebih pantas tetapi mendedahkan alamat IP anda. Ia dimatikan sehingga anda membenarkannya, kenalan demi kenalan.</dd></div>
+        <div><dt>Berpindah dari tangan ke tangan</dt><dd>Di tempat laman ini disekat, telefon kawan boleh menghantar aplikasi kepada anda tanpa internet, dengan Quick Share atau Bluetooth.</dd></div>
+        <div><dt>Kekal senyap</dt><dd>Pemberitahuan hanya menyatakan bahawa mesej telah tiba, melainkan anda memilih untuk menunjukkan nama dan teks.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tiga langkah ke mesej pertama</h2>
+        <ol class="steps">
+          <li><strong>Pilih nama.</strong> Aplikasi membuat kunci anda dan alamat onion anda sendiri pada telefon.</li>
+          <li><strong>Kongsi kod anda.</strong> Orang lain mengimbasnya, dan anda menerima permintaan mereka. Tiada sesiapa boleh menulis kepada anda sebelum itu.</li>
+          <li><strong>Tulis.</strong> Aplikasi memilih sambungan yang berfungsi, menyulitkan mesej dan menghantarnya.</li>
+        </ol>
+        <p><a href="architecture.html">Ikuti perjalanan mesej secara terperinci</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Soalan</h2>
+      <div class="faq">
+        <details open><summary>Adakah kedua-dua telefon perlu dalam talian?</summary><p>Ya, pada masa yang sama, kerana tiada pelayan yang menyimpan mesej. Menyambung melalui Tor boleh mengambil masa dari beberapa saat hingga beberapa minit. Aplikasi kekal bersambung di latar belakang, yang menggunakan sedikit bateri.</p></details>
+        <details><summary>Mengapa mesej lambat tiba apabila skrin dimatikan?</summary><p>Telefon anda mungkin telah menidurkan aplikasi untuk menjimatkan bateri. Buka Tetapan, “Berjalan di latar belakang”, dan benarkan aplikasi kekal berjaga. Pada telefon Samsung, tambahkannya juga ke aplikasi yang tidak pernah tidur, di bawah had penggunaan latar belakang dalam tetapan bateri.</p></details>
+        <details><summary>Adakah saya perlukan aplikasi lain untuk Tor atau I2P?</summary><p>Tidak. Kedua-duanya terbina dalam aplikasi. Di tempat Tor disekat, pilih jambatan automatik dalam tetapan: aplikasi bertanya kepada Tor Project jambatan mana yang berfungsi di negara anda, dan memberitahu anda dalam senarai sembang apabila Tor tidak dapat bersambung. Anda juga boleh memilih obfs4 atau Snowflake, atau memasukkan jambatan anda sendiri.</p></details>
+        <details><summary>Bolehkah saya memuat turunnya?</summary><p>Ya, sebagai beta percubaan untuk Android 8.0 atau lebih baharu. <a href="download.html">Halaman muat turun</a> menerangkan cara memasangnya, dan <a href="roadmap.html">pelan hala tuju</a> menyenaraikan apa yang masih kurang. Aplikasi ini ialah perisian bebas di bawah GNU General Public License, versi 3.</p></details>
+        <details><summary>Bolehkah saya bergantung padanya jika kerahsiaan amat penting?</summary><p>Tidak. Setakat ini tiada pihak bebas yang telah menyemaknya. <a href="security.html">Halaman keselamatan</a> menerangkan apa yang dilindungi dan apa yang tidak.</p></details>
+      </div>
+    </section>

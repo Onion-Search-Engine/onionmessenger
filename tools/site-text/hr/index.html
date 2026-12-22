@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Privatne poruke, izravno s telefona na telefon</h1>
+          <p>Onion Messenger je peer-to-peer messenger za Android. Tekst, slike i datoteke putuju preko Tora izravno do druge osobe. Bez poslužitelja u sredini, bez broja telefona, bez računa.</p>
+          <p class="actions"><a class="button" href="download.html">Preuzmite betu</a> <a class="button" href="{play}">Preuzmite s Google Playa</a> <a class="quiet" href="app.html">Pogledajte aplikaciju</a> <a class="quiet" href="security.html">Kako vas štiti</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Kao svaki messenger, samo bez posrednika</h2>
+        <p class="lead">Većina aplikacija predaje vaše poruke poslužitelju neke tvrtke. Ovdje se dva telefona sama pronalaze i razgovaraju izravno. Ako vaš kontakt nije na mreži, poruka čeka na vašem telefonu i odlazi kad se vrati.</p>
+        <p>Aplikacija je slobodni softver, a njezin <a href="{repository}">izvorni kod nalazi se na GitHubu</a>. Dostupna je na jedanaest jezika: engleskom, njemačkom, francuskom, španjolskom, portugalskom, ruskom, kineskom, korejskom, japanskom, arapskom i perzijskom. Prijevode još trebaju pregledati izvorni govornici.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Što radi</h2>
+      <dl class="features">
+        <div><dt>Skriva gdje ste</dt><dd>Preko Tora nijedna strana ne saznaje IP adresu druge. Mostovi pomažu ondje gdje je Tor blokiran, a I2P nudi drugi put.</dd></div>
+        <div><dt>Radi bez interneta</dt><dd>Telefoni na istoj Wi-Fi mreži ili na nekoliko metara udaljenosti preko Bluetootha mogu razgovarati izravno.</dd></div>
+        <div><dt>Šifrira dvjema metodama odjednom</dt><dd>X25519 i postkvantni ML-KEM-768 rade zajedno. Napadač mora probiti obje da bi pročitao poruku.</dd></div>
+        <div><dt>Stalno mijenja ključeve</dt><dd>Double Ratchet daje svakoj poruci vlastiti ključ, pa kopirani ključ ne otvara ostatak razgovora.</dd></div>
+        <div><dt>Šalje datoteke svih vrsta</dt><dd>Do 100 MB, šifrirano, uz nastavak ako se veza prekine. Iz slika se najprije uklanjaju mjesto i drugi skriveni podaci.</dd></div>
+        <div><dt>Glasovni i video pozivi</dt><dd>Izravno na drugi telefon, i preko Tora. Možete promijeniti glas, a lica se prekrivaju već dok se snimaju.</dd></div>
+        <div><dt>Omogućuje provjeriti tko je to</dt><dd>Ljude dodajete QR kodom koji sadrži otisak njihovih ključeva. Sigurnosni broj, jednak na oba telefona, potvrđuje da nitko nije u sredini.</dd></div>
+        <div><dt>Strance drži pred vratima</dt><dd>Nove osobe šalju zahtjev i ne saznaju ništa dok ga ne prihvatite. Ako želite, pustite unutra samo one koje ste pozvali, a bilo koga blokirajte zauvijek.</dd></div>
+        <div><dt>Vaš profil ostaje vaš</dt><dd>Izvezite ga u šifriranu datoteku i nastavite nakon ponovne instalacije ili na novom telefonu, s istim kontaktima i adresom.</dd></div>
+        <div><dt>Povezuje se izravno ako to želite</dt><dd>Izravne veze su brže, ali otkrivaju vašu IP adresu. Isključene su dok ih ne dopustite, kontakt po kontakt.</dd></div>
+        <div><dt>Prenosi se iz ruke u ruku</dt><dd>Gdje je stranica blokirana, telefon prijatelja može vam poslati aplikaciju bez interneta, putem Quick Share ili Bluetootha.</dd></div>
+        <div><dt>Diskretna je</dt><dd>Obavijesti samo kažu da je stigla poruka, osim ako odaberete prikaz imena i teksta.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tri koraka do prve poruke</h2>
+        <ol class="steps">
+          <li><strong>Odaberite ime.</strong> Aplikacija na telefonu izrađuje vaše ključeve i vašu vlastitu onion adresu.</li>
+          <li><strong>Podijelite svoj kod.</strong> Druga osoba ga skenira, a vi prihvaćate njezin zahtjev. Prije toga nitko vam ne može pisati.</li>
+          <li><strong>Pišite.</strong> Aplikacija bira vezu koja radi, šifrira poruku i isporučuje je.</li>
+        </ol>
+        <p><a href="architecture.html">Pratite put poruke u detalje</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Pitanja</h2>
+      <div class="faq">
+        <details open><summary>Moraju li oba telefona biti na mreži?</summary><p>Da, u isto vrijeme, jer nijedan poslužitelj ne čuva poruku. Povezivanje preko Tora može trajati od nekoliko sekundi do nekoliko minuta. Aplikacija ostaje povezana u pozadini, što troši nešto baterije.</p></details>
+        <details><summary>Zašto poruke kasne kad je zaslon isključen?</summary><p>Telefon je vjerojatno uspavao aplikaciju da bi štedio bateriju. Otvorite Postavke, „Rad u pozadini”, i dopustite aplikaciji da ostane budna. Na Samsung telefonima dodajte je i među aplikacije koje nikad ne spavaju, u ograničenjima korištenja u pozadini u postavkama baterije.</p></details>
+        <details><summary>Trebam li drugu aplikaciju za Tor ili I2P?</summary><p>Ne. Oba su ugrađena. Gdje je Tor blokiran, u postavkama odaberite automatske mostove: aplikacija pita Tor Project koji rade u vašoj zemlji i javlja vam na popisu chatova kad se Tor ne može povezati. Možete odabrati i obfs4 ili Snowflake, ili unijeti vlastite.</p></details>
+        <details><summary>Mogu li je preuzeti?</summary><p>Da, kao eksperimentalnu betu za Android 8.0 ili noviji. <a href="download.html">Stranica za preuzimanje</a> objašnjava kako je instalirati, a <a href="roadmap.html">plan razvoja</a> navodi što nedostaje. Aplikacija je slobodni softver pod licencom GNU General Public License, verzija 3.</p></details>
+        <details><summary>Mogu li se osloniti na nju ako je tajnost od životne važnosti?</summary><p>Ne. Dosad je nitko neovisan nije pregledao. <a href="security.html">Stranica o sigurnosti</a> kaže što je zaštićeno, a što nije.</p></details>
+      </div>
+    </section>

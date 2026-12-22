@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Yfirlit",
+    "download.html": "Sækja",
+    "app.html": "Appið",
+    "architecture.html": "Hvernig það virkar",
+    "security.html": "Öryggi",
+    "roadmap.html": "Áætlun",
+    "contact.html": "Samband"
+  },
+  "nav_label": "Aðalvalmynd",
+  "language_label": "Tungumál",
+  "skip": "Fara beint í efnið",
+  "warning": "<strong>Tilraunaútgáfa (beta), ekki yfirfarin.</strong> Enginn óháður aðili hefur yfirfarið þennan hugbúnað, þar á meðal dulkóðunina. Ekki nota hann þar sem öryggi þitt veltur á leynd.",
+  "translation_note": "Þetta er þýðing. Ef hún víkur frá ensku útgáfunni gildir enska útgáfan.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Frjáls hugbúnaður samkvæmt GPL, útgáfu 3: <a href=\"{repository}\">frumkóði</a>.<br>Ótengt Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Samband og lagalegt</a> · <a href=\"privacy.html\">Persónuverndarstefna</a><br>Þessi vefur keyrir engar skriftur, setur engar vafrakökur og hleður engu inn annars staðar frá.</p>",
+  "rings_title": "Skilaboð innan þriggja laga: netsins, dulkóðuðu tengingarinnar og Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi eða Bluetooth",
+  "phones": {
+    "chats": "Listi yfir spjöll í Onion Messenger, tengt um Tor",
+    "chat": "Samtal með skilaboðum, skjali og mynd",
+    "connections": "Tengistillingar: Tor, I2P, beint IP, Bluetooth og Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger fyrir Android, skjár: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Fyrstu skrefin", "lead": "Ekkert símanúmer, enginn aðgangur. Nafn nægir."},
+      {"title": "Að tala saman", "lead": "Texti, myndir og skrár allt að 100 MB."},
+      {"title": "Ef síminn er tekinn af þér", "lead": "Vernd fyrir þá stund þegar einhver annar heldur á honum."},
+      {"title": "Gerðu það að þínu", "lead": "Hvert val segir hvað það þýðir fyrir friðhelgi þína."}
+    ],
+    "captions": {
+      "welcome": ["Upphaf", "Veldu nafn, eða fluttu inn prófíl sem þú fluttir út áður."],
+      "my-code": ["Kóðinn minn", "Sýndu tengilið QR-kóðann þinn, eða deildu honum sem texta."],
+      "add-contact": ["Bæta við tengilið", "Skannaðu eða límdu inn kóða viðkomandi og sendu nokkur orð með beiðninni."],
+      "requests": ["Tengiliðabeiðnir", "Samþykktu, hafnaðu eða útilokaðu. Hinn aðilinn fær ekkert að vita fyrr en þú samþykkir."],
+      "invitation": ["Boð", "Kóði sem gildir fyrir eina beiðni, innan 24 klukkustunda."],
+      "verify": ["Staðfesta tengilið", "Berðu saman tölu á báðum símum til að vera viss um við hvern þú talar."],
+      "chats": ["Spjöll", "Tengiliðir þínir með nýjustu skilaboðunum, og tengingarnar í notkun efst."],
+      "chat": ["Samtal", "Hver skilaboð sýna hvort þau bíða eða hafa borist. Myndir sem þú færð birtast í spjallinu."],
+      "send-file": ["Að senda skrá", "Appið segir hvað verður um faldar upplýsingar áður en nokkuð fer úr símanum."],
+      "open-file": ["Að opna skrá", "Ekkert er opnað í öðru appi fyrr en þú segir til."],
+      "emoji": ["Tjáknmyndir", "Veldu þær í skilaboðareitnum. Þær líta eins út á öllum símum og engu er hlaðið niður."],
+      "chats-dark": ["Dökkt þema", "Fylgir stillingu símans."],
+      "contact": ["Upplýsingar um tengilið", "Endurnefna, staðfesta eða fjarlægja tengilið."],
+      "disappearing": ["Hverfandi skilaboð", "Samið við tengiliðinn fyrir hvert spjall. Einnig má fela spjall undir kóða."],
+      "voice": ["Raddskilaboð", "Breyttu röddinni í símanum áður en þú sendir: kona, karl, barn, djúp rödd eða vélmenni. Hlustaðu fyrst."],
+      "call": ["Símtöl", "Beint í hinn símann, líka um Tor. Hægt er að breyta röddinni meðan á símtali stendur."],
+      "video-call": ["Myndsímtöl", "Myndavélin er slökkt þar til þú kveikir á henni. Andlit eru hulin áður en myndin fer úr símanum."],
+      "privacy": ["Lás og friðhelgi", "Lykilorð fyrir appið, neyðar-PIN sem eyðir öllu, og lokað fyrir skjámyndir."],
+      "disguise": ["Dulbúið tákn", "Appið getur birst sem reiknivél, minnismiðar eða veðurapp."],
+      "lock": ["Læst", "Ekkert á lásskjánum segir hvaða app þetta er."],
+      "settings": ["Stillingar", "Allt í einni valmynd, með núverandi vali við hvern lið."],
+      "connections": ["Tengingar", "Hver og ein segir hvað hún afhjúpar. Í fyrstu er aðeins kveikt á Tor."],
+      "profile": ["Prófíll", "Mynd að eigin vali, send dulkóðuð til tengiliða þinna."],
+      "background": ["Keyrsla í bakgrunni", "Hvers vegna appið þarf að haldast vakandi, og hvernig á að leyfa það."],
+      "data": ["Gögn og niðurhal", "Myndir, myndbönd og raddskilaboð eru minnkuð í símanum fyrir sendingu og faldar upplýsingar fjarlægðar."],
+      "check": ["Tengingarathugun", "Hvað gæti verið að stöðva skilaboð, út frá því sem síminn veit þegar. Ekkert er sent til að athuga."],
+      "guide": ["Öryggisleiðbeiningar", "Stutt ráð fyrir fólk í hættu, læsileg án internets, á ellefu tungumálum."],
+      "backup": ["Öryggisafrit", "Fluttu prófílinn þinn út í skrá sem er varin með lykilorði, og fluttu hann inn á öðrum síma."],
+      "share-app": ["Deila appinu", "Láttu uppsetningarskrána ganga áfram án internets, eða vísaðu á þennan vef."],
+      "calculator": ["Reiknivél sem virkar", "Dulbúið opnast appið sem raunveruleg reiknivél. Réttur kóði og svo „=“ opnar spjöllin þín."],
+      "cover": ["Hylja andlit", "Andlit eru fundin í símanum og gerð óskýr; dragðu yfir hvað sem er annað til að hylja það."],
+      "updates": ["Nýjar útgáfur", "Ef þú vilt leitar appið að þeim um Tor einu sinni á dag. Engu er hlaðið niður."],
+      "chats-arabic": ["Ellefu tungumál", "Arabíska og persneska eru lesnar frá hægri til vinstri."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: einkaskilaboð milli jafningja um Tor",
+      "description": "Einkaskilaboðaapp fyrir Android án netþjóna, aðganga eða símanúmera. Dulkóðuð skilaboð og skrár fara frá síma til síma um Tor, I2P eða Bluetooth."
+    },
+    "download.html": {
+      "title": "Sæktu beta-útgáfuna fyrir Android | Onion Messenger",
+      "description": "Sæktu beta-útgáfu Onion Messenger fyrir Android 8.0 eða nýrra, settu hana upp og athugaðu skrána með SHA-256 hennar og undirritunarskírteini."
+    },
+    "app.html": {
+      "title": "Skjámyndir og eiginleikar | Onion Messenger fyrir Android",
+      "description": "Skoðaðu Onion Messenger fyrir Android: spjöll, sendingu skráa, QR-kóða tengiliða, Tor- og I2P-tengingar, dulkóðað öryggisafrit og ellefu tungumál."
+    },
+    "architecture.html": {
+      "title": "Hvernig skilaboð milli jafningja um Tor virka | Onion Messenger",
+      "description": "Hvernig Onion Messenger kemur skilaboðum og skrám milli tveggja síma án netþjóns, um Tor, I2P, Wi-Fi, Bluetooth eða beint IP."
+    },
+    "security.html": {
+      "title": "Öryggi: Double Ratchet með ML-KEM-768 | Onion Messenger",
+      "description": "Hvað Onion Messenger verndar og hvað ekki: Double Ratchet, X25519 með skammtaþolnu ML-KEM-768, dulkóðuð geymsla og þekktar takmarkanir."
+    },
+    "roadmap.html": {
+      "title": "Áætlun | Onion Messenger",
+      "description": "Hvað virkar í Onion Messenger í dag, hvað þarf að gerast áður en nokkur treystir á það, og hvað er fyrirhugað síðar."
+    },
+    "contact.html": {
+      "title": "Samband og lagalegt | Onion Messenger",
+      "description": "Hafðu samband við Onion Search Engine LLC, fyrirtækið að baki Onion Messenger, eða tilkynntu um veikleika."
+    },
+    "privacy.html": {
+      "title": "Persónuverndarstefna | Onion Messenger",
+      "description": "Onion Messenger hefur engan netþjón, engan aðgang og enga rekjara. Hvað verður eftir í símanum þínum, hvað aðrir fá og til hvers hver heimild er."
+    }
+  },
+  "not_found": {
+    "title": "Síða fannst ekki | Onion Messenger",
+    "description": "Þessi síða er ekki til.",
+    "body": "\n    <div class=\"page-head\"><h1>Síða fannst ekki</h1>\n    <p class=\"lead\">Það er ekkert á þessu vistfangi. Farðu á <a href=\"index.html\">yfirlitið</a> eða á <a href=\"download.html\">niðurhalssíðuna</a>.</p></div>\n"
+  }
+}

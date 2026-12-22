@@ -51,13 +51,13 @@ address { font-style: normal; }
 code { font-size: 0.92em; }
 
 .bar, .wide, .split, .page-head, .band, .hero-inner { width: 100%; max-width: calc(var(--page) + 2 * var(--edge)); margin-inline: auto; padding-inline: var(--edge); }
-.skip { position: absolute; left: -100rem; padding: 0.75rem 1rem; background: var(--glow); color: var(--night); }
-.skip:focus { left: 0; z-index: 1; }
+.skip { position: absolute; inset-inline-start: -100rem; padding: 0.75rem 1rem; background: var(--glow); color: var(--night); }
+.skip:focus { inset-inline-start: 0; z-index: 1; }
 
 /* Header and footer share the night sky of the hero. */
 header, footer { background: var(--night); color: var(--on-night); }
 header .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: center; padding-block: 1rem; }
-.brand { display: flex; gap: 0.7rem; align-items: center; margin-right: auto; color: inherit; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.brand { display: flex; gap: 0.7rem; align-items: center; margin-inline-end: auto; color: inherit; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 nav a { padding: 0.4rem 0; color: var(--on-night-muted); text-decoration: none; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--on-night); }
@@ -117,7 +117,7 @@ details p { max-width: 46rem; color: var(--muted); }
 .split::before { content: ""; grid-column: 1 / -1; margin-bottom: 1.75rem; border-top: 1px solid var(--line); }
 .split h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
 .split p, .split ul, .split ol { max-width: 48rem; }
-.split ul, .split ol { margin-top: 0; padding-left: 1.2rem; }
+.split ul, .split ol { margin-top: 0; padding-inline-start: 1.2rem; }
 .split li::marker { color: var(--accent); }
 .split li:first-child { margin-top: 0; }
 
@@ -128,7 +128,7 @@ figcaption strong { display: block; color: var(--text); font-size: 1.0625rem; }
 
 .scroll { overflow-x: auto; margin-bottom: 1rem; }
 table { width: 100%; min-width: 34rem; border-collapse: collapse; }
-th, td { padding: 0.75rem 1.25rem 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th, td { padding-block: 0.75rem; padding-inline: 0 1.25rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 th { color: var(--muted); font-size: 0.9375rem; }
 td:first-child { font-weight: 650; white-space: nowrap; }
 
@@ -139,7 +139,33 @@ td:first-child { font-weight: 650; white-space: nowrap; }
 @media (max-width: 40rem) {
   nav { gap: 0 1.1rem; }
   table { min-width: 0; font-size: 0.9375rem; line-height: 1.5; }
-  th, td { padding-right: 0.75rem; }
+  th, td { padding-inline-end: 0.75rem; }
 }
 .hash { overflow-wrap: anywhere; }
 .page-head .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 1.5rem 0 0; }
+
+/* Languages: a list that opens without scripts. */
+.languages { position: relative; margin-inline-start: auto; border: 0; }
+.languages summary { padding: 0.4rem 0; color: var(--on-night-muted); font-size: 1rem; font-weight: 400; list-style: none; }
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary:hover, .languages[open] summary { color: var(--on-night); }
+.languages ul { position: absolute; inset-inline-end: 0; z-index: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0 1rem; width: min(44rem, calc(100vw - 2 * var(--edge))); max-height: 70vh; overflow-y: auto; margin: 0.5rem 0 0; padding: 1rem 1.25rem;
+  border-radius: 0.75rem; background: var(--night); box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45); list-style: none; }
+.languages li { margin: 0; }
+.languages a { display: block; padding: 0.3rem 0; color: var(--on-night-muted); text-decoration: none; }
+.languages a:hover, .languages a[aria-current] { color: var(--on-night); }
+.languages a[aria-current] { font-weight: 700; }
+.note { color: var(--muted); font-style: italic; }
+
+/* Scripts that join their letters, or stack marks above and below, need room and no tightened spacing. */
+:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(ug), :lang(ckb), :lang(he), :lang(hi), :lang(bn), :lang(ne), :lang(ta), :lang(si), :lang(th),
+:lang(lo), :lang(km), :lang(my), :lang(bo), :lang(am) { letter-spacing: normal; }
+:lang(ar) h1, :lang(fa) h1, :lang(ckb) h1, :lang(ur) h1, :lang(ps) h1, :lang(ug) h1, :lang(hi) h1, :lang(bn) h1, :lang(ne) h1, :lang(ta) h1, :lang(si) h1,
+:lang(th) h1, :lang(lo) h1, :lang(km) h1, :lang(my) h1, :lang(bo) h1, :lang(am) h1 { line-height: 1.4; }
+:lang(ar) h2, :lang(fa) h2, :lang(ckb) h2, :lang(ur) h2, :lang(ps) h2, :lang(ug) h2, :lang(hi) h2, :lang(bn) h2, :lang(ne) h2, :lang(ta) h2, :lang(si) h2,
+:lang(th) h2, :lang(lo) h2, :lang(km) h2, :lang(my) h2, :lang(bo) h2, :lang(am) h2 { line-height: 1.45; }
+:lang(my), :lang(bo), :lang(km), :lang(ur) { line-height: 1.9; }
+:lang(ur) { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", system-ui, sans-serif; }
+/* Hashes and addresses stay left to right in right-to-left pages. */
+[dir="rtl"] code, [dir="rtl"] .hash { direction: ltr; unicode-bidi: isolate; }

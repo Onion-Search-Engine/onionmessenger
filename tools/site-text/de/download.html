@@ -1,0 +1,27 @@
+
+    <h1>Die Beta herunterladen</h1>
+    <p class="lead">Version {version} für Android 8.0 oder neuer, etwa {apk_size}. Beide Personen brauchen die App.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">APK herunterladen</a> <a class="button" href="{play}">Bei Google Play holen</a> <a href="{release}">Versionshinweise</a> <a href="{repository}">Quellcode</a></p>
+    <h2>Welche du wählen solltest</h2>
+    <p>Die APK ist immer die neueste Version und braucht weder Google Play noch ein Google-Konto. Bei Google Play ist die App im offenen Test: Sie wird wie jede andere App installiert und aktualisiert, aber neue Versionen kommen dort später an, nach der Prüfung durch Google, und Google weiß, dass du sie installiert hast. Beide sind mit demselben Zertifikat signiert, sodass du von der einen zur anderen wechseln kannst, ohne deine Daten zu verlieren, solange die neue nicht älter ist.</p>
+    <h2>Die APK installieren</h2>
+    <ol>
+      <li><strong>Lade die Datei auf deinem Telefon herunter.</strong> Öffne diese Seite dort und tippe auf „APK herunterladen“. Die Datei kommt von GitHub. Dein Browser warnt vielleicht vor diesem Dateityp. Weiter unten steht, wie du sie prüfst.</li>
+      <li><strong>Öffne sie</strong> über die Benachrichtigung oder im Ordner „Downloads“.</li>
+      <li><strong>Erlaube die Installation.</strong> Die Datei kommt nicht aus dem Play Store, deshalb fragt Android, ob dein Browser oder Dateimanager Apps installieren darf. Schalte das in den Einstellungen ein, die sich öffnen, und geh dann zurück. Danach kannst du es wieder ausschalten.</li>
+      <li><strong>Wenn Android warnt, dass der Entwickler nicht verifiziert ist</strong>, will es vielleicht zuerst, dass du eine Einstellung änderst und einen Tag wartest. Folge den Anweisungen auf dem Bildschirm.</li>
+      <li><strong>Öffne Onion Messenger und erstelle ein Profil.</strong> Folge dem Bildschirm zum Betrieb im Hintergrund, sonst kommen Nachrichten spät an. Auf Samsung-Telefonen füge die App außerdem zu denen hinzu, die nie in den Ruhezustand gehen.</li>
+    </ol>
+    <h2>Auf dem neuesten Stand bleiben</h2>
+    <p>Aus der APK installiert, aktualisiert sich die App nicht selbst. In den Einstellungen kann „Neue Versionen“ einmal am Tag über Tor danach suchen und dir Bescheid geben, ohne etwas herunterzuladen. Sonst schau ab und zu auf die <a href="{repository}/releases">Seite mit den Versionen</a>. Eine neue Version wird über die alte installiert und behält deine Daten. Exportiere trotzdem ab und zu dein Profil.</p>
+    <h2>Die Datei prüfen</h2>
+    <p>Der SHA-256 der heruntergeladenen Datei sollte so lauten:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Alle unsere Versionen sind mit demselben Zertifikat signiert. Sein SHA-256 ist:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android lehnt ein Update ab, das mit einem anderen signiert ist.</p>
+    <h2>Von jemandem bekommen, der sie hat</h2>
+    <p>Wo diese Website oder GitHub blockiert ist, kann jemand, der die App schon hat, sie ohne Internet weitergeben: In den Einstellungen sendet „App weitergeben“ die Installationsdatei mit Quick Share, Bluetooth oder über einen Chat. Nimm sie nur von jemandem an, dem du vertraust, und vergleiche das Zertifikat oben mit dem, das sein Bildschirm zeigt. Installiere sie wie oben beschrieben, ab Schritt 2.</p>
+    <h2>Sag uns, was passiert</h2>
+    <p>Diese Version wurde auf zwei Telefonen ausprobiert. Wenn auf deinem etwas nicht funktioniert, <a href="{repository}/issues">eröffne ein Issue</a> mit dem Telefonmodell und der Android-Version. Lass Kontaktcodes, Namen und Nachrichten weg, denn alle können es lesen. Für Sicherheitslücken nutze die Adresse auf der <a href="contact.html">Kontaktseite</a>.</p>

@@ -1,0 +1,45 @@
+
+    <h1>Jak to funguje</h1>
+    <p class="lead">Aplikace je postavená ve vrstvách. Jen ta nejnižší ví o síti, takže lze přidávat další sítě bez změny šifrování, kontaktů nebo rozhraní.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Vrstva</th><th>Co dělá</th></tr></thead>
+      <tbody>
+        <tr><td>Rozhraní</td><td>Profil, kontakty, QR kódy a chat</td></tr>
+        <tr><td>Messenger</td><td>Řadí do fronty, šifruje, odesílá, opakuje, přijímá a ukládá zprávy a soubory</td></tr>
+        <tr><td>Šifrování</td><td>Klíče identity, šifrovaná spojení a relace Double Ratchet s každým kontaktem</td></tr>
+        <tr><td>Přenos</td><td>Přenáší bajty mezi dvěma zařízeními: Tor, I2P, Wi-Fi, Bluetooth nebo přímá IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Připojení</h2>
+    <p>Na začátku je zapnutý jen Tor. Když ke kontaktu vede několik připojení, aplikace je zkouší v tomto pořadí.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Připojení</th><th>Kde funguje</th><th>Co vidí ostatní</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Ve stejné síti, i bez internetu</td><td>Ostatní v síti vidí, že aplikaci používáte</td></tr>
+        <tr><td>Bluetooth</td><td>Do vzdálenosti několika metrů, na Androidu 10 nebo novějším</td><td>Lidé poblíž vidí, že někdo aplikaci používá</td></tr>
+        <tr><td>Přímá IP</td><td>Pokud je alespoň jedna strana dosažitelná z internetu</td><td>Váš kontakt a sítě mezi vámi vidí obě IP adresy</td></tr>
+        <tr><td>Tor</td><td>Všude, kde je internet</td><td>Vaše síť vidí, že používáte Tor</td></tr>
+        <tr><td>I2P</td><td>Všude, kde je internet</td><td>Vaše síť a routery I2P, ke kterým se připojujete, vidí, že používáte I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Kde je Tor blokovaný, může aplikace použít mosty. S automatickými mosty se stejně jako Tor Browser zeptá služby Moat od Tor Project, které mosty fungují ve vaší zemi: obfs4, Snowflake, WebTunnel nebo meek. Dotaz je maskovaný jako návštěva webu v síti pro doručování obsahu a šifrovaný až k Tor Project. Pokud se nějaký druh mostu nepřipojí během několika minut, aplikace zkusí další. Fungují i vestavěné mosty obfs4 a Snowflake a vaše vlastní řádky mostů. Pokud žádný most neodpovídá, aplikace čeká a nikdy se k Tor nepřipojí bez mostu.</p>
+    <p>I2P nepotřebuje žádnou jinou aplikaci: jeho router běží uvnitř této. Nezveřejňuje vaši IP adresu v adresáři I2P a nepřenáší provoz pro ostatní.</p>
+    <h2>Kódy kontaktů</h2>
+    <p>Kód kontaktu obsahuje jméno, seznam adres s určeným typem, například <code>tor:….onion</code>, a otisk SHA-256 obou veřejných klíčů. Samotný klíč ML-KEM má přes kilobajt, což by dalo nepraktický QR kód, proto se klíče stahují při prvním kontaktu a před použitím se ověří podle otisku.</p>
+    <h2>Žádosti o kontakt</h2>
+    <p>Kdo přidá váš kód, pošle vám žádost se svým jménem, adresami, klíči a, pokud chce, krátkou zprávou. Je zašifrovaná pro vás a dokazuje, že klíče patří odesílateli. Váš telefon potvrdí, že dorazila, a dá stejnou odpověď, ať je žádost ponechána, ignorována, nebo zablokována.</p>
+    <p>Jeden odesílatel může žádat třikrát denně, všichni dohromady desetkrát za hodinu, a čekat jich může nejvýš třicet. Pozvánka je kód s náhodným tokenem, který jednou projde přes tyto limity, do 24 hodin. Žádosti bez pozvánky můžete vypnout.</p>
+    <h2>Odeslání zprávy</h2>
+    <ol>
+      <li>Zpráva se uloží do šifrované fronty v telefonu odesílatele.</li>
+      <li>Aplikace se připojí k příjemci prvním fungujícím připojením a toto spojení zašifruje dočasnými klíči.</li>
+      <li>Při prvním kontaktu aplikace stáhne veřejné klíče příjemce a ověří jejich otisk. Příjemce prokáže, že má odpovídající soukromé klíče, než odesílatel řekne, kdo je.</li>
+      <li>Zpráva se zašifruje dalším klíčem relace mezi nimi a odešle. Pokud relace ještě neexistuje nebo ji jedna strana ztratila, začne tady nová.</li>
+      <li>Aplikace příjemce ji dešifruje, uloží a potvrdí. Teprve potom zpráva opustí frontu.</li>
+    </ol>
+    <h2>Odeslání souboru</h2>
+    <p>Telefon odesílatele vytvoří šifrovanou kopii pod náhodným klíčem a nabídne ji ve zprávě, která obsahuje klíč, název a velikost. Aplikace příjemce pak stahuje soubor po blocích 64 KiB a každý z nich ověří. Když spojení spadne, pokračuje dalším chybějícím blokem. Textové zprávy se doručují mezi bloky.</p>
+    <p>Soubory nad vámi zvolenou velikost a všechny soubory od neověřených kontaktů se stahují jen na požádání. Oba telefony ukládají soubory šifrovaně a otevření souboru ho dešifruje po částech, bez zápisu na disk.</p>
+    <h2>Když se něco změní nebo selže</h2>
+    <p>Když se změní vaše adresy nebo obrázek, vaše kontakty se to dozvědí stejným způsobem. Vaše IP adresa jde jen kontaktům, kterým to povolíte.</p>
+    <p>Pokud některý krok selže, aplikace to zkusí znovu, nejdřív po několika sekundách a později každých deset minut. Zprávy od lidí, které jste nepřijali, se odmítají.</p>

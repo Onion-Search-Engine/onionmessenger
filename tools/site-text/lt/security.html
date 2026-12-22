@@ -1,0 +1,55 @@
+
+    <h1>Saugumo modelis</h1>
+    {warning}
+    <h2>Šifravimas</h2>
+    <p>Kiekvienas ryšys visas šifruojamas laikinais X25519 ir ML-KEM-768 raktais, o tai slepia, kas kalbasi, tinkluose, kurie patys to nedaro. Jo viduje du žmonės turi sesiją, kuri veikia kaip Signal paskelbtas Double Ratchet, šiai programėlei parašytas nuo nulio:</p>
+    <ul>
+      <li><strong>Kiekviena žinutė turi savo AES-256-GCM raktą.</strong> Raktai išvedami iš ankstesnio ir tada ištrinami, todėl nukopijuota sesija neatveria anksčiau perskaitytų žinučių.</li>
+      <li><strong>Kiekvienas krypties pasikeitimas atneša naujus raktus.</strong> Kas nukopijavo sesiją, po vieno apsikeitimo vėl lieka už durų.</li>
+      <li><strong>Kiekvieną kartą abiejų rūšių raktai.</strong> Kur specifikacija naudoja X25519, ši programėlė papildomai įmaišo ir ML-KEM-768, kad atsilaikytų prieš būsimus kvantinius kompiuterius.</li>
+    </ul>
+    <p>Sesija prasideda vienkartiniais raktais, kuriuos gavėjo telefonas sukuria vietoje, kartu su abiejų pusių ilgalaikiais raktais. Kiekvienas failas šifruojamas atskiru atsitiktiniu raktu, kuris keliauja žinutės viduje.</p>
+    <h2>Kas apsaugota</h2>
+    <ul>
+      <li>Per Tor ar I2P jūsų tinklą stebintis asmuo mato, kad jį naudojate, bet ne tai, su kuo kalbate ar ką sakote.</li>
+      <li>Įrašytos žinutės lieka neįskaitomos, nebent nulaužiami ir X25519, ir ML-KEM-768, net jei telefono ilgalaikiai raktai vėliau pavagiami.</li>
+      <li>Nepažįstamasis, turintis jūsų kodą, gali tik išsiųsti užklausą ir nieko nesužino, kol jos nepriimate. Jis negali apsimesti vienu iš jūsų kontaktų, nes neturi jų raktų.</li>
+      <li>Failai ir nuotraukos iš kontaktų, kurių nepatvirtinote, niekada neatsisiunčiami ir nerodomi, nebent paprašote.</li>
+      <li>Raktai, kontaktai, nuotraukos, nustatymai ir žinutės telefone šifruojami du kartus: raktu, kurį saugo Android Keystore, ir duomenų raktu, kurį neprivalomas programėlės slaptažodis apsaugo su Argon2id. Po „Užrakinti dabar“ ar paleidus iš naujo be slaptažodžio nieko negalima perskaityti.</li>
+      <li>Neprivalomas avarinis PIN, įvestas vietoj slaptažodžio, iš karto ištrina viską programėlėje ir palieka ją atrodančią kaip ką tik įdiegtą. Tą patį gali padaryti per daug neteisingų slaptažodžių iš eilės, jei pasirenkate ribą.</li>
+      <li>Panikos plytelė sparčiuosiuose nustatymuose ir panikos programėlės, tokios kaip Ripple, iš karto uždaro ir užrakina programėlę arba, jei pasirenkate, ją užmaskuoja ar viską ištrina. Taip pat gali įvykti, jei neatidarote programėlės jūsų pasirinktą dienų skaičių, išsiuntus iš anksto parašytą žinutę pasirinktiems kontaktams.</li>
+      <li>Priedangos profilis su savo kontaktais atsidaro antru slaptažodžiu – tam atvejui, kai esate verčiami atidaryti programėlę.</li>
+      <li>Užmaskuota kaip skaičiuotuvas, užrašų ar orų programėlė, ji iš tikrųjų taip ir veikia, o atsidaro tik tinkamoje vietoje įvedus teisingą kodą.</li>
+      <li>Klaviatūros prašoma nesimokyti iš to, ką rašote programėlėje, kad jūsų žodžiai nepatektų į jos žodyną ar jos gamintojo debesį.</li>
+      <li>Ekrano kopijos ir peržiūra naujausių programėlių sąraše užblokuotos, o pradžios ekrane programėlė gali atrodyti kaip skaičiuotuvas, užrašų ar orų programėlė.</li>
+      <li>Žinutės gali išnykti iš abiejų telefonų po laiko, sutarto kiekvienam pokalbiui, o pokalbius galima paslėpti po kodu. Programėlė niekada nepasako, ar kodas teisingas.</li>
+      <li>Programėlė įspėja, kai kontaktas pradeda naują sesiją, nors senoji dar buvo naudojama, – tai gali reikšti, kad kažkas kitas turi jo raktus.</li>
+      <li>Vieta, laikas, įrenginys ir kiti paslėpti duomenys pašalinami iš nuotraukų prieš jas siunčiant. Jei tai nepavyksta, nuotrauka neišsiunčiama.</li>
+      <li>Nuotraukas galima daryti programėlėje, nepraleidžiant jų pro galeriją, o veidai prieš siunčiant surandami ir uždengiami telefone; bet ką kita galima uždengti ranka.</li>
+      <li>Vaizdo įrašai tokio formato, kokiu juos įrašo telefonai (MP4, MOV, 3GP), taip pat netenka vietos, įrenginio ir datų, o tokie takeliai kaip GPS pašalinami. Jei vaizdo įrašo nepavyksta išvalyti, programėlė paklausia prieš siųsdama jį tokį, koks yra.</li>
+      <li>Gauti failai niekada patys neatidaromi kitoje programėlėje. Pokalbyje rodomos tik nuotraukos, mažos.</li>
+      <li>Pranešimai tik praneša, kad atėjo žinutė, nebent pasirinksite rodyti vardus ir tekstą.</li>
+      <li>Eksportuotas profilis šifruojamas AES-256-GCM raktu, išvestu iš jūsų slaptažodžio su Argon2id, todėl spėliojimas tampa lėtas.</li>
+    </ul>
+    <h2>Kas dar neapsaugota</h2>
+    <ul>
+      <li><strong>Pavogti ilgalaikiai raktai.</strong> Ratchet atsigauna po nukopijuotos sesijos, bet ne po šito: kas turi telefono ilgalaikius raktus, gali pradėti naujas sesijas savininko vardu, kol profilis bus pakeistas. Programėlė įspėja, kai tai nutinka, kol buvo naudojama sena sesija, bet negali atskirti vagies nuo naujo įdiegimo.</li>
+      <li><strong>Paslėpti duomenys kituose failuose.</strong> Kiti vaizdo įrašai, PDF, GIF ir dokumentai siunčiami tokie, kokie yra. Programėlė apie tai praneša prieš siunčiant.</li>
+      <li><strong>Failai, kuriuos atidarote ar išsaugote.</strong> Programėlė, kuria atidarote failą, gali jį pasilikti, o išsaugota kopija nėra šifruota.</li>
+      <li><strong>Užklausomis galima užtvindyti.</strong> Kas nors, turintis jūsų kodą, gali sugalvoti bet kiek siuntėjų ir išnaudoti apribojimus, o tai trukdo kitiems siųsti užklausas. Jei taip nutinka, išjunkite atviras užklausas ir dalinkite pakvietimus.</li>
+      <li><strong>Nuotraukos iš patvirtintų kontaktų dekoduojamos joms atėjus.</strong> Android nuotraukų dekoderio spragą kontaktas galėtų panaudoti prieš jus. Nustatę automatinius atsisiuntimus į „Niekada“, sprendžiate dėl kiekvieno failo.</li>
+      <li><strong>Vardus ir nuotraukas galima imituoti.</strong> Kontaktas bet kada gali pakeisti savuosius, net į kito jūsų pažįstamo. Rakto kontrolinio kodo nukopijuoti negalima, o vardas, kurį kontaktui suteikiate patys, išlieka.</li>
+      <li><strong>Jūsų žinučių istorija.</strong> Pokalbiai lieka telefone, kol pašalinate kontaktą, nebent žinutės nustatytos išnykti. Kol programėlė veikia už savo užrakinimo ekrano, jos raktas yra atmintyje, todėl tas, kas gali perskaityti telefono atmintį, gali jas perskaityti. Tik „Užrakinti dabar“ arba paleidimas iš naujo pašalina raktą.</li>
+      <li><strong>Užmaskuota programėlė nėra nematoma.</strong> Sistemos nustatymuose ji vis tiek rodoma tikruoju pavadinimu, o avarinis PIN nieko nepadaro prieš anksčiau padarytą kopiją.</li>
+      <li><strong>Kiti ryšiai atskleidžia daugiau nei Tor.</strong> Wi-Fi ir Bluetooth netoliese esantiems žmonėms parodo, kad programėlė naudojama. Tiesioginiai ryšiai parodo jūsų IP adresą jūsų kontaktui ir tinklo operatoriams. Jei jums tai rizika, naudokite tik Tor.</li>
+      <li><strong>Siuntėjo autentifikavimas nėra postkvantinis.</strong> Būsimas kvantinis kompiuteris galėtų suklastoti žinutes.</li>
+      <li><strong>Jūsų prisijungimo būsena matoma</strong> visiems, kurie žino jūsų onion ar I2P adresą.</li>
+      <li><strong>Žinučių ilgis ir laikas paslėpti tik iš dalies.</strong> Užpildas paslepia tikslų ilgį, bet ne tai, ar žinutė ilga, ar kada ji išsiųsta.</li>
+      <li><strong>Jūsų Tor adreso raktas saugomas be to papildomo šifravimo</strong>, nes Tor turi jį perskaityti. Android jį saugo nuo kitų programėlių. Kas jį gauna, gali perimti jūsų adresą, bet negali skaityti jūsų žinučių ar apsimesti jumis.</li>
+      <li><strong>Eksportuotas profilis saugus tiek, kiek saugus jo slaptažodis.</strong> Bet kas, turintis failą ir slaptažodį, gali jį perskaityti ir veikti jūsų vardu.</li>
+      <li><strong>Pažeistas telefonas</strong> gali atskleisti viską, ką gali parodyti programėlė.</li>
+      <li><strong>Iš rankų į rankas perduota programėlė</strong> gali būti pakeista kopija, jei ji gauta ne tiesiai iš telefono, kuriuo pasitikite. Palyginkite jos sertifikatą su nurodytu atsisiuntimo puslapyje.</li>
+    </ul>
+    <h2>Saugus kontaktų pridėjimas</h2>
+    <p>Kontaktas laikomas nepatvirtintu, kol nepatikrinote, kas yra už raktų. Nuskenuokite kodą tiesiai iš jo telefono, kai esate kartu, arba palyginkite saugos numerį asmeniškai ar skambučio metu: tas, kas gali pakeisti kodą pakeliui, gali pakeisti ir už jo esantį žmogų.</p>
+    <p>Jei vėliau nuskenuojate kodą su kitais raktais arba pridedate ką nors, kas naudoja patvirtinto kontakto adresą, programėlė jus įspėja, o kontaktas vėl tampa nepatvirtintas.</p>

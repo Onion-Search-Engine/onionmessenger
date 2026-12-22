@@ -1,0 +1,27 @@
+
+    <h1>Stiahnite si betu</h1>
+    <p class="lead">Verzia {version} pre Android 8.0 alebo novší, približne {apk_size}. Aplikáciu potrebujú obaja ľudia.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Stiahnuť APK</a> <a class="button" href="{play}">Stiahnuť z Google Play</a> <a href="{release}">Poznámky k vydaniu</a> <a href="{repository}">Zdrojový kód</a></p>
+    <h2>Ktorú možnosť zvoliť</h2>
+    <p>APK je vždy najnovšia verzia a nepotrebuje Google Play ani účet Google. Na Google Play je aplikácia v otvorenom testovaní: inštaluje a aktualizuje sa ako každá iná, ale nové verzie tam prídu neskôr, po kontrole Googlom, a Google vie, že ste ju nainštalovali. Obe sú podpísané rovnakým certifikátom, takže môžete prejsť z jednej na druhú bez straty dát, pokiaľ nová nie je staršia.</p>
+    <h2>Inštalácia APK</h2>
+    <ol>
+      <li><strong>Stiahnite súbor do telefónu.</strong> Otvorte túto stránku v telefóne a ťuknite na „Stiahnuť APK“. Súbor pochádza z GitHub. Prehliadač môže pred týmto typom súboru varovať. Nižšie si prečítate, ako ho overiť.</li>
+      <li><strong>Otvorte ho</strong> z upozornenia alebo z priečinka Stiahnuté súbory.</li>
+      <li><strong>Povoľte inštaláciu.</strong> Súbor nepochádza z Obchodu Play, takže sa Android spýta, či váš prehliadač alebo správca súborov smie inštalovať aplikácie. Zapnite to v nastaveniach, ktoré sa otvoria, a vráťte sa. Potom to môžete opäť vypnúť.</li>
+      <li><strong>Ak Android varuje, že vývojár nie je overený</strong>, môže od vás najprv chcieť zmeniť nastavenie a deň počkať. Postupujte podľa pokynov na obrazovke.</li>
+      <li><strong>Otvorte Onion Messenger a vytvorte profil.</strong> Postupujte podľa obrazovky o behu na pozadí, inak budú správy chodiť neskoro. Na telefónoch Samsung tiež pridajte aplikáciu medzi tie, ktoré sa nikdy neuspávajú.</li>
+    </ol>
+    <h2>Aktualizácie</h2>
+    <p>Aplikácia nainštalovaná z APK sa sama neaktualizuje. V Nastaveniach môže voľba „Nové verzie“ raz denne hľadať nové verzie cez Tor a dať vám vedieť bez toho, aby čokoľvek sťahovala; inak sa občas pozrite na <a href="{repository}/releases">stránku vydaní</a>. Nová verzia sa nainštaluje cez starú a zachová vaše dáta. Napriek tomu z času na čas exportujte svoj profil.</p>
+    <h2>Overte súbor</h2>
+    <p>SHA-256 stiahnutého súboru by mal byť:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Všetky naše verzie sú podpísané rovnakým certifikátom. Jeho SHA-256 je:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android odmietne aktualizáciu podpísanú iným certifikátom.</p>
+    <h2>Získajte ju od niekoho, kto ju má</h2>
+    <p>Kde je tento web alebo GitHub blokovaný, môže vám ju bez internetu odovzdať niekto, kto už aplikáciu má: v Nastaveniach voľba „Zdieľať aplikáciu“ pošle inštalačný súbor cez Quick Share, Bluetooth alebo čet. Prijímajte ho len od niekoho, komu dôverujete, a porovnajte certifikát vyššie s tým, ktorý ukazuje jeho obrazovka. Nainštalujte ho, ako je opísané vyššie, od kroku 2.</p>
+    <h2>Dajte nám vedieť, čo sa deje</h2>
+    <p>Táto verzia bola vyskúšaná na dvoch telefónoch. Ak na vašom niečo nefunguje, <a href="{repository}/issues">založte issue</a> s modelom telefónu a verziou Androidu. Neuvádzajte kódy kontaktov, mená ani správy, pretože si to môže prečítať ktokoľvek. Zraniteľnosti hláste na adresu uvedenú na <a href="contact.html">stránke kontaktu</a>.</p>

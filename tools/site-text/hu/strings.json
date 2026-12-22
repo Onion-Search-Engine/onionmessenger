@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Áttekintés",
+    "download.html": "Letöltés",
+    "app.html": "Az alkalmazás",
+    "architecture.html": "Hogyan működik",
+    "security.html": "Biztonság",
+    "roadmap.html": "Tervek",
+    "contact.html": "Kapcsolat"
+  },
+  "nav_label": "Fő",
+  "language_label": "Nyelv",
+  "skip": "Ugrás a tartalomra",
+  "warning": "<strong>Kísérleti béta, auditálás nélkül.</strong> Ezt a szoftvert, a titkosítását is beleértve, senki sem vizsgálta meg függetlenül. Ne használd ott, ahol a biztonságod a titoktartáson múlik.",
+  "translation_note": "Ez egy fordítás. Ha eltér az angol változattól, az angol változat az irányadó.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Szabad szoftver a GPL 3-as verziója alatt: <a href=\"{repository}\">forráskód</a>.<br>Nem áll kapcsolatban a Tor Projecttel.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kapcsolat és jogi információk</a> · <a href=\"privacy.html\">Adatvédelmi irányelvek</a><br>Ez az oldal nem futtat szkripteket, nem helyez el sütiket, és semmit sem tölt be máshonnan.</p>",
+  "rings_title": "Egy üzenet három réteg belsejében: a hálózat, a titkosított kapcsolat és a Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi vagy Bluetooth",
+  "phones": {
+    "chats": "A csevegések listája az Onion Messengerben, Toron keresztül csatlakozva",
+    "chat": "Egy beszélgetés üzenetekkel, egy dokumentummal és egy képpel",
+    "connections": "Kapcsolati beállítások: Tor, I2P, közvetlen IP, Bluetooth és Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger Androidra, képernyő: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Az első lépések", "lead": "Nincs telefonszám, nincs fiók. Elég egy név."},
+      {"title": "Beszélgetés", "lead": "Szöveg, képek és legfeljebb 100 MB-os fájlok."},
+      {"title": "Ha elveszik a telefonodat", "lead": "Védelem arra a pillanatra, amikor valaki más tartja a kezében."},
+      {"title": "A saját ízlésed szerint", "lead": "Minden lehetőség elmondja, mit jelent a magánszférádra nézve."}
+    ],
+    "captions": {
+      "welcome": ["Üdvözlünk", "Válassz egy nevet, vagy importálj egy korábban exportált profilt."],
+      "my-code": ["Saját kód", "Mutasd meg a QR-kódodat egy ismerősnek, vagy oszd meg szövegként."],
+      "add-contact": ["Névjegy hozzáadása", "Olvasd be vagy illeszd be a kódját, és küldj pár szót a kérésed mellé."],
+      "requests": ["Kapcsolatfelvételi kérések", "Elfogadás, elutasítás vagy letiltás. A másik fél semmit sem tud meg, amíg el nem fogadod."],
+      "invitation": ["Meghívók", "Egy kód, amely egyetlen kérésre érvényes, 24 órán belül."],
+      "verify": ["Névjegy ellenőrzése", "Hasonlíts össze egy számot a két telefonon, hogy biztos legyél benne, kivel beszélsz."],
+      "chats": ["Csevegések", "A névjegyeid a legutóbbi üzenetükkel, felül pedig a használt kapcsolatok."],
+      "chat": ["Egy beszélgetés", "Minden üzenet mutatja, hogy várakozik-e vagy kézbesítették. A kapott képek megjelennek a csevegésben."],
+      "send-file": ["Fájl küldése", "Az alkalmazás elmondja, mi történik a rejtett adatokkal, mielőtt bármi elhagyná a telefont."],
+      "open-file": ["Fájl megnyitása", "Semmi sem nyílik meg egy másik alkalmazásban, amíg nem kéred."],
+      "emoji": ["Emojik", "Az üzenetmezőből választhatod ki őket. Minden telefonon ugyanúgy néznek ki, és semmi sem töltődik le."],
+      "chats-dark": ["Sötét téma", "A telefonod beállítását követi."],
+      "contact": ["Névjegy adatai", "Névjegy átnevezése, ellenőrzése vagy eltávolítása."],
+      "disappearing": ["Eltűnő üzenetek", "Minden csevegésnél a partnerrel közösen megállapítva. Egy csevegés kód mögé is elrejthető."],
+      "voice": ["Hangüzenetek", "Változtasd meg a hangodat a telefonon küldés előtt: nő, férfi, gyerek, mély vagy robot. Előbb hallgasd meg."],
+      "call": ["Hanghívások", "Közvetlenül a másik telefonra, Toron keresztül is. A hangod hívás közben is megváltoztatható."],
+      "video-call": ["Videohívások", "A kamera kikapcsolva marad, amíg be nem kapcsolod. Az arcokat eltakarja, mielőtt a kép elhagyná a telefont."],
+      "privacy": ["Zárolás és adatvédelem", "Alkalmazásjelszó, egy vészhelyzeti PIN, amely mindent töröl, és letiltott képernyőképek."],
+      "disguise": ["Álcázott ikon", "Az alkalmazás megjelenhet számológépként, jegyzet- vagy időjárás-alkalmazásként."],
+      "lock": ["Zárolva", "A zárolási képernyőn semmi sem árulja el, milyen alkalmazásról van szó."],
+      "settings": ["Beállítások", "Minden egy menüben, minden elemnél az aktuális választással."],
+      "connections": ["Kapcsolatok", "Mindegyik elmondja, mit fed fel. Kezdetben csak a Tor van bekapcsolva."],
+      "profile": ["Profil", "Egy választható kép, titkosítva elküldve a névjegyeidnek."],
+      "background": ["Futás a háttérben", "Miért kell az alkalmazásnak ébren maradnia, és hogyan engedélyezheted ezt."],
+      "data": ["Adatok és letöltések", "A képeket, videókat és hangot küldés előtt a telefon kisebbre veszi, a rejtett adatokat pedig eltávolítja."],
+      "check": ["Kapcsolat ellenőrzése", "Mi akadályozhatja az üzeneteket, abból, amit a telefon már tud. Az ellenőrzéshez semmit sem küld el."],
+      "guide": ["Biztonsági útmutató", "Rövid tanácsok veszélyben lévő embereknek, internet nélkül is olvasható, tizenegy nyelven."],
+      "backup": ["Biztonsági mentés", "Exportáld a profilodat egy jelszóval védett fájlba, és importáld egy másik telefonon."],
+      "share-app": ["Alkalmazás megosztása", "Add tovább a telepítőfájlt internet nélkül, vagy mutasd meg az utat ehhez a weboldalhoz."],
+      "calculator": ["Működő számológép", "Álcázva az alkalmazás valódi számológépként nyílik meg. A helyes kód, majd az „=” megnyitja a csevegéseidet."],
+      "cover": ["Arcok eltakarása", "Az arcokat a telefon megtalálja és elmossa; bármi mást az ujjad végighúzásával takarhatsz el."],
+      "updates": ["Új verziók", "Ha szeretnéd, az alkalmazás naponta egyszer Toron keresztül megkeresi őket. Semmi sem töltődik le."],
+      "chats-arabic": ["Tizenegy nyelv", "Az arab és a perzsa jobbról balra olvasandó."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: privát peer-to-peer üzenetküldő Toron keresztül",
+      "description": "Privát üzenetküldő Androidra, szerverek, fiókok és telefonszámok nélkül. A titkosított üzenetek és fájlok telefonról telefonra jutnak Toron, I2P-n vagy Bluetoothon keresztül."
+    },
+    "download.html": {
+      "title": "A béta letöltése Androidra | Onion Messenger",
+      "description": "Töltsd le az Onion Messenger bétát Android 8.0-s vagy újabb rendszerre, telepítsd, és ellenőrizd a fájlt a SHA-256 értékével és az aláíró tanúsítvánnyal."
+    },
+    "app.html": {
+      "title": "Képernyőképek és funkciók | Onion Messenger Androidra",
+      "description": "Nézd meg az Onion Messengert Androidon: csevegések, fájlküldés, QR-kódos névjegyek, Tor- és I2P-kapcsolatok, titkosított biztonsági mentés és tizenegy nyelv."
+    },
+    "architecture.html": {
+      "title": "Hogyan működik a peer-to-peer üzenetküldés Toron keresztül | Onion Messenger",
+      "description": "Hogyan juttatja el az Onion Messenger az üzeneteket és fájlokat két telefon között szerver nélkül, Toron, I2P-n, Wi-Fin, Bluetoothon vagy közvetlen IP-n keresztül."
+    },
+    "security.html": {
+      "title": "Biztonság: Double Ratchet ML-KEM-768-cal | Onion Messenger",
+      "description": "Mit véd az Onion Messenger, és mit nem: Double Ratchet, X25519 a kvantumbiztos ML-KEM-768-cal, titkosított tárolás és ismert korlátok."
+    },
+    "roadmap.html": {
+      "title": "Tervek | Onion Messenger",
+      "description": "Mi működik ma az Onion Messengerben, minek kell megtörténnie, mielőtt bárki rábízná magát, és mi tervezett későbbre."
+    },
+    "contact.html": {
+      "title": "Kapcsolat és jogi információk | Onion Messenger",
+      "description": "Lépj kapcsolatba az Onion Search Engine LLC-vel, az Onion Messenger mögött álló céggel, vagy jelents be egy sebezhetőséget."
+    },
+    "privacy.html": {
+      "title": "Adatvédelmi irányelvek | Onion Messenger",
+      "description": "Az Onion Messengernek nincs szervere, nincs fiókja és nincsenek nyomkövetői. Mi marad a telefonodon, mit kapnak mások, és mire szolgálnak az egyes engedélyek."
+    }
+  },
+  "not_found": {
+    "title": "Az oldal nem található | Onion Messenger",
+    "description": "Ez az oldal nem létezik.",
+    "body": "\n    <div class=\"page-head\"><h1>Az oldal nem található</h1>\n    <p class=\"lead\">Ezen a címen nincs semmi. Menj az <a href=\"index.html\">áttekintéshez</a> vagy a <a href=\"download.html\">letöltési oldalra</a>.</p></div>\n"
+  }
+}

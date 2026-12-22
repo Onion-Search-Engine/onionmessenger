@@ -1,0 +1,36 @@
+
+    <h1>Tietosuojakäytäntö</h1>
+    <p class="lead">Sovelluksella ei ole meidän palvelintamme eikä tiliä, eikä se lähetä meille mitään. Ei tilastoja, mainoksia, seurantaa eikä automaattisia kaatumisraportteja.</p>
+    <p>Koskee Onion Messenger -sovellusta Androidille ja sen verkkosivustoa onionmessenger.org. Viimeksi muutettu 18. joulukuuta 2026, versiota 0.20.0 varten.</p>
+    <h2>Mitä jää puhelimeesi</h2>
+    <p>Nimesi, kuvasi, avaimesi, yhteyshenkilösi, viestisi, tiedostosi ja asetuksesi tallennetaan vain puhelimeesi. Sovellus salaa ne, lukuun ottamatta Tor-osoitteesi avainta, Torin ja I2P:n välimuisteja ja valittua kieltä, joita muut sovellukset eivät voi lukea. Jos asetat sovellukselle salasanan, salaus riippuu myös siitä. Androidin oma varmuuskopiointi on poistettu käytöstä tältä sovellukselta. Hätä-PIN, jos asetat sellaisen, poistaa kaiken tämän, samoin kuin liian monta peräkkäistä väärää salasanaa, paniikkipainike tai se, ettet avaa sovellusta valitsemiesi päivien aikana, jos valitset niin. Peiteprofiili tallennetaan samalla tavalla, erillään omastasi. Naamioidun muistiinpanosovelluksen muistiinpanot ja naamioidun sääsovelluksen kaupunki salataan vain puhelimen Keystorella, koska ne näytetään ennen salasanaa; sääsovellus ei kysy keneltäkään, ja sen arvot ovat keksittyjä. Katoaviksi asetetut viestit poistetaan puhelimestasi, kun niiden aika on kulunut, ja yhteyshenkilösi puhelimesta hänen sovelluksensa toimesta.</p>
+    <p>Yhteyshenkilön poistaminen poistaa keskustelun puhelimestasi. Sovelluksen asennuksen poistaminen poistaa kaiken. Viemäsi profiilit ja muualle tallentamasi tiedostot jäävät sinne, mihin ne laitoit.</p>
+    <p>Kuvat, videot ja ääniviestit pienennetään puhelimessasi ennen lähettämistä, ellet valitse alkuperäisen lähettämistä. Pienennettävänä oleva video säilytetään salaamattomana, vain sovelluksen luettavissa, niin kauan kuin se kestää, ja poistetaan heti sen jälkeen, tai seuraavalla käynnistyksellä, jos sovellus pysähtyi sillä välin. Sama koskee sovelluksen kameralla tallennettua videota: sitä ei koskaan tallenneta galleriaan, ja se poistetaan, kun se on lähetetty tai hylätty. Videoissa olevat kasvot etsitään ja peitetään vain puhelimessasi. Yhteystarkistus ja turvallisuusopas käyttävät vain sitä, mitä puhelimessasi on: tarkistus lukee, mitä Android jo tietää verkosta, akkuasetuksista ja kellosta, eikä lähetä mitään.</p>
+    <h2>Mitä muut saavat</h2>
+    <ul>
+      <li><strong>Yhteyshenkilösi</strong> saavat nimesi, kuvasi, jos valitsit sellaisen, osoitteesi, julkiset avaimesi ja sen, mitä lähetät heille. He säilyttävät oman kopionsa. Sinä tai me emme voi poistaa sitä.</li>
+      <li><strong>Henkilö, jonka koodin lisäät,</strong> saa pyynnön, jossa on nimesi, osoitteesi, julkiset avaimesi ja sen mukana kirjoittamasi viesti, vaikka hän ei hyväksyisi. Saat tietää vain, jos hän hyväksyy.</li>
+      <li><strong>Käyttämäsi verkot</strong> kuljettavat salattua dataa. Torin tai I2P:n kautta internetpalveluntarjoajasi näkee, että käytät kyseistä verkkoa, mutta ei sitä, kenen kanssa puhut. Vapaaehtoiset, jotka ylläpitävät näitä verkkoja ja siltoja, ovat meistä riippumattomia. Ensimmäisellä käynnistyksellä I2P lataa luettelon reitittimistä julkisilta palvelimiltaan.</li>
+      <li><strong>Automaattisilla silloilla</strong> sovellus kysyy Tor Projectin siltapalvelulta, mitkä sillat toimivat maassasi, muutaman päivän välein tai kun mikään ei saa yhteyttä, ja millä tahansa sillalla se hakee kerran viikossa tuoreen kopion julkisista silloista. Pyyntö kulkee sisällönjakeluverkon kautta, joka näkee IP-osoitteesi mutta ei sisältöä. Tor Project näkee IP-osoitteesi ja siltatyypit, joita sovellus voi käyttää, eikä mitään sinusta tai yhteyshenkilöistäsi.</li>
+      <li><strong>Jos kytket uusien versioiden haun päälle</strong>, mikä on aluksi pois päältä, sovellus kysyy GitHubilta kerran päivässä Torin kautta, mitä versioita on julkaistu. GitHub näkee pyynnön Tor-verkosta, ei IP-osoitettasi. Mitään ei ladata.</li>
+      <li><strong>Jos annat siltasi eteenpäin</strong>, henkilö tai sovellus, jolle annat ne, saa siltarivit.</li>
+      <li><strong>Wi-Fin ja Bluetoothin kautta</strong> lähellä olevat voivat nähdä, että joku käyttää sovellusta.</li>
+      <li><strong>Suorissa yhteyksissä</strong>, jotka ovat pois päältä, kunnes sallit ne yhteyshenkilölle, kyseinen yhteyshenkilö ja välissä olevat verkot näkevät IP-osoitteesi.</li>
+      <li><strong>Sovellukset, joilla avaat tiedoston,</strong> saavat kyseisen tiedoston.</li>
+    </ul>
+    <h2>Käyttöoikeudet</h2>
+    <ul>
+      <li><strong>Mikrofoni:</strong> vain kun tallennat ääniviestiä tai olet puhelussa. Tallenne pysyy muistissa, sitä muutetaan, jos valitsit toisen äänen, ja vain lähettämäsi tallennetaan, salattuna kuten mikä tahansa lähettämäsi tiedosto. Puhelun ääni lähetetään sitä mukaa kuin puhutaan, salattuna, eikä sitä koskaan tallenneta; keskusteluun jää vain, milloin puhelu oli ja kuinka kauan se kesti. Puhelun aikana Android näyttää, että mikrofoni on käytössä, jotta se toimii myös näytön ollessa pois päältä.</li>
+      <li><strong>Kamera:</strong> yhteyskoodien skannaamiseen ja kuvien ottamiseen keskustelussa, kun pyydät. Ne pysyvät muistissa, kunnes lähetät ne, tallennetaan sitten salattuina kuten mikä tahansa lähettämäsi tiedosto, eivätkä koskaan mene galleriaan. Puhelussa vain sen jälkeen, kun kytket kameran päälle, ja vain kun sovellus on näytöllä: kuvat peitetään valintasi mukaan, lähetetään sitä mukaa kuin niitä kuvataan, salattuina, eikä niitä koskaan tallenneta.</li>
+      <li><strong>Bluetooth</strong> ja Android 11:ssä ja vanhemmissa <strong>sijainti</strong>, jota nämä versiot vaativat Bluetooth-laitteiden etsimiseen: vain jos kytket Bluetoothin päälle. Sovellus ei määritä sijaintiasi.</li>
+      <li><strong>Ilmoitukset:</strong> kertomaan uusista viesteistä ja puheluista. Soiva puhelu voidaan näyttää lukitusnäytön päällä ilman soittajan nimeä, kunnes siihen vastataan tai se päättyy.</li>
+      <li><strong>Käynnistys puhelimen mukana:</strong> vain jotta voidaan edelleen tarkistaa, onko sovellus jäänyt avaamatta valitsemiesi päivien ajan. Ilman tätä valintaa se ei tee mitään.</li>
+      <li><strong>Verkko ja taustakäyttö:</strong> viestien lähettämiseen ja vastaanottamiseen. Sovellus kysyy ennen kuin se vapautetaan akun optimoinnista, ja se toimii ilman sitäkin, vaikka viestit voivat silloin saapua myöhässä.</li>
+    </ul>
+    <h2>Verkkosivusto</h2>
+    <p>Verkkosivusto ei suorita omia skriptejä, ei aseta evästeitä eikä lataa mitään muilta sivustoilta. Sen toimittaa Cloudflare, joka saa kävijöiden IP-osoitteet ja heidän pyytämänsä sivut ja välittää ne palvelimellemme. Jos Cloudflare epäilee hyökkäystä, se voi näyttää oman tarkistuksensa, jossa on skripti ja eväste.</p>
+    <p>Lataukset ja lähdekoodi ovat GitHubissa, joka saa samanlaisia tietoja, kun avaat sen sivuja. Samoin Google, jos seuraat linkkiä Google Playhin, ja jos asennat sovelluksen sieltä, se tietää, että teit niin.</p>
+    <h2>Jos kirjoitat meille</h2>
+    <p>Saamme sähköpostiosoitteesi ja sen, mitä kirjoitat, ja käytämme niitä vastataksemme sinulle.</p>
+    <h2>Yhteystiedot</h2>
+    <p>{company}, {street}, New York, NY 10016, United States. Sähköpostiosoite on <a href="contact.html">yhteystietosivulla</a>.</p>

@@ -1,0 +1,45 @@
+
+    <h1>Como funciona</h1>
+    <p class="lead">O app é construído em camadas. Só a mais baixa conhece a rede, então outras redes podem ser adicionadas sem mudar a criptografia, os contatos ou a interface.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Camada</th><th>O que faz</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Perfil, contatos, códigos QR e conversa</td></tr>
+        <tr><td>Mensageiro</td><td>Coloca na fila, criptografa, envia, tenta de novo, recebe e armazena mensagens e arquivos</td></tr>
+        <tr><td>Criptografia</td><td>Chaves de identidade, conexões criptografadas e uma sessão Double Ratchet com cada contato</td></tr>
+        <tr><td>Transporte</td><td>Move bytes entre dois aparelhos: Tor, I2P, Wi-Fi, Bluetooth ou IP direto</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Conexões</h2>
+    <p>No início só o Tor está ativado. Quando várias conexões alcançam um contato, o app as tenta nesta ordem.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Conexão</th><th>Onde funciona</th><th>O que os outros podem ver</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Na mesma rede, mesmo sem internet</td><td>Os outros na rede veem que você usa o app</td></tr>
+        <tr><td>Bluetooth</td><td>A poucos metros, no Android 10 ou mais recente</td><td>Pessoas por perto veem que alguém usa o app</td></tr>
+        <tr><td>IP direto</td><td>Se pelo menos um dos lados puder ser alcançado pela internet</td><td>O seu contato e as redes no meio do caminho veem os dois endereços IP</td></tr>
+        <tr><td>Tor</td><td>Em qualquer lugar com internet</td><td>A sua rede vê que você usa o Tor</td></tr>
+        <tr><td>I2P</td><td>Em qualquer lugar com internet</td><td>A sua rede e os roteadores I2P a que você se conecta veem que você usa o I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Onde o Tor está bloqueado, o app pode usar pontes. Com as pontes automáticas, ele pergunta ao serviço Moat do Tor Project, como faz o Tor Browser, quais pontes funcionam no seu país: obfs4, Snowflake, WebTunnel ou meek. O pedido é disfarçado como uma visita a um site em uma rede de distribuição de conteúdo, e vai criptografado até o Tor Project. Se um tipo de ponte não se conectar em alguns minutos, o app tenta o próximo. As pontes obfs4 e Snowflake integradas e as suas próprias linhas de ponte também funcionam. Se nenhuma ponte responder, ele espera, e nunca se conecta ao Tor sem uma.</p>
+    <p>O I2P não precisa de outro app: o roteador dele roda dentro deste. Ele não publica o seu endereço IP no diretório do I2P, e não transporta tráfego de outras pessoas.</p>
+    <h2>Códigos de contato</h2>
+    <p>Um código de contato contém um nome, uma lista de endereços com o seu tipo, como <code>tor:….onion</code>, e uma impressão digital SHA-256 das duas chaves públicas. Só a chave ML-KEM já passa de um kilobyte, o que daria um código QR difícil de usar, então as chaves são baixadas no primeiro contato e conferidas com a impressão digital antes do uso.</p>
+    <h2>Pedidos de contato</h2>
+    <p>Quem adiciona o seu código envia a você um pedido com o nome, os endereços, as chaves e, se quiser, uma mensagem curta. Ele é criptografado para você e prova que as chaves são de quem o enviou. O seu celular confirma que ele chegou, e dá a mesma resposta seja o pedido guardado, ignorado ou bloqueado.</p>
+    <p>Um mesmo remetente pode pedir três vezes por dia, e todos juntos dez vezes por hora, com no máximo trinta esperando. Um convite é um código com um token aleatório que passa por esses limites uma vez, em até 24 horas. Você pode desativar os pedidos sem convite.</p>
+    <h2>Enviando uma mensagem</h2>
+    <ol>
+      <li>A mensagem é salva em uma fila criptografada no celular do remetente.</li>
+      <li>O app se conecta ao destinatário pela primeira conexão que funcionar, e criptografa essa conexão com chaves temporárias.</li>
+      <li>No primeiro contato, o app baixa as chaves públicas do destinatário e confere a impressão digital delas. O destinatário prova que tem as chaves privadas correspondentes antes que o remetente diga quem é.</li>
+      <li>A mensagem é criptografada com a próxima chave da sessão entre os dois e enviada. Se ainda não houver sessão, ou se um dos lados a tiver perdido, uma nova começa aqui.</li>
+      <li>O app do destinatário a descriptografa, armazena e confirma. Só então ela sai da fila.</li>
+    </ol>
+    <h2>Enviando um arquivo</h2>
+    <p>O celular do remetente faz uma cópia criptografada com uma chave aleatória, e a oferece em uma mensagem que contém a chave, o nome e o tamanho. Depois, o app do destinatário busca o arquivo em blocos de 64 KiB e confere cada um. Se a conexão cair, ele continua pelo próximo bloco que falta. As mensagens de texto são entregues entre os blocos.</p>
+    <p>Arquivos acima de um tamanho que você escolhe, e todos os arquivos de contatos não verificados, só são buscados quando você pede. Os dois celulares armazenam os arquivos criptografados, e abrir um o descriptografa aos poucos, sem gravá-lo no disco.</p>
+    <h2>Quando algo muda ou falha</h2>
+    <p>Quando os seus próprios endereços ou a sua foto mudam, os seus contatos são avisados da mesma forma. O seu endereço IP só vai para os contatos que você permitir.</p>
+    <p>Se alguma etapa falhar, o app tenta de novo, primeiro depois de alguns segundos e depois a cada dez minutos. Mensagens de pessoas que você não aceitou são recusadas.</p>

@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Ülevaade",
+    "download.html": "Allalaadimine",
+    "app.html": "Rakendus",
+    "architecture.html": "Kuidas see töötab",
+    "security.html": "Turvalisus",
+    "roadmap.html": "Plaanid",
+    "contact.html": "Kontakt"
+  },
+  "nav_label": "Peamenüü",
+  "language_label": "Keel",
+  "skip": "Mine sisu juurde",
+  "warning": "<strong>Katseline beetaversioon, auditeerimata.</strong> Keegi pole seda tarkvara, sealhulgas selle krüpteerimist, sõltumatult üle vaadanud. Ära kasuta seda seal, kus su turvalisus sõltub saladuse hoidmisest.",
+  "translation_note": "See on tõlge. Kui see erineb ingliskeelsest versioonist, kehtib ingliskeelne versioon.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Vaba tarkvara GPL-i versiooni 3 all: <a href=\"{repository}\">lähtekood</a>.<br>Ei ole seotud Tor Projectiga.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontakt ja õiguslik teave</a> · <a href=\"privacy.html\">Privaatsuspoliitika</a><br>See sait ei käivita skripte, ei salvesta küpsiseid ega laadi midagi mujalt.</p>",
+  "rings_title": "Sõnum kolme kihi sees: võrk, krüpteeritud ühendus ja Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi või Bluetooth",
+  "phones": {
+    "chats": "Vestluste loend Onion Messengeris, ühendatud Tori kaudu",
+    "chat": "Vestlus sõnumite, dokumendi ja pildiga",
+    "connections": "Ühenduste seaded: Tor, I2P, otse-IP, Bluetooth ja Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger Androidile, kuva: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Alustamine", "lead": "Pole telefoninumbrit ega kontot. Piisab nimest."},
+      {"title": "Suhtlemine", "lead": "Tekst, pildid ja kuni 100 MB failid."},
+      {"title": "Kui su telefon võetakse ära", "lead": "Kaitse hetkeks, mil keegi teine seda käes hoiab."},
+      {"title": "Oma maitse järgi", "lead": "Iga valik ütleb, mida see sinu privaatsuse jaoks tähendab."}
+    ],
+    "captions": {
+      "welcome": ["Tere tulemast", "Vali nimi või impordi varem eksporditud profiil."],
+      "my-code": ["Minu kood", "Näita oma QR-koodi kontaktile või jaga seda tekstina."],
+      "add-contact": ["Lisa kontakt", "Skanni või kleebi tema kood ja saada oma taotlusega paar sõna."],
+      "requests": ["Kontaktitaotlused", "Nõustu, keeldu või blokeeri. Teine inimene ei saa midagi teada enne, kui sa nõustud."],
+      "invitation": ["Kutsed", "Kood, mis kehtib ühe taotluse jaoks 24 tunni jooksul."],
+      "verify": ["Kinnita kontakt", "Võrdle mõlemas telefonis numbrit, et olla kindel, kellega räägid."],
+      "chats": ["Vestlused", "Sinu kontaktid koos viimase sõnumiga ja ülal kasutatavad ühendused."],
+      "chat": ["Vestlus", "Iga sõnum näitab, kas see ootab või on kohale toimetatud. Saadud pildid ilmuvad vestlusesse."],
+      "send-file": ["Faili saatmine", "Rakendus ütleb, mis juhtub peidetud andmetega, enne kui midagi telefonist lahkub."],
+      "open-file": ["Faili avamine", "Midagi ei avata teises rakenduses enne, kui sa seda ütled."],
+      "emoji": ["Emojid", "Vali need sõnumiväljast. Need näevad igas telefonis ühesugused välja ja midagi ei laadita alla."],
+      "chats-dark": ["Tume teema", "Järgib sinu telefoni seadet."],
+      "contact": ["Kontakti andmed", "Nimeta ümber, kinnita või eemalda kontakt."],
+      "disappearing": ["Kaduvad sõnumid", "Lepitakse kontaktiga kokku iga vestluse jaoks. Vestluse saab ka koodi taha peita."],
+      "voice": ["Häälsõnumid", "Muuda oma häält telefonis enne saatmist: naine, mees, laps, madal või robot. Kuula enne järele."],
+      "call": ["Häälkõned", "Otse teise telefoni, ka Tori kaudu. Su häält saab kõne ajal muuta."],
+      "video-call": ["Videokõned", "Kaamera jääb välja, kuni sa selle sisse lülitad. Näod kaetakse enne, kui pilt telefonist lahkub."],
+      "privacy": ["Lukk ja privaatsus", "Rakenduse parool, kõik kustutav hädaabi-PIN ja blokeeritud ekraanipildid."],
+      "disguise": ["Maskeeritud ikoon", "Rakendus võib paista kalkulaatori, märkmete või ilmarakendusena."],
+      "lock": ["Lukus", "Lukustuskuval ei ütle miski, mis rakendusega on tegu."],
+      "settings": ["Seaded", "Kõik ühes menüüs, iga kirje juures praegune valik."],
+      "connections": ["Ühendused", "Igaüks ütleb, mida see paljastab. Alguses on sees ainult Tor."],
+      "profile": ["Profiil", "Valikuline pilt, mis saadetakse su kontaktidele krüpteeritult."],
+      "background": ["Taustal töötamine", "Miks rakendus peab ärkvel püsima ja kuidas seda lubada."],
+      "data": ["Andmed ja allalaadimised", "Pildid, videod ja hääl tehakse telefonis enne saatmist väiksemaks ning peidetud andmed eemaldatakse."],
+      "check": ["Ühenduse kontroll", "Mis võib sõnumeid takistada, selle põhjal, mida telefon juba teab. Kontrolliks ei saadeta midagi."],
+      "guide": ["Turvajuhend", "Lühikesed nõuanded ohus olevatele inimestele, loetav ilma internetita, üheteistkümnes keeles."],
+      "backup": ["Varukoopia", "Ekspordi oma profiil parooliga kaitstud faili ja impordi see teises telefonis."],
+      "share-app": ["Jaga rakendust", "Anna paigaldusfail edasi ilma internetita või näita teed sellele veebisaidile."],
+      "calculator": ["Töötav kalkulaator", "Maskeerituna avaneb rakendus päris kalkulaatorina. Õige kood ja siis „=“ avab su vestlused."],
+      "cover": ["Nägude katmine", "Näod leitakse telefonis üles ja hägustatakse; vea sõrmega üle millegi muu, et see katta."],
+      "updates": ["Uued versioonid", "Soovi korral otsib rakendus neid kord päevas Tori kaudu. Midagi ei laadita alla."],
+      "chats-arabic": ["Üksteist keelt", "Araabia ja pärsia keelt loetakse paremalt vasakule."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: privaatne partnervõrgu sõnumirakendus Tori kaudu",
+      "description": "Privaatne sõnumirakendus Androidile ilma serverite, kontode ja telefoninumbriteta. Krüpteeritud sõnumid ja failid liiguvad telefonist telefoni Tori, I2P või Bluetoothi kaudu."
+    },
+    "download.html": {
+      "title": "Laadi alla beetaversioon Androidile | Onion Messenger",
+      "description": "Laadi alla Onion Messengeri beetaversioon Android 8.0 või uuema jaoks, paigalda see ja kontrolli faili selle SHA-256 ja allkirjastamissertifikaadiga."
+    },
+    "app.html": {
+      "title": "Ekraanipildid ja funktsioonid | Onion Messenger Androidile",
+      "description": "Vaata Onion Messengerit Androidil: vestlused, failide saatmine, kontaktide QR-koodid, Tori ja I2P ühendused, krüpteeritud varukoopia ja üksteist keelt."
+    },
+    "architecture.html": {
+      "title": "Kuidas töötab partnervõrgu sõnumside Tori kaudu | Onion Messenger",
+      "description": "Kuidas Onion Messenger toimetab sõnumeid ja faile kahe telefoni vahel ilma serverita, Tori, I2P, Wi-Fi, Bluetoothi või otse-IP kaudu."
+    },
+    "security.html": {
+      "title": "Turvalisus: Double Ratchet koos ML-KEM-768-ga | Onion Messenger",
+      "description": "Mida Onion Messenger kaitseb ja mida mitte: Double Ratchet, X25519 koos kvantkindla ML-KEM-768-ga, krüpteeritud salvestus ja teadaolevad piirangud."
+    },
+    "roadmap.html": {
+      "title": "Plaanid | Onion Messenger",
+      "description": "Mis Onion Messengeris täna töötab, mis peab juhtuma, enne kui keegi saab sellele loota, ja mis on plaanitud hilisemaks."
+    },
+    "contact.html": {
+      "title": "Kontakt ja õiguslik teave | Onion Messenger",
+      "description": "Võta ühendust Onion Search Engine LLC-ga, Onion Messengeri taga oleva ettevõttega, või teata turvanõrkusest."
+    },
+    "privacy.html": {
+      "title": "Privaatsuspoliitika | Onion Messenger",
+      "description": "Onion Messengeril pole serverit, kontot ega jälgijaid. Mis jääb su telefoni, mida teised saavad ja milleks iga luba on vajalik."
+    }
+  },
+  "not_found": {
+    "title": "Lehte ei leitud | Onion Messenger",
+    "description": "Seda lehte ei ole olemas.",
+    "body": "\n    <div class=\"page-head\"><h1>Lehte ei leitud</h1>\n    <p class=\"lead\">Sellel aadressil ei ole midagi. Mine <a href=\"index.html\">ülevaatesse</a> või <a href=\"download.html\">allalaadimise lehele</a>.</p></div>\n"
+  }
+}

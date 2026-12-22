@@ -1,0 +1,45 @@
+
+    <h1>Com funciona</h1>
+    <p class="lead">L’aplicació està construïda en capes. Només la més baixa sap res de la xarxa, de manera que s’hi poden afegir altres xarxes sense canviar el xifratge, els contactes ni la interfície.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Capa</th><th>Què fa</th></tr></thead>
+      <tbody>
+        <tr><td>Interfície</td><td>Perfil, contactes, codis QR i xat</td></tr>
+        <tr><td>Missatgeria</td><td>Posa a la cua, xifra, envia, reintenta, rep i desa missatges i fitxers</td></tr>
+        <tr><td>Xifratge</td><td>Claus d’identitat, connexions xifrades i una sessió Double Ratchet amb cada contacte</td></tr>
+        <tr><td>Transport</td><td>Mou bytes entre dos dispositius: Tor, I2P, Wi-Fi, Bluetooth o IP directa</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Connexions</h2>
+    <p>Al principi només Tor està activat. Quan diverses connexions arriben a un contacte, l’aplicació les prova en aquest ordre.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Connexió</th><th>On funciona</th><th>Què poden veure els altres</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>A la mateixa xarxa, fins i tot sense internet</td><td>Els altres de la xarxa veuen que fas servir l’aplicació</td></tr>
+        <tr><td>Bluetooth</td><td>A pocs metres, amb Android 10 o posterior</td><td>Les persones properes veuen que algú fa servir l’aplicació</td></tr>
+        <tr><td>IP directa</td><td>Si almenys una de les parts és accessible des d’internet</td><td>El teu contacte i les xarxes entremig veuen les dues adreces IP</td></tr>
+        <tr><td>Tor</td><td>A qualsevol lloc amb internet</td><td>La teva xarxa veu que fas servir Tor</td></tr>
+        <tr><td>I2P</td><td>A qualsevol lloc amb internet</td><td>La teva xarxa i els encaminadors I2P als quals et connectes veuen que fas servir I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>On Tor està bloquejat, l’aplicació pot fer servir ponts. Amb els ponts automàtics pregunta al servei Moat del Tor Project, com fa Tor Browser, quins ponts funcionen al teu país: obfs4, Snowflake, WebTunnel o meek. La petició es disfressa de visita a un lloc d’una xarxa de distribució de continguts, i va xifrada fins al Tor Project. Si un tipus de pont no es connecta en uns minuts, l’aplicació prova el següent. També funcionen els ponts obfs4 i Snowflake integrats i les teves pròpies línies de pont. Si cap pont no respon, espera, i no es connecta mai a Tor sense pont.</p>
+    <p>I2P no necessita cap altra aplicació: el seu encaminador funciona dins d’aquesta. No publica la teva adreça IP al directori d’I2P, i no transporta trànsit d’altres.</p>
+    <h2>Codis de contacte</h2>
+    <p>Un codi de contacte conté un nom, una llista d’adreces amb el seu tipus, com ara <code>tor:….onion</code>, i una empremta SHA-256 de les dues claus públiques. Només la clau ML-KEM ja passa d’un kilobyte, cosa que faria un codi QR incòmode, així que les claus es baixen en el primer contacte i es comproven amb l’empremta abans de fer-les servir.</p>
+    <h2>Sol·licituds de contacte</h2>
+    <p>Qui afegeix el teu codi t’envia una sol·licitud amb el seu nom, les seves adreces, les seves claus i, si vol, un missatge curt. Va xifrada per a tu i demostra que les claus són seves. El teu telèfon confirma que ha arribat, i dona la mateixa resposta tant si la sol·licitud es guarda com si s’ignora o es bloqueja.</p>
+    <p>Un mateix remitent pot demanar tres cops al dia, i tots junts deu cops per hora, amb un màxim de trenta en espera. Una invitació és un codi amb un testimoni aleatori que salta aquests límits una vegada, en 24 hores. Pots desactivar les sol·licituds sense invitació.</p>
+    <h2>Enviar un missatge</h2>
+    <ol>
+      <li>El missatge es desa en una cua xifrada al telèfon del remitent.</li>
+      <li>L’aplicació es connecta al destinatari per la primera connexió que funcioni, i xifra aquesta connexió amb claus temporals.</li>
+      <li>En el primer contacte l’aplicació baixa les claus públiques del destinatari i en comprova l’empremta. El destinatari demostra que té les claus privades corresponents abans que el remitent digui qui és.</li>
+      <li>El missatge es xifra amb la clau següent de la sessió entre tots dos, i s’envia. Si encara no hi ha sessió, o una de les parts l’ha perduda, aquí en comença una de nova.</li>
+      <li>L’aplicació del destinatari el desxifra, el desa i ho confirma. Només llavors surt de la cua.</li>
+    </ol>
+    <h2>Enviar un fitxer</h2>
+    <p>El telèfon del remitent fa una còpia xifrada amb una clau aleatòria, i l’ofereix en un missatge que conté la clau, el nom i la mida. Després, l’aplicació del destinatari baixa el fitxer en blocs de 64 KiB i en comprova cadascun. Si la connexió cau, continua amb el següent bloc que falti. Els missatges de text es lliuren entre els blocs.</p>
+    <p>Els fitxers de més d’una mida que tries tu, i tots els fitxers de contactes no verificats, només es baixen quan els demanes. Tots dos telèfons desen els fitxers xifrats, i obrir-ne un el desxifra a trossos, sense escriure’l al disc.</p>
+    <h2>Quan alguna cosa canvia o falla</h2>
+    <p>Quan les teves pròpies adreces o la teva foto canvien, s’avisa els teus contactes de la mateixa manera. La teva adreça IP només va als contactes als quals ho permets.</p>
+    <p>Si algun pas falla, l’aplicació ho torna a provar, primer al cap d’uns segons i després cada deu minuts. Els missatges de persones que no has acceptat es rebutgen.</p>

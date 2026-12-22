@@ -1,0 +1,44 @@
+    <h1>Nola dabilen</h1>
+    <p class="lead">Aplikazioa geruzaka eraikita dago. Behekoak bakarrik daki sareari buruz, eta horrela beste sare batzuk gehi daitezke zifratzea, kontaktuak edo interfazea aldatu gabe.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Geruza</th><th>Zer egiten duen</th></tr></thead>
+      <tbody>
+        <tr><td>Interfazea</td><td>Profila, kontaktuak, QR kodeak eta txata</td></tr>
+        <tr><td>Mezularia</td><td>Mezuak eta fitxategiak ilaran jartzen, zifratzen, bidaltzen, berriz saiatzen, jasotzen eta gordetzen ditu</td></tr>
+        <tr><td>Zifratzea</td><td>Identitate-gakoak, konexio zifratuak, eta Double Ratchet saio bat kontaktu bakoitzarekin</td></tr>
+        <tr><td>Garraioa</td><td>Byteak bi gailuren artean mugitzen ditu: Tor, I2P, Wi-Fi, Bluetooth edo IP zuzena</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Konexioak</h2>
+    <p>Hasieran Tor bakarrik dago aktibatuta. Konexio batek baino gehiagok kontaktu batera iristen direnean, aplikazioak ordena honetan probatzen ditu.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Konexioa</th><th>Non dabilen</th><th>Besteek zer ikus dezaketen</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Sare berean, baita internetik gabe ere</td><td>Sareko besteek ikusten dute aplikazioa erabiltzen duzula</td></tr>
+        <tr><td>Bluetooth</td><td>Metro gutxira, Android 10 edo berriagoan</td><td>Inguruko jendeak ikusten du norbaitek aplikazioa erabiltzen duela</td></tr>
+        <tr><td>IP zuzena</td><td>Gutxienez alde bat internetetik irisgarria bada</td><td>Zure kontaktuak eta tarteko sareek bi IP helbideak ikusten dituzte</td></tr>
+        <tr><td>Tor</td><td>Interneta dagoen edonon</td><td>Zure sareak ikusten du Tor erabiltzen duzula</td></tr>
+        <tr><td>I2P</td><td>Interneta dagoen edonon</td><td>Zure sareak eta konektatzen zaren I2P bideratzaileek ikusten dute I2P erabiltzen duzula</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tor blokeatuta dagoen tokietan, aplikazioak zubiak erabil ditzake. Zubi automatikoekin, Tor Project-en Moat zerbitzuari galdetzen dio, Tor Browser-ek egiten duen bezala, zein zubi dabiltzan zure herrialdean: obfs4, Snowflake, WebTunnel edo meek. Eskaera eduki-banaketako sare bateko webgune baterako bisita gisa mozorrotzen da, eta Tor Project-eraino zifratuta doa. Zubi mota bat minutu gutxiren buruan konektatzen ez bada, aplikazioak hurrengoa probatzen du. Barneko obfs4 eta Snowflake zubiek eta zure zubi-lerroek ere balio dute. Zubirik erantzuten ez badu, itxaron egiten du, eta ez da inoiz Tor-era konektatzen zubirik gabe.</p>
+    <p>I2P-k ez du beste aplikaziorik behar: haren bideratzailea aplikazio honen barruan dabil. Ez du zure IP helbidea argitaratzen I2P direktorioan, eta ez du besteen trafikorik garraiatzen.</p>
+    <h2>Kontaktu-kodeak</h2>
+    <p>Kontaktu-kode batek izen bat, motaren araberako helbideen zerrenda bat, hala nola <code>tor:….onion</code>, eta bi gako publikoen SHA-256 hatz-marka bat ditu. ML-KEM gakoak berak bakarrik kilobyte bat baino gehiago du, eta horrek QR kode deserosoa ematen du; horregatik, gakoak lehen kontaktuan deskargatzen dira eta hatz-markaren aurka egiaztatzen dira erabili aurretik.</p>
+    <h2>Kontaktu-eskaerak</h2>
+    <p>Zure kodea gehitzen duenak eskaera bat bidaltzen dizu bere izenarekin, bere helbideekin, bere gakoekin eta, nahi badu, mezu labur batekin. Zuretzat zifratuta dago eta frogatzen du gakoak berarenak direla. Zure telefonoak baieztatzen du iritsi dela, eta erantzun bera ematen du eskaera gordetzen, ezikusten edo blokeatzen den.</p>
+    <p>Bidaltzaile batek hiru aldiz eska dezake egunean, eta denek batera hamar aldiz orduan, gehienez hogeita hamar zain daudela. Gonbidapen bat ausazko token bat duen kodea da, muga hauek behin gainditzen dituena, 24 orduren barruan. Gonbidapenik gabeko eskaerak desaktiba ditzakezu.</p>
+    <h2>Mezu bat bidaltzea</h2>
+    <ol>
+      <li>Mezua ilara zifratu batean gordetzen da bidaltzailearen telefonoan.</li>
+      <li>Aplikazioa hartzailera konektatzen da dabilen lehen konexiotik, eta konexio hori aldi baterako gakoekin zifratzen du.</li>
+      <li>Lehen kontaktuan, aplikazioak hartzailearen gako publikoak deskargatzen ditu eta haien hatz-marka egiaztatzen du. Hartzaileak frogatzen du dagozkion gako pribatuak dituela, bidaltzaileak nor den esan aurretik.</li>
+      <li>Mezua bien arteko saioaren hurrengo gakoarekin zifratzen da, eta bidaltzen da. Oraindik saiorik ez badago, edo alde batek galdu badu, berri bat hasten da hemen.</li>
+      <li>Hartzailearen aplikazioak deszifratzen du, gordetzen du eta baieztatzen du. Orduan bakarrik irteten da ilaratik.</li>
+    </ol>
+    <h2>Fitxategi bat bidaltzea</h2>
+    <p>Bidaltzailearen telefonoak kopia zifratu bat egiten du ausazko gako batekin, eta mezu batean eskaintzen du, gakoa, izena eta tamaina dituena. Hartzailearen aplikazioak orduan fitxategia 64 KiB-ko blokeetan eskuratzen du eta bakoitza egiaztatzen du. Konexioa eteten bada, falta den hurrengo blokearekin jarraitzen du. Testu-mezuak blokeen artean entregatzen dira.</p>
+    <p>Zuk aukeratzen duzun tamaina baino handiagoak diren fitxategiak, eta egiaztatu gabeko kontaktuen fitxategi guztiak, zuk eskatzen dituzunean bakarrik eskuratzen dira. Bi telefonoek fitxategiak zifratuta gordetzen dituzte, eta bat irekitzean zatika deszifratzen da, diskoan idatzi gabe.</p>
+    <h2>Zerbait aldatzen edo huts egiten denean</h2>
+    <p>Zure helbideak edo zure irudia aldatzen direnean, zure kontaktuei modu berean jakinarazten zaie. Zure IP helbidea zuk baimentzen dituzun kontaktuei bakarrik bidaltzen zaie.</p>
+    <p>Urratsen batek huts egiten badu, aplikazioa berriz saiatzen da, lehenik segundo gutxiren buruan eta gero hamar minuturo. Onartu ez dituzun pertsonen mezuak ukatu egiten dira.</p>

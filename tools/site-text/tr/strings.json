@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Genel bakış",
+    "download.html": "İndir",
+    "app.html": "Uygulama",
+    "architecture.html": "Nasıl çalışır",
+    "security.html": "Güvenlik",
+    "roadmap.html": "Yol haritası",
+    "contact.html": "İletişim"
+  },
+  "nav_label": "Ana menü",
+  "language_label": "Dil",
+  "skip": "İçeriğe geç",
+  "warning": "<strong>Deneysel beta, denetlenmedi.</strong> Bu yazılımı, şifrelemesi de dahil, hiç kimse bağımsız olarak incelemedi. Güvenliğinizin gizliliğe bağlı olduğu durumlarda kullanmayın.",
+  "translation_note": "Bu bir çeviridir. İngilizce sürümden farklıysa İngilizce sürüm geçerlidir.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>GPL sürüm 3 kapsamında özgür yazılım: <a href=\"{repository}\">kaynak kodu</a>.<br>Tor Project ile bağlantılı değildir.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">İletişim ve yasal bilgiler</a> · <a href=\"privacy.html\">Gizlilik politikası</a><br>Bu site hiçbir betik çalıştırmaz, çerez kullanmaz ve başka yerden hiçbir şey yüklemez.</p>",
+  "rings_title": "Üç katmanın içinde bir mesaj: ağ, şifreli bağlantı ve Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi veya Bluetooth",
+  "phones": {
+    "chats": "Onion Messenger'da sohbet listesi, Tor üzerinden bağlı",
+    "chat": "Mesajlar, bir belge ve bir resim içeren bir sohbet",
+    "connections": "Bağlantı ayarları: Tor, I2P, doğrudan IP, Bluetooth ve Wi-Fi"
+  },
+  "shot_alt": "Android için Onion Messenger, ekran: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Başlarken", "lead": "Telefon numarası yok, hesap yok. Bir ad yeterli."},
+      {"title": "Konuşmak", "lead": "Metin, resimler ve 100 MB'a kadar dosyalar."},
+      {"title": "Telefonunuz alınırsa", "lead": "Telefon başkasının elindeyken koruma."},
+      {"title": "Size göre ayarlayın", "lead": "Her seçenek gizliliğiniz için ne anlama geldiğini söyler."}
+    ],
+    "captions": {
+      "welcome": ["Hoş geldiniz", "Bir ad seçin veya daha önce dışa aktardığınız bir profili içe aktarın."],
+      "my-code": ["Kodum", "QR kodunuzu bir kişiye gösterin veya metin olarak paylaşın."],
+      "add-contact": ["Kişi ekle", "Onun kodunu tarayın veya yapıştırın ve isteğinizle birlikte birkaç söz gönderin."],
+      "requests": ["Kişi istekleri", "Kabul edin, reddedin veya engelleyin. Siz kabul edene kadar karşı taraf hiçbir şey öğrenmez."],
+      "invitation": ["Davetler", "24 saat içinde tek bir istek için geçerli olan bir kod."],
+      "verify": ["Kişiyi doğrula", "Kiminle konuştuğunuzdan emin olmak için iki telefondaki bir sayıyı karşılaştırın."],
+      "chats": ["Sohbetler", "Kişileriniz ve son mesajları; en üstte kullanılan bağlantılar."],
+      "chat": ["Bir sohbet", "Her mesaj beklediğini mi yoksa teslim edildiğini mi gösterir. Aldığınız resimler sohbette görünür."],
+      "send-file": ["Dosya gönderme", "Telefondan bir şey çıkmadan önce uygulama gizli ayrıntılara ne olacağını söyler."],
+      "open-file": ["Dosya açma", "Siz söylemedikçe hiçbir şey başka bir uygulamada açılmaz."],
+      "emoji": ["Emoji", "Onları mesaj alanından seçin. Her telefonda aynı görünürler ve hiçbir şey indirilmez."],
+      "chats-dark": ["Koyu tema", "Telefonunuzun ayarını izler."],
+      "contact": ["Kişi ayrıntıları", "Bir kişiyi yeniden adlandırın, doğrulayın veya kaldırın."],
+      "disappearing": ["Kaybolan mesajlar", "Her sohbet için kişiyle birlikte kararlaştırılır. Bir sohbet ayrıca bir kodun arkasına gizlenebilir."],
+      "voice": ["Sesli mesajlar", "Göndermeden önce sesinizi telefonda değiştirin: kadın, erkek, çocuk, kalın veya robot. Önce dinleyin."],
+      "call": ["Sesli aramalar", "Doğrudan diğer telefona, Tor üzerinden de. Arama sırasında sesiniz değiştirilebilir."],
+      "video-call": ["Görüntülü aramalar", "Siz açana kadar kamera kapalı kalır. Görüntü telefondan çıkmadan önce yüzler kapatılır."],
+      "privacy": ["Kilit ve gizlilik", "Bir uygulama parolası, her şeyi silen bir acil durum PIN'i ve engellenmiş ekran görüntüleri."],
+      "disguise": ["Gizlenmiş bir simge", "Uygulama hesap makinesi, not veya hava durumu uygulaması olarak görünebilir."],
+      "lock": ["Kilitli", "Kilit ekranında hiçbir şey bunun hangi uygulama olduğunu söylemez."],
+      "settings": ["Ayarlar", "Her şey tek menüde, her girişte geçerli seçimle birlikte."],
+      "connections": ["Bağlantılar", "Her biri neyi açığa çıkardığını söyler. Başlangıçta yalnızca Tor açıktır."],
+      "profile": ["Profil", "İsteğe bağlı bir resim, kişilerinize şifreli olarak gönderilir."],
+      "background": ["Arka planda çalışma", "Uygulamanın neden uyanık kalması gerektiği ve buna nasıl izin verileceği."],
+      "data": ["Veri ve indirmeler", "Resimler, videolar ve ses göndermeden önce telefonda küçültülür ve gizli ayrıntıları kaldırılır."],
+      "check": ["Bağlantı denetimi", "Telefonun zaten bildiklerine göre mesajları neyin engelliyor olabileceği. Denetim için hiçbir şey gönderilmez."],
+      "guide": ["Güvenlik rehberi", "Risk altındaki insanlar için kısa tavsiyeler; internetsiz okunabilir, on bir dilde."],
+      "backup": ["Yedekleme", "Profilinizi parolayla korunan bir dosyaya aktarın ve başka bir telefonda içe aktarın."],
+      "share-app": ["Uygulamayı paylaş", "Kurulum dosyasını internetsiz iletin veya bu web sitesinin yolunu gösterin."],
+      "calculator": ["Çalışan bir hesap makinesi", "Gizlendiğinde uygulama gerçek bir hesap makinesi olarak açılır. Doğru kod ve ardından “=” sohbetlerinizi açar."],
+      "cover": ["Yüzleri kapatma", "Yüzler telefonda bulunur ve bulanıklaştırılır; başka herhangi bir şeyi kapatmak için üzerine sürükleyin."],
+      "updates": ["Yeni sürümler", "İsterseniz uygulama günde bir kez Tor üzerinden onları arar. Hiçbir şey indirilmez."],
+      "chats-arabic": ["On bir dil", "Arapça ve Farsça sağdan sola okunur."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: Tor üzerinden özel, eşler arası mesajlaşma",
+      "description": "Sunucu, hesap veya telefon numarası olmadan Android için özel bir mesajlaşma uygulaması. Şifreli mesajlar ve dosyalar Tor, I2P veya Bluetooth üzerinden telefondan telefona gider."
+    },
+    "download.html": {
+      "title": "Android için betayı indirin | Onion Messenger",
+      "description": "Android 8.0 veya üstü için Onion Messenger betasını indirin, kurun ve dosyayı SHA-256 değeri ve imzalama sertifikasıyla denetleyin."
+    },
+    "app.html": {
+      "title": "Ekran görüntüleri ve özellikler | Android için Onion Messenger",
+      "description": "Android için Onion Messenger'ı görün: sohbetler, dosya gönderme, kişi QR kodları, Tor ve I2P bağlantıları, şifreli yedekleme ve on bir dil."
+    },
+    "architecture.html": {
+      "title": "Tor üzerinden eşler arası mesajlaşma nasıl çalışır | Onion Messenger",
+      "description": "Onion Messenger mesajları ve dosyaları sunucu olmadan, Tor, I2P, Wi-Fi, Bluetooth veya doğrudan IP üzerinden iki telefon arasında nasıl iletir."
+    },
+    "security.html": {
+      "title": "Güvenlik: ML-KEM-768 ile Double Ratchet | Onion Messenger",
+      "description": "Onion Messenger neyi korur, neyi korumaz: Double Ratchet, kuantum sonrası ML-KEM-768 ile X25519, şifreli depolama ve bilinen sınırlar."
+    },
+    "roadmap.html": {
+      "title": "Yol haritası | Onion Messenger",
+      "description": "Onion Messenger'da bugün neyin çalıştığı, birinin ona güvenebilmesi için önce ne olması gerektiği ve sonrası için neyin planlandığı."
+    },
+    "contact.html": {
+      "title": "İletişim ve yasal bilgiler | Onion Messenger",
+      "description": "Onion Messenger'ın arkasındaki şirket Onion Search Engine LLC ile iletişime geçin veya bir güvenlik açığı bildirin."
+    },
+    "privacy.html": {
+      "title": "Gizlilik politikası | Onion Messenger",
+      "description": "Onion Messenger'ın sunucusu, hesabı ve izleyicisi yok. Telefonunuzda ne kalır, başkaları ne alır ve her izin ne içindir."
+    }
+  },
+  "not_found": {
+    "title": "Sayfa bulunamadı | Onion Messenger",
+    "description": "Bu sayfa mevcut değil.",
+    "body": "\n    <div class=\"page-head\"><h1>Sayfa bulunamadı</h1>\n    <p class=\"lead\">Bu adreste hiçbir şey yok. <a href=\"index.html\">Genel bakışa</a> veya <a href=\"download.html\">indirme sayfasına</a> gidin.</p></div>\n"
+  }
+}

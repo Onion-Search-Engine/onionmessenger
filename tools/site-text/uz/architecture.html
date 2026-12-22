@@ -1,0 +1,45 @@
+
+    <h1>Qanday ishlaydi</h1>
+    <p class="lead">Ilova qatlamlardan qurilgan. Tarmoq haqida faqat eng pastki qatlam biladi, shuning uchun shifrlash, kontaktlar yoki interfeysni oʻzgartirmasdan boshqa tarmoqlarni qoʻshish mumkin.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Qatlam</th><th>Nima qiladi</th></tr></thead>
+      <tbody>
+        <tr><td>Interfeys</td><td>Profil, kontaktlar, QR kodlar va chat</td></tr>
+        <tr><td>Messenjer</td><td>Xabarlar va fayllarni navbatga qoʻyadi, shifrlaydi, yuboradi, qayta urinadi, qabul qiladi va saqlaydi</td></tr>
+        <tr><td>Shifrlash</td><td>Shaxsiyat kalitlari, shifrlangan ulanishlar va har bir kontakt bilan Double Ratchet seansi</td></tr>
+        <tr><td>Transport</td><td>Ikki qurilma oʻrtasida baytlarni tashiydi: Tor, I2P, Wi-Fi, Bluetooth yoki toʻgʻridan-toʻgʻri IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Ulanishlar</h2>
+    <p>Boshida faqat Tor yoqilgan. Kontaktga bir nechta ulanish yetib borsa, ilova ularni shu tartibda sinab koʻradi.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ulanish</th><th>Qayerda ishlaydi</th><th>Boshqalar nimani koʻra oladi</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Bir tarmoqda, hatto internetsiz ham</td><td>Tarmoqdagi boshqalar ilovadan foydalanayotganingizni koʻradi</td></tr>
+        <tr><td>Bluetooth</td><td>Bir necha metr ichida, Android 10 yoki undan yangisida</td><td>Yaqindagi odamlar kimdir ilovadan foydalanayotganini koʻradi</td></tr>
+        <tr><td>Toʻgʻridan-toʻgʻri IP</td><td>Agar kamida bir tomonga internetdan yetib borish mumkin boʻlsa</td><td>Kontaktingiz va oraliqdagi tarmoqlar ikkala IP manzilni ham koʻradi</td></tr>
+        <tr><td>Tor</td><td>Internet bor har qanday joyda</td><td>Tarmogʻingiz Tor’dan foydalanayotganingizni koʻradi</td></tr>
+        <tr><td>I2P</td><td>Internet bor har qanday joyda</td><td>Tarmogʻingiz va siz ulanadigan I2P routerlari I2P’dan foydalanayotganingizni koʻradi</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tor bloklangan joylarda ilova koʻpriklardan foydalanishi mumkin. Avtomatik koʻpriklar bilan u, Tor Browser kabi, mamlakatingizda qaysi koʻpriklar ishlashini Tor Project’ning Moat xizmatidan soʻraydi: obfs4, Snowflake, WebTunnel yoki meek. Soʻrov kontent yetkazib berish tarmogʻidagi saytga tashrif kabi niqoblanadi va Tor Project’gacha butun yoʻl davomida shifrlanadi. Agar koʻprikning biror turi bir necha daqiqa ichida ulanmasa, ilova keyingisini sinab koʻradi. Ichki obfs4 va Snowflake koʻpriklari hamda oʻz koʻprik qatorlaringiz ham ishlaydi. Hech bir koʻprik javob bermasa, u kutadi va hech qachon koʻpriksiz Tor’ga ulanmaydi.</p>
+    <p>I2P uchun boshqa ilova kerak emas: uning routeri shu ilova ichida ishlaydi. U IP manzilingizni I2P katalogida eʼlon qilmaydi va boshqalar uchun trafik tashimaydi.</p>
+    <h2>Kontakt kodlari</h2>
+    <p>Kontakt kodida ism, <code>tor:….onion</code> kabi turi koʻrsatilgan manzillar roʻyxati va ikkala ochiq kalitning SHA-256 barmoq izi boʻladi. Birgina ML-KEM kaliti bir kilobaytdan katta, bu esa QR kodni noqulay qilib qoʻyardi, shuning uchun kalitlar birinchi aloqada yuklab olinadi va foydalanishdan oldin barmoq izi boʻyicha tekshiriladi.</p>
+    <h2>Kontakt soʻrovlari</h2>
+    <p>Kodingizni qoʻshgan odam sizga oʻz ismi, manzillari, kalitlari va xohlasa qisqa xabar bilan soʻrov yuboradi. U siz uchun shifrlanadi va kalitlar unga tegishli ekanini isbotlaydi. Telefoningiz u yetib kelganini tasdiqlaydi va soʻrov saqlansa ham, eʼtiborsiz qoldirilsa ham, bloklansa ham bir xil javob beradi.</p>
+    <p>Bitta joʻnatuvchi kuniga uch marta, hammasi birgalikda esa soatiga oʻn marta soʻrov yuborishi mumkin, eng koʻpi bilan oʻttizta soʻrov kutishda turishi mumkin. Taklifnoma — bu cheklovlarni 24 soat ichida bir marta chetlab oʻtadigan tasodifiy tokenli kod. Taklifnomasiz soʻrovlarni oʻchirib qoʻyishingiz mumkin.</p>
+    <h2>Xabar yuborish</h2>
+    <ol>
+      <li>Xabar joʻnatuvchining telefonidagi shifrlangan navbatda saqlanadi.</li>
+      <li>Ilova qabul qiluvchiga ishlaydigan birinchi ulanish orqali ulanadi va bu ulanishni vaqtinchalik kalitlar bilan shifrlaydi.</li>
+      <li>Birinchi aloqada ilova qabul qiluvchining ochiq kalitlarini yuklab oladi va ularning barmoq izini tekshiradi. Joʻnatuvchi oʻzi kimligini aytishidan oldin qabul qiluvchi mos yopiq kalitlarga ega ekanini isbotlaydi.</li>
+      <li>Xabar ikkalasi oʻrtasidagi seansning navbatdagi kaliti bilan shifrlanadi va yuboriladi. Agar hali seans boʻlmasa yoki tomonlardan biri uni yoʻqotgan boʻlsa, shu yerda yangisi boshlanadi.</li>
+      <li>Qabul qiluvchining ilovasi uni deshifrlaydi, saqlaydi va tasdiqlaydi. Faqat shundan keyin u navbatdan chiqadi.</li>
+    </ol>
+    <h2>Fayl yuborish</h2>
+    <p>Joʻnatuvchining telefoni tasodifiy kalit bilan shifrlangan nusxa tayyorlaydi va uni kalit, nom va hajmni oʻz ichiga olgan xabarda taklif qiladi. Keyin qabul qiluvchining ilovasi faylni 64 KiB lik bloklarda oladi va har birini tekshiradi. Ulanish uzilsa, yetishmayotgan navbatdagi blokdan davom etadi. Matnli xabarlar bloklar orasida yetkaziladi.</p>
+    <p>Siz tanlagan hajmdan katta fayllar va tasdiqlanmagan kontaktlardan kelgan barcha fayllar faqat siz soʻraganingizda olinadi. Ikkala telefon ham fayllarni shifrlangan holda saqlaydi, faylni ochish esa uni diskka yozmasdan boʻlakma-boʻlak deshifrlaydi.</p>
+    <h2>Biror narsa oʻzgarganda yoki muvaffaqiyatsiz boʻlganda</h2>
+    <p>Oʻz manzillaringiz yoki rasmingiz oʻzgarganda kontaktlaringizga xuddi shu yoʻl bilan xabar beriladi. IP manzilingiz faqat siz ruxsat bergan kontaktlarga boradi.</p>
+    <p>Biror qadam muvaffaqiyatsiz boʻlsa, ilova qayta urinadi, avval bir necha soniyadan keyin, keyinroq esa har oʻn daqiqada. Siz qabul qilmagan odamlardan kelgan xabarlar rad etiladi.</p>

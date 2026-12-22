@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Nêrîna giştî",
+    "download.html": "Daxistin",
+    "app.html": "Sepan",
+    "architecture.html": "Çawa dixebite",
+    "security.html": "Ewlehî",
+    "roadmap.html": "Nexşeya rê",
+    "contact.html": "Têkilî"
+  },
+  "nav_label": "Sereke",
+  "language_label": "Ziman",
+  "skip": "Here naverokê",
+  "warning": "<strong>Beta ya ceribandinê, nehatiye kontrolkirin.</strong> Kesî ev nermalav, bi şîfrekirina wê re, serbixwe venekolaye. Heke ewlehiya te bi veşartinê ve girêdayî be, wê bi kar neyne.",
+  "translation_note": "Ev wergerek e. Heke ji guhertoya îngilîzî cuda be, guhertoya îngilîzî derbasdar e.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Nermalava azad di bin GPL, guhertoya 3 de: <a href=\"{repository}\">koda çavkanî</a>.<br>Bi Tor Project re ne girêdayî ye.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Têkilî û agahiyên hiqûqî</a> · <a href=\"privacy.html\">Siyaseta nepeniyê</a><br>Ev malper tu skrîptan naxebitîne, tu çerezan danane û tiştekî ji cihekî din bar nake.</p>",
+  "rings_title": "Peyamek di nav sê qatan de: tor, girêdana şîfrekirî û Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi an Bluetooth",
+  "phones": {
+    "chats": "Lîsteya sohbetan di Onion Messenger de, bi rêya Tor ve girêdayî",
+    "chat": "Sohbetek bi peyaman, belgeyek û wêneyek",
+    "connections": "Mîhengên girêdanê: Tor, I2P, IP ya rasterast, Bluetooth û Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger ji bo Android, dîmen: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Destpêk", "lead": "Bê hejmara telefonê, bê hesab. Navek bes e."},
+      {"title": "Axaftin", "lead": "Nivîs, wêne û pel heta 100 MB."},
+      {"title": "Heke telefona te bê girtin", "lead": "Parastin ji bo wê kêliyê ku kesekî din wê di destê xwe de digire."},
+      {"title": "Wê bike ya xwe", "lead": "Her vebijark dibêje ka ji bo nepeniya te tê çi wateyê."}
+    ],
+    "captions": {
+      "welcome": ["Bi xêr hatî", "Navekî hilbijêre, an profîleke ku te berê derxistibû têxe."],
+      "my-code": ["Koda min", "Koda xwe ya QR nîşanî têkiliyekê bide, an wek nivîs parve bike."],
+      "add-contact": ["Têkilî lê zêde bike", "Koda wî/wê bişopîne an pêve bike, û bi daxwaza xwe re çend gotinan bişîne."],
+      "requests": ["Daxwazên têkiliyê", "Qebûl bike, red bike an asteng bike. Heta tu qebûl nekî, kesê din tiştekî fêr nabe."],
+      "invitation": ["Vexwendin", "Kodek ku ji bo daxwazekê, di nav 24 saetan de, dixebite."],
+      "verify": ["Têkiliyê piştrast bike", "Hejmarekê li ser her du telefonan bide ber hev da ku tu bawer bî bi kê re diaxivî."],
+      "chats": ["Sohbet", "Têkiliyên te bi peyama wan a dawî, û li jor girêdanên ku tên bikaranîn."],
+      "chat": ["Sohbetek", "Her peyam nîşan dide ka li bendê ye an hatiye gihandin. Wêneyên ku tu distînî di sohbetê de xuya dibin."],
+      "send-file": ["Şandina pelekî", "Berî ku tiştek ji telefonê derkeve, sepan dibêje ka dê çi bê serê hûrguliyên veşartî."],
+      "open-file": ["Vekirina pelekî", "Heta tu nebêjî, tiştek di sepaneke din de nayê vekirin."],
+      "emoji": ["Emojî", "Wan ji qada peyamê hilbijêre. Li ser her telefonê wek hev xuya dikin, û tiştek nayê daxistin."],
+      "chats-dark": ["Rûkara tarî", "Li gorî mîhenga telefona te ye."],
+      "contact": ["Hûrguliyên têkiliyê", "Navê têkiliyê biguherîne, piştrast bike an rake."],
+      "disappearing": ["Peyamên windabûyî", "Ji bo her sohbetê bi têkiliyê re li hev tê kirin. Sohbetek dikare di bin kodekê de jî bê veşartin."],
+      "voice": ["Peyamên dengî", "Berî şandinê dengê xwe li ser telefonê biguherîne: jin, mêr, zarok, gir an robot. Pêşî guhdarî bike."],
+      "call": ["Bangên dengî", "Rasterast bo telefona din, bi rêya Tor jî. Di dema bangê de dengê te dikare bê guhertin."],
+      "video-call": ["Bangên vîdyoyî", "Kamera girtî dimîne heta tu wê vekî. Berî ku wêne ji telefonê derkeve, rû tên nixumandin."],
+      "privacy": ["Kilît û nepenî", "Şîfreya sepanê, PIN a acîl a ku her tiştî jê dibe, û dîmenên ekranê yên astengkirî."],
+      "disguise": ["Îkoneke veşartî", "Sepan dikare wek hesabker, not an sepana hewayê xuya bibe."],
+      "lock": ["Kilîtkirî", "Li ser ekrana kilîtê tiştek nabêje ka ev sepan çi ye."],
+      "settings": ["Mîheng", "Her tişt di menuyekê de, bi vebijarka niha li ser her têketinê."],
+      "connections": ["Girêdan", "Her yek dibêje ka çi eşkere dike. Di destpêkê de tenê Tor vekirî ye."],
+      "profile": ["Profîl", "Wêneyek bijarte, ku bi şîfrekirî ji têkiliyên te re tê şandin."],
+      "background": ["Xebitîna li paşxanê", "Çima divê sepan şiyar bimîne, û tu çawa destûrê didî."],
+      "data": ["Dane û daxistin", "Wêne, vîdyo û deng berî şandinê li ser telefonê tên piçûkkirin, û hûrguliyên wan ên veşartî tên rakirin."],
+      "check": ["Kontrola girêdanê", "Tiştê ku dibe peyaman rawestîne, ji tiştên ku telefon jixwe dizane. Ji bo kontrolê tiştek nayê şandin."],
+      "guide": ["Rêbera ewlehiyê", "Şîretên kurt ji bo kesên di xetereyê de, bê înternetê tên xwendin, bi yazdeh zimanan."],
+      "backup": ["Yedek", "Profîla xwe derxe pelekî ku bi şîfreyê parastî ye, û li ser telefoneke din têxe."],
+      "share-app": ["Sepanê parve bike", "Pelê sazkirinê bê înternetê bide, an rêya vê malperê nîşan bide."],
+      "calculator": ["Hesabkereke ku dixebite", "Dema veşartî be, sepan wek hesabkereke rastîn vedibe. Koda rast, paşê «=», sohbetên te vedike."],
+      "cover": ["Rûyan binixumîne", "Rû li ser telefonê tên dîtin û şêlû kirin; ji bo nixumandina tiştekî din tiliya xwe li ser bikişîne."],
+      "updates": ["Guhertoyên nû", "Heke tu bixwazî, sepan rojê carekê bi rêya Tor li wan digere. Tiştek nayê daxistin."],
+      "chats-arabic": ["Yazdeh ziman", "Erebî û Farisî ji rastê ber bi çepê ve tên xwendin."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: peyamnêra taybet a peer-to-peer bi rêya Tor",
+      "description": "Peyamnêreke taybet ji bo Android bê server, hesab an hejmarên telefonê. Peyam û pelên şîfrekirî bi rêya Tor, I2P an Bluetooth ji telefonê diçin telefonê."
+    },
+    "download.html": {
+      "title": "Beta ji bo Android dakêşe | Onion Messenger",
+      "description": "Beta ya Onion Messenger ji bo Android 8.0 an nûtir dakêşe, saz bike, û pelê bi SHA-256 û sertîfîkaya îmzeyê ya wê kontrol bike."
+    },
+    "app.html": {
+      "title": "Dîmenên ekranê û taybetmendî | Onion Messenger ji bo Android",
+      "description": "Onion Messenger ji bo Android bibîne: sohbet, şandina pelan, kodên QR yên têkiliyan, girêdanên Tor û I2P, yedeka şîfrekirî û yazdeh ziman."
+    },
+    "architecture.html": {
+      "title": "Peyamşandina peer-to-peer bi rêya Tor çawa dixebite | Onion Messenger",
+      "description": "Onion Messenger çawa peyam û pelan bê server di navbera du telefonan de digihîne, bi rêya Tor, I2P, Wi-Fi, Bluetooth an IP ya rasterast."
+    },
+    "security.html": {
+      "title": "Ewlehî: Double Ratchet bi ML-KEM-768 | Onion Messenger",
+      "description": "Onion Messenger çi diparêze û çi naparêze: Double Ratchet, X25519 bi ML-KEM-768 ya post-kuantûm, depoya şîfrekirî û sînorên naskirî."
+    },
+    "roadmap.html": {
+      "title": "Nexşeya rê | Onion Messenger",
+      "description": "Îro çi di Onion Messenger de dixebite, berî ku kes pê bawer bike divê çi bibe, û ji bo paşê çi hatiye plankirin."
+    },
+    "contact.html": {
+      "title": "Têkilî û agahiyên hiqûqî | Onion Messenger",
+      "description": "Bi Onion Search Engine LLC re, şirketa li pişt Onion Messenger, têkilî dayne, an qelsiyeke ewlehiyê ragihîne."
+    },
+    "privacy.html": {
+      "title": "Siyaseta nepeniyê | Onion Messenger",
+      "description": "Di Onion Messenger de ne server, ne hesab û ne jî şopîner hene. Çi li ser telefona te dimîne, yên din çi distînin û her destûr ji bo çi ye."
+    }
+  },
+  "not_found": {
+    "title": "Rûpel nehat dîtin | Onion Messenger",
+    "description": "Ev rûpel tune ye.",
+    "body": "\n    <div class=\"page-head\"><h1>Rûpel nehat dîtin</h1>\n    <p class=\"lead\">Li vê navnîşanê tiştek tune. Here <a href=\"index.html\">nêrîna giştî</a> an <a href=\"download.html\">rûpela daxistinê</a>.</p></div>\n"
+  }
+}

@@ -1,0 +1,55 @@
+
+    <h1>Samhail slándála</h1>
+    {warning}
+    <h2>Criptiúchán</h2>
+    <p>Criptítear gach nasc ina iomláine le heochracha sealadacha X25519 agus ML-KEM-768, rud a cheileann cé atá ag caint ar líonraí nach ndéanann é sin iad féin. Taobh istigh de, tá seisiún ag an mbeirt a oibríonn cosúil le Double Ratchet foilsithe Signal, scríofa ón tús don aip seo:</p>
+    <ul>
+      <li><strong>Tá a eochair AES-256-GCM féin ag gach teachtaireacht.</strong> Díorthaítear eochracha ón gceann roimhe agus scriostar iad ansin, mar sin ní osclaíonn seisiún cóipeáilte teachtaireachtaí a léadh níos luaithe.</li>
+      <li><strong>Tugann gach athrú treo eochracha nua.</strong> An té a chóipeáil seisiún, fágtar amuigh arís é tar éis malartú amháin.</li>
+      <li><strong>An dá chineál eochrach gach uair.</strong> Nuair a úsáideann an tsonraíocht X25519, meascann an aip seo ML-KEM-768 isteach freisin, chun seasamh in aghaidh ríomhairí candamacha na todhchaí.</li>
+    </ul>
+    <p>Tosaíonn seisiún le heochracha aonúsáide a dhéanann guthán an fhaighteora ar an toirt, in éineacht le heochracha fadtéarmacha an dá thaobh. Criptítear gach comhad lena eochair randamach féin, a thaistealaíonn taobh istigh de theachtaireacht.</p>
+    <h2>Cad atá cosanta</h2>
+    <ul>
+      <li>Thar Tor nó I2P, feiceann duine atá ag faire ar do líonra go n-úsáideann tú é, ach ní fheiceann sé cé leis a bhfuil tú ag caint ná cad a deir tú.</li>
+      <li>Fanann teachtaireachtaí taifeadta doléite mura mbristear X25519 agus ML-KEM-768 araon, fiú má ghoidtear eochracha fadtéarmacha an ghutháin níos déanaí.</li>
+      <li>Ní féidir le strainséir a bhfuil do chód aige ach iarratas a sheoladh, agus ní fhaigheann sé aon eolas go nglacann tú leis. Ní féidir leis ligean air gur duine de do theagmhálaithe é, mar níl a n-eochracha aige.</li>
+      <li>Ní íoslódáiltear ná ní thaispeántar comhaid agus pictiúir ó theagmhálaithe nár fhíoraigh tú riamh mura n-iarrann tú é.</li>
+      <li>Criptítear eochracha, teagmhálaithe, pictiúir, socruithe agus teachtaireachtaí faoi dhó ar an nguthán: faoi eochair a choinníonn Android Keystore, agus faoi eochair sonraí a chosnaíonn pasfhocal roghnach na haipe le Argon2id. Tar éis “Cuir faoi ghlas anois” nó atosú, ní féidir aon rud a léamh gan an pasfhocal.</li>
+      <li>Scriosann PIN éigeandála roghnach, a chlóscríobhtar in ionad an phasfhocail, gach rud san aip ag an am céanna agus fágann sé í mar a bheadh sí díreach suiteáilte. Is féidir an rud céanna a tharlú leis an iomarca pasfhocal mícheart as a chéile, má roghnaíonn tú teorainn.</li>
+      <li>Dúnann agus cuireann tíl scaoill sna mearshocruithe, agus aipeanna scaoill mar Ripple, an aip faoi ghlas ar an bpointe, nó, má roghnaíonn tú, cuireann siad faoi cheilt í nó scriosann siad gach rud. Is féidir an rud céanna a tharlú mura n-osclaítear an aip ar feadh na laethanta a roghnaíonn tú, tar éis teachtaireacht a scríobh tú roimh ré a sheoladh chuig teagmhálaithe roghnaithe.</li>
+      <li>Osclaíonn próifíl chlúdaigh, lena teagmhálaithe féin, le dara pasfhocal, don uair a chuirtear iallach ort an aip a oscailt.</li>
+      <li>Faoi cheilt mar áireamhán, nótaí nó aip aimsire, oibríonn an aip mar cheann acu sin, agus ní osclaíonn sí ach don chód ceart a chlóscríobhtar san áit cheart.</li>
+      <li>Iarrtar ar an méarchlár gan foghlaim ón méid a chlóscríobhann tú san aip, ionas nach gcríochnaíonn do chuid focal ina fhoclóir nó i scamall a dhéantóra.</li>
+      <li>Cuirtear bac ar ghabhálacha scáileáin agus ar an réamhamharc in aipeanna le déanaí, agus is féidir leis an aip a bheith le feiceáil ar an scáileán baile mar áireamhán, nótaí nó aip aimsire.</li>
+      <li>Is féidir le teachtaireachtaí imeacht ón dá ghuthán tar éis ama a socraíodh do gach comhrá, agus is féidir comhráite a cheilt faoi chód. Ní insíonn an aip riamh an bhfuil cód ceart.</li>
+      <li>Tugann an aip rabhadh nuair a thosaíonn teagmhálaí seisiún nua agus an seanseisiún fós in úsáid, rud a d'fhéadfadh a chiallú go bhfuil a n-eochracha ag duine eile.</li>
+      <li>Baintear an láthair, an t-am, an gléas agus sonraí ceilte eile as pictiúir sula seoltar iad. Má theipeann air sin, ní sheoltar an pictiúr.</li>
+      <li>Is féidir pictiúir a thógáil san aip, gan dul tríd an ngailearaí, agus aimsítear agus clúdaítear aghaidheanna ar an nguthán roimh sheoladh; is féidir aon rud eile a chlúdach de láimh.</li>
+      <li>Cailleann físeáin mar a thaifeadann gutháin iad (MP4, MOV, 3GP) an láthair, an gléas agus na dátaí freisin, agus caitear rianta amhail GPS amach. Mura féidir físeán a ghlanadh, fiafraíonn an aip sula seolann sí é mar atá.</li>
+      <li>Ní osclaítear comhaid a fhaightear in aip eile riamh uathu féin. Ní thaispeántar ach pictiúir, beag, sa chomhrá.</li>
+      <li>Ní deir fógraí ach gur tháinig teachtaireacht, mura roghnaíonn tú ainmneacha agus téacs a thaispeáint.</li>
+      <li>Criptítear próifíl easpórtáilte le AES-256-GCM faoi eochair a dhíorthaítear ó do phasfhocal le Argon2id, rud a fhágann buille faoi thuairim mall.</li>
+    </ul>
+    <h2>Cad nach bhfuil cosanta fós</h2>
+    <ul>
+      <li><strong>Eochracha fadtéarmacha goidte.</strong> Téann an ratchet i bhfeabhas ó sheisiún cóipeáilte, ach ní ón méid seo: an té a bhfuil eochracha fadtéarmacha gutháin aige, is féidir leis seisiúin nua a thosú in ainm an úinéara go dtí go gcuirtear próifíl nua ina háit. Tugann an aip rabhadh nuair a tharlaíonn sé sin agus seanseisiún in úsáid, ach ní féidir léi gadaí a aithint ó shuiteáil nua.</li>
+      <li><strong>Sonraí ceilte i gcomhaid eile.</strong> Seoltar físeáin eile, PDFanna, GIFanna agus doiciméid mar atá siad. Deir an aip é sin roimh sheoladh.</li>
+      <li><strong>Comhaid a osclaíonn nó a shábhálann tú.</strong> Is féidir leis an aip a n-osclaíonn tú comhad léi é a choinneáil, agus níl cóip shábháilte criptithe.</li>
+      <li><strong>Is féidir iarratais a phlúchadh.</strong> Is féidir le duine a bhfuil do chód aige líon ar bith seoltóirí a chumadh agus na teorainneacha a ídiú, rud a choisceann daoine eile ó iarraidh. Múch iarratais oscailte agus tabhair cuirí amach má tharlaíonn sé sin.</li>
+      <li><strong>Díchódaítear pictiúir ó theagmhálaithe fíoraithe nuair a thagann siad.</strong> D'fhéadfadh teagmhálaí locht i ndíchódóir pictiúr Android a úsáid i do choinne. Má shocraíonn tú íoslódálacha uathoibríocha ar “Riamh”, socraíonn tú féin do gach comhad.</li>
+      <li><strong>Is féidir aithris a dhéanamh ar ainmneacha agus ar phictiúir.</strong> Is féidir le teagmhálaí iad a athrú am ar bith, fiú go hainm agus pictiúr duine eile a bhfuil aithne agat air. Ní féidir méarlorg na heochrach a chóipeáil, agus fanann ainm a thugann tú féin do theagmhálaí.</li>
+      <li><strong>Stair do theachtaireachtaí.</strong> Fanann comhráite ar an nguthán go mbaineann tú an teagmhálaí, mura bhfuil teachtaireachtaí socraithe le himeacht. Fad is a ritheann an aip taobh thiar dá scáileán glais, tá a heochair sa chuimhne, mar sin is féidir le duine atá in ann cuimhne an ghutháin a léamh iad a léamh. Ní bhaineann ach “Cuir faoi ghlas anois” nó atosú an eochair.</li>
+      <li><strong>Níl aip faoi cheilt dofheicthe.</strong> Liostaíonn socruithe an chórais í fós faoina fíorainm, agus ní dhéanann an PIN éigeandála faic in aghaidh cóip a tógadh roimhe sin.</li>
+      <li><strong>Nochtann naisc eile níos mó ná Tor.</strong> Taispeánann Wi-Fi agus Bluetooth do dhaoine in aice láimhe go bhfuil an aip in úsáid. Taispeánann naisc dhíreacha do sheoladh IP do do theagmhálaí agus d'oibreoirí líonra. Ná húsáid ach Tor más baol duit é sin.</li>
+      <li><strong>Níl fíordheimhniú an tseoltóra iar-chandamach.</strong> D'fhéadfadh ríomhaire candamach sa todhchaí teachtaireachtaí a bhrionnú.</li>
+      <li><strong>Tá do stádas ar líne le feiceáil</strong> ag aon duine a bhfuil do sheoladh onion nó I2P ar eolas aige.</li>
+      <li><strong>Níl fad agus am na dteachtaireachtaí ceilte ach go páirteach.</strong> Ceileann stuáil an fad beacht, ach ní cheileann sí an bhfuil teachtaireacht fada ná cathain a seoladh í.</li>
+      <li><strong>Stóráiltear eochair do sheolta Tor gan an criptiúchán breise sin</strong>, mar caithfidh Tor í a léamh. Coinníonn Android í ó aipeanna eile. An té a fhaigheann greim uirthi, is féidir leis do sheoladh a ghlacadh, ach ní féidir leis do theachtaireachtaí a léamh ná ligean air gur tusa é.</li>
+      <li><strong>Níl próifíl easpórtáilte níos sábháilte ná a pasfhocal.</strong> Is féidir le duine ar bith a bhfuil an comhad agus an pasfhocal aige í a léamh agus gníomhú mar tusa.</li>
+      <li><strong>Is féidir le guthán comhréitithe</strong> gach rud is féidir leis an aip a thaispeáint a nochtadh.</li>
+      <li><strong>Is féidir le haip a tugadh ó lámh go lámh</strong> a bheith ina cóip athraithe mura dtagann sí díreach ó ghuthán a bhfuil muinín agat as. Cuir a teastas i gcomparáid leis an gceann ar an leathanach íoslódála.</li>
+    </ul>
+    <h2>Teagmhálaithe a chur leis go sábháilte</h2>
+    <p>Meastar teagmhálaí a bheith neamhfhíoraithe go dtí go seiceálann tú cé atá taobh thiar de na heochracha. Scan an cód díreach ó ghuthán an duine eile nuair atá sibh le chéile, nó cuir an uimhir shábháilteachta i gcomparáid duine le duine nó ar ghlao: an té atá in ann cód a athsholáthar ar an mbealach, is féidir leis an duine taobh thiar de a athsholáthar.</p>
+    <p>Má scanann tú cód le heochracha eile níos déanaí, nó má chuireann tú duine leis a úsáideann seoladh teagmhálaí fhíoraithe, tugann an aip rabhadh duit agus éiríonn an teagmhálaí neamhfhíoraithe arís.</p>

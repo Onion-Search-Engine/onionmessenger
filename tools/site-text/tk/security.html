@@ -1,0 +1,55 @@
+
+    <h1>Howpsuzlyk modeli</h1>
+    {warning}
+    <h2>Şifrleme</h2>
+    <p>Her birikme wagtlaýyn X25519 we ML-KEM-768 açarlary bilen tutuşlygyna şifrlenýär; bu, muny özleri etmeýän ulgamlarda kimiň gürleşýändigini gizleýär. Onuň içinde iki adamyň Signal-yň çap eden Double Ratchet-i ýaly işleýän, bu programma üçin noldan ýazylan sessiýasy bar:</p>
+    <ul>
+      <li><strong>Her hatyň öz AES-256-GCM açary bar.</strong> Açarlar öňküsinden döredilýär we soňra pozulýar, şonuň üçin göçürilen sessiýa öň okalan hatlary açmaýar.</li>
+      <li><strong>Ugruň her üýtgemegi täze açarlary getirýär.</strong> Sessiýany göçüren adam bir alyş-çalyşdan soň ýene daşarda galýar.</li>
+      <li><strong>Her gezek açarlaryň iki görnüşi hem.</strong> Spesifikasiýa X25519 ulanýan ýerinde bu programma geljekdäki kwant kompýuterlerine garşy durmak üçin ML-KEM-768-i hem goşýar.</li>
+    </ul>
+    <p>Sessiýa alyjynyň telefonynyň şol ýerde döredýän birgezeklik açarlary bilen, iki tarapyň uzak möhletli açarlary bilen bilelikde başlaýar. Her faýl özüniň tötänleýin açary bilen şifrlenýär, ol açar hatyň içinde ugradylýar.</p>
+    <h2>Näme goralýar</h2>
+    <ul>
+      <li>Tor ýa-da I2P arkaly ulgamyňyzy synlaýan adam ony ulanýandygyňyzy görýär, ýöne kim bilen gürleşýändigiňizi ýa-da näme aýdýandygyňyzy görmeýär.</li>
+      <li>Ýazga alnan hatlar, telefonyň uzak möhletli açarlary soňra ogurlansa-da, X25519 hem, ML-KEM-768 hem döwülmese okalmaýan bolup galýar.</li>
+      <li>Koduňyz bolan nätanyş adam diňe haýyş iberip biler we siz kabul edýänçäňiz hiç zat bilmeýär. Ol açarlary özünde bolmadyk kontaktlaryňyzyň biri bolup bilmeýär.</li>
+      <li>Tassyklamadyk kontaktlaryňyzdan gelýän faýllar we suratlar siz soramasaňyz hiç haçan ýüklenmeýär we görkezilmeýär.</li>
+      <li>Açarlar, kontaktlar, suratlar, sazlamalar we hatlar telefonda iki gezek şifrlenýär: Android Keystore-yň saklaýan açary bilen we islege bagly programma parolynyň Argon2id bilen goraýan maglumat açary bilen. “Häzir gulpla” ýa-da gaýtadan başlatmakdan soň parolsyz hiç zat okalmaýar.</li>
+      <li>Islege bagly gyssagly PIN parolyň ýerine ýazylanda programmadaky hemme zady derrew pozýar we ony täze gurnalan ýaly galdyrýar. Çäk belleseňiz, yzly-yzyna gaty köp nädogry parol hem şeýle edip biler.</li>
+      <li>Çalt sazlamalardaky howsala plitkasy we Ripple ýaly howsala programmalary programmany derrew ýapýar we gulplaýar ýa-da, saýlasaňyz, ony gizleýär ýa-da hemme zady pozýar. Saýlan günleriňizde programmany açmazlyk hem, öňünden ýazan hatyňyz saýlanan kontaktlara iberilenden soň, şeýle edip biler.</li>
+      <li>Öz kontaktlary bolan ýalançy profil, programmany açmaga mejbur edilen ýagdaýyňyz üçin ikinji parol bilen açylýar.</li>
+      <li>Kalkulýator, bellikler ýa-da howa maglumaty programmasy bolup gizlenen programma hakykatdan hem şeýle işleýär we diňe dogry ýerde ýazylan dogry kod bilen açylýar.</li>
+      <li>Klawiaturadan programmada ýazýan zatlaryňyzdan öwrenmezligi soralýar, şeýlelik bilen sözleriňiz onuň sözlügine ýa-da öndürijisiniň bulutyna düşmeýär.</li>
+      <li>Ekran suratlary we soňky programmalardaky deslapky görnüş bloklanýar, programma bolsa baş ekranda kalkulýator, bellikler ýa-da howa maglumaty programmasy bolup görünip biler.</li>
+      <li>Hatlar her söhbetdeşlik üçin ylalaşylan wagtdan soň iki telefondan hem ýitip biler, söhbetdeşlikler bolsa kodyň aňyrsynda gizlenip biler. Programma kodyň dogrudygyny hiç haçan aýtmaýar.</li>
+      <li>Kontakt köne sessiýa entek ulanylýarka täze sessiýa başlasa, programma duýduryş berýär; bu, başga biriniň onuň açarlaryna eýedigini aňladyp biler.</li>
+      <li>Ýerleşiş, wagt, enjam we beýleki gizlin maglumatlar suratlar iberilmezden öň aýrylýar. Bu şowsuz bolsa, surat iberilmeýär.</li>
+      <li>Suratlary galereýadan geçirmän programmanyň içinde düşürip bolýar, ýüzler bolsa ibermezden öň telefonda tapylýar we ýapylýar; başga islendik zady el bilen ýapyp bolýar.</li>
+      <li>Telefonlaryň ýazga alşy ýaly wideolar (MP4, MOV, 3GP) hem ýerleşişi, enjamy we senäni ýitirýär, GPS ýaly ýollar aýrylýar. Wideony arassalap bolmasa, programma ony bolşy ýaly ibermezden öň soraýar.</li>
+      <li>Alnan faýllar hiç haçan özbaşdak başga programmada açylmaýar. Söhbetdeşlikde diňe suratlar, kiçi görnüşde görkezilýär.</li>
+      <li>Bildirişler, atlary we teksti görkezmegi saýlamasaňyz, diňe hatyň gelendigini aýdýar.</li>
+      <li>Eksport edilen profil parolyňyzdan Argon2id bilen alnan açar bilen AES-256-GCM arkaly şifrlenýär, bu bolsa çaklamagy haýalladýar.</li>
+    </ul>
+    <h2>Entek näme goralmaýar</h2>
+    <ul>
+      <li><strong>Ogurlanan uzak möhletli açarlar.</strong> Ratchet göçürilen sessiýadan dikelýär, ýöne mundan däl: telefonyň uzak möhletli açarlary bolan adam profil çalşylýança eýesiniň adyndan täze sessiýalary başlap biler. Köne sessiýa ulanylýarka bu bolsa, programma duýduryş berýär, ýöne ogrudan täze gurnamany tapawutlandyryp bilmeýär.</li>
+      <li><strong>Beýleki faýllardaky gizlin maglumatlar.</strong> Beýleki wideolar, PDF-ler, GIF-ler we resminamalar bolşy ýaly iberilýär. Programma muny ibermezden öň aýdýar.</li>
+      <li><strong>Açýan ýa-da saklaýan faýllaryňyz.</strong> Faýly açýan programmaňyz ony saklap biler, saklanan nusga bolsa şifrlenmeýär.</li>
+      <li><strong>Haýyşlar bilen gark edilip bilner.</strong> Koduňyz bolan adam islän sanyndaky iberijini oýlap tapyp, çäklendirmeleri tükedip biler, bu bolsa beýlekileriň haýyş ibermegine päsgel berýär. Şeýle bolsa, açyk haýyşlary öçüriň we çakylyklar paýlaň.</li>
+      <li><strong>Tassyklanan kontaktlardan gelýän suratlar gelen badyna dekodlanýar.</strong> Android-iň surat dekoderindäki kemçiligi kontakt size garşy ulanyp biler. Awtomatik ýüklemeleri “Hiç haçan” diýip bellemek her faýl üçin özüňize karar bermäge mümkinçilik berýär.</li>
+      <li><strong>Atlary we suratlary göçürip bolýar.</strong> Kontakt özüniňkileri islendik wagt, hatda tanaýan başga biriňiziňkä hem üýtgedip biler. Açaryň barmak yzyny göçürip bolmaýar we kontakta özüňiziň beren adyňyz galýar.</li>
+      <li><strong>Hat taryhyňyz.</strong> Hatlar ýitmäge bellenmedik bolsa, söhbetdeşlikler siz kontakty aýyrýançaňyz telefonda galýar. Programma öz gulp ekranynyň aňyrsynda işleýärkä, onuň açary ýatda bolýar, şonuň üçin telefonyň ýadyny okap bilýän adam olary okap biler. Açary diňe “Häzir gulpla” ýa-da gaýtadan başlatmak aýyrýar.</li>
+      <li><strong>Gizlenen programma görünmeýän däl.</strong> Ulgam sazlamalary ony henizem hakyky ady bilen görkezýär we gyssagly PIN öň alnan nusga garşy hiç zat etmeýär.</li>
+      <li><strong>Beýleki birikmeler Tor-dan köp zady açýar.</strong> Wi-Fi we Bluetooth golaýdaky adamlara programmanyň ulanylýandygyny görkezýär. Gönüden-göni birikmeler IP salgyňyzy kontaktyňyza we ulgam operatorlaryna görkezýär. Bu siziň üçin howp bolsa, diňe Tor ulanyň.</li>
+      <li><strong>Iberijiniň şahsyýetini tassyklamak kwantdan soňky däl.</strong> Geljekdäki kwant kompýuteri hatlary galplaşdyryp biler.</li>
+      <li><strong>Onlaýn ýagdaýyňyz görünýär</strong>: onion ýa-da I2P salgyňyzy bilýän islendik adam ony görüp biler.</li>
+      <li><strong>Hatyň uzynlygy we wagty diňe bölekleýin gizlenýär.</strong> Doldurma (padding) takyk uzynlygy gizleýär, ýöne hatyň uzyndygyny ýa-da haçan iberilendigini gizlemeýär.</li>
+      <li><strong>Tor salgyňyzyň açary şol goşmaça şifrlemesiz saklanýar</strong>, sebäbi Tor ony okamaly. Android ony beýleki programmalardan uzakda saklaýar. Ony eýelän adam salgyňyzy ele geçirip biler, ýöne hatlaryňyzy okap ýa-da siz bolup bilmeýär.</li>
+      <li><strong>Eksport edilen profil diňe paroly ýaly howpsuzdyr.</strong> Faýly we paroly bolan islendik adam ony okap we siziň adyňyzdan hereket edip biler.</li>
+      <li><strong>Döwülen telefon</strong> programmanyň görkezip bilýän ähli zadyny açyp biler.</li>
+      <li><strong>Elden-ele berlen programma</strong>, ynanýan telefonyňyzdan gönüden-göni gelmeýän bolsa, üýtgedilen nusga bolup biler. Onuň sertifikatyny ýükläp almak sahypasyndaky bilen deňeşdiriň.</li>
+    </ul>
+    <h2>Kontaktlary howpsuz goşmak</h2>
+    <p>Açarlaryň aňyrsynda kimiň durandygyny barlaýançaňyz kontakt tassyklanmadyk hasaplanýar. Bile bolanyňyzda kody gönüden-göni onuň telefonyndan skanirläň ýa-da howpsuzlyk belgisini ýüzbe-ýüz ýa-da jaň wagtynda deňeşdiriň: ýolda kody çalşyp bilýän adam onuň aňyrsyndaky adamy hem çalşyp biler.</p>
+    <p>Soňra başga açarly kody skanirleseňiz ýa-da tassyklanan kontaktyň salgysyny ulanýan birini goşsaňyz, programma size duýduryş berýär we kontakt ýene tassyklanmadyk bolýar.</p>

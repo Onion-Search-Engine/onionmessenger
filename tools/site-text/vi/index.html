@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Tin nhắn riêng tư, đi thẳng từ điện thoại đến điện thoại</h1>
+          <p>Onion Messenger là ứng dụng nhắn tin ngang hàng (peer-to-peer) cho Android. Văn bản, ảnh và tệp đi qua Tor thẳng đến người kia. Không có máy chủ ở giữa, không số điện thoại, không tài khoản.</p>
+          <p class="actions"><a class="button" href="download.html">Tải bản beta</a> <a class="button" href="{play}">Tải trên Google Play</a> <a class="quiet" href="app.html">Xem ứng dụng</a> <a class="quiet" href="security.html">Cách ứng dụng bảo vệ bạn</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Như mọi ứng dụng nhắn tin, nhưng không có bên trung gian</h2>
+        <p class="lead">Hầu hết ứng dụng giao tin nhắn của bạn cho máy chủ của một công ty. Ở đây hai điện thoại tự tìm thấy nhau và nói chuyện trực tiếp. Nếu liên hệ của bạn đang ngoại tuyến, tin nhắn chờ trên điện thoại của bạn và được gửi đi khi họ trở lại.</p>
+        <p>Ứng dụng là phần mềm tự do, với <a href="{repository}">mã nguồn trên GitHub</a>. Ứng dụng có mười một ngôn ngữ: tiếng Anh, tiếng Đức, tiếng Pháp, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Nga, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Ả Rập và tiếng Ba Tư. Các bản dịch vẫn cần người bản ngữ xem lại.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Ứng dụng làm được gì</h2>
+      <dl class="features">
+        <div><dt>Giấu nơi bạn ở</dt><dd>Qua Tor, không bên nào biết địa chỉ IP của bên kia. Cầu nối giúp ích ở nơi Tor bị chặn, và I2P mang lại một con đường thứ hai.</dd></div>
+        <div><dt>Hoạt động không cần internet</dt><dd>Các điện thoại trên cùng một mạng Wi-Fi, hoặc trong phạm vi vài mét qua Bluetooth, có thể nói chuyện trực tiếp.</dd></div>
+        <div><dt>Mã hóa bằng hai phương pháp cùng lúc</dt><dd>X25519 và ML-KEM-768 hậu lượng tử hoạt động cùng nhau. Kẻ tấn công phải phá được cả hai mới đọc được một tin nhắn.</dd></div>
+        <div><dt>Liên tục đổi khóa</dt><dd>Double Ratchet cho mỗi tin nhắn một khóa riêng, nên một khóa bị sao chép không mở được phần còn lại của cuộc trò chuyện.</dd></div>
+        <div><dt>Gửi mọi loại tệp</dt><dd>Đến 100 MB, được mã hóa, và tiếp tục nếu kết nối bị ngắt. Vị trí và các chi tiết ẩn khác được xóa khỏi ảnh trước.</dd></div>
+        <div><dt>Gọi thoại và gọi video</dt><dd>Thẳng tới điện thoại bên kia, qua cả Tor. Bạn có thể đổi giọng, và khuôn mặt được che ngay khi đang quay.</dd></div>
+        <div><dt>Cho bạn kiểm tra đó là ai</dt><dd>Bạn thêm người khác bằng mã QR chứa dấu vân tay các khóa của họ. Một mã số an toàn, giống nhau trên cả hai điện thoại, xác nhận rằng không có ai ở giữa.</dd></div>
+        <div><dt>Giữ người lạ ở ngoài cửa</dt><dd>Người mới gửi yêu cầu và không biết gì cho đến khi bạn chấp nhận. Nếu muốn, chỉ cho phép những người bạn đã mời, và chặn bất kỳ ai vĩnh viễn.</dd></div>
+        <div><dt>Hồ sơ vẫn là của bạn</dt><dd>Xuất nó ra một tệp được mã hóa và tiếp tục sau khi cài lại hoặc trên điện thoại mới, với cùng các liên hệ và địa chỉ.</dd></div>
+        <div><dt>Kết nối trực tiếp nếu bạn yêu cầu</dt><dd>Kết nối trực tiếp nhanh hơn nhưng để lộ địa chỉ IP của bạn. Chúng bị tắt cho đến khi bạn cho phép, từng liên hệ một.</dd></div>
+        <div><dt>Truyền từ tay người này sang tay người khác</dt><dd>Ở nơi trang web bị chặn, điện thoại của một người bạn có thể gửi ứng dụng cho bạn mà không cần internet, bằng Quick Share hoặc Bluetooth.</dd></div>
+        <div><dt>Giữ im lặng</dt><dd>Thông báo chỉ cho biết có tin nhắn đến, trừ khi bạn chọn hiển thị tên và nội dung.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Ba bước đến tin nhắn đầu tiên</h2>
+        <ol class="steps">
+          <li><strong>Chọn một cái tên.</strong> Ứng dụng tạo các khóa của bạn và địa chỉ onion riêng của bạn ngay trên điện thoại.</li>
+          <li><strong>Chia sẻ mã của bạn.</strong> Người kia quét nó, và bạn chấp nhận yêu cầu của họ. Không ai có thể nhắn cho bạn trước đó.</li>
+          <li><strong>Viết.</strong> Ứng dụng chọn một kết nối đang hoạt động, mã hóa tin nhắn và gửi nó đi.</li>
+        </ol>
+        <p><a href="architecture.html">Theo dõi chi tiết hành trình của một tin nhắn</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Câu hỏi</h2>
+      <div class="faq">
+        <details open><summary>Cả hai điện thoại có phải trực tuyến không?</summary><p>Có, cùng một lúc, vì không có máy chủ nào giữ tin nhắn. Kết nối qua Tor có thể mất từ vài giây đến vài phút. Ứng dụng giữ kết nối trong nền, việc này tốn một ít pin.</p></details>
+        <details><summary>Vì sao tin nhắn đến muộn khi tắt màn hình?</summary><p>Có lẽ điện thoại của bạn đã cho ứng dụng ngủ để tiết kiệm pin. Mở Cài đặt, “Chạy trong nền”, và cho phép ứng dụng luôn thức. Trên điện thoại Samsung, hãy thêm nó vào các ứng dụng không bao giờ ngủ, trong mục giới hạn sử dụng nền của cài đặt pin.</p></details>
+        <details><summary>Tôi có cần ứng dụng khác cho Tor hoặc I2P không?</summary><p>Không. Cả hai đều được tích hợp sẵn. Ở nơi Tor bị chặn, hãy chọn cầu nối tự động trong cài đặt: ứng dụng hỏi Tor Project những cầu nối nào hoạt động ở nước bạn, và báo cho bạn trên danh sách trò chuyện khi Tor không kết nối được. Bạn cũng có thể chọn obfs4 hoặc Snowflake, hoặc nhập cầu nối của riêng bạn.</p></details>
+        <details><summary>Tôi có thể tải về không?</summary><p>Có, dưới dạng bản beta thử nghiệm cho Android 8.0 trở lên. <a href="download.html">Trang tải về</a> giải thích cách cài đặt, và <a href="roadmap.html">lộ trình</a> liệt kê những gì còn thiếu. Ứng dụng là phần mềm tự do theo GNU General Public License, phiên bản 3.</p></details>
+        <details><summary>Tôi có thể dựa vào nó nếu việc giữ bí mật là sống còn không?</summary><p>Không. Đến nay chưa có ai độc lập xem xét nó. <a href="security.html">Trang bảo mật</a> cho biết những gì được bảo vệ và những gì không.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,45 @@
+
+    <h1>Kaip tai veikia</h1>
+    <p class="lead">Programėlė sudaryta iš sluoksnių. Tik žemiausias žino apie tinklą, todėl kitus tinklus galima pridėti nekeičiant šifravimo, kontaktų ar sąsajos.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Sluoksnis</th><th>Ką jis daro</th></tr></thead>
+      <tbody>
+        <tr><td>Sąsaja</td><td>Profilis, kontaktai, QR kodai ir pokalbiai</td></tr>
+        <tr><td>Susirašinėjimas</td><td>Įtraukia į eilę, šifruoja, siunčia, bando iš naujo, gauna ir saugo žinutes bei failus</td></tr>
+        <tr><td>Šifravimas</td><td>Tapatybės raktai, šifruoti ryšiai ir Double Ratchet sesija su kiekvienu kontaktu</td></tr>
+        <tr><td>Perdavimas</td><td>Perkelia baitus tarp dviejų įrenginių: Tor, I2P, Wi-Fi, Bluetooth arba tiesioginis IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Ryšiai</h2>
+    <p>Iš pradžių įjungtas tik Tor. Kai kontaktą pasiekia keli ryšiai, programėlė bando juos tokia tvarka.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ryšys</th><th>Kur jis veikia</th><th>Ką gali matyti kiti</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Tame pačiame tinkle, net be interneto</td><td>Kiti tinkle mato, kad naudojate programėlę</td></tr>
+        <tr><td>Bluetooth</td><td>Kelių metrų atstumu, Android 10 ar naujesnėje</td><td>Netoliese esantys žmonės mato, kad kažkas naudoja programėlę</td></tr>
+        <tr><td>Tiesioginis IP</td><td>Jei bent viena pusė pasiekiama iš interneto</td><td>Jūsų kontaktas ir tarpiniai tinklai mato abu IP adresus</td></tr>
+        <tr><td>Tor</td><td>Bet kur, kur yra internetas</td><td>Jūsų tinklas mato, kad naudojate Tor</td></tr>
+        <tr><td>I2P</td><td>Bet kur, kur yra internetas</td><td>Jūsų tinklas ir I2P maršrutizatoriai, prie kurių jungiatės, mato, kad naudojate I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Kur Tor užblokuotas, programėlė gali naudoti tiltus. Su automatiniais tiltais ji, kaip ir Tor Browser, klausia Tor Project Moat paslaugos, kurie tiltai veikia jūsų šalyje: obfs4, Snowflake, WebTunnel ar meek. Užklausa užmaskuojama kaip apsilankymas turinio pristatymo tinklo svetainėje ir šifruojama visą kelią iki Tor Project. Jei kokio nors tipo tiltas neprisijungia per kelias minutes, programėlė bando kitą. Veikia ir įtaisyti obfs4 bei Snowflake tiltai, taip pat jūsų pačių tiltų eilutės. Jei neatsako nė vienas tiltas, programėlė laukia ir niekada nesijungia prie Tor be tilto.</p>
+    <p>I2P nereikia kitos programėlės: jo maršrutizatorius veikia šios programėlės viduje. Jis neskelbia jūsų IP adreso I2P kataloge ir neperduoda kitų srauto.</p>
+    <h2>Kontaktų kodai</h2>
+    <p>Kontakto kode yra vardas, adresų su nurodytu tipu sąrašas, pavyzdžiui, <code>tor:….onion</code>, ir abiejų viešųjų raktų SHA-256 kontrolinis kodas. Vien ML-KEM raktas viršija kilobaitą, todėl QR kodas būtų nepatogus, tad raktai atsisiunčiami pirmojo kontakto metu ir prieš naudojant patikrinami pagal kontrolinį kodą.</p>
+    <h2>Kontaktų užklausos</h2>
+    <p>Kas prideda jūsų kodą, siunčia jums užklausą su savo vardu, adresais, raktais ir, jei nori, trumpa žinute. Ji užšifruota jums ir įrodo, kad raktai yra jo. Jūsų telefonas patvirtina, kad ji gauta, ir pateikia tą patį atsakymą, nesvarbu, ar užklausa išsaugoma, ignoruojama, ar užblokuojama.</p>
+    <p>Vienas siuntėjas gali siųsti užklausą tris kartus per dieną, o visi kartu – dešimt kartų per valandą, ir laukti gali ne daugiau kaip trisdešimt. Pakvietimas – tai kodas su atsitiktiniu žetonu, kuris vieną kartą per 24 valandas apeina šiuos apribojimus. Užklausas be pakvietimo galite išjungti.</p>
+    <h2>Žinutės siuntimas</h2>
+    <ol>
+      <li>Žinutė išsaugoma šifruotoje eilėje siuntėjo telefone.</li>
+      <li>Programėlė prisijungia prie gavėjo per pirmą veikiantį ryšį ir užšifruoja tą ryšį laikinais raktais.</li>
+      <li>Pirmojo kontakto metu programėlė atsisiunčia gavėjo viešuosius raktus ir patikrina jų kontrolinį kodą. Gavėjas įrodo, kad turi atitinkamus privačiuosius raktus, prieš siuntėjui pasakant, kas jis yra.</li>
+      <li>Žinutė užšifruojama kitu jų dviejų sesijos raktu ir išsiunčiama. Jei sesijos dar nėra arba viena pusė ją prarado, čia pradedama nauja.</li>
+      <li>Gavėjo programėlė ją iššifruoja, išsaugo ir patvirtina. Tik tada ji pašalinama iš eilės.</li>
+    </ol>
+    <h2>Failo siuntimas</h2>
+    <p>Siuntėjo telefonas padaro šifruotą kopiją atsitiktiniu raktu ir pasiūlo ją žinutėje, kurioje yra raktas, pavadinimas ir dydis. Tada gavėjo programėlė parsisiunčia failą 64 KiB blokais ir patikrina kiekvieną. Jei ryšys nutrūksta, ji tęsia nuo kito trūkstamo bloko. Tekstinės žinutės pristatomos tarp blokų.</p>
+    <p>Failai, didesni už jūsų pasirinktą dydį, ir visi failai iš nepatvirtintų kontaktų parsisiunčiami tik jums paprašius. Abu telefonai failus saugo šifruotus, o atidarant failą jis iššifruojamas dalimis, neįrašant jo į diską.</p>
+    <h2>Kai kas nors pasikeičia ar nepavyksta</h2>
+    <p>Kai pasikeičia jūsų pačių adresai ar nuotrauka, jūsų kontaktams apie tai pranešama tokiu pačiu būdu. Jūsų IP adresas pasiekia tik tuos kontaktus, kuriems tai leidžiate.</p>
+    <p>Jei kuris nors žingsnis nepavyksta, programėlė bando iš naujo – iš pradžių po kelių sekundžių, vėliau kas dešimt minučių. Žinutės iš žmonių, kurių nepriėmėte, atmetamos.</p>

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Privāti ziņojumi tieši no tālruņa uz tālruni</h1>
+          <p>Onion Messenger ir vienādranga (peer-to-peer) ziņojumapmaiņas lietotne Android ierīcēm. Teksts, attēli un faili caur Tor ceļo tieši pie otra cilvēka. Nav starpnieka servera, nav tālruņa numura, nav konta.</p>
+          <p class="actions"><a class="button" href="download.html">Iegūt beta versiju</a> <a class="button" href="{play}">Iegūt Google Play</a> <a class="quiet" href="app.html">Apskatīt lietotni</a> <a class="quiet" href="security.html">Kā tā jūs aizsargā</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Kā jebkura ziņojumapmaiņas lietotne, tikai bez starpnieka</h2>
+        <p class="lead">Lielākā daļa lietotņu jūsu ziņojumus nodod uzņēmuma serverim. Šeit abi tālruņi atrod viens otru un sazinās tieši. Ja jūsu kontakts nav tiešsaistē, ziņojums gaida jūsu tālrunī un tiek nosūtīts, kad viņš atgriežas.</p>
+        <p>Lietotne ir brīvā programmatūra, tās <a href="{repository}">pirmkods ir GitHub</a>. Tā pieejama vienpadsmit valodās: angļu, vācu, franču, spāņu, portugāļu, krievu, ķīniešu, korejiešu, japāņu, arābu un persiešu. Tulkojumi vēl jāpārskata dzimtās valodas runātājiem.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Ko tā dara</h2>
+      <dl class="features">
+        <div><dt>Slēpj, kur jūs atrodaties</dt><dd>Caur Tor neviena puse neuzzina otras IP adresi. Tilti palīdz tur, kur Tor ir bloķēts, un I2P piedāvā otru ceļu.</dd></div>
+        <div><dt>Darbojas bez interneta</dt><dd>Tālruņi vienā Wi-Fi tīklā vai dažu metru attālumā caur Bluetooth var sazināties tieši.</dd></div>
+        <div><dt>Šifrē ar divām metodēm vienlaikus</dt><dd>X25519 un postkvantu ML-KEM-768 darbojas kopā. Lai izlasītu ziņojumu, uzbrucējam jāuzlauž abas.</dd></div>
+        <div><dt>Visu laiku maina atslēgas</dt><dd>Double Ratchet katram ziņojumam piešķir savu atslēgu, tāpēc nokopēta atslēga neatver pārējo sarunu.</dd></div>
+        <div><dt>Sūta jebkāda veida failus</dt><dd>Līdz 100 MB, šifrētus, un sūtīšana turpinās, ja savienojums pārtrūkst. No attēliem vispirms tiek noņemta atrašanās vieta un citi slēptie dati.</dd></div>
+        <div><dt>Balss un video zvani</dt><dd>Tieši uz otru tālruni, arī caur Tor. Varat mainīt savu balsi, un sejas tiek aizsegtas filmēšanas laikā.</dd></div>
+        <div><dt>Ļauj pārbaudīt, kas tas ir</dt><dd>Cilvēkus jūs pievienojat ar QR kodu, kurā ir viņu atslēgu pirkstu nospiedums. Drošības numurs, kas abos tālruņos ir vienāds, apstiprina, ka starp jums neviena nav.</dd></div>
+        <div><dt>Svešiniekus tur aiz durvīm</dt><dd>Jauni cilvēki sūta pieprasījumu un neko neuzzina, kamēr jūs to nepieņemat. Ja vēlaties, ielaidiet tikai tos, kurus esat uzaicinājuši, un bloķējiet jebkuru uz visiem laikiem.</dd></div>
+        <div><dt>Jūsu profils paliek jūsu</dt><dd>Eksportējiet to šifrētā failā un turpiniet pēc atkārtotas instalēšanas vai jaunā tālrunī ar tiem pašiem kontaktiem un adresi.</dd></div>
+        <div><dt>Savienojas tieši, ja to lūdzat</dt><dd>Tiešie savienojumi ir ātrāki, bet atklāj jūsu IP adresi. Tie ir izslēgti, līdz jūs tos atļaujat, katram kontaktam atsevišķi.</dd></div>
+        <div><dt>Ceļo no rokas rokā</dt><dd>Kur vietne ir bloķēta, drauga tālrunis var nosūtīt jums lietotni bez interneta, ar Quick Share vai Bluetooth.</dd></div>
+        <div><dt>Ievēro klusumu</dt><dd>Paziņojumi tikai pasaka, ka ir pienācis ziņojums, ja vien neizvēlaties rādīt vārdus un tekstu.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Trīs soļi līdz pirmajam ziņojumam</h2>
+        <ol class="steps">
+          <li><strong>Izvēlieties vārdu.</strong> Lietotne tālrunī izveido jūsu atslēgas un jūsu pašu onion adresi.</li>
+          <li><strong>Kopīgojiet savu kodu.</strong> Otrs cilvēks to noskenē, un jūs pieņemat viņa pieprasījumu. Pirms tam neviens nevar jums rakstīt.</li>
+          <li><strong>Rakstiet.</strong> Lietotne izvēlas strādājošu savienojumu, šifrē ziņojumu un to piegādā.</li>
+        </ol>
+        <p><a href="architecture.html">Sekojiet ziņojuma ceļam sīkāk</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Jautājumi</h2>
+      <div class="faq">
+        <details open><summary>Vai abiem tālruņiem jābūt tiešsaistē?</summary><p>Jā, vienlaikus, jo neviens serveris ziņojumu neglabā. Savienošanās caur Tor var aizņemt no dažām sekundēm līdz pāris minūtēm. Lietotne paliek savienota fonā, kas patērē nedaudz akumulatora.</p></details>
+        <details><summary>Kāpēc ziņojumi pienāk ar nokavēšanos, kad ekrāns ir izslēgts?</summary><p>Jūsu tālrunis, visticamāk, ir iemidzinājis lietotni, lai taupītu akumulatoru. Atveriet Iestatījumus, „Darbība fonā”, un atļaujiet lietotnei palikt aktīvai. Samsung tālruņos arī pievienojiet to lietotnēm, kas nekad neiemieg, akumulatora iestatījumu fona lietojuma ierobežojumos.</p></details>
+        <details><summary>Vai man vajag citu lietotni Tor vai I2P?</summary><p>Nē. Abi ir iebūvēti. Kur Tor ir bloķēts, iestatījumos izvēlieties automātiskos tiltus: lietotne jautā Tor Project, kuri no tiem darbojas jūsu valstī, un sarunu sarakstā paziņo, kad Tor nevar savienoties. Varat arī izvēlēties obfs4 vai Snowflake vai ievadīt savus.</p></details>
+        <details><summary>Vai varu to lejupielādēt?</summary><p>Jā, kā eksperimentālu beta versiju Android 8.0 vai jaunākai. <a href="download.html">Lejupielādes lapā</a> paskaidrots, kā to instalēt, bet <a href="roadmap.html">plānos</a> uzskaitīts, kas vēl trūkst. Lietotne ir brīvā programmatūra saskaņā ar GNU General Public License 3. versiju.</p></details>
+        <details><summary>Vai varu uz to paļauties, ja slepenība ir izšķiroša?</summary><p>Nē. Līdz šim neviens neatkarīgs to nav pārbaudījis. <a href="security.html">Drošības lapā</a> norādīts, kas ir aizsargāts un kas nav.</p></details>
+      </div>
+    </section>

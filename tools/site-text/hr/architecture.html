@@ -1,0 +1,45 @@
+
+    <h1>Kako radi</h1>
+    <p class="lead">Aplikacija je izgrađena u slojevima. Samo najniži zna za mrežu, pa se mogu dodati druge mreže bez mijenjanja šifriranja, kontakata ili sučelja.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Sloj</th><th>Što radi</th></tr></thead>
+      <tbody>
+        <tr><td>Sučelje</td><td>Profil, kontakti, QR kodovi i chat</td></tr>
+        <tr><td>Messenger</td><td>Stavlja u red čekanja, šifrira, šalje, ponavlja, prima i pohranjuje poruke i datoteke</td></tr>
+        <tr><td>Šifriranje</td><td>Ključevi identiteta, šifrirane veze i sesija Double Ratchet sa svakim kontaktom</td></tr>
+        <tr><td>Prijenos</td><td>Prenosi bajtove između dva uređaja: Tor, I2P, Wi-Fi, Bluetooth ili izravni IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Veze</h2>
+    <p>Na početku je uključen samo Tor. Kad do kontakta vodi više veza, aplikacija ih isprobava ovim redoslijedom.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Veza</th><th>Gdje radi</th><th>Što drugi mogu vidjeti</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Na istoj mreži, čak i bez interneta</td><td>Drugi na mreži vide da koristite aplikaciju</td></tr>
+        <tr><td>Bluetooth</td><td>Na nekoliko metara, na Androidu 10 ili novijem</td><td>Ljudi u blizini vide da netko koristi aplikaciju</td></tr>
+        <tr><td>Izravni IP</td><td>Ako je barem jedna strana dostupna s interneta</td><td>Vaš kontakt i mreže između vas vide obje IP adrese</td></tr>
+        <tr><td>Tor</td><td>Svugdje gdje ima interneta</td><td>Vaša mreža vidi da koristite Tor</td></tr>
+        <tr><td>I2P</td><td>Svugdje gdje ima interneta</td><td>Vaša mreža i I2P usmjerivači s kojima se povezujete vide da koristite I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Gdje je Tor blokiran, aplikacija može koristiti mostove. S automatskim mostovima, kao i Tor Browser, pita uslugu Moat organizacije Tor Project koji mostovi rade u vašoj zemlji: obfs4, Snowflake, WebTunnel ili meek. Zahtjev je prerušen u posjet stranici na mreži za isporuku sadržaja i šifriran sve do Tor Projecta. Ako se neka vrsta mosta ne poveže u nekoliko minuta, aplikacija pokušava sljedeću. Rade i ugrađeni mostovi obfs4 i Snowflake te vaši vlastiti retci mostova. Ako nijedan most ne odgovori, aplikacija čeka i nikad se ne povezuje s Torom bez mosta.</p>
+    <p>I2P ne treba drugu aplikaciju: njegov usmjerivač radi unutar ove. Ne objavljuje vašu IP adresu u I2P imeniku i ne prenosi promet za druge.</p>
+    <h2>Kodovi kontakata</h2>
+    <p>Kod kontakta sadrži ime, popis adresa s oznakom vrste, kao što je <code>tor:….onion</code>, i SHA-256 otisak obaju javnih ključeva. Već sam ML-KEM ključ ima više od kilobajta, što bi dalo nespretan QR kod, pa se ključevi preuzimaju pri prvom kontaktu i prije upotrebe provjeravaju prema otisku.</p>
+    <h2>Zahtjevi za kontakt</h2>
+    <p>Tko doda vaš kod, šalje vam zahtjev sa svojim imenom, adresama, ključevima i, ako želi, kratkom porukom. Šifriran je za vas i dokazuje da su ključevi pošiljateljevi. Vaš telefon potvrđuje da je stigao i daje isti odgovor bez obzira na to je li zahtjev zadržan, zanemaren ili blokiran.</p>
+    <p>Jedan pošiljatelj može tražiti tri puta dnevno, a svi zajedno deset puta na sat, s najviše trideset na čekanju. Pozivnica je kod s nasumičnim tokenom koji jednom zaobilazi ta ograničenja, unutar 24 sata. Zahtjeve bez pozivnice možete isključiti.</p>
+    <h2>Slanje poruke</h2>
+    <ol>
+      <li>Poruka se sprema u šifrirani red čekanja na telefonu pošiljatelja.</li>
+      <li>Aplikacija se povezuje s primateljem prvom vezom koja radi i tu vezu šifrira privremenim ključevima.</li>
+      <li>Pri prvom kontaktu aplikacija preuzima primateljeve javne ključeve i provjerava njihov otisak. Primatelj dokazuje da ima odgovarajuće privatne ključeve prije nego što pošiljatelj kaže tko je.</li>
+      <li>Poruka se šifrira sljedećim ključem sesije između njih dvoje i šalje. Ako sesija još ne postoji ili ju je jedna strana izgubila, ovdje počinje nova.</li>
+      <li>Primateljeva aplikacija je dešifrira, sprema i potvrđuje. Tek tada ona napušta red čekanja.</li>
+    </ol>
+    <h2>Slanje datoteke</h2>
+    <p>Pošiljateljev telefon izrađuje šifriranu kopiju pod nasumičnim ključem i nudi je u poruci koja sadrži ključ, naziv i veličinu. Primateljeva aplikacija zatim preuzima datoteku u blokovima od 64 KiB i provjerava svaki. Ako se veza prekine, nastavlja sa sljedećim blokom koji nedostaje. Tekstne poruke isporučuju se između blokova.</p>
+    <p>Datoteke veće od veličine koju odaberete i sve datoteke od neprovjerenih kontakata preuzimaju se samo kad ih zatražite. Oba telefona pohranjuju datoteke šifrirane, a otvaranje datoteke dešifrira je dio po dio, bez zapisivanja na disk.</p>
+    <h2>Kad se nešto promijeni ili ne uspije</h2>
+    <p>Kad se promijene vaše adrese ili slika, vaši kontakti o tome se obavještavaju na isti način. Vaša IP adresa ide samo kontaktima kojima to dopustite.</p>
+    <p>Ako bilo koji korak ne uspije, aplikacija pokušava ponovno, najprije nakon nekoliko sekundi, a kasnije svakih deset minuta. Poruke od osoba koje niste prihvatili odbijaju se.</p>

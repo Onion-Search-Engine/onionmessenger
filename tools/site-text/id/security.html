@@ -1,0 +1,55 @@
+
+    <h1>Model keamanan</h1>
+    {warning}
+    <h2>Enkripsi</h2>
+    <p>Setiap koneksi dienkripsi secara keseluruhan dengan kunci X25519 dan ML-KEM-768 sementara, yang menyembunyikan siapa yang sedang berbicara di jaringan yang tidak melakukannya sendiri. Di dalamnya, kedua orang memiliki sesi yang bekerja seperti Double Ratchet yang dipublikasikan Signal, ditulis dari awal untuk aplikasi ini:</p>
+    <ul>
+      <li><strong>Setiap pesan punya kunci AES-256-GCM sendiri.</strong> Kunci dibuat dari kunci sebelumnya lalu dihapus, sehingga sesi yang tersalin tidak membuka pesan yang sudah dibaca sebelumnya.</li>
+      <li><strong>Setiap pergantian arah membawa kunci baru.</strong> Siapa pun yang menyalin sesi akan terkunci di luar lagi setelah satu pertukaran.</li>
+      <li><strong>Kedua jenis kunci setiap saat.</strong> Di mana spesifikasi memakai X25519, aplikasi ini juga mencampurkan ML-KEM-768, untuk bertahan terhadap komputer kuantum di masa depan.</li>
+    </ul>
+    <p>Sesi dimulai dengan kunci sekali pakai yang dibuat ponsel penerima saat itu juga, bersama kunci jangka panjang kedua pihak. Setiap file dienkripsi dengan kunci acaknya sendiri, yang dikirim di dalam pesan.</p>
+    <h2>Apa yang dilindungi</h2>
+    <ul>
+      <li>Melalui Tor atau I2P, orang yang mengawasi jaringan Anda melihat bahwa Anda memakainya, tetapi tidak dengan siapa Anda berbicara atau apa yang Anda katakan.</li>
+      <li>Pesan yang direkam tetap tidak terbaca kecuali X25519 dan ML-KEM-768 sama-sama dibobol, bahkan jika kunci jangka panjang ponsel dicuri kemudian.</li>
+      <li>Orang asing yang memiliki kode Anda hanya bisa mengirim permintaan, dan tidak tahu apa-apa sampai Anda menerimanya. Mereka tidak bisa menyamar sebagai salah satu kontak Anda, karena tidak memiliki kunci kontak itu.</li>
+      <li>File dan gambar dari kontak yang belum Anda verifikasi tidak pernah diunduh atau ditampilkan kecuali Anda memintanya.</li>
+      <li>Kunci, kontak, gambar, pengaturan, dan pesan dienkripsi dua kali di ponsel: dengan kunci yang dipegang Android Keystore, dan dengan kunci data yang dilindungi kata sandi aplikasi opsional melalui Argon2id. Setelah “Kunci sekarang” atau mulai ulang, tidak ada yang bisa dibaca tanpa kata sandi.</li>
+      <li>PIN darurat opsional, yang diketik sebagai ganti kata sandi, langsung menghapus semua isi aplikasi dan membuatnya tampak seperti baru dipasang. Hal yang sama terjadi setelah terlalu banyak kata sandi salah berturut-turut, jika Anda memilih batasnya.</li>
+      <li>Ubin panik di pengaturan cepat, dan aplikasi panik seperti Ripple, langsung menutup dan mengunci aplikasi, atau, jika Anda memilih, menyamarkannya atau menghapus semuanya. Hal yang sama terjadi jika aplikasi tidak dibuka selama jumlah hari yang Anda pilih, setelah mengirim pesan yang Anda tulis sebelumnya ke kontak pilihan.</li>
+      <li>Profil kedok, dengan kontaknya sendiri, terbuka dengan kata sandi kedua, untuk saat Anda dipaksa membuka aplikasi.</li>
+      <li>Saat disamarkan sebagai kalkulator, catatan, atau aplikasi cuaca, aplikasi berfungsi seperti aplikasi itu, dan hanya terbuka dengan kode yang benar yang diketik di tempat yang benar.</li>
+      <li>Keyboard diminta untuk tidak mempelajari apa yang Anda ketik di aplikasi, agar kata-kata Anda tidak masuk ke kamusnya atau ke cloud pembuatnya.</li>
+      <li>Tangkapan layar dan pratinjau di aplikasi terbaru diblokir, dan aplikasi bisa tampil di layar utama sebagai kalkulator, catatan, atau aplikasi cuaca.</li>
+      <li>Pesan bisa hilang dari kedua ponsel setelah waktu yang disepakati untuk setiap obrolan, dan obrolan bisa disembunyikan di balik kode. Aplikasi tidak pernah memberi tahu apakah sebuah kode benar.</li>
+      <li>Aplikasi memberi peringatan saat sebuah kontak memulai sesi baru padahal sesi lama masih dipakai, yang bisa berarti orang lain memiliki kunci mereka.</li>
+      <li>Lokasi, waktu, perangkat, dan detail tersembunyi lainnya dihapus dari gambar sebelum dikirim. Jika itu gagal, gambar tidak dikirim.</li>
+      <li>Gambar bisa diambil di dalam aplikasi, tanpa melewati galeri, dan wajah dikenali serta ditutupi di ponsel sebelum dikirim; bagian lain bisa ditutupi secara manual.</li>
+      <li>Video seperti yang direkam ponsel (MP4, MOV, 3GP) juga kehilangan lokasi, perangkat, dan tanggal, dan trek seperti GPS dibuang. Jika sebuah video tidak bisa dibersihkan, aplikasi bertanya sebelum mengirimnya apa adanya.</li>
+      <li>File yang diterima tidak pernah dibuka sendiri di aplikasi lain. Hanya gambar yang ditampilkan, dalam ukuran kecil, di obrolan.</li>
+      <li>Notifikasi hanya memberi tahu bahwa ada pesan masuk, kecuali Anda memilih untuk menampilkan nama dan teks.</li>
+      <li>Profil yang diekspor dienkripsi dengan AES-256-GCM menggunakan kunci yang diturunkan dari kata sandi Anda dengan Argon2id, yang membuat penebakan menjadi lambat.</li>
+    </ul>
+    <h2>Apa yang belum dilindungi</h2>
+    <ul>
+      <li><strong>Kunci jangka panjang yang dicuri.</strong> Ratchet bisa pulih dari sesi yang tersalin, tetapi tidak dari ini: siapa pun yang memiliki kunci jangka panjang sebuah ponsel bisa memulai sesi baru atas nama pemiliknya sampai profilnya diganti. Aplikasi memberi peringatan jika itu terjadi saat sesi lama masih dipakai, tetapi tidak bisa membedakan pencuri dari instalasi baru.</li>
+      <li><strong>Detail tersembunyi di file lain.</strong> Video lain, PDF, GIF, dan dokumen dikirim apa adanya. Aplikasi memberi tahu hal ini sebelum mengirim.</li>
+      <li><strong>File yang Anda buka atau simpan.</strong> Aplikasi yang Anda pakai untuk membuka file bisa menyimpannya, dan salinan yang disimpan tidak terenkripsi.</li>
+      <li><strong>Permintaan bisa dibanjiri.</strong> Orang yang memiliki kode Anda bisa membuat pengirim palsu sebanyak apa pun dan menghabiskan batasnya, sehingga orang lain tidak bisa meminta. Jika itu terjadi, matikan permintaan terbuka dan bagikan undangan.</li>
+      <li><strong>Gambar dari kontak terverifikasi didekode saat tiba.</strong> Celah di dekoder gambar Android bisa dipakai oleh seorang kontak untuk menyerang Anda. Mengatur unduhan otomatis ke “Tidak pernah” membuat Anda memutuskan untuk setiap file.</li>
+      <li><strong>Nama dan foto bisa ditiru.</strong> Seorang kontak bisa mengubah miliknya kapan saja, bahkan menjadi milik orang lain yang Anda kenal. Sidik jari kunci tidak bisa ditiru, dan nama yang Anda berikan sendiri kepada kontak tetap ada.</li>
+      <li><strong>Riwayat pesan Anda.</strong> Percakapan tetap ada di ponsel sampai Anda menghapus kontaknya, kecuali pesan diatur untuk hilang. Selama aplikasi berjalan di balik layar kuncinya, kuncinya ada di memori, jadi orang yang bisa membaca memori ponsel bisa membacanya. Hanya “Kunci sekarang” atau mulai ulang yang menghapus kunci itu.</li>
+      <li><strong>Aplikasi yang disamarkan tidak tak terlihat.</strong> Pengaturan sistem tetap mencantumkannya dengan nama aslinya, dan PIN darurat tidak berdaya terhadap salinan yang diambil sebelumnya.</li>
+      <li><strong>Koneksi lain mengungkapkan lebih banyak daripada Tor.</strong> Wi-Fi dan Bluetooth menunjukkan kepada orang di sekitar bahwa aplikasi sedang dipakai. Koneksi langsung menunjukkan alamat IP Anda kepada kontak dan operator jaringan. Gunakan hanya Tor jika itu berisiko bagi Anda.</li>
+      <li><strong>Autentikasi pengirim belum pascakuantum.</strong> Komputer kuantum di masa depan bisa memalsukan pesan.</li>
+      <li><strong>Status online Anda terlihat</strong> oleh siapa pun yang tahu alamat onion atau I2P Anda.</li>
+      <li><strong>Panjang dan waktu pesan hanya tersembunyi sebagian.</strong> Padding menyembunyikan panjang persisnya, tetapi tidak apakah sebuah pesan panjang atau kapan dikirim.</li>
+      <li><strong>Kunci alamat Tor Anda disimpan tanpa enkripsi tambahan itu</strong>, karena Tor harus membacanya. Android menjauhkannya dari aplikasi lain. Siapa pun yang mendapatkannya bisa mengambil alih alamat Anda, tetapi tidak bisa membaca pesan Anda atau menyamar sebagai Anda.</li>
+      <li><strong>Profil yang diekspor hanya seaman kata sandinya.</strong> Siapa pun yang memiliki file dan kata sandinya bisa membacanya dan bertindak sebagai Anda.</li>
+      <li><strong>Ponsel yang disusupi</strong> bisa mengungkapkan semua yang bisa ditampilkan aplikasi.</li>
+      <li><strong>Aplikasi yang diteruskan dari tangan ke tangan</strong> bisa jadi salinan yang diubah jika tidak berasal langsung dari ponsel yang Anda percayai. Bandingkan sertifikatnya dengan yang ada di halaman unduhan.</li>
+    </ul>
+    <h2>Menambahkan kontak dengan aman</h2>
+    <p>Kontak dianggap belum terverifikasi sampai Anda memeriksa siapa di balik kuncinya. Pindai kode langsung dari ponsel mereka saat Anda bersama, atau bandingkan nomor keamanan secara langsung atau lewat panggilan: orang yang bisa mengganti kode di tengah jalan bisa mengganti orang di baliknya.</p>
+    <p>Jika kemudian Anda memindai kode dengan kunci lain, atau menambahkan seseorang yang memakai alamat kontak terverifikasi, aplikasi memperingatkan Anda dan kontak itu menjadi belum terverifikasi lagi.</p>

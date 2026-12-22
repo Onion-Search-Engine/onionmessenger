@@ -1,0 +1,55 @@
+
+    <h1>Model keselamatan</h1>
+    {warning}
+    <h2>Penyulitan</h2>
+    <p>Setiap sambungan disulitkan secara keseluruhan dengan kunci X25519 dan ML-KEM-768 sementara, yang menyembunyikan siapa yang sedang berhubung pada rangkaian yang tidak melakukannya sendiri. Di dalamnya, kedua-dua orang mempunyai sesi yang berfungsi seperti Double Ratchet yang diterbitkan oleh Signal, ditulis dari awal untuk aplikasi ini:</p>
+    <ul>
+      <li><strong>Setiap mesej mempunyai kunci AES-256-GCM sendiri.</strong> Kunci dibuat daripada kunci sebelumnya dan kemudian dipadam, jadi sesi yang disalin tidak membuka mesej yang dibaca lebih awal.</li>
+      <li><strong>Setiap pertukaran arah membawa kunci baharu.</strong> Sesiapa yang menyalin sesi akan terkunci di luar semula selepas satu pertukaran.</li>
+      <li><strong>Kedua-dua jenis kunci setiap kali.</strong> Di mana spesifikasi menggunakan X25519, aplikasi ini turut mencampurkan ML-KEM-768, untuk bertahan terhadap komputer kuantum pada masa hadapan.</li>
+    </ul>
+    <p>Sesi bermula dengan kunci sekali guna yang dibuat oleh telefon penerima pada ketika itu juga, bersama kunci jangka panjang kedua-dua pihak. Setiap fail disulitkan dengan kunci rawaknya sendiri, yang dihantar di dalam mesej.</p>
+    <h2>Apa yang dilindungi</h2>
+    <ul>
+      <li>Melalui Tor atau I2P, seseorang yang memerhati rangkaian anda melihat bahawa anda menggunakannya, tetapi bukan dengan siapa anda berhubung atau apa yang anda katakan.</li>
+      <li>Mesej yang dirakam kekal tidak boleh dibaca melainkan X25519 dan ML-KEM-768 kedua-duanya dipecahkan, walaupun kunci jangka panjang telefon dicuri kemudian.</li>
+      <li>Orang asing yang mempunyai kod anda hanya boleh menghantar permintaan, dan tidak tahu apa-apa sehingga anda menerimanya. Mereka tidak boleh menyamar sebagai salah seorang kenalan anda, kerana mereka tidak mempunyai kunci kenalan itu.</li>
+      <li>Fail dan gambar daripada kenalan yang belum anda sahkan tidak pernah dimuat turun atau ditunjukkan melainkan anda memintanya.</li>
+      <li>Kunci, kenalan, gambar, tetapan dan mesej disulitkan dua kali pada telefon: dengan kunci yang dipegang oleh Android Keystore, dan dengan kunci data yang dilindungi oleh kata laluan aplikasi pilihan melalui Argon2id. Selepas “Kunci sekarang” atau mula semula, tiada apa-apa boleh dibaca tanpa kata laluan.</li>
+      <li>PIN kecemasan pilihan, yang ditaip sebagai ganti kata laluan, memadam segala-galanya dalam aplikasi serta-merta dan menjadikannya kelihatan seperti baru dipasang. Begitu juga terlalu banyak kata laluan salah berturut-turut, jika anda memilih had.</li>
+      <li>Jubin panik dalam tetapan pantas, dan aplikasi panik seperti Ripple, menutup dan mengunci aplikasi serta-merta, atau, jika anda memilih, menyamarkannya atau memadam segala-galanya. Begitu juga jika aplikasi tidak dibuka selama bilangan hari yang anda pilih, selepas menghantar mesej yang anda tulis lebih awal kepada kenalan terpilih.</li>
+      <li>Profil penyamaran, dengan kenalannya sendiri, dibuka dengan kata laluan kedua, untuk saat anda dipaksa membuka aplikasi.</li>
+      <li>Apabila disamarkan sebagai kalkulator, nota atau aplikasi cuaca, aplikasi berfungsi seperti aplikasi itu, dan hanya dibuka dengan kod yang betul yang ditaip di tempat yang betul.</li>
+      <li>Papan kekunci diminta supaya tidak belajar daripada apa yang anda taip dalam aplikasi, supaya perkataan anda tidak masuk ke kamusnya atau ke awan pembuatnya.</li>
+      <li>Tangkapan skrin dan pratonton dalam aplikasi terbaharu disekat, dan aplikasi boleh muncul pada skrin utama sebagai kalkulator, nota atau aplikasi cuaca.</li>
+      <li>Mesej boleh hilang daripada kedua-dua telefon selepas masa yang dipersetujui bagi setiap sembang, dan sembang boleh disembunyikan di sebalik kod. Aplikasi tidak pernah memberitahu sama ada kod itu betul.</li>
+      <li>Aplikasi memberi amaran apabila kenalan memulakan sesi baharu sedangkan sesi lama masih digunakan, yang boleh bermakna orang lain mempunyai kunci mereka.</li>
+      <li>Lokasi, masa, peranti dan butiran tersembunyi lain dibuang daripada gambar sebelum dihantar. Jika itu gagal, gambar tidak dihantar.</li>
+      <li>Gambar boleh diambil dalam aplikasi, tanpa melalui galeri, dan wajah dikesan serta ditutup pada telefon sebelum dihantar; bahagian lain boleh ditutup secara manual.</li>
+      <li>Video seperti yang dirakam oleh telefon (MP4, MOV, 3GP) juga kehilangan lokasi, peranti dan tarikh, dan trek seperti GPS dibuang. Jika video tidak dapat dibersihkan, aplikasi bertanya sebelum menghantarnya seperti sedia ada.</li>
+      <li>Fail yang diterima tidak pernah dibuka sendiri dalam aplikasi lain. Hanya gambar yang ditunjukkan, dalam saiz kecil, dalam sembang.</li>
+      <li>Pemberitahuan hanya menyatakan bahawa mesej telah tiba, melainkan anda memilih untuk menunjukkan nama dan teks.</li>
+      <li>Profil yang dieksport disulitkan dengan AES-256-GCM menggunakan kunci yang diterbitkan daripada kata laluan anda dengan Argon2id, yang menjadikan tekaan perlahan.</li>
+    </ul>
+    <h2>Apa yang belum dilindungi</h2>
+    <ul>
+      <li><strong>Kunci jangka panjang yang dicuri.</strong> Ratchet pulih daripada sesi yang disalin, bukan daripada ini: sesiapa yang mempunyai kunci jangka panjang sebuah telefon boleh memulakan sesi baharu atas nama pemiliknya sehingga profil itu diganti. Aplikasi memberi amaran jika itu berlaku semasa sesi lama masih digunakan, tetapi tidak dapat membezakan pencuri daripada pemasangan baharu.</li>
+      <li><strong>Butiran tersembunyi dalam fail lain.</strong> Video lain, PDF, GIF dan dokumen dihantar seperti sedia ada. Aplikasi memberitahu hal ini sebelum menghantar.</li>
+      <li><strong>Fail yang anda buka atau simpan.</strong> Aplikasi yang anda gunakan untuk membuka fail boleh menyimpannya, dan salinan yang disimpan tidak disulitkan.</li>
+      <li><strong>Permintaan boleh dibanjiri.</strong> Seseorang yang mempunyai kod anda boleh mencipta seberapa banyak penghantar palsu dan menghabiskan had, yang menghalang orang lain daripada meminta. Jika itu berlaku, matikan permintaan terbuka dan berikan jemputan.</li>
+      <li><strong>Gambar daripada kenalan yang disahkan dinyahkod apabila tiba.</strong> Kelemahan dalam penyahkod gambar Android boleh digunakan oleh kenalan untuk menyerang anda. Menetapkan muat turun automatik kepada “Tidak pernah” membolehkan anda membuat keputusan bagi setiap fail.</li>
+      <li><strong>Nama dan gambar boleh ditiru.</strong> Kenalan boleh menukar miliknya pada bila-bila masa, malah kepada milik orang lain yang anda kenali. Cap jari kunci tidak boleh disalin, dan nama yang anda berikan sendiri kepada kenalan kekal.</li>
+      <li><strong>Sejarah mesej anda.</strong> Perbualan kekal pada telefon sehingga anda membuang kenalan itu, melainkan mesej ditetapkan untuk hilang. Semasa aplikasi berjalan di sebalik skrin kuncinya, kuncinya berada dalam memori, jadi seseorang yang boleh membaca memori telefon boleh membacanya. Hanya “Kunci sekarang” atau mula semula yang membuang kunci itu.</li>
+      <li><strong>Aplikasi yang disamarkan tidak halimunan.</strong> Tetapan sistem masih menyenaraikannya dengan nama sebenarnya, dan PIN kecemasan tidak berkesan terhadap salinan yang diambil sebelum itu.</li>
+      <li><strong>Sambungan lain mendedahkan lebih banyak daripada Tor.</strong> Wi-Fi dan Bluetooth menunjukkan kepada orang berdekatan bahawa aplikasi sedang digunakan. Sambungan terus menunjukkan alamat IP anda kepada kenalan anda dan kepada pengendali rangkaian. Gunakan hanya Tor jika itu satu risiko bagi anda.</li>
+      <li><strong>Pengesahan penghantar belum pascakuantum.</strong> Komputer kuantum pada masa hadapan boleh memalsukan mesej.</li>
+      <li><strong>Status dalam talian anda kelihatan</strong> kepada sesiapa yang tahu alamat onion atau I2P anda.</li>
+      <li><strong>Panjang dan masa mesej hanya tersembunyi sebahagiannya.</strong> Pelapik menyembunyikan panjang yang tepat, tetapi bukan sama ada mesej itu panjang atau bila ia dihantar.</li>
+      <li><strong>Kunci alamat Tor anda disimpan tanpa penyulitan tambahan itu</strong>, kerana Tor perlu membacanya. Android menjauhkannya daripada aplikasi lain. Sesiapa yang mendapatkannya boleh mengambil alih alamat anda, tetapi tidak boleh membaca mesej anda atau menyamar sebagai anda.</li>
+      <li><strong>Profil yang dieksport hanya selamat sekuat kata laluannya.</strong> Sesiapa yang mempunyai fail dan kata laluan itu boleh membacanya dan bertindak sebagai anda.</li>
+      <li><strong>Telefon yang dikompromi</strong> boleh mendedahkan segala-galanya yang boleh ditunjukkan oleh aplikasi.</li>
+      <li><strong>Aplikasi yang diserahkan dari tangan ke tangan</strong> boleh jadi salinan yang diubah jika ia tidak datang terus dari telefon yang anda percayai. Bandingkan sijilnya dengan yang ada pada halaman muat turun.</li>
+    </ul>
+    <h2>Menambah kenalan dengan selamat</h2>
+    <p>Kenalan dianggap belum disahkan sehingga anda menyemak siapa di sebalik kunci itu. Imbas kod terus dari telefon mereka apabila anda bersama, atau bandingkan nombor keselamatan secara bersemuka atau melalui panggilan: seseorang yang boleh menggantikan kod dalam perjalanan boleh menggantikan orang di sebaliknya.</p>
+    <p>Jika kemudian anda mengimbas kod dengan kunci lain, atau menambah seseorang yang menggunakan alamat kenalan yang disahkan, aplikasi memberi amaran kepada anda dan kenalan itu menjadi belum disahkan semula.</p>

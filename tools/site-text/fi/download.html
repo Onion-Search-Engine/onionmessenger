@@ -1,0 +1,27 @@
+
+    <h1>Lataa beta</h1>
+    <p class="lead">Versio {version} Android 8.0:lle tai uudemmalle, noin {apk_size}. Molemmat ihmiset tarvitsevat sovelluksen.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Lataa APK</a> <a class="button" href="{play}">Hanki Google Playsta</a> <a href="{release}">Julkaisutiedot</a> <a href="{repository}">Lähdekoodi</a></p>
+    <h2>Kumpi valita</h2>
+    <p>APK on aina uusin versio, eikä se tarvitse Google Playta eikä Google-tiliä. Google Playssa sovellus on avoimessa testauksessa: se asentuu ja päivittyy kuten mikä tahansa muu sovellus, mutta uudet versiot tulevat sinne myöhemmin Googlen tarkistuksen jälkeen, ja Google tietää, että asensit sen. Molemmat on allekirjoitettu samalla varmenteella, joten voit vaihtaa toisesta toiseen menettämättä tietojasi, kunhan uusi ei ole vanhempi.</p>
+    <h2>Asenna APK</h2>
+    <ol>
+      <li><strong>Lataa tiedosto puhelimeesi.</strong> Avaa tämä sivu siellä ja napauta ”Lataa APK”. Tiedosto tulee GitHubista. Selaimesi saattaa varoittaa tämän tyyppisestä tiedostosta. Alempana voit lukea, miten se tarkistetaan.</li>
+      <li><strong>Avaa se</strong> ilmoituksesta tai Lataukset-kansiosta.</li>
+      <li><strong>Salli asennus.</strong> Tiedosto ei tule Play Kaupasta, joten Android kysyy, saako selaimesi tai tiedostonhallintasi asentaa sovelluksia. Kytke se päälle avautuvissa asetuksissa ja palaa takaisin. Voit kytkeä sen jälkeenpäin taas pois.</li>
+      <li><strong>Jos Android varoittaa, ettei kehittäjää ole vahvistettu</strong>, se saattaa ensin pyytää sinua muuttamaan asetusta ja odottamaan päivän. Toimi näytön ohjeiden mukaan.</li>
+      <li><strong>Avaa Onion Messenger ja luo profiili.</strong> Seuraa taustalla toimimista koskevaa näkymää, muuten viestit saapuvat myöhässä. Samsung-puhelimissa lisää sovellus myös niihin, jotka eivät koskaan mene lepotilaan.</li>
+    </ol>
+    <h2>Pidä se ajan tasalla</h2>
+    <p>APK:sta asennettuna sovellus ei päivitä itseään. Asetuksissa ”Uudet versiot” voi etsiä niitä kerran päivässä Torin kautta ja kertoa sinulle lataamatta mitään; muuten katso <a href="{repository}/releases">julkaisusivua</a> silloin tällöin. Uusi versio asentuu vanhan päälle ja säilyttää tietosi. Vie silti profiilisi aika ajoin.</p>
+    <h2>Tarkista tiedosto</h2>
+    <p>Lataamasi tiedoston SHA-256-tiivisteen pitäisi olla:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Kaikki versiomme on allekirjoitettu samalla varmenteella. Sen SHA-256 on:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android hylkää päivityksen, joka on allekirjoitettu toisella varmenteella.</p>
+    <h2>Hanki se joltakulta, jolla se on</h2>
+    <p>Jos tämä sivusto tai GitHub on estetty, joku, jolla sovellus jo on, voi antaa sen eteenpäin ilman internetiä: Asetuksissa ”Jaa sovellus” lähettää asennustiedoston Quick Sharella, Bluetoothilla tai keskustelussa. Ota se vastaan vain joltakulta, johon luotat, ja vertaa yllä olevaa varmennetta siihen, jonka hänen näyttönsä näyttää. Asenna se yllä kuvatulla tavalla vaiheesta 2 alkaen.</p>
+    <h2>Kerro meille, mitä tapahtuu</h2>
+    <p>Tätä versiota on kokeiltu kahdella puhelimella. Jos jokin ei toimi omassasi, <a href="{repository}/issues">avaa issue</a>, jossa kerrot puhelimen mallin ja Android-version. Jätä pois yhteyskoodit, nimet ja viestit, koska kuka tahansa voi lukea sen. Haavoittuvuuksista ilmoita <a href="contact.html">yhteystietosivulla</a> olevaan osoitteeseen.</p>

@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Overview",
+    "download.html": "Download",
+    "app.html": "The app",
+    "architecture.html": "How it works",
+    "security.html": "Security",
+    "roadmap.html": "Roadmap",
+    "contact.html": "Contact"
+  },
+  "nav_label": "Main",
+  "language_label": "Language",
+  "skip": "Skip to content",
+  "warning": "<strong>Experimental beta, not audited.</strong> Nobody has independently reviewed this software, including its encryption. Do not use it where your safety depends on secrecy.",
+  "translation_note": "This is a translation. If it differs from the English version, the English version applies.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Free software under the GPL, version 3: <a href=\"{repository}\">source code</a>.<br>Not affiliated with the Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Contact and legal</a> · <a href=\"privacy.html\">Privacy policy</a><br>This site runs no scripts, sets no cookies and loads nothing from elsewhere.</p>",
+  "rings_title": "A message inside three layers: the network, the encrypted connection and the Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi or Bluetooth",
+  "phones": {
+    "chats": "List of chats in Onion Messenger, connected over Tor",
+    "chat": "A conversation with messages, a document and a picture",
+    "connections": "Connection settings: Tor, I2P, direct IP, Bluetooth and Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger for Android, screen: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Getting started", "lead": "No phone number, no account. A name is enough."},
+      {"title": "Talking", "lead": "Text, pictures and files of up to 100 MB."},
+      {"title": "If your phone is taken", "lead": "Protection for the moment someone else holds it."},
+      {"title": "Making it yours", "lead": "Each choice says what it means for your privacy."}
+    ],
+    "captions": {
+      "welcome": ["Welcome", "Choose a name, or import a profile you exported earlier."],
+      "my-code": ["My code", "Show your QR code to a contact, or share it as text."],
+      "add-contact": ["Add contact", "Scan or paste their code, and send a few words with your request."],
+      "requests": ["Contact requests", "Accept, decline or block. The other person learns nothing until you accept."],
+      "invitation": ["Invitations", "A code that works for one request, within 24 hours."],
+      "verify": ["Verify contact", "Compare a number on both phones to be sure who you are talking to."],
+      "chats": ["Chats", "Your contacts with their latest message, and the connections in use at the top."],
+      "chat": ["A conversation", "Each message shows whether it is waiting or has been delivered. Pictures you receive appear in the chat."],
+      "send-file": ["Sending a file", "The app says what happens to hidden details before anything leaves the phone."],
+      "open-file": ["Opening a file", "Nothing is opened in another app until you say so."],
+      "emoji": ["Emoji", "Pick them from the message field. They look the same on every phone, and nothing is downloaded."],
+      "chats-dark": ["Dark theme", "Follows the setting of your phone."],
+      "contact": ["Contact details", "Rename, verify or remove a contact."],
+      "disappearing": ["Disappearing messages", "Agreed with the contact for each chat. A chat can also be hidden under a code."],
+      "voice": ["Voice messages", "Change your voice on the phone before sending: woman, man, child, deep or robot. Listen first."],
+      "call": ["Voice calls", "Straight to the other phone, over Tor too. Your voice can be changed during the call."],
+      "video-call": ["Video calls", "The camera stays off until you turn it on. Faces are covered before the picture leaves the phone."],
+      "privacy": ["Lock and privacy", "An app password, an emergency PIN that erases everything, and blocked screenshots."],
+      "disguise": ["A disguised icon", "The app can appear as a calculator, notes or weather app."],
+      "lock": ["Locked", "Nothing on the lock screen says what the app is."],
+      "settings": ["Settings", "Everything in one menu, with the current choice on each entry."],
+      "connections": ["Connections", "Each one says what it reveals. Only Tor is on at first."],
+      "profile": ["Profile", "An optional picture, sent encrypted to your contacts."],
+      "background": ["Running in the background", "Why the app has to stay awake, and how to allow it."],
+      "data": ["Data and downloads", "Pictures, videos and voice are made smaller on the phone before sending, with hidden details removed."],
+      "check": ["Connection check", "What may be stopping messages, from what the phone already knows. Nothing is sent to check."],
+      "guide": ["Safety guide", "Short advice for people at risk, readable without internet, in eleven languages."],
+      "backup": ["Backup", "Export your profile to a file protected by a password, and import it on another phone."],
+      "share-app": ["Share the app", "Pass on the installation file without internet, or show the way to this website."],
+      "calculator": ["A calculator that works", "Disguised, the app opens as a real calculator. The right code, then “=”, opens your chats."],
+      "cover": ["Cover faces", "Faces are found on the phone and blurred; drag over anything else to cover it."],
+      "updates": ["New versions", "If you wish, the app looks for them over Tor once a day. Nothing is downloaded."],
+      "chats-arabic": ["Eleven languages", "Arabic and Persian read from right to left."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: private peer-to-peer messenger over Tor",
+      "description": "A private messenger for Android without servers, accounts or phone numbers. Encrypted messages and files go from phone to phone over Tor, I2P or Bluetooth."
+    },
+    "download.html": {
+      "title": "Download the beta for Android | Onion Messenger",
+      "description": "Download the Onion Messenger beta for Android 8.0 or later, install it, and check the file with its SHA-256 and signing certificate."
+    },
+    "app.html": {
+      "title": "Screenshots and features | Onion Messenger for Android",
+      "description": "See Onion Messenger for Android: chats, file sending, contact QR codes, Tor and I2P connections, encrypted backup and eleven languages."
+    },
+    "architecture.html": {
+      "title": "How peer-to-peer messaging over Tor works | Onion Messenger",
+      "description": "How Onion Messenger delivers messages and files between two phones without a server, over Tor, I2P, Wi-Fi, Bluetooth or direct IP."
+    },
+    "security.html": {
+      "title": "Security: Double Ratchet with ML-KEM-768 | Onion Messenger",
+      "description": "What Onion Messenger protects and what it does not: Double Ratchet, X25519 with post-quantum ML-KEM-768, encrypted storage and known limits."
+    },
+    "roadmap.html": {
+      "title": "Roadmap | Onion Messenger",
+      "description": "What works in Onion Messenger today, what has to happen before anyone relies on it, and what is planned for later."
+    },
+    "contact.html": {
+      "title": "Contact and legal | Onion Messenger",
+      "description": "Contact Onion Search Engine LLC, the company behind Onion Messenger, or report a vulnerability."
+    },
+    "privacy.html": {
+      "title": "Privacy policy | Onion Messenger",
+      "description": "Onion Messenger has no server, no account and no trackers. What stays on your phone, what others receive and what each permission is for."
+    }
+  },
+  "not_found": {
+    "title": "Page not found | Onion Messenger",
+    "description": "This page does not exist.",
+    "body": "\n    <div class=\"page-head\"><h1>Page not found</h1>\n    <p class=\"lead\">There is nothing at this address. Go to the <a href=\"index.html\">overview</a> or the <a href=\"download.html\">download page</a>.</p></div>\n"
+  }
+}

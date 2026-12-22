@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Mesaje private, direct de la telefon la telefon</h1>
+          <p>Onion Messenger este o aplicație de mesagerie peer-to-peer pentru Android. Textul, imaginile și fișierele călătoresc prin Tor direct la cealaltă persoană. Niciun server la mijloc, niciun număr de telefon, niciun cont.</p>
+          <p class="actions"><a class="button" href="download.html">Descarcă versiunea beta</a> <a class="button" href="{play}">Descarc-o de pe Google Play</a> <a class="quiet" href="app.html">Vezi aplicația</a> <a class="quiet" href="security.html">Cum te protejează</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Ca orice aplicație de mesagerie, dar fără intermediar</h2>
+        <p class="lead">Majoritatea aplicațiilor îți trimit mesajele pe serverul unei companii. Aici cele două telefoane se găsesc unul pe altul și vorbesc direct. Dacă contactul tău nu e online, mesajul așteaptă pe telefonul tău și pleacă atunci când revine.</p>
+        <p>Aplicația este software liber, cu <a href="{repository}">codul sursă pe GitHub</a>. Este disponibilă în unsprezece limbi: engleză, germană, franceză, spaniolă, portugheză, rusă, chineză, coreeană, japoneză, arabă și persană. Traducerile trebuie încă verificate de vorbitori nativi.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Ce face</h2>
+      <dl class="features">
+        <div><dt>Ascunde unde te afli</dt><dd>Prin Tor, niciuna dintre părți nu află adresa IP a celeilalte. Punțile ajută acolo unde Tor este blocat, iar I2P oferă o a doua cale.</dd></div>
+        <div><dt>Funcționează fără internet</dt><dd>Telefoanele din aceeași rețea Wi-Fi sau aflate la câțiva metri, prin Bluetooth, pot vorbi direct.</dd></div>
+        <div><dt>Criptează cu două metode deodată</dt><dd>X25519 și ML-KEM-768, post-cuantic, lucrează împreună. Un atacator trebuie să le spargă pe amândouă ca să citească un mesaj.</dd></div>
+        <div><dt>Schimbă cheile tot timpul</dt><dd>Un Double Ratchet dă fiecărui mesaj propria cheie, așa că o cheie copiată nu deschide restul conversației.</dd></div>
+        <div><dt>Trimite fișiere de orice fel</dt><dd>Până la 100 MB, criptate și reluate dacă se întrerupe conexiunea. Locul și alte detalii ascunse sunt eliminate mai întâi din imagini.</dd></div>
+        <div><dt>Apeluri vocale și video</dt><dd>Direct spre celălalt telefon, inclusiv prin Tor. Îți poți schimba vocea, iar fețele sunt acoperite în timp ce sunt filmate.</dd></div>
+        <div><dt>Te lasă să verifici cine este</dt><dd>Adaugi persoane cu un cod QR care conține o amprentă a cheilor lor. Un număr de siguranță, același pe ambele telefoane, confirmă că nu e nimeni la mijloc.</dd></div>
+        <div><dt>Ține străinii la ușă</dt><dd>Persoanele noi trimit o cerere și nu află nimic până nu accepți. Dacă preferi, lasă să intre doar pe cei pe care i-ai invitat și blochează pe oricine definitiv.</dd></div>
+        <div><dt>Profilul rămâne al tău</dt><dd>Exportă-l într-un fișier criptat și continuă după o reinstalare sau pe un telefon nou, cu aceleași contacte și aceeași adresă.</dd></div>
+        <div><dt>Se conectează direct dacă ceri</dt><dd>Conexiunile directe sunt mai rapide, dar îți dezvăluie adresa IP. Sunt oprite până le permiți, contact cu contact.</dd></div>
+        <div><dt>Trece din mână în mână</dt><dd>Acolo unde site-ul este blocat, telefonul unui prieten îți poate trimite aplicația fără internet, cu Quick Share sau Bluetooth.</dd></div>
+        <div><dt>Păstrează discreția</dt><dd>Notificările spun doar că a sosit un mesaj, dacă nu alegi să arăți nume și text.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Trei pași până la primul mesaj</h2>
+        <ol class="steps">
+          <li><strong>Alege un nume.</strong> Aplicația îți creează pe telefon cheile și propria adresă onion.</li>
+          <li><strong>Distribuie-ți codul.</strong> Cealaltă persoană îl scanează, iar tu îi accepți cererea. Nimeni nu îți poate scrie înainte de asta.</li>
+          <li><strong>Scrie.</strong> Aplicația alege o conexiune care funcționează, criptează mesajul și îl livrează.</li>
+        </ol>
+        <p><a href="architecture.html">Urmărește un mesaj în detaliu</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Întrebări</h2>
+      <div class="faq">
+        <details open><summary>Trebuie ca ambele telefoane să fie online?</summary><p>Da, în același timp, pentru că niciun server nu păstrează mesajul. Conectarea prin Tor poate dura de la câteva secunde la câteva minute. Aplicația rămâne conectată în fundal, ceea ce consumă puțină baterie.</p></details>
+        <details><summary>De ce sosesc mesajele cu întârziere când ecranul e stins?</summary><p>Probabil telefonul a adormit aplicația ca să economisească bateria. Deschide Setări, „Rulare în fundal”, și permite aplicației să rămână activă. Pe telefoanele Samsung, adaug-o și la aplicațiile care nu intră niciodată în repaus, la limitele de utilizare în fundal din setările bateriei.</p></details>
+        <details><summary>Am nevoie de altă aplicație pentru Tor sau I2P?</summary><p>Nu. Ambele sunt incluse. Acolo unde Tor este blocat, alege punți automate în setări: aplicația întreabă Tor Project care funcționează în țara ta și îți spune în lista de conversații când Tor nu se poate conecta. Poți alege și obfs4 sau Snowflake ori poți introduce propriile punți.</p></details>
+        <details><summary>O pot descărca?</summary><p>Da, ca versiune beta experimentală pentru Android 8.0 sau mai nou. <a href="download.html">Pagina de descărcare</a> explică cum se instalează, iar <a href="roadmap.html">planurile</a> arată ce lipsește. Aplicația este software liber sub GNU General Public License, versiunea 3.</p></details>
+        <details><summary>Mă pot baza pe ea dacă secretul este vital?</summary><p>Nu. Până acum nimeni independent nu a verificat-o. <a href="security.html">Pagina despre securitate</a> spune ce este protejat și ce nu.</p></details>
+      </div>
+    </section>

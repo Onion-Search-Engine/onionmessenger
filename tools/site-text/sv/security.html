@@ -1,0 +1,55 @@
+
+    <h1>Säkerhetsmodell</h1>
+    {warning}
+    <h2>Kryptering</h2>
+    <p>Varje anslutning krypteras i sin helhet med tillfälliga X25519- och ML-KEM-768-nycklar, vilket döljer vem som pratar i nätverk som inte gör det själva. Inuti den har de två personerna en session som fungerar som Signals publicerade Double Ratchet, skriven från grunden för den här appen:</p>
+    <ul>
+      <li><strong>Varje meddelande har sin egen AES-256-GCM-nyckel.</strong> Nycklar härleds från den föregående och raderas sedan, så att en kopierad session inte öppnar meddelanden som lästs tidigare.</li>
+      <li><strong>Varje gång riktningen byts kommer nya nycklar.</strong> Den som har kopierat en session är utelåst igen efter ett utbyte.</li>
+      <li><strong>Båda sorters nycklar varje gång.</strong> Där specifikationen använder X25519 blandar den här appen också in ML-KEM-768, för att stå emot framtida kvantdatorer.</li>
+    </ul>
+    <p>En session startar med engångsnycklar som mottagarens telefon skapar på plats, tillsammans med båda sidornas långsiktiga nycklar. Varje fil krypteras med en egen slumpmässig nyckel, som skickas inuti ett meddelande.</p>
+    <h2>Vad som är skyddat</h2>
+    <ul>
+      <li>Via Tor eller I2P ser någon som övervakar ditt nätverk att du använder det, men inte vem du pratar med eller vad du säger.</li>
+      <li>Inspelade meddelanden förblir oläsliga om inte både X25519 och ML-KEM-768 knäcks, även om telefonens långsiktiga nycklar stjäls senare.</li>
+      <li>En främling som har din kod kan bara skicka en förfrågan, och får inte veta något förrän du godkänner den. Hen kan inte utge sig för att vara en av dina kontakter, vars nycklar hen inte har.</li>
+      <li>Filer och bilder från kontakter du inte har verifierat laddas aldrig ner eller visas om du inte ber om det.</li>
+      <li>Nycklar, kontakter, bilder, inställningar och meddelanden krypteras två gånger på telefonen: med en nyckel som Android Keystore håller, och med en datanyckel som ett valfritt applösenord skyddar med Argon2id. Efter ”Lås nu” eller en omstart kan inget läsas utan lösenordet.</li>
+      <li>En valfri nöd-PIN, som skrivs in i stället för lösenordet, raderar allt i appen på en gång och får den att se nyinstallerad ut. Det kan också för många fel lösenord i rad göra, om du väljer en gräns.</li>
+      <li>En panikruta i snabbinställningarna, och panikappar som Ripple, stänger och låser appen direkt, eller, om du vill, förkläder den eller raderar allt. Det kan också hända om du inte öppnar appen under det antal dagar du väljer, efter att ett meddelande du skrivit i förväg har skickats till valda kontakter.</li>
+      <li>En täckprofil, med egna kontakter, öppnas med ett andra lösenord, för när du tvingas öppna appen.</li>
+      <li>Förklädd till miniräknare, anteckningsapp eller väderapp fungerar appen också som en sådan, och öppnas bara med rätt kod inskriven på rätt ställe.</li>
+      <li>Tangentbordet ombeds att inte lära sig av det du skriver i appen, så att dina ord inte hamnar i dess ordlista eller i tillverkarens moln.</li>
+      <li>Skärmbilder och förhandsvisningen bland senaste appar blockeras, och appen kan visas på hemskärmen som en miniräknare, en anteckningsapp eller en väderapp.</li>
+      <li>Meddelanden kan försvinna från båda telefonerna efter en tid som bestäms för varje chatt, och chattar kan döljas bakom en kod. Appen säger aldrig om en kod är rätt.</li>
+      <li>Appen varnar när en kontakt startar en ny session medan den gamla fortfarande användes, vilket kan betyda att någon annan har hens nycklar.</li>
+      <li>Platsen, tiden, enheten och andra dolda uppgifter tas bort från bilder innan de skickas. Om det misslyckas skickas inte bilden.</li>
+      <li>Bilder kan tas i appen, utan att gå via galleriet, och ansikten hittas och täcks på telefonen innan de skickas; allt annat kan täckas för hand.</li>
+      <li>Videor som telefoner spelar in dem (MP4, MOV, 3GP) förlorar också platsen, enheten och datumen, och spår som GPS tas bort. Om en video inte kan rensas frågar appen innan den skickas som den är.</li>
+      <li>Mottagna filer öppnas aldrig i en annan app av sig själva. Bara bilder visas, små, i chatten.</li>
+      <li>Aviseringar säger bara att ett meddelande har kommit, om du inte väljer att visa namn och text.</li>
+      <li>En exporterad profil krypteras med AES-256-GCM med en nyckel som härleds från ditt lösenord med Argon2id, vilket gör gissningar långsamma.</li>
+    </ul>
+    <h2>Vad som inte är skyddat än</h2>
+    <ul>
+      <li><strong>Stulna långsiktiga nycklar.</strong> Ratcheten återhämtar sig från en kopierad session, men inte från detta: den som har en telefons långsiktiga nycklar kan starta nya sessioner i ägarens namn tills profilen byts ut. Appen varnar när det händer medan en gammal session användes, men kan inte skilja en tjuv från en ny installation.</li>
+      <li><strong>Dolda uppgifter i andra filer.</strong> Andra videor, PDF-filer, GIF-filer och dokument skickas som de är. Appen säger det innan de skickas.</li>
+      <li><strong>Filer du öppnar eller sparar.</strong> Appen du öppnar en fil med kan behålla den, och en sparad kopia är inte krypterad.</li>
+      <li><strong>Förfrågningar kan översvämmas.</strong> Någon med din kod kan hitta på hur många avsändare som helst och förbruka gränserna, vilket hindrar andra från att fråga. Stäng av öppna förfrågningar och dela ut inbjudningar om det händer.</li>
+      <li><strong>Bilder från verifierade kontakter avkodas när de kommer.</strong> En brist i Androids bildavkodare skulle kunna användas mot dig av en kontakt. Om du ställer automatiska nedladdningar på ”Aldrig” bestämmer du för varje fil.</li>
+      <li><strong>Namn och bilder kan efterliknas.</strong> En kontakt kan ändra sina när som helst, till och med till dem som tillhör någon annan du känner. Nyckelns fingeravtryck kan inte kopieras, och ett namn du själv ger en kontakt består.</li>
+      <li><strong>Din meddelandehistorik.</strong> Konversationer stannar på telefonen tills du tar bort kontakten, om inte meddelanden är inställda på att försvinna. Medan appen körs bakom sin låsskärm finns dess nyckel i minnet, så någon som kan läsa telefonens minne kan läsa dem. Bara ”Lås nu” eller en omstart tar bort nyckeln.</li>
+      <li><strong>En förklädd app är inte osynlig.</strong> Systeminställningarna visar den fortfarande under dess riktiga namn, och nöd-PIN:en gör inget mot en kopia som tagits tidigare.</li>
+      <li><strong>Andra anslutningar avslöjar mer än Tor.</strong> Wi-Fi och Bluetooth visar personer i närheten att appen används. Direkta anslutningar visar din IP-adress för din kontakt och för nätverksoperatörer. Använd bara Tor om det är en risk för dig.</li>
+      <li><strong>Autentiseringen av avsändaren är inte post-kvantsäker.</strong> En framtida kvantdator skulle kunna förfalska meddelanden.</li>
+      <li><strong>Din onlinestatus syns</strong> för alla som känner till din onion- eller I2P-adress.</li>
+      <li><strong>Meddelandens längd och tidpunkt döljs bara delvis.</strong> Utfyllnad döljer den exakta längden, men inte om ett meddelande är långt eller när det skickades.</li>
+      <li><strong>Nyckeln till din Tor-adress lagras utan den extra krypteringen</strong>, eftersom Tor måste kunna läsa den. Android håller den borta från andra appar. Den som får tag i den kan ta över din adress, men kan inte läsa dina meddelanden eller utge sig för att vara du.</li>
+      <li><strong>En exporterad profil är bara så säker som sitt lösenord.</strong> Den som har filen och lösenordet kan läsa den och agera som du.</li>
+      <li><strong>En komprometterad telefon</strong> kan avslöja allt som appen kan visa.</li>
+      <li><strong>En app som skickats vidare för hand</strong> kan vara en ändrad kopia om den inte kommer direkt från en telefon du litar på. Jämför dess certifikat med det på nedladdningssidan.</li>
+    </ul>
+    <h2>Lägga till kontakter säkert</h2>
+    <p>En kontakt räknas som overifierad tills du har kontrollerat vem som står bakom nycklarna. Skanna koden direkt från hens telefon när ni är tillsammans, eller jämför säkerhetsnumret personligen eller i ett samtal: den som kan byta ut en kod på vägen kan byta ut personen bakom den.</p>
+    <p>Om du senare skannar en kod med andra nycklar, eller lägger till någon som använder adressen till en verifierad kontakt, varnar appen dig och kontakten blir overifierad igen.</p>

@@ -1,0 +1,55 @@
+
+    <h1>Turvamudel</h1>
+    {warning}
+    <h2>Krüpteerimine</h2>
+    <p>Iga ühendus on tervikuna krüpteeritud ajutiste X25519 ja ML-KEM-768 võtmetega, mis peidab, kes räägib, võrkudes, mis seda ise ei tee. Selle sees on kahel inimesel seanss, mis töötab nagu Signali avaldatud Double Ratchet, kirjutatud selle rakenduse jaoks nullist:</p>
+    <ul>
+      <li><strong>Igal sõnumil on oma AES-256-GCM võti.</strong> Võtmed tuletatakse eelmisest ja kustutatakse seejärel, nii et kopeeritud seanss ei ava varem loetud sõnumeid.</li>
+      <li><strong>Iga suunamuutus toob uued võtmed.</strong> Kes seansi kopeeris, jääb pärast üht vahetust jälle välja.</li>
+      <li><strong>Iga kord mõlemat tüüpi võtmed.</strong> Kus spetsifikatsioon kasutab X25519, segab see rakendus juurde ka ML-KEM-768, et pidada vastu tulevastele kvantarvutitele.</li>
+    </ul>
+    <p>Seanss algab ühekordsete võtmetega, mille saaja telefon kohapeal loob, koos mõlema poole pikaajaliste võtmetega. Iga fail krüpteeritakse oma juhusliku võtmega, mis liigub sõnumi sees.</p>
+    <h2>Mis on kaitstud</h2>
+    <ul>
+      <li>Tori või I2P kaudu näeb su võrku jälgiv inimene, et sa seda kasutad, kuid mitte seda, kellega räägid või mida ütled.</li>
+      <li>Salvestatud sõnumid jäävad loetamatuks, kui ei murta nii X25519 kui ka ML-KEM-768, isegi kui telefoni pikaajalised võtmed hiljem varastatakse.</li>
+      <li>Võõras, kellel on su kood, saab ainult taotluse saata ega saa midagi teada enne, kui sa sellega nõustud. Ta ei saa esineda ühe su kontaktina, sest tal pole nende võtmeid.</li>
+      <li>Faile ja pilte kontaktidelt, keda sa pole kinnitanud, ei laadita kunagi alla ega näidata, kui sa ei palu.</li>
+      <li>Võtmed, kontaktid, pildid, seaded ja sõnumid krüpteeritakse telefonis kaks korda: võtmega, mida hoiab Android Keystore, ja andmevõtmega, mida valikuline rakenduse parool kaitseb Argon2id-ga. Pärast „Lukusta kohe“ või taaskäivitust ei saa ilma paroolita midagi lugeda.</li>
+      <li>Valikuline hädaabi-PIN, mis sisestatakse parooli asemel, kustutab rakendusest kohe kõik ja jätab selle välja nägema nagu äsja paigaldatud. Sama võivad teha liiga paljud järjestikused valed paroolid, kui valid piirangu.</li>
+      <li>Paanikapaan kiirseadetes ja paanikarakendused, nagu Ripple, sulgevad ja lukustavad rakenduse kohe või, kui valid, maskeerivad selle või kustutavad kõik. Sama võib juhtuda, kui sa ei ava rakendust valitud päevade jooksul, pärast seda, kui valitud kontaktidele on saadetud sinu eelnevalt kirjutatud sõnum.</li>
+      <li>Kattprofiil oma kontaktidega avaneb teise parooliga juhuks, kui sind sunnitakse rakendust avama.</li>
+      <li>Kalkulaatori, märkmete või ilmarakendusena maskeerituna töötab rakendus päriselt sellena ja avaneb ainult õiges kohas sisestatud õige koodiga.</li>
+      <li>Klaviatuuril palutakse mitte õppida sellest, mida rakenduses kirjutad, et su sõnad ei satuks selle sõnastikku ega tootja pilve.</li>
+      <li>Ekraanipildid ja eelvaade hiljutistes rakendustes on blokeeritud ning rakendus võib avakuval paista kalkulaatori, märkmete või ilmarakendusena.</li>
+      <li>Sõnumid võivad mõlemast telefonist kaduda pärast iga vestluse jaoks kokku lepitud aega ja vestlusi saab koodi taha peita. Rakendus ei ütle kunagi, kas kood on õige.</li>
+      <li>Rakendus hoiatab, kui kontakt alustab uut seanssi ajal, mil vana oli veel kasutusel, mis võib tähendada, et kellelgi teisel on tema võtmed.</li>
+      <li>Asukoht, aeg, seade ja muud peidetud andmed eemaldatakse piltidelt enne saatmist. Kui see ebaõnnestub, pilti ei saadeta.</li>
+      <li>Pilte saab teha rakenduses, ilma et need galeriist läbi käiksid, ning näod leitakse ja kaetakse telefonis enne saatmist; kõike muud saab katta käsitsi.</li>
+      <li>Videod sellisel kujul, nagu telefonid need salvestavad (MP4, MOV, 3GP), kaotavad samuti asukoha, seadme ja kuupäevad ning rajad, nagu GPS, eemaldatakse. Kui videot ei saa puhastada, küsib rakendus enne, kui saadab selle muutmata kujul.</li>
+      <li>Saadud faile ei avata kunagi iseenesest teises rakenduses. Vestluses näidatakse ainult pilte, väikesena.</li>
+      <li>Teavitused ütlevad ainult, et sõnum on saabunud, kui sa ei vali nimede ja teksti näitamist.</li>
+      <li>Eksporditud profiil krüpteeritakse AES-256-GCM-iga võtmega, mis tuletatakse su paroolist Argon2id-ga, mis muudab arvamise aeglaseks.</li>
+    </ul>
+    <h2>Mis pole veel kaitstud</h2>
+    <ul>
+      <li><strong>Varastatud pikaajalised võtmed.</strong> Ratchet taastub kopeeritud seansist, kuid mitte sellest: kellel on telefoni pikaajalised võtmed, saab alustada uusi seansse omaniku nimel, kuni profiil asendatakse. Rakendus hoiatab, kui see juhtub ajal, mil vana seanss oli kasutusel, kuid ei suuda eristada vargat uuest paigaldusest.</li>
+      <li><strong>Peidetud andmed teistes failides.</strong> Teised videod, PDF-id, GIF-id ja dokumendid saadetakse muutmata kujul. Rakendus ütleb seda enne saatmist.</li>
+      <li><strong>Failid, mida avad või salvestad.</strong> Rakendus, millega faili avad, võib selle endale jätta, ja salvestatud koopia pole krüpteeritud.</li>
+      <li><strong>Taotlusi saab üle ujutada.</strong> Keegi, kellel on su kood, võib välja mõelda ükskõik kui palju saatjaid ja piirangud ära kasutada, mis takistab teistel taotlemast. Kui see juhtub, lülita avatud taotlused välja ja jaga kutseid.</li>
+      <li><strong>Kinnitatud kontaktide pildid dekodeeritakse saabumisel.</strong> Kontakt võib kasutada Androidi pildidekoodri viga sinu vastu. Kui seadistad automaatsed allalaadimised valikule „Mitte kunagi“, otsustad iga faili üle ise.</li>
+      <li><strong>Nimesid ja pilte saab jäljendada.</strong> Kontakt võib oma nime ja pilti igal ajal muuta, isegi mõne teise tuttava omaks. Võtme sõrmejälge ei saa kopeerida ja nimi, mille annad kontaktile ise, jääb alles.</li>
+      <li><strong>Su sõnumiajalugu.</strong> Vestlused jäävad telefoni, kuni eemaldad kontakti, kui sõnumid pole seatud kaduma. Kuni rakendus töötab oma lukustuskuva taga, on selle võti mälus, nii et keegi, kes suudab telefoni mälu lugeda, saab neid lugeda. Ainult „Lukusta kohe“ või taaskäivitus eemaldab võtme.</li>
+      <li><strong>Maskeeritud rakendus pole nähtamatu.</strong> Süsteemi seaded näitavad seda endiselt päris nimega ja hädaabi-PIN ei tee midagi varem tehtud koopia vastu.</li>
+      <li><strong>Teised ühendused paljastavad rohkem kui Tor.</strong> Wi-Fi ja Bluetooth näitavad lähedal olevatele inimestele, et rakendus on kasutusel. Otseühendused näitavad su IP-aadressi su kontaktile ja võrguoperaatoritele. Kasuta ainult Tori, kui see on sinu jaoks risk.</li>
+      <li><strong>Saatja autentimine pole kvantkindel.</strong> Tulevane kvantarvuti võiks sõnumeid võltsida.</li>
+      <li><strong>Su võrgusolek on nähtav</strong> kõigile, kes teavad su onion- või I2P-aadressi.</li>
+      <li><strong>Sõnumite pikkus ja ajastus on peidetud ainult osaliselt.</strong> Täidis peidab täpse pikkuse, kuid mitte seda, kas sõnum on pikk või millal see saadeti.</li>
+      <li><strong>Su Tori aadressi võti salvestatakse ilma selle lisakrüpteeringuta</strong>, sest Tor peab seda lugema. Android hoiab seda teistest rakendustest eemal. Kes selle kätte saab, võib su aadressi üle võtta, kuid ei saa lugeda su sõnumeid ega esineda sinuna.</li>
+      <li><strong>Eksporditud profiil on ainult nii turvaline kui selle parool.</strong> Igaüks, kellel on fail ja parool, saab seda lugeda ja tegutseda sinuna.</li>
+      <li><strong>Ohustatud telefon</strong> võib paljastada kõik, mida rakendus suudab näidata.</li>
+      <li><strong>Käest kätte antud rakendus</strong> võib olla muudetud koopia, kui see ei tule otse telefonist, mida usaldad. Võrdle selle sertifikaati allalaadimise lehel olevaga.</li>
+    </ul>
+    <h2>Kontaktide turvaline lisamine</h2>
+    <p>Kontakt loetakse kinnitamata, kuni oled kontrollinud, kes võtmete taga on. Skanni kood otse tema telefonist, kui olete koos, või võrrelge turvanumbrit silmast silma või kõnes: kes suudab koodi teel asendada, suudab asendada ka selle taga oleva inimese.</p>
+    <p>Kui skannid hiljem teiste võtmetega koodi või lisad kellegi, kes kasutab kinnitatud kontakti aadressi, hoiatab rakendus sind ja kontakt muutub jälle kinnitamata.</p>

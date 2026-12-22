@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Zasebna sporočila, naravnost od telefona do telefona</h1>
+          <p>Onion Messenger je sporočilnik vsak z vsakim (peer-to-peer) za Android. Besedilo, slike in datoteke potujejo prek Tor neposredno do druge osebe. Brez strežnika vmes, brez telefonske številke, brez računa.</p>
+          <p class="actions"><a class="button" href="download.html">Prenesite beto</a> <a class="button" href="{play}">Prenesite z Google Play</a> <a class="quiet" href="app.html">Oglejte si aplikacijo</a> <a class="quiet" href="security.html">Kako vas ščiti</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Kot vsak sporočilnik, le brez posrednika</h2>
+        <p class="lead">Večina aplikacij vaša sporočila preda strežniku nekega podjetja. Tu se telefona najdeta in se pogovarjata neposredno. Če je vaš stik brez povezave, sporočilo počaka na vašem telefonu in odide, ko se vrne.</p>
+        <p>Aplikacija je prosta programska oprema, njena <a href="{repository}">izvorna koda je na GitHub</a>. Na voljo je v enajstih jezikih: angleščini, nemščini, francoščini, španščini, portugalščini, ruščini, kitajščini, korejščini, japonščini, arabščini in perzijščini. Prevode morajo še pregledati naravni govorci.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Kaj zmore</h2>
+      <dl class="features">
+        <div><dt>Skrije, kje ste</dt><dd>Prek Tor nobena stran ne izve naslova IP druge. Kjer je Tor blokiran, pomagajo mostovi, I2P pa ponuja drugo pot.</dd></div>
+        <div><dt>Deluje brez interneta</dt><dd>Telefoni v istem omrežju Wi-Fi ali v razdalji nekaj metrov prek Bluetooth se lahko pogovarjajo neposredno.</dd></div>
+        <div><dt>Šifrira z dvema metodama hkrati</dt><dd>X25519 in postkvantni ML-KEM-768 delujeta skupaj. Napadalec mora razbiti obe, da prebere sporočilo.</dd></div>
+        <div><dt>Ves čas menja ključe</dt><dd>Double Ratchet vsakemu sporočilu da lasten ključ, zato kopiran ključ ne odpre preostanka pogovora.</dd></div>
+        <div><dt>Pošilja datoteke vseh vrst</dt><dd>Do 100 MB, šifrirano, in z nadaljevanjem, če se povezava prekine. Iz slik se najprej odstranijo kraj in drugi skriti podatki.</dd></div>
+        <div><dt>Glasovni in video klici</dt><dd>Naravnost na drugi telefon, tudi prek Tor. Glas lahko spremenite, obrazi pa so zakriti že med snemanjem.</dd></div>
+        <div><dt>Omogoča preveriti, kdo je</dt><dd>Ljudi dodajate s kodo QR, ki vsebuje prstni odtis njihovih ključev. Varnostna številka, enaka na obeh telefonih, potrdi, da ni nikogar vmes.</dd></div>
+        <div><dt>Neznance pusti pred vrati</dt><dd>Novi ljudje pošljejo prošnjo in ne izvejo ničesar, dokler je ne sprejmete. Če želite, spustite noter samo povabljene, in kogar koli blokirajte za vedno.</dd></div>
+        <div><dt>Vaš profil ostane vaš</dt><dd>Izvozite ga v šifrirano datoteko in nadaljujte po ponovni namestitvi ali na novem telefonu, z istimi stiki in naslovom.</dd></div>
+        <div><dt>Na željo se poveže neposredno</dt><dd>Neposredne povezave so hitrejše, a razkrijejo vaš naslov IP. Izklopljene so, dokler jih ne dovolite, stik za stikom.</dd></div>
+        <div><dt>Gre iz rok v roke</dt><dd>Kjer je spletno mesto blokirano, vam lahko telefon prijatelja pošlje aplikacijo brez interneta, prek Quick Share ali Bluetooth.</dd></div>
+        <div><dt>Je diskretna</dt><dd>Obvestila povedo le, da je prispelo sporočilo, razen če izberete prikaz imen in besedila.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Trije koraki do prvega sporočila</h2>
+        <ol class="steps">
+          <li><strong>Izberite ime.</strong> Aplikacija na telefonu ustvari vaše ključe in vaš lasten naslov onion.</li>
+          <li><strong>Delite svojo kodo.</strong> Druga oseba jo skenira, vi pa sprejmete njeno prošnjo. Prej vam nihče ne more pisati.</li>
+          <li><strong>Pišite.</strong> Aplikacija izbere povezavo, ki deluje, šifrira sporočilo in ga dostavi.</li>
+        </ol>
+        <p><a href="architecture.html">Podrobno sledite poti sporočila</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Vprašanja</h2>
+      <div class="faq">
+        <details open><summary>Morata biti oba telefona povezana?</summary><p>Da, hkrati, ker sporočila ne hrani noben strežnik. Povezovanje prek Tor lahko traja od nekaj sekund do nekaj minut. Aplikacija ostane povezana v ozadju, kar porabi nekaj baterije.</p></details>
+        <details><summary>Zakaj sporočila zamujajo, ko je zaslon izklopljen?</summary><p>Telefon je aplikacijo verjetno uspaval, da bi varčeval z baterijo. Odprite Nastavitve, „Delovanje v ozadju“, in aplikaciji dovolite, da ostane budna. Na telefonih Samsung jo dodajte tudi med aplikacije, ki nikoli ne zaspijo, pod omejitvami uporabe v ozadju v nastavitvah baterije.</p></details>
+        <details><summary>Ali za Tor ali I2P potrebujem drugo aplikacijo?</summary><p>Ne. Oba sta vgrajena. Kjer je Tor blokiran, v nastavitvah izberite samodejne mostove: aplikacija vpraša Tor Project, kateri delujejo v vaši državi, in vam na seznamu klepetov pove, ko se Tor ne more povezati. Lahko izberete tudi obfs4 ali Snowflake ali vnesete svoje.</p></details>
+        <details><summary>Ali jo lahko prenesem?</summary><p>Da, kot poskusno beto za Android 8.0 ali novejši. <a href="download.html">Stran za prenos</a> pojasni, kako jo namestite, <a href="roadmap.html">načrt razvoja</a> pa navaja, kaj manjka. Aplikacija je prosta programska oprema pod licenco GNU General Public License, različica 3.</p></details>
+        <details><summary>Se lahko nanjo zanesem, če je tajnost življenjsko pomembna?</summary><p>Ne. Doslej je ni pregledal nihče neodvisen. <a href="security.html">Stran o varnosti</a> pove, kaj je zaščiteno in kaj ne.</p></details>
+      </div>
+    </section>

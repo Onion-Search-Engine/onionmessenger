@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Tổng quan",
+    "download.html": "Tải về",
+    "app.html": "Ứng dụng",
+    "architecture.html": "Cách hoạt động",
+    "security.html": "Bảo mật",
+    "roadmap.html": "Lộ trình",
+    "contact.html": "Liên hệ"
+  },
+  "nav_label": "Chính",
+  "language_label": "Ngôn ngữ",
+  "skip": "Chuyển đến nội dung",
+  "warning": "<strong>Bản beta thử nghiệm, chưa được kiểm định.</strong> Chưa có ai độc lập xem xét phần mềm này, kể cả phần mã hóa. Đừng dùng nó khi sự an toàn của bạn phụ thuộc vào việc giữ bí mật.",
+  "translation_note": "Đây là bản dịch. Nếu có khác biệt so với bản tiếng Anh, bản tiếng Anh được áp dụng.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Phần mềm tự do theo giấy phép GPL, phiên bản 3: <a href=\"{repository}\">mã nguồn</a>.<br>Không liên kết với Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Liên hệ và pháp lý</a> · <a href=\"privacy.html\">Chính sách quyền riêng tư</a><br>Trang này không chạy script, không đặt cookie và không tải gì từ nơi khác.</p>",
+  "rings_title": "Một tin nhắn nằm trong ba lớp: mạng, kết nối được mã hóa và Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi hoặc Bluetooth",
+  "phones": {
+    "chats": "Danh sách cuộc trò chuyện trong Onion Messenger, kết nối qua Tor",
+    "chat": "Một cuộc trò chuyện có tin nhắn, một tài liệu và một bức ảnh",
+    "connections": "Cài đặt kết nối: Tor, I2P, IP trực tiếp, Bluetooth và Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger cho Android, màn hình: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Bắt đầu", "lead": "Không số điện thoại, không tài khoản. Chỉ cần một cái tên."},
+      {"title": "Trò chuyện", "lead": "Văn bản, ảnh và tệp đến 100 MB."},
+      {"title": "Nếu điện thoại của bạn bị lấy", "lead": "Bảo vệ cho lúc người khác cầm nó."},
+      {"title": "Tùy chỉnh theo ý bạn", "lead": "Mỗi lựa chọn đều cho biết ý nghĩa của nó đối với quyền riêng tư của bạn."}
+    ],
+    "captions": {
+      "welcome": ["Chào mừng", "Chọn một cái tên, hoặc nhập hồ sơ bạn đã xuất trước đó."],
+      "my-code": ["Mã của tôi", "Cho một liên hệ xem mã QR của bạn, hoặc chia sẻ nó dưới dạng văn bản."],
+      "add-contact": ["Thêm liên hệ", "Quét hoặc dán mã của họ, và gửi vài lời cùng yêu cầu của bạn."],
+      "requests": ["Yêu cầu liên hệ", "Chấp nhận, từ chối hoặc chặn. Người kia không biết gì cho đến khi bạn chấp nhận."],
+      "invitation": ["Lời mời", "Một mã dùng được cho một yêu cầu, trong vòng 24 giờ."],
+      "verify": ["Xác minh liên hệ", "So sánh một dãy số trên cả hai điện thoại để chắc chắn bạn đang nói chuyện với ai."],
+      "chats": ["Trò chuyện", "Các liên hệ của bạn cùng tin nhắn mới nhất, và các kết nối đang dùng ở trên cùng."],
+      "chat": ["Một cuộc trò chuyện", "Mỗi tin nhắn cho biết nó đang chờ hay đã được gửi đến. Ảnh bạn nhận được hiện trong cuộc trò chuyện."],
+      "send-file": ["Gửi tệp", "Ứng dụng cho biết điều gì xảy ra với các chi tiết ẩn trước khi có bất cứ thứ gì rời khỏi điện thoại."],
+      "open-file": ["Mở tệp", "Không có gì được mở trong ứng dụng khác cho đến khi bạn đồng ý."],
+      "emoji": ["Emoji", "Chọn chúng từ ô tin nhắn. Chúng trông giống nhau trên mọi điện thoại, và không có gì được tải về."],
+      "chats-dark": ["Giao diện tối", "Theo cài đặt của điện thoại bạn."],
+      "contact": ["Thông tin liên hệ", "Đổi tên, xác minh hoặc xóa một liên hệ."],
+      "disappearing": ["Tin nhắn tự hủy", "Thỏa thuận với liên hệ cho từng cuộc trò chuyện. Một cuộc trò chuyện cũng có thể được giấu sau một mã."],
+      "voice": ["Tin nhắn thoại", "Thay đổi giọng nói của bạn trên điện thoại trước khi gửi: nữ, nam, trẻ em, trầm hoặc robot. Nghe thử trước."],
+      "call": ["Cuộc gọi thoại", "Thẳng tới điện thoại bên kia, qua cả Tor. Giọng của bạn có thể được thay đổi trong lúc gọi."],
+      "video-call": ["Cuộc gọi video", "Camera vẫn tắt cho đến khi bạn bật nó. Khuôn mặt được che trước khi hình ảnh rời khỏi điện thoại."],
+      "privacy": ["Khóa và quyền riêng tư", "Mật khẩu ứng dụng, mã PIN khẩn cấp xóa mọi thứ, và chặn chụp màn hình."],
+      "disguise": ["Biểu tượng ngụy trang", "Ứng dụng có thể hiện ra như máy tính, ghi chú hoặc ứng dụng thời tiết."],
+      "lock": ["Đã khóa", "Không có gì trên màn hình khóa cho biết đây là ứng dụng gì."],
+      "settings": ["Cài đặt", "Mọi thứ trong một menu, với lựa chọn hiện tại ở mỗi mục."],
+      "connections": ["Kết nối", "Mỗi kết nối cho biết nó để lộ những gì. Lúc đầu chỉ có Tor được bật."],
+      "profile": ["Hồ sơ", "Một ảnh tùy chọn, được gửi đã mã hóa đến các liên hệ của bạn."],
+      "background": ["Chạy trong nền", "Vì sao ứng dụng phải luôn thức, và cách cho phép điều đó."],
+      "data": ["Dữ liệu và tải về", "Ảnh, video và giọng nói được thu nhỏ trên điện thoại trước khi gửi, và các chi tiết ẩn bị xóa."],
+      "check": ["Kiểm tra kết nối", "Điều gì có thể đang cản tin nhắn, dựa trên những gì điện thoại đã biết. Không có gì được gửi đi để kiểm tra."],
+      "guide": ["Hướng dẫn an toàn", "Lời khuyên ngắn cho những người gặp nguy hiểm, đọc được khi không có internet, bằng mười một ngôn ngữ."],
+      "backup": ["Sao lưu", "Xuất hồ sơ của bạn ra một tệp được bảo vệ bằng mật khẩu, và nhập nó trên điện thoại khác."],
+      "share-app": ["Chia sẻ ứng dụng", "Chuyển tệp cài đặt mà không cần internet, hoặc chỉ đường đến trang web này."],
+      "calculator": ["Máy tính dùng được thật", "Khi ngụy trang, ứng dụng mở ra như một máy tính thật. Nhập đúng mã, rồi “=”, để mở các cuộc trò chuyện của bạn."],
+      "cover": ["Che khuôn mặt", "Khuôn mặt được tìm trên điện thoại và làm mờ; kéo ngón tay qua bất cứ chỗ nào khác để che nó."],
+      "updates": ["Phiên bản mới", "Nếu bạn muốn, ứng dụng tìm chúng qua Tor mỗi ngày một lần. Không có gì được tải về."],
+      "chats-arabic": ["Mười một ngôn ngữ", "Tiếng Ả Rập và tiếng Ba Tư đọc từ phải sang trái."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: ứng dụng nhắn tin riêng tư ngang hàng qua Tor",
+      "description": "Ứng dụng nhắn tin riêng tư cho Android, không máy chủ, không tài khoản, không số điện thoại. Tin nhắn và tệp được mã hóa đi từ điện thoại này sang điện thoại kia qua Tor, I2P hoặc Bluetooth."
+    },
+    "download.html": {
+      "title": "Tải bản beta cho Android | Onion Messenger",
+      "description": "Tải bản beta Onion Messenger cho Android 8.0 trở lên, cài đặt, và kiểm tra tệp bằng SHA-256 và chứng chỉ ký của nó."
+    },
+    "app.html": {
+      "title": "Ảnh chụp màn hình và tính năng | Onion Messenger cho Android",
+      "description": "Xem Onion Messenger cho Android: trò chuyện, gửi tệp, mã QR liên hệ, kết nối Tor và I2P, sao lưu được mã hóa và mười một ngôn ngữ."
+    },
+    "architecture.html": {
+      "title": "Cách nhắn tin ngang hàng qua Tor hoạt động | Onion Messenger",
+      "description": "Cách Onion Messenger chuyển tin nhắn và tệp giữa hai điện thoại mà không cần máy chủ, qua Tor, I2P, Wi-Fi, Bluetooth hoặc IP trực tiếp."
+    },
+    "security.html": {
+      "title": "Bảo mật: Double Ratchet với ML-KEM-768 | Onion Messenger",
+      "description": "Những gì Onion Messenger bảo vệ và không bảo vệ: Double Ratchet, X25519 cùng ML-KEM-768 hậu lượng tử, lưu trữ được mã hóa và các giới hạn đã biết."
+    },
+    "roadmap.html": {
+      "title": "Lộ trình | Onion Messenger",
+      "description": "Những gì đã hoạt động trong Onion Messenger hôm nay, những gì phải làm trước khi có thể dựa vào nó, và những gì được lên kế hoạch cho sau này."
+    },
+    "contact.html": {
+      "title": "Liên hệ và pháp lý | Onion Messenger",
+      "description": "Liên hệ Onion Search Engine LLC, công ty đứng sau Onion Messenger, hoặc báo cáo lỗ hổng."
+    },
+    "privacy.html": {
+      "title": "Chính sách quyền riêng tư | Onion Messenger",
+      "description": "Onion Messenger không có máy chủ, không tài khoản và không trình theo dõi. Những gì ở lại trên điện thoại của bạn, những gì người khác nhận được và mỗi quyền dùng để làm gì."
+    }
+  },
+  "not_found": {
+    "title": "Không tìm thấy trang | Onion Messenger",
+    "description": "Trang này không tồn tại.",
+    "body": "\n    <div class=\"page-head\"><h1>Không tìm thấy trang</h1>\n    <p class=\"lead\">Không có gì ở địa chỉ này. Hãy đến trang <a href=\"index.html\">tổng quan</a> hoặc <a href=\"download.html\">trang tải về</a>.</p></div>\n"
+  }
+}

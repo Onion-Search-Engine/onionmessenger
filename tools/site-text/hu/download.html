@@ -1,0 +1,27 @@
+
+    <h1>A béta letöltése</h1>
+    <p class="lead">{version} verzió Android 8.0-s vagy újabb rendszerre, körülbelül {apk_size}. Mindkét félnek szüksége van az alkalmazásra.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Az APK letöltése</a> <a class="button" href="{play}">Letöltés a Google Playről</a> <a href="{release}">Kiadási megjegyzések</a> <a href="{repository}">Forráskód</a></p>
+    <h2>Melyiket válaszd</h2>
+    <p>Az APK mindig a legújabb verzió, és nem kell hozzá sem Google Play, sem Google-fiók. A Google Playen az alkalmazás nyílt tesztelésben van: úgy települ és frissül, mint bármely más alkalmazás, de az új verziók később érkeznek oda, a Google ellenőrzése után, és a Google tudja, hogy telepítetted. Mindkettőt ugyanazzal a tanúsítvánnyal írták alá, így adatvesztés nélkül válthatsz egyikről a másikra, ha az új nem régebbi.</p>
+    <h2>Az APK telepítése</h2>
+    <ol>
+      <li><strong>Töltsd le a fájlt a telefonodra.</strong> Nyisd meg ott ezt az oldalt, és koppints „Az APK letöltése” gombra. A fájl a GitHubról származik. A böngésződ figyelmeztethet erre a fájltípusra. Lent elolvashatod, hogyan ellenőrizd.</li>
+      <li><strong>Nyisd meg</strong> az értesítésből vagy a Letöltések mappából.</li>
+      <li><strong>Engedélyezd a telepítést.</strong> A fájl nem a Play Áruházból származik, ezért az Android megkérdezi, telepíthet-e alkalmazásokat a böngésződ vagy a fájlkezelőd. Kapcsold be ezt a megnyíló beállításokban, majd lépj vissza. Utána újra kikapcsolhatod.</li>
+      <li><strong>Ha az Android figyelmeztet, hogy a fejlesztő nincs ellenőrizve</strong>, előbb kérheti, hogy módosíts egy beállítást, és várj egy napot. Kövesd, amit a képernyő mond.</li>
+      <li><strong>Nyisd meg az Onion Messengert, és hozz létre egy profilt.</strong> Kövesd a háttérben futásról szóló képernyőt, különben az üzenetek késve érkeznek. Samsung telefonokon add hozzá az alkalmazást azokhoz is, amelyek soha nem alszanak.</li>
+    </ol>
+    <h2>Tartsd naprakészen</h2>
+    <p>Az APK-ból telepítve az alkalmazás nem frissíti magát. A Beállításokban az „Új verziók” naponta egyszer Toron keresztül megkeresheti őket, és szólhat neked, anélkül hogy bármit letöltene; egyébként nézz rá időnként a <a href="{repository}/releases">kiadások oldalára</a>. Az új verzió a régire települ, és megtartja az adataidat. Ettől függetlenül időnként exportáld a profilodat.</p>
+    <h2>A fájl ellenőrzése</h2>
+    <p>A letöltött fájl SHA-256 értékének ennek kell lennie:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Minden verziónkat ugyanazzal a tanúsítvánnyal írjuk alá. Ennek SHA-256 értéke:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Az Android elutasítja a más tanúsítvánnyal aláírt frissítést.</p>
+    <h2>Szerezd meg valakitől, akinek megvan</h2>
+    <p>Ahol ez az oldal vagy a GitHub tiltva van, valaki, akinek már megvan az alkalmazás, internet nélkül is továbbadhatja: a Beállításokban az „Alkalmazás megosztása” elküldi a telepítőfájlt Quick Share-rel, Bluetoothon vagy egy csevegésben. Csak olyantól fogadd el, akiben megbízol, és hasonlítsd össze a fenti tanúsítványt azzal, amit az ő képernyője mutat. Telepítsd a fent leírtak szerint, a 2. lépéstől.</p>
+    <h2>Mondd el, mi történik</h2>
+    <p>Ezt a verziót két telefonon próbálták ki. Ha valami nem működik a tiéden, <a href="{repository}/issues">nyiss egy hibajegyet</a> a telefon típusával és az Android verziójával. Ne írj bele névjegykódokat, neveket és üzeneteket, mert mindenki elolvashatja. Sebezhetőségek esetén a <a href="contact.html">kapcsolati oldalon</a> található címet használd.</p>

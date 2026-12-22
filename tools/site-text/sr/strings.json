@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Pregled",
+    "download.html": "Preuzimanje",
+    "app.html": "Aplikacija",
+    "architecture.html": "Kako radi",
+    "security.html": "Bezbednost",
+    "roadmap.html": "Planovi",
+    "contact.html": "Kontakt"
+  },
+  "nav_label": "Glavni meni",
+  "language_label": "Jezik",
+  "skip": "Pređi na sadržaj",
+  "warning": "<strong>Eksperimentalna beta verzija, bez revizije.</strong> Niko nije nezavisno pregledao ovaj softver, uključujući njegovo šifrovanje. Ne koristite ga tamo gde vaša bezbednost zavisi od tajnosti.",
+  "translation_note": "Ovo je prevod. Ako se razlikuje od engleske verzije, važi engleska verzija.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Slobodan softver pod licencom GPL, verzija 3: <a href=\"{repository}\">izvorni kod</a>.<br>Nije povezan sa Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontakt i pravne informacije</a> · <a href=\"privacy.html\">Politika privatnosti</a><br>Ovaj sajt ne pokreće skripte, ne postavlja kolačiće i ne učitava ništa sa drugih mesta.</p>",
+  "rings_title": "Poruka u tri sloja: mreža, šifrovana veza i Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi ili Bluetooth",
+  "phones": {
+    "chats": "Lista četova u aplikaciji Onion Messenger, povezana preko mreže Tor",
+    "chat": "Razgovor sa porukama, dokumentom i slikom",
+    "connections": "Podešavanja veza: Tor, I2P, direktna IP, Bluetooth i Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger za Android, ekran: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Prvi koraci", "lead": "Bez broja telefona, bez naloga. Dovoljno je ime."},
+      {"title": "Razgovor", "lead": "Tekst, slike i fajlovi do 100 MB."},
+      {"title": "Ako vam uzmu telefon", "lead": "Zaštita za trenutak kada je u tuđim rukama."},
+      {"title": "Po vašoj meri", "lead": "Svaki izbor kaže šta znači za vašu privatnost."}
+    ],
+    "captions": {
+      "welcome": ["Dobro došli", "Izaberite ime ili uvezite profil koji ste ranije izvezli."],
+      "my-code": ["Moj kod", "Pokažite svoj QR kod kontaktu ili ga podelite kao tekst."],
+      "add-contact": ["Dodaj kontakt", "Skenirajte ili nalepite njihov kod i pošaljite nekoliko reči uz zahtev."],
+      "requests": ["Zahtevi za kontakt", "Prihvatite, odbijte ili blokirajte. Druga osoba ne saznaje ništa dok ne prihvatite."],
+      "invitation": ["Pozivnice", "Kod koji važi za jedan zahtev, u roku od 24 sata."],
+      "verify": ["Proveri kontakt", "Uporedite broj na oba telefona da biste bili sigurni s kim razgovarate."],
+      "chats": ["Četovi", "Vaši kontakti sa poslednjom porukom, a na vrhu veze koje se koriste."],
+      "chat": ["Razgovor", "Uz svaku poruku vidi se da li čeka ili je isporučena. Slike koje primite pojavljuju se u četu."],
+      "send-file": ["Slanje fajla", "Aplikacija kaže šta se dešava sa skrivenim podacima pre nego što bilo šta napusti telefon."],
+      "open-file": ["Otvaranje fajla", "Ništa se ne otvara u drugoj aplikaciji dok vi ne kažete."],
+      "emoji": ["Emodžiji", "Birajte ih iz polja za poruku. Izgledaju isto na svakom telefonu i ništa se ne preuzima."],
+      "chats-dark": ["Tamna tema", "Prati podešavanje vašeg telefona."],
+      "contact": ["Detalji kontakta", "Preimenujte, proverite ili uklonite kontakt."],
+      "disappearing": ["Nestajuće poruke", "Dogovaraju se sa kontaktom za svaki čet. Čet se može i sakriti pod kodom."],
+      "voice": ["Glasovne poruke", "Promenite glas na telefonu pre slanja: ženski, muški, dečji, dubok ili robot. Prvo preslušajte."],
+      "call": ["Glasovni pozivi", "Direktno do drugog telefona, i preko mreže Tor. Glas se može promeniti tokom poziva."],
+      "video-call": ["Video pozivi", "Kamera je isključena dok je ne uključite. Lica se prekrivaju pre nego što slika napusti telefon."],
+      "privacy": ["Zaključavanje i privatnost", "Lozinka za aplikaciju, PIN za hitne slučajeve koji briše sve i blokirani snimci ekrana."],
+      "disguise": ["Maskirana ikona", "Aplikacija može da izgleda kao kalkulator, beleške ili vremenska prognoza."],
+      "lock": ["Zaključano", "Ništa na zaključanom ekranu ne govori koja je ovo aplikacija."],
+      "settings": ["Podešavanja", "Sve u jednom meniju, sa trenutnim izborom uz svaku stavku."],
+      "connections": ["Veze", "Uz svaku piše šta otkriva. Na početku je uključen samo Tor."],
+      "profile": ["Profil", "Slika po želji, poslata šifrovano vašim kontaktima."],
+      "background": ["Rad u pozadini", "Zašto aplikacija mora da ostane budna i kako to da dozvolite."],
+      "data": ["Podaci i preuzimanja", "Slike, video snimci i glas se smanjuju na telefonu pre slanja, a skriveni podaci se uklanjaju."],
+      "check": ["Provera veze", "Šta možda zaustavlja poruke, na osnovu onoga što telefon već zna. Za proveru se ništa ne šalje."],
+      "guide": ["Vodič za bezbednost", "Kratki saveti za ljude u opasnosti, dostupni bez interneta, na jedanaest jezika."],
+      "backup": ["Rezervna kopija", "Izvezite profil u fajl zaštićen lozinkom i uvezite ga na drugom telefonu."],
+      "share-app": ["Podeli aplikaciju", "Prenesite instalacioni fajl bez interneta ili pokažite put do ovog sajta."],
+      "calculator": ["Kalkulator koji radi", "Maskirana, aplikacija se otvara kao pravi kalkulator. Ispravan kod, pa „=“, otvara vaše četove."],
+      "cover": ["Prekrij lica", "Lica se pronalaze na telefonu i zamagljuju; prevucite preko bilo čega drugog da biste to prekrili."],
+      "updates": ["Nove verzije", "Ako želite, aplikacija ih traži preko mreže Tor jednom dnevno. Ništa se ne preuzima."],
+      "chats-arabic": ["Jedanaest jezika", "Arapski i persijski se čitaju zdesna nalevo."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: privatni peer-to-peer mesindžer preko mreže Tor",
+      "description": "Privatni mesindžer za Android bez servera, naloga i brojeva telefona. Šifrovane poruke i fajlovi idu od telefona do telefona preko mreže Tor, I2P ili Bluetooth-a."
+    },
+    "download.html": {
+      "title": "Preuzmite beta verziju za Android | Onion Messenger",
+      "description": "Preuzmite beta verziju aplikacije Onion Messenger za Android 8.0 ili noviji, instalirajte je i proverite fajl pomoću SHA-256 i sertifikata za potpisivanje."
+    },
+    "app.html": {
+      "title": "Snimci ekrana i funkcije | Onion Messenger za Android",
+      "description": "Pogledajte Onion Messenger za Android: četovi, slanje fajlova, QR kodovi kontakata, veze preko mreža Tor i I2P, šifrovana rezervna kopija i jedanaest jezika."
+    },
+    "architecture.html": {
+      "title": "Kako funkcioniše peer-to-peer razmena poruka preko mreže Tor | Onion Messenger",
+      "description": "Kako Onion Messenger isporučuje poruke i fajlove između dva telefona bez servera, preko mreža Tor, I2P, Wi-Fi, Bluetooth-a ili direktne IP veze."
+    },
+    "security.html": {
+      "title": "Bezbednost: Double Ratchet sa ML-KEM-768 | Onion Messenger",
+      "description": "Šta Onion Messenger štiti, a šta ne: Double Ratchet, X25519 sa postkvantnim ML-KEM-768, šifrovano čuvanje i poznata ograničenja."
+    },
+    "roadmap.html": {
+      "title": "Planovi | Onion Messenger",
+      "description": "Šta danas radi u aplikaciji Onion Messenger, šta mora da se desi pre nego što se iko osloni na nju i šta je planirano za kasnije."
+    },
+    "contact.html": {
+      "title": "Kontakt i pravne informacije | Onion Messenger",
+      "description": "Kontaktirajte Onion Search Engine LLC, kompaniju koja stoji iza aplikacije Onion Messenger, ili prijavite ranjivost."
+    },
+    "privacy.html": {
+      "title": "Politika privatnosti | Onion Messenger",
+      "description": "Onion Messenger nema server, naloge ni alate za praćenje. Šta ostaje na vašem telefonu, šta drugi dobijaju i čemu služi svaka dozvola."
+    }
+  },
+  "not_found": {
+    "title": "Stranica nije pronađena | Onion Messenger",
+    "description": "Ova stranica ne postoji.",
+    "body": "\n    <div class=\"page-head\"><h1>Stranica nije pronađena</h1>\n    <p class=\"lead\">Na ovoj adresi nema ničega. Idite na <a href=\"index.html\">pregled</a> ili na <a href=\"download.html\">stranicu za preuzimanje</a>.</p></div>\n"
+  }
+}

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Pesan pribadi, langsung dari ponsel ke ponsel</h1>
+          <p>Onion Messenger adalah messenger peer-to-peer untuk Android. Teks, gambar, dan file berpindah melalui Tor langsung ke orang lain. Tanpa server di tengah, tanpa nomor telepon, tanpa akun.</p>
+          <p class="actions"><a class="button" href="download.html">Dapatkan versi beta</a> <a class="button" href="{play}">Dapatkan di Google Play</a> <a class="quiet" href="app.html">Lihat aplikasinya</a> <a class="quiet" href="security.html">Cara aplikasi melindungi Anda</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Seperti messenger lain, tanpa perantara</h2>
+        <p class="lead">Kebanyakan aplikasi menyerahkan pesan Anda ke server sebuah perusahaan. Di sini kedua ponsel saling menemukan dan berbicara langsung. Jika kontak Anda sedang offline, pesan menunggu di ponsel Anda dan terkirim saat mereka kembali.</p>
+        <p>Aplikasi ini adalah perangkat lunak bebas, dengan <a href="{repository}">kode sumber di GitHub</a>. Aplikasi tersedia dalam sebelas bahasa: Inggris, Jerman, Prancis, Spanyol, Portugis, Rusia, Tionghoa, Korea, Jepang, Arab, dan Persia. Terjemahannya masih perlu diperiksa oleh penutur asli.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Apa yang dilakukannya</h2>
+      <dl class="features">
+        <div><dt>Menyembunyikan lokasi Anda</dt><dd>Melalui Tor, tidak ada pihak yang mengetahui alamat IP pihak lain. Bridge membantu di tempat Tor diblokir, dan I2P menawarkan jalan kedua.</dd></div>
+        <div><dt>Berfungsi tanpa internet</dt><dd>Ponsel di jaringan Wi-Fi yang sama, atau dalam jarak beberapa meter melalui Bluetooth, bisa berbicara langsung.</dd></div>
+        <div><dt>Mengenkripsi dengan dua metode sekaligus</dt><dd>X25519 dan ML-KEM-768 yang pascakuantum bekerja bersama. Penyerang harus membobol keduanya untuk membaca pesan.</dd></div>
+        <div><dt>Terus mengganti kunci</dt><dd>Double Ratchet memberi setiap pesan kuncinya sendiri, sehingga kunci yang tersalin tidak membuka sisa percakapan.</dd></div>
+        <div><dt>Mengirim file jenis apa pun</dt><dd>Hingga 100 MB, terenkripsi, dan dilanjutkan jika koneksi terputus. Lokasi dan detail tersembunyi lainnya dihapus dari gambar terlebih dahulu.</dd></div>
+        <div><dt>Panggilan suara dan video</dt><dd>Langsung ke ponsel lawan bicara, juga melalui Tor. Anda bisa mengubah suara, dan wajah ditutupi saat direkam.</dd></div>
+        <div><dt>Memungkinkan Anda memastikan siapa lawan bicara</dt><dd>Anda menambahkan orang dengan kode QR yang berisi sidik jari kunci mereka. Nomor keamanan, yang sama di kedua ponsel, memastikan tidak ada orang di tengah.</dd></div>
+        <div><dt>Menahan orang asing di depan pintu</dt><dd>Orang baru mengirim permintaan dan tidak tahu apa-apa sampai Anda menerima. Jika mau, izinkan hanya orang yang Anda undang, dan blokir siapa pun untuk selamanya.</dd></div>
+        <div><dt>Profil Anda tetap milik Anda</dt><dd>Ekspor ke file terenkripsi dan lanjutkan setelah instal ulang atau di ponsel baru, dengan kontak dan alamat yang sama.</dd></div>
+        <div><dt>Terhubung langsung jika Anda minta</dt><dd>Koneksi langsung lebih cepat tetapi mengungkapkan alamat IP Anda. Koneksi ini mati sampai Anda mengizinkannya, kontak demi kontak.</dd></div>
+        <div><dt>Berpindah dari tangan ke tangan</dt><dd>Di tempat situs ini diblokir, ponsel teman bisa mengirimkan aplikasi kepada Anda tanpa internet, dengan Quick Share atau Bluetooth.</dd></div>
+        <div><dt>Tetap diam</dt><dd>Notifikasi hanya memberi tahu bahwa ada pesan masuk, kecuali Anda memilih untuk menampilkan nama dan teks.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tiga langkah menuju pesan pertama</h2>
+        <ol class="steps">
+          <li><strong>Pilih nama.</strong> Aplikasi membuat kunci Anda dan alamat onion Anda sendiri di ponsel.</li>
+          <li><strong>Bagikan kode Anda.</strong> Orang lain memindainya, lalu Anda menerima permintaan mereka. Tidak ada yang bisa menulis kepada Anda sebelum itu.</li>
+          <li><strong>Tulis.</strong> Aplikasi memilih koneksi yang berfungsi, mengenkripsi pesan, dan mengantarkannya.</li>
+        </ol>
+        <p><a href="architecture.html">Ikuti perjalanan sebuah pesan secara rinci</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Pertanyaan</h2>
+      <div class="faq">
+        <details open><summary>Apakah kedua ponsel harus online?</summary><p>Ya, pada saat yang sama, karena tidak ada server yang menyimpan pesan. Terhubung melalui Tor bisa memakan waktu dari beberapa detik hingga beberapa menit. Aplikasi tetap terhubung di latar belakang, yang memakai sedikit baterai.</p></details>
+        <details><summary>Mengapa pesan terlambat masuk saat layar mati?</summary><p>Ponsel Anda mungkin menidurkan aplikasi untuk menghemat baterai. Buka Pengaturan, “Berjalan di latar belakang”, dan izinkan aplikasi tetap aktif. Di ponsel Samsung, tambahkan juga ke aplikasi yang tidak pernah tidur, di batas penggunaan latar belakang pada pengaturan baterai.</p></details>
+        <details><summary>Apakah saya perlu aplikasi lain untuk Tor atau I2P?</summary><p>Tidak. Keduanya sudah terpasang di dalamnya. Di tempat Tor diblokir, pilih bridge otomatis di pengaturan: aplikasi menanyakan kepada Tor Project bridge mana yang berfungsi di negara Anda, dan memberi tahu Anda di daftar obrolan saat Tor tidak bisa terhubung. Anda juga bisa memilih obfs4 atau Snowflake, atau memasukkan bridge Anda sendiri.</p></details>
+        <details><summary>Bisakah saya mengunduhnya?</summary><p>Ya, sebagai beta eksperimental untuk Android 8.0 atau lebih baru. <a href="download.html">Halaman unduhan</a> menjelaskan cara memasangnya, dan <a href="roadmap.html">rencana pengembangan</a> mencantumkan apa yang masih kurang. Aplikasi ini adalah perangkat lunak bebas di bawah GNU General Public License, versi 3.</p></details>
+        <details><summary>Bisakah saya mengandalkannya jika kerahasiaan sangat penting?</summary><p>Tidak. Sejauh ini belum ada pihak independen yang memeriksanya. <a href="security.html">Halaman keamanan</a> menjelaskan apa yang dilindungi dan apa yang tidak.</p></details>
+      </div>
+    </section>

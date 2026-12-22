@@ -1,0 +1,27 @@
+
+    <h1>下載測試版</h1>
+    <p class="lead">版本 {version}，適用於 Android 8.0 以上版本，大小約 {apk_size}。雙方都需要安裝這個應用程式。</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">下載 APK</a> <a class="button" href="{play}">在 Google Play 上取得</a> <a href="{release}">版本資訊</a> <a href="{repository}">原始碼</a></p>
+    <h2>該選哪一個</h2>
+    <p>APK 永遠是最新版本，不需要 Google Play，也不需要 Google 帳號。在 Google Play 上，這個應用程式處於公開測試階段：它和其他應用程式一樣安裝和更新，但新版本要經過 Google 審查，會比較晚上架，而且 Google 會知道您安裝了它。兩者都用同一個憑證簽署，所以只要新安裝的版本不比原來的舊，您就可以從一個換到另一個而不會遺失資料。</p>
+    <h2>安裝 APK</h2>
+    <ol>
+      <li><strong>在手機上下載檔案。</strong>在手機上開啟這個頁面，輕觸「下載 APK」。檔案來自 GitHub。您的瀏覽器可能會對這類檔案發出警告。下面會說明如何檢查它。</li>
+      <li><strong>開啟檔案</strong>，可以從通知或「下載」資料夾開啟。</li>
+      <li><strong>允許安裝。</strong>這個檔案不是來自 Play Store，所以 Android 會詢問是否允許您的瀏覽器或檔案管理員安裝應用程式。在開啟的設定中打開這個選項，然後返回。之後您可以再把它關閉。</li>
+      <li><strong>如果 Android 警告開發人員未經驗證</strong>，它可能會先要求您變更一項設定並等待一天。請依照畫面上的說明操作。</li>
+      <li><strong>開啟 Onion Messenger 並建立個人檔案。</strong>請依照關於背景執行的畫面操作，否則訊息會延遲。在 Samsung 手機上，還要把應用程式加入永不休眠的應用程式。</li>
+    </ol>
+    <h2>保持更新</h2>
+    <p>透過 APK 安裝的應用程式不會自動更新。在「設定」中，「新版本」可以每天透過 Tor 檢查一次並通知您，不會下載任何東西；否則請不時查看<a href="{repository}/releases">發布頁面</a>。新版本會直接安裝在舊版本上，並保留您的資料。即使如此，還是請不時匯出您的個人檔案。</p>
+    <h2>檢查檔案</h2>
+    <p>您下載的檔案的 SHA-256 應該是：</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>我們所有的版本都用同一個憑證簽署。它的 SHA-256 是：</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android 會拒絕以其他憑證簽署的更新。</p>
+    <h2>向已經有這個應用程式的人取得</h2>
+    <p>在本網站或 GitHub 被封鎖的地方，已經有這個應用程式的人可以在沒有網路的情況下把它傳給您：在「設定」中，「分享應用程式」可以透過 Quick Share、Bluetooth 或聊天傳送安裝檔。只接受您信任的人傳來的檔案，並將上面的憑證與對方畫面上顯示的憑證進行比對。然後依照上面的說明，從第 2 步開始安裝。</p>
+    <h2>告訴我們發生了什麼</h2>
+    <p>這個版本已經在兩支手機上試用過。如果在您的手機上有東西無法正常運作，請<a href="{repository}/issues">提出 issue</a>，並寫明手機型號和 Android 版本。不要寫入聯絡人代碼、名字和訊息，因為所有人都看得到。如果是安全漏洞，請使用<a href="contact.html">聯絡頁面</a>上的地址。</p>

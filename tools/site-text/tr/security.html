@@ -1,0 +1,55 @@
+
+    <h1>Güvenlik modeli</h1>
+    {warning}
+    <h2>Şifreleme</h2>
+    <p>Her bağlantı, geçici X25519 ve ML-KEM-768 anahtarlarıyla bütünüyle şifrelenir; bu, bunu kendileri yapmayan ağlarda kimin konuştuğunu gizler. Bunun içinde iki kişinin, Signal'in yayımladığı Double Ratchet gibi çalışan ve bu uygulama için sıfırdan yazılmış bir oturumu vardır:</p>
+    <ul>
+      <li><strong>Her mesajın kendi AES-256-GCM anahtarı vardır.</strong> Anahtarlar bir öncekinden türetilir ve sonra silinir; böylece kopyalanmış bir oturum daha önce okunmuş mesajları açmaz.</li>
+      <li><strong>Her yön değişimi yeni anahtarlar getirir.</strong> Bir oturumu kopyalayan kişi bir alışverişten sonra yeniden dışarıda kalır.</li>
+      <li><strong>Her seferinde iki tür anahtar.</strong> Belirtimin X25519 kullandığı yerde bu uygulama, gelecekteki kuantum bilgisayarlara dayanmak için ML-KEM-768'i de karıştırır.</li>
+    </ul>
+    <p>Bir oturum, alıcının telefonunun o anda oluşturduğu tek kullanımlık anahtarlarla ve iki tarafın uzun süreli anahtarlarıyla başlar. Her dosya kendine ait rastgele bir anahtarla şifrelenir; bu anahtar bir mesajın içinde taşınır.</p>
+    <h2>Neler korunur</h2>
+    <ul>
+      <li>Tor veya I2P üzerinden, ağınızı izleyen biri onu kullandığınızı görür, ama kiminle konuştuğunuzu ya da ne söylediğinizi görmez.</li>
+      <li>Kaydedilmiş mesajlar, telefonun uzun süreli anahtarları daha sonra çalınsa bile, hem X25519 hem de ML-KEM-768 kırılmadıkça okunamaz kalır.</li>
+      <li>Kodunuza sahip bir yabancı yalnızca istek gönderebilir ve siz kabul edene kadar hiçbir şey öğrenmez. Anahtarlarına sahip olmadığı için kişilerinizden biri gibi davranamaz.</li>
+      <li>Doğrulamadığınız kişilerden gelen dosyalar ve resimler, siz istemedikçe asla indirilmez veya gösterilmez.</li>
+      <li>Anahtarlar, kişiler, resimler, ayarlar ve mesajlar telefonda iki kez şifrelenir: Android Keystore'un tuttuğu bir anahtarla ve isteğe bağlı bir uygulama parolasının Argon2id ile koruduğu bir veri anahtarıyla. “Şimdi kilitle”den veya yeniden başlatmadan sonra parola olmadan hiçbir şey okunamaz.</li>
+      <li>İsteğe bağlı bir acil durum PIN'i, parola yerine yazıldığında uygulamadaki her şeyi hemen siler ve onu yeni kurulmuş gibi bırakır. Bir sınır belirlerseniz art arda çok fazla yanlış parola da aynısını yapabilir.</li>
+      <li>Hızlı ayarlardaki bir panik kutucuğu ve Ripple gibi panik uygulamaları uygulamayı hemen kapatır ve kilitler ya da, seçerseniz, onu gizler veya her şeyi siler. Seçtiğiniz gün sayısı boyunca uygulamayı açmamak da, önceden yazdığınız bir mesaj seçili kişilere gönderildikten sonra, aynısını yapabilir.</li>
+      <li>Kendi kişileri olan bir paravan profil, uygulamayı açmaya zorlandığınız durumlar için ikinci bir parolayla açılır.</li>
+      <li>Hesap makinesi, not veya hava durumu uygulaması kılığında uygulama gerçekten öyle çalışır ve yalnızca doğru yere yazılan doğru kodla açılır.</li>
+      <li>Klavyeden, uygulamada yazdıklarınızdan öğrenmemesi istenir; böylece sözcükleriniz onun sözlüğüne veya üreticisinin bulutuna gitmez.</li>
+      <li>Ekran görüntüleri ve son uygulamalardaki önizleme engellenir; uygulama ana ekranda hesap makinesi, not veya hava durumu uygulaması olarak görünebilir.</li>
+      <li>Mesajlar, her sohbet için kararlaştırılan bir süreden sonra iki telefondan da kaybolabilir ve sohbetler bir kodun arkasına gizlenebilir. Uygulama bir kodun doğru olup olmadığını asla söylemez.</li>
+      <li>Bir kişi, eski oturum hâlâ kullanılırken yeni bir oturum başlattığında uygulama uyarır; bu, başka birinin onun anahtarlarına sahip olduğu anlamına gelebilir.</li>
+      <li>Konum, saat, cihaz ve diğer gizli ayrıntılar resimler gönderilmeden önce kaldırılır. Bu başarısız olursa resim gönderilmez.</li>
+      <li>Fotoğraflar galeriden geçmeden uygulamanın içinde çekilebilir; yüzler göndermeden önce telefonda bulunur ve kapatılır; başka her şey elle kapatılabilir.</li>
+      <li>Telefonların kaydettiği haliyle videolar (MP4, MOV, 3GP) da konumu, cihazı ve tarihleri kaybeder; GPS gibi izler çıkarılır. Bir video temizlenemezse uygulama onu olduğu gibi göndermeden önce sorar.</li>
+      <li>Alınan dosyalar asla kendiliğinden başka bir uygulamada açılmaz. Sohbette yalnızca resimler, küçük olarak gösterilir.</li>
+      <li>Bildirimler, siz adları ve metni göstermeyi seçmedikçe yalnızca bir mesaj geldiğini söyler.</li>
+      <li>Dışa aktarılmış bir profil, parolanızdan Argon2id ile türetilen bir anahtarla AES-256-GCM kullanılarak şifrelenir; bu da tahmin etmeyi yavaşlatır.</li>
+    </ul>
+    <h2>Henüz korunmayanlar</h2>
+    <ul>
+      <li><strong>Çalınmış uzun süreli anahtarlar.</strong> Ratchet kopyalanmış bir oturumdan kurtulur, bundan değil: bir telefonun uzun süreli anahtarlarına sahip olan biri, profil değiştirilene kadar sahibinin adına yeni oturumlar başlatabilir. Uygulama, eski bir oturum kullanılırken bu olduğunda uyarır, ama bir hırsızı yeni bir kurulumdan ayırt edemez.</li>
+      <li><strong>Diğer dosyalardaki gizli ayrıntılar.</strong> Diğer videolar, PDF'ler, GIF'ler ve belgeler olduğu gibi gönderilir. Uygulama bunu göndermeden önce söyler.</li>
+      <li><strong>Açtığınız veya kaydettiğiniz dosyalar.</strong> Bir dosyayı açtığınız uygulama onu saklayabilir ve kaydedilmiş bir kopya şifreli değildir.</li>
+      <li><strong>İstekler ile boğulabilirsiniz.</strong> Kodunuza sahip biri istediği kadar gönderen uydurup sınırları tüketebilir; bu da başkalarının istek göndermesini engeller. Bu olursa açık istekleri kapatın ve davet verin.</li>
+      <li><strong>Doğrulanmış kişilerden gelen resimler ulaştıklarında çözümlenir.</strong> Android'in resim çözücüsündeki bir kusur bir kişi tarafından size karşı kullanılabilir. Otomatik indirmeleri “Asla” olarak ayarlamak her dosya için karar vermenizi sağlar.</li>
+      <li><strong>Adlar ve resimler taklit edilebilir.</strong> Bir kişi kendininkileri istediği zaman, hatta tanıdığınız başka birininkilerle değiştirebilir. Anahtar parmak izi kopyalanamaz ve bir kişiye sizin verdiğiniz ad kalır.</li>
+      <li><strong>Mesaj geçmişiniz.</strong> Mesajlar kaybolacak şekilde ayarlanmadıkça, siz kişiyi kaldırana kadar sohbetler telefonda kalır. Uygulama kendi kilit ekranının arkasında çalışırken anahtarı bellektedir; bu yüzden telefonun belleğini okuyabilen biri onları okuyabilir. Anahtarı yalnızca “Şimdi kilitle” veya yeniden başlatma kaldırır.</li>
+      <li><strong>Gizlenmiş bir uygulama görünmez değildir.</strong> Sistem ayarları onu hâlâ gerçek adıyla listeler ve acil durum PIN'i daha önce alınmış bir kopyaya karşı hiçbir şey yapmaz.</li>
+      <li><strong>Diğer bağlantılar Tor'dan daha fazlasını açığa çıkarır.</strong> Wi-Fi ve Bluetooth yakındaki insanlara uygulamanın kullanıldığını gösterir. Doğrudan bağlantılar IP adresinizi kişinize ve ağ işletmecilerine gösterir. Bu sizin için bir riskse yalnızca Tor kullanın.</li>
+      <li><strong>Gönderen kimlik doğrulaması kuantum sonrası değildir.</strong> Gelecekteki bir kuantum bilgisayar mesaj sahteleyebilir.</li>
+      <li><strong>Çevrimiçi durumunuz görünür:</strong> onion veya I2P adresinizi bilen herkes onu görebilir.</li>
+      <li><strong>Mesaj uzunluğu ve zamanlaması yalnızca kısmen gizlenir.</strong> Dolgu (padding) tam uzunluğu gizler, ama bir mesajın uzun olup olmadığını ya da ne zaman gönderildiğini gizlemez.</li>
+      <li><strong>Tor adresinizin anahtarı bu ek şifreleme olmadan saklanır</strong>, çünkü Tor'un onu okuması gerekir. Android onu diğer uygulamalardan uzak tutar. Onu ele geçiren adresinizi devralabilir, ama mesajlarınızı okuyamaz veya siz gibi davranamaz.</li>
+      <li><strong>Dışa aktarılmış bir profil ancak parolası kadar güvenlidir.</strong> Dosyaya ve parolaya sahip olan herkes onu okuyabilir ve sizin yerinize davranabilir.</li>
+      <li><strong>Ele geçirilmiş bir telefon</strong>, uygulamanın gösterebildiği her şeyi açığa çıkarabilir.</li>
+      <li><strong>Elden ele verilen bir uygulama</strong>, doğrudan güvendiğiniz bir telefondan gelmiyorsa değiştirilmiş bir kopya olabilir. Sertifikasını indirme sayfasındakiyle karşılaştırın.</li>
+    </ul>
+    <h2>Kişileri güvenle eklemek</h2>
+    <p>Anahtarların arkasında kimin olduğunu denetleyene kadar bir kişi doğrulanmamış sayılır. Birlikteyken kodu doğrudan onun telefonundan tarayın veya güvenlik numarasını yüz yüze ya da bir aramada karşılaştırın: yolda bir kodu değiştirebilen biri, arkasındaki kişiyi de değiştirebilir.</p>
+    <p>Daha sonra başka anahtarlara sahip bir kod tararsanız veya doğrulanmış bir kişinin adresini kullanan birini eklerseniz, uygulama sizi uyarır ve kişi yeniden doğrulanmamış olur.</p>

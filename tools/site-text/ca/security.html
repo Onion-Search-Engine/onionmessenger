@@ -1,0 +1,55 @@
+
+    <h1>Model de seguretat</h1>
+    {warning}
+    <h2>Xifratge</h2>
+    <p>Cada connexió es xifra sencera amb claus X25519 i ML-KEM-768 temporals, cosa que amaga qui parla a les xarxes que no ho fan per si mateixes. A dins, les dues persones tenen una sessió que funciona com el Double Ratchet publicat per Signal, escrit des de zero per a aquesta aplicació:</p>
+    <ul>
+      <li><strong>Cada missatge té la seva pròpia clau AES-256-GCM.</strong> Les claus s’obtenen de l’anterior i després s’esborren, de manera que una sessió copiada no obre els missatges llegits abans.</li>
+      <li><strong>Cada canvi de sentit porta claus noves.</strong> Qui hagi copiat una sessió en queda fora de nou després d’un intercanvi.</li>
+      <li><strong>Tots dos tipus de clau cada vegada.</strong> On l’especificació fa servir X25519, aquesta aplicació hi afegeix també ML-KEM-768, per resistir els futurs ordinadors quàntics.</li>
+    </ul>
+    <p>Una sessió comença amb claus d’un sol ús que el telèfon del destinatari crea en el moment, juntament amb les claus a llarg termini de totes dues parts. Cada fitxer es xifra amb una clau aleatòria pròpia, que viatja dins d’un missatge.</p>
+    <h2>Què està protegit</h2>
+    <ul>
+      <li>Per Tor o I2P, qui vigili la teva xarxa veu que el fas servir, però no amb qui parles ni què dius.</li>
+      <li>Els missatges enregistrats continuen sent il·legibles tret que es trenquin tant X25519 com ML-KEM-768, encara que més endavant es robin les claus a llarg termini del telèfon.</li>
+      <li>Un desconegut que tingui el teu codi només pot enviar una sol·licitud, i no en sap res fins que l’acceptes. No es pot fer passar per un dels teus contactes, perquè no en té les claus.</li>
+      <li>Els fitxers i les imatges de contactes que no has verificat no es baixen ni es mostren mai tret que ho demanis.</li>
+      <li>Les claus, els contactes, les imatges, la configuració i els missatges es xifren dues vegades al telèfon: amb una clau guardada per l’Android Keystore, i amb una clau de dades que una contrasenya opcional de l’aplicació protegeix amb Argon2id. Després de «Bloqueja ara» o d’un reinici, no es pot llegir res sense la contrasenya.</li>
+      <li>Un PIN d’emergència opcional, escrit en lloc de la contrasenya, ho esborra tot de l’aplicació de cop i la deixa com acabada d’instal·lar. Massa contrasenyes errònies seguides poden fer el mateix, si tries un límit.</li>
+      <li>Un botó de pànic a la configuració ràpida, i les aplicacions de pànic com Ripple, tanquen i bloquegen l’aplicació a l’instant, o, si ho tries, la disfressen o ho esborren tot. També ho pot fer no obrir l’aplicació durant els dies que triïs, després d’enviar a contactes triats un missatge que vas escriure per endavant.</li>
+      <li>Un perfil de tapadora, amb els seus propis contactes, s’obre amb una segona contrasenya, per quan t’obliguin a obrir l’aplicació.</li>
+      <li>Disfressada de calculadora, notes o el temps, l’aplicació funciona com a tal, i només s’obre amb el codi correcte escrit al lloc correcte.</li>
+      <li>Es demana al teclat que no aprengui del que escrius a l’aplicació, perquè les teves paraules no acabin al seu diccionari ni al núvol del seu fabricant.</li>
+      <li>Les captures de pantalla i la previsualització a les aplicacions recents estan bloquejades, i l’aplicació pot aparèixer a la pantalla d’inici com una calculadora, unes notes o el temps.</li>
+      <li>Els missatges poden desaparèixer dels dos telèfons després d’un temps acordat per a cada xat, i els xats es poden amagar darrere d’un codi. L’aplicació no diu mai si un codi és correcte.</li>
+      <li>L’aplicació avisa quan un contacte comença una sessió nova mentre l’anterior encara estava en ús, cosa que pot voler dir que una altra persona té les seves claus.</li>
+      <li>El lloc, l’hora, el dispositiu i altres dades amagades es treuen de les imatges abans d’enviar-les. Si això falla, la imatge no s’envia.</li>
+      <li>Les fotos es poden fer a l’aplicació, sense passar per la galeria, i les cares es detecten i es tapen al telèfon abans d’enviar; qualsevol altra cosa es pot tapar a mà.</li>
+      <li>Els vídeos tal com els enregistren els telèfons (MP4, MOV, 3GP) també perden el lloc, el dispositiu i les dates, i s’eliminen pistes com la de GPS. Si un vídeo no es pot netejar, l’aplicació pregunta abans d’enviar-lo tal com és.</li>
+      <li>Els fitxers rebuts no s’obren mai sols en una altra aplicació. Només les imatges es mostren, en petit, al xat.</li>
+      <li>Les notificacions només diuen que ha arribat un missatge, tret que triïs mostrar noms i text.</li>
+      <li>Un perfil exportat es xifra amb AES-256-GCM amb una clau derivada de la teva contrasenya mitjançant Argon2id, cosa que fa lent endevinar-la.</li>
+    </ul>
+    <h2>Què encara no està protegit</h2>
+    <ul>
+      <li><strong>Claus a llarg termini robades.</strong> El ratchet es recupera d’una sessió copiada, però no d’això: qui tingui les claus a llarg termini d’un telèfon pot començar sessions noves en nom del seu propietari fins que se substitueixi el perfil. L’aplicació avisa quan passa això mentre hi havia una sessió antiga en ús, però no pot distingir un lladre d’una instal·lació nova.</li>
+      <li><strong>Dades amagades en altres fitxers.</strong> Els altres vídeos, els PDF, els GIF i els documents s’envien tal com són. L’aplicació ho diu abans d’enviar.</li>
+      <li><strong>Fitxers que obres o deses.</strong> L’aplicació amb què obres un fitxer se’l pot quedar, i una còpia desada no està xifrada.</li>
+      <li><strong>Les sol·licituds es poden inundar.</strong> Algú amb el teu codi es pot inventar tants remitents com vulgui i esgotar els límits, cosa que impedeix que els altres demanin. Si passa, desactiva les sol·licituds obertes i reparteix invitacions.</li>
+      <li><strong>Les imatges dels contactes verificats es descodifiquen quan arriben.</strong> Un contacte podria fer servir contra tu una errada del descodificador d’imatges d’Android. Posar les baixades automàtiques a «Mai» et deixa decidir per a cada fitxer.</li>
+      <li><strong>Els noms i les fotos es poden imitar.</strong> Un contacte pot canviar els seus en qualsevol moment, fins i tot pels d’una altra persona que coneixes. L’empremta de les claus no es pot copiar, i un nom que tu mateix poses a un contacte es manté.</li>
+      <li><strong>El teu historial de missatges.</strong> Les converses es queden al telèfon fins que elimines el contacte, tret que els missatges estiguin configurats per desaparèixer. Mentre l’aplicació funciona darrere de la seva pantalla de bloqueig, la seva clau és a la memòria, així que qui pugui llegir la memòria del telèfon les pot llegir. Només «Bloqueja ara» o un reinici treuen la clau.</li>
+      <li><strong>Una aplicació disfressada no és invisible.</strong> La configuració del sistema encara la mostra amb el seu nom real, i el PIN d’emergència no pot fer res contra una còpia feta abans.</li>
+      <li><strong>Les altres connexions revelen més que Tor.</strong> La Wi-Fi i el Bluetooth mostren a les persones properes que l’aplicació està en ús. Les connexions directes mostren la teva adreça IP al teu contacte i als operadors de xarxa. Fes servir només Tor si això és un risc per a tu.</li>
+      <li><strong>L’autenticació del remitent no és postquàntica.</strong> Un futur ordinador quàntic podria falsificar missatges.</li>
+      <li><strong>El teu estat en línia és visible</strong> per a qualsevol que conegui la teva adreça onion o I2P.</li>
+      <li><strong>La llargada i el moment dels missatges només s’amaguen en part.</strong> El farciment amaga la llargada exacta, però no si un missatge és llarg ni quan es va enviar.</li>
+      <li><strong>La clau de la teva adreça Tor es desa sense aquest xifratge addicional</strong>, perquè Tor l’ha de poder llegir. Android la manté lluny de les altres aplicacions. Qui l’aconsegueixi es pot quedar la teva adreça, però no pot llegir els teus missatges ni fer-se passar per tu.</li>
+      <li><strong>Un perfil exportat només és tan segur com la seva contrasenya.</strong> Qualsevol que tingui el fitxer i la contrasenya el pot llegir i actuar com si fos tu.</li>
+      <li><strong>Un telèfon compromès</strong> pot revelar tot el que l’aplicació pot mostrar.</li>
+      <li><strong>Una aplicació passada de mà en mà</strong> pot ser una còpia modificada si no ve directament d’un telèfon de confiança. Compara’n el certificat amb el de la pàgina de baixada.</li>
+    </ul>
+    <h2>Afegir contactes amb seguretat</h2>
+    <p>Un contacte compta com a no verificat fins que has comprovat qui hi ha darrere de les claus. Escaneja el codi directament del seu telèfon quan sigueu junts, o compareu el número de seguretat en persona o en una trucada: qui pot substituir un codi pel camí pot substituir la persona que hi ha darrere.</p>
+    <p>Si més endavant escaneges un codi amb altres claus, o afegeixes algú que fa servir l’adreça d’un contacte verificat, l’aplicació t’avisa i el contacte torna a ser no verificat.</p>

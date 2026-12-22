@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Pangkalahatang-ideya",
+    "download.html": "I-download",
+    "app.html": "Ang app",
+    "architecture.html": "Paano ito gumagana",
+    "security.html": "Seguridad",
+    "roadmap.html": "Roadmap",
+    "contact.html": "Makipag-ugnayan"
+  },
+  "nav_label": "Pangunahin",
+  "language_label": "Wika",
+  "skip": "Lumaktaw sa nilalaman",
+  "warning": "<strong>Eksperimental na beta, hindi pa na-audit.</strong> Wala pang independiyenteng sumuri sa software na ito, pati na sa encryption nito. Huwag itong gamitin kung nakasalalay ang kaligtasan mo sa paglilihim.",
+  "translation_note": "Isa itong salin. Kung may pagkakaiba ito sa bersyong Ingles, ang bersyong Ingles ang masusunod.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Libreng software sa ilalim ng GPL, bersyon 3: <a href=\"{repository}\">source code</a>.<br>Walang kaugnayan sa Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Contact at legal</a> · <a href=\"privacy.html\">Patakaran sa privacy</a><br>Walang pinapatakbong script ang site na ito, walang inilalagay na cookie at walang nilo-load mula sa ibang lugar.</p>",
+  "rings_title": "Isang mensahe sa loob ng tatlong layer: ang network, ang naka-encrypt na koneksyon at ang Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi o Bluetooth",
+  "phones": {
+    "chats": "Listahan ng mga chat sa Onion Messenger, nakakonekta sa Tor",
+    "chat": "Isang usapan na may mga mensahe, isang dokumento at isang larawan",
+    "connections": "Mga setting ng koneksyon: Tor, I2P, direktang IP, Bluetooth at Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger para sa Android, screen: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Pagsisimula", "lead": "Walang numero ng telepono, walang account. Sapat na ang isang pangalan."},
+      {"title": "Pakikipag-usap", "lead": "Text, mga larawan at file na hanggang 100 MB."},
+      {"title": "Kung makuha ang phone mo", "lead": "Proteksyon para sa sandaling hawak ito ng iba."},
+      {"title": "Gawin itong iyo", "lead": "Sinasabi ng bawat pagpili kung ano ang ibig sabihin nito para sa privacy mo."}
+    ],
+    "captions": {
+      "welcome": ["Maligayang pagdating", "Pumili ng pangalan, o mag-import ng profile na in-export mo dati."],
+      "my-code": ["Ang code ko", "Ipakita ang QR code mo sa isang contact, o ibahagi ito bilang text."],
+      "add-contact": ["Magdagdag ng contact", "I-scan o i-paste ang code nila, at magpadala ng ilang salita kasama ng request mo."],
+      "requests": ["Mga contact request", "Tanggapin, tanggihan o i-block. Walang nalalaman ang kabilang tao hangga't hindi mo tinatanggap."],
+      "invitation": ["Mga imbitasyon", "Isang code na gumagana para sa isang request, sa loob ng 24 na oras."],
+      "verify": ["I-verify ang contact", "Paghambingin ang isang numero sa dalawang phone para matiyak kung sino ang kausap mo."],
+      "chats": ["Mga chat", "Ang mga contact mo kasama ang pinakabago nilang mensahe, at ang mga koneksyong ginagamit sa itaas."],
+      "chat": ["Isang usapan", "Ipinapakita ng bawat mensahe kung naghihintay pa ito o naihatid na. Lumalabas sa chat ang mga larawang natatanggap mo."],
+      "send-file": ["Pagpapadala ng file", "Sinasabi ng app kung ano ang mangyayari sa mga nakatagong detalye bago may lumabas sa phone."],
+      "open-file": ["Pagbubukas ng file", "Walang binubuksan sa ibang app hangga't hindi mo sinasabi."],
+      "emoji": ["Emoji", "Piliin ang mga ito mula sa field ng mensahe. Pareho ang hitsura nila sa bawat phone, at walang dina-download."],
+      "chats-dark": ["Dark theme", "Sinusunod ang setting ng phone mo."],
+      "contact": ["Mga detalye ng contact", "Palitan ang pangalan, i-verify o alisin ang isang contact."],
+      "disappearing": ["Naglalahong mensahe", "Pinagkakasunduan kasama ang contact para sa bawat chat. Puwede ring itago ang isang chat sa likod ng isang code."],
+      "voice": ["Mga voice message", "Baguhin ang boses mo sa phone bago ipadala: babae, lalaki, bata, malalim o robot. Pakinggan muna."],
+      "call": ["Mga voice call", "Diretso sa kabilang phone, sa Tor din. Puwedeng baguhin ang boses mo habang nasa tawag."],
+      "video-call": ["Mga video call", "Nakapatay ang camera hangga't hindi mo ito binubuksan. Tinatakpan ang mga mukha bago lumabas sa phone ang larawan."],
+      "privacy": ["Lock at privacy", "Password ng app, emergency PIN na bumubura sa lahat, at naka-block na mga screenshot."],
+      "disguise": ["Nakabalatkayong icon", "Puwedeng magmukhang calculator, notes o weather app ang app."],
+      "lock": ["Naka-lock", "Walang anuman sa lock screen na nagsasabi kung anong app ito."],
+      "settings": ["Mga Setting", "Lahat sa iisang menu, kasama ang kasalukuyang pinili sa bawat entry."],
+      "connections": ["Mga koneksyon", "Sinasabi ng bawat isa kung ano ang ibinubunyag nito. Tor lang ang naka-on sa simula."],
+      "profile": ["Profile", "Opsyonal na larawan, ipinapadalang naka-encrypt sa mga contact mo."],
+      "background": ["Tumatakbo sa background", "Bakit kailangang manatiling gising ang app, at paano ito payagan."],
+      "data": ["Data at mga download", "Pinaliliit sa phone ang mga larawan, video at boses bago ipadala, at inaalis ang mga nakatagong detalye."],
+      "check": ["Pagsuri ng koneksyon", "Kung ano ang maaaring pumipigil sa mga mensahe, batay sa alam na ng phone. Walang ipinapadala para sumuri."],
+      "guide": ["Gabay sa kaligtasan", "Maiikling payo para sa mga taong nasa panganib, nababasa kahit walang internet, sa labing-isang wika."],
+      "backup": ["Backup", "I-export ang profile mo sa isang file na protektado ng password, at i-import ito sa ibang phone."],
+      "share-app": ["Ibahagi ang app", "Ipasa ang installation file kahit walang internet, o ituro ang daan papunta sa website na ito."],
+      "calculator": ["Calculator na gumagana", "Kapag nakabalatkayo, bumubukas ang app bilang tunay na calculator. Ang tamang code, saka “=”, ang magbubukas ng mga chat mo."],
+      "cover": ["Takpan ang mga mukha", "Hinahanap ang mga mukha sa phone at pinalalabo; i-drag sa ibabaw ng iba pang bahagi para takpan ito."],
+      "updates": ["Mga bagong bersyon", "Kung gusto mo, hinahanap ito ng app sa Tor isang beses sa isang araw. Walang dina-download."],
+      "chats-arabic": ["Labing-isang wika", "Binabasa ang Arabic at Persian mula kanan pakaliwa."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: pribadong peer-to-peer na messenger sa Tor",
+      "description": "Pribadong messenger para sa Android na walang server, account o numero ng telepono. Naglalakbay ang mga naka-encrypt na mensahe at file mula phone papunta sa phone sa Tor, I2P o Bluetooth."
+    },
+    "download.html": {
+      "title": "I-download ang beta para sa Android | Onion Messenger",
+      "description": "I-download ang beta ng Onion Messenger para sa Android 8.0 o mas bago, i-install ito, at suriin ang file gamit ang SHA-256 at ang signing certificate nito."
+    },
+    "app.html": {
+      "title": "Mga screenshot at feature | Onion Messenger para sa Android",
+      "description": "Tingnan ang Onion Messenger para sa Android: mga chat, pagpapadala ng file, mga QR code ng contact, mga koneksyon sa Tor at I2P, naka-encrypt na backup at labing-isang wika."
+    },
+    "architecture.html": {
+      "title": "Paano gumagana ang peer-to-peer na pagmemensahe sa Tor | Onion Messenger",
+      "description": "Paano naghahatid ang Onion Messenger ng mga mensahe at file sa pagitan ng dalawang phone nang walang server, sa Tor, I2P, Wi-Fi, Bluetooth o direktang IP."
+    },
+    "security.html": {
+      "title": "Seguridad: Double Ratchet na may ML-KEM-768 | Onion Messenger",
+      "description": "Ano ang pinoprotektahan ng Onion Messenger at ano ang hindi: Double Ratchet, X25519 na may post-quantum na ML-KEM-768, naka-encrypt na storage at mga kilalang limitasyon."
+    },
+    "roadmap.html": {
+      "title": "Roadmap | Onion Messenger",
+      "description": "Ano ang gumagana na sa Onion Messenger ngayon, ano ang kailangang mangyari bago umasa rito ang sinuman, at ano ang plano para sa hinaharap."
+    },
+    "contact.html": {
+      "title": "Contact at legal | Onion Messenger",
+      "description": "Makipag-ugnayan sa Onion Search Engine LLC, ang kumpanya sa likod ng Onion Messenger, o mag-ulat ng kahinaan."
+    },
+    "privacy.html": {
+      "title": "Patakaran sa privacy | Onion Messenger",
+      "description": "Walang server, account o tracker ang Onion Messenger. Ano ang nananatili sa phone mo, ano ang natatanggap ng iba at para saan ang bawat pahintulot."
+    }
+  },
+  "not_found": {
+    "title": "Hindi nakita ang page | Onion Messenger",
+    "description": "Hindi umiiral ang page na ito.",
+    "body": "\n    <div class=\"page-head\"><h1>Hindi nakita ang page</h1>\n    <p class=\"lead\">Walang anuman sa address na ito. Pumunta sa <a href=\"index.html\">pangkalahatang-ideya</a> o sa <a href=\"download.html\">page ng download</a>.</p></div>\n"
+  }
+}

@@ -14,7 +14,7 @@ language, which other apps cannot read. If you set an app password, the encrypti
 it. Android's own backup is switched off for this app. The emergency PIN, if you set one, erases all
 of it, as do too many wrong passwords in a row, the panic button or a connected panic app, or not
 opening the app for the days you chose, if you choose so. A cover profile, if you set one up, is stored
-the same way, apart from your own. Notes typed into the disguised notes app and the city of the
+the same way, separately from your own. Notes typed into the disguised notes app and the city of the
 disguised weather app are encrypted with the phone's Keystore only, so that they can be shown before
 the password is entered. The weather app asks no one: its values are made up. Messages set to disappear are deleted from your phone when their time is up, and from your
 contact's phone by their app.

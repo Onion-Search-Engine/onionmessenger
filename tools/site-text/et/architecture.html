@@ -1,0 +1,45 @@
+
+    <h1>Kuidas see töötab</h1>
+    <p class="lead">Rakendus on ehitatud kihtidena. Ainult kõige alumine teab võrgust, nii et teisi võrke saab lisada ilma krüpteerimist, kontakte või liidest muutmata.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Kiht</th><th>Mida see teeb</th></tr></thead>
+      <tbody>
+        <tr><td>Liides</td><td>Profiil, kontaktid, QR-koodid ja vestlus</td></tr>
+        <tr><td>Sõnumside</td><td>Paneb järjekorda, krüpteerib, saadab, proovib uuesti, võtab vastu ja salvestab sõnumid ja failid</td></tr>
+        <tr><td>Krüpteerimine</td><td>Identiteedivõtmed, krüpteeritud ühendused ja Double Ratcheti seanss iga kontaktiga</td></tr>
+        <tr><td>Transport</td><td>Liigutab baite kahe seadme vahel: Tor, I2P, Wi-Fi, Bluetooth või otse-IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Ühendused</h2>
+    <p>Alguses on sees ainult Tor. Kui kontaktini jõuab mitu ühendust, proovib rakendus neid selles järjekorras.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ühendus</th><th>Kus see töötab</th><th>Mida teised näevad</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Samas võrgus, isegi ilma internetita</td><td>Teised võrgus näevad, et kasutad rakendust</td></tr>
+        <tr><td>Bluetooth</td><td>Mõne meetri raadiuses, Android 10 või uuemas</td><td>Lähedal olevad inimesed näevad, et keegi kasutab rakendust</td></tr>
+        <tr><td>Otse-IP</td><td>Kui vähemalt üks pool on internetist kättesaadav</td><td>Su kontakt ja vahepealsed võrgud näevad mõlemat IP-aadressi</td></tr>
+        <tr><td>Tor</td><td>Kõikjal, kus on internet</td><td>Su võrk näeb, et kasutad Tori</td></tr>
+        <tr><td>I2P</td><td>Kõikjal, kus on internet</td><td>Su võrk ja I2P ruuterid, millega ühendud, näevad, et kasutad I2P-d</td></tr>
+      </tbody>
+    </table></div>
+    <p>Kus Tor on blokeeritud, saab rakendus kasutada sildu. Automaatsete sildadega küsib see Tor Projecti Moat-teenuselt, nagu Tor Browser, millised sillad sinu riigis töötavad: obfs4, Snowflake, WebTunnel või meek. Päring on maskeeritud külastuseks saidile sisuedastusvõrgus ja krüpteeritud kogu tee Tor Projectini. Kui mõni sillatüüp mõne minuti jooksul ühendust ei saa, proovib rakendus järgmist. Töötavad ka sisseehitatud obfs4 ja Snowflake'i sillad ning sinu enda sillaread. Kui ükski sild ei vasta, ootab rakendus ega ühendu kunagi Toriga ilma sillata.</p>
+    <p>I2P ei vaja teist rakendust: selle ruuter töötab selle rakenduse sees. See ei avalda sinu IP-aadressi I2P kataloogis ega vahenda teiste liiklust.</p>
+    <h2>Kontaktikoodid</h2>
+    <p>Kontaktikood sisaldab nime, tüübiga aadresside loendit, näiteks <code>tor:….onion</code>, ja mõlema avaliku võtme SHA-256 sõrmejälge. Ainuüksi ML-KEM võti on üle kilobaidi, mis teeks QR-koodi ebamugavaks, seega laaditakse võtmed alla esimesel kontaktil ja kontrollitakse enne kasutamist sõrmejälje vastu.</p>
+    <h2>Kontaktitaotlused</h2>
+    <p>Kes su koodi lisab, saadab sulle taotluse oma nime, aadresside, võtmete ja soovi korral lühikese sõnumiga. See on krüpteeritud sinu jaoks ja tõestab, et võtmed on tema omad. Su telefon kinnitab, et see on kohale jõudnud, ja annab sama vastuse, olenemata sellest, kas taotlus säilitatakse, jäetakse tähelepanuta või blokeeritakse.</p>
+    <p>Üks saatja saab taotleda kolm korda päevas ja kõik kokku kümme korda tunnis, ootel võib olla kõige rohkem kolmkümmend. Kutse on juhusliku märgiga kood, mis läheb neist piirangutest 24 tunni jooksul üks kord mööda. Saad ilma kutseta taotlused välja lülitada.</p>
+    <h2>Sõnumi saatmine</h2>
+    <ol>
+      <li>Sõnum salvestatakse saatja telefonis krüpteeritud järjekorda.</li>
+      <li>Rakendus ühendub saajaga esimese töötava ühenduse kaudu ja krüpteerib selle ühenduse ajutiste võtmetega.</li>
+      <li>Esimesel kontaktil laadib rakendus alla saaja avalikud võtmed ja kontrollib nende sõrmejälge. Saaja tõestab, et tal on vastavad privaatvõtmed, enne kui saatja ütleb, kes ta on.</li>
+      <li>Sõnum krüpteeritakse nende kahe vahelise seansi järgmise võtmega ja saadetakse. Kui seanssi veel pole või üks pool on selle kaotanud, algab siin uus.</li>
+      <li>Saaja rakendus dekrüpteerib selle, salvestab ja kinnitab. Alles siis lahkub see järjekorrast.</li>
+    </ol>
+    <h2>Faili saatmine</h2>
+    <p>Saatja telefon teeb juhusliku võtmega krüpteeritud koopia ja pakub seda sõnumis, mis sisaldab võtit, nime ja suurust. Seejärel tõmbab saaja rakendus faili 64 KiB plokkidena ja kontrollib igaüht. Kui ühendus katkeb, jätkab see järgmisest puuduvast plokist. Tekstisõnumid toimetatakse kohale plokkide vahel.</p>
+    <p>Sinu valitud suurusest suuremad failid ja kõik failid kinnitamata kontaktidelt tõmmatakse alles siis, kui neid küsid. Mõlemad telefonid salvestavad faile krüpteeritult ja faili avamine dekrüpteerib selle tükkhaaval, kettale kirjutamata.</p>
+    <h2>Kui midagi muutub või ebaõnnestub</h2>
+    <p>Kui su enda aadressid või pilt muutuvad, teavitatakse su kontakte samal viisil. Su IP-aadress läheb ainult kontaktidele, kellele seda lubad.</p>
+    <p>Kui mõni samm ebaõnnestub, proovib rakendus uuesti, esmalt mõne sekundi pärast ja hiljem iga kümne minuti tagant. Sõnumid inimestelt, keda sa pole vastu võtnud, lükatakse tagasi.</p>

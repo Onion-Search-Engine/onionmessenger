@@ -1,0 +1,55 @@
+
+    <h1>Tietoturvamalli</h1>
+    {warning}
+    <h2>Salaus</h2>
+    <p>Jokainen yhteys salataan kokonaisuudessaan väliaikaisilla X25519- ja ML-KEM-768-avaimilla, mikä piilottaa, kuka puhuu, verkoissa, jotka eivät itse tee sitä. Sen sisällä kahdella ihmisellä on istunto, joka toimii kuten Signalin julkaisema Double Ratchet ja joka on kirjoitettu tätä sovellusta varten alusta alkaen:</p>
+    <ul>
+      <li><strong>Jokaisella viestillä on oma AES-256-GCM-avaimensa.</strong> Avaimet johdetaan edellisestä ja poistetaan sitten, joten kopioitu istunto ei avaa aiemmin luettuja viestejä.</li>
+      <li><strong>Jokainen suunnanvaihdos tuo uudet avaimet.</strong> Istunnon kopioinut lukitaan taas ulos yhden vaihdon jälkeen.</li>
+      <li><strong>Molemmat avaintyypit joka kerta.</strong> Siellä missä määrittely käyttää X25519:ää, tämä sovellus sekoittaa mukaan myös ML-KEM-768:n kestääkseen tulevaisuuden kvanttitietokoneita.</li>
+    </ul>
+    <p>Istunto alkaa kertakäyttöavaimilla, jotka vastaanottajan puhelin luo paikan päällä, yhdessä molempien osapuolten pitkäaikaisten avainten kanssa. Jokainen tiedosto salataan omalla satunnaisella avaimellaan, joka kulkee viestin sisällä.</p>
+    <h2>Mikä on suojattu</h2>
+    <ul>
+      <li>Torin tai I2P:n kautta verkkoasi tarkkaileva näkee, että käytät sitä, mutta ei sitä, kenen kanssa puhut tai mitä sanot.</li>
+      <li>Tallennetut viestit pysyvät lukukelvottomina, ellei sekä X25519:ää että ML-KEM-768:aa murreta, vaikka puhelimen pitkäaikaiset avaimet varastettaisiin myöhemmin.</li>
+      <li>Tuntematon, jolla on koodisi, voi vain lähettää pyynnön, eikä saa tietää mitään ennen kuin hyväksyt sen. Hän ei voi esiintyä yhtenä yhteyshenkilöistäsi, koska hänellä ei ole heidän avaimiaan.</li>
+      <li>Tiedostoja ja kuvia yhteyshenkilöiltä, joita et ole vahvistanut, ei koskaan ladata eikä näytetä, ellet pyydä.</li>
+      <li>Avaimet, yhteyshenkilöt, kuvat, asetukset ja viestit salataan puhelimessa kahdesti: avaimella, jota Android Keystore säilyttää, ja data-avaimella, jota valinnainen sovelluksen salasana suojaa Argon2id:llä. ”Lukitse nyt” -toiminnon tai uudelleenkäynnistyksen jälkeen mitään ei voi lukea ilman salasanaa.</li>
+      <li>Valinnainen hätä-PIN, joka kirjoitetaan salasanan sijaan, poistaa kaiken sovelluksesta kerralla ja jättää sen näyttämään juuri asennetulta. Samoin voi käydä liian monen peräkkäisen väärän salasanan jälkeen, jos valitset rajan.</li>
+      <li>Paniikkiruutu pika-asetuksissa ja paniikkisovellukset, kuten Ripple, sulkevat ja lukitsevat sovelluksen heti tai halutessasi naamioivat sen tai poistavat kaiken. Samoin voi käydä, jos et avaa sovellusta valitsemiesi päivien aikana, sen jälkeen kun valituille yhteyshenkilöille on lähetetty etukäteen kirjoittamasi viesti.</li>
+      <li>Peiteprofiili omine yhteyshenkilöineen aukeaa toisella salasanalla siltä varalta, että sinut pakotetaan avaamaan sovellus.</li>
+      <li>Laskimeksi, muistiinpano- tai sääsovellukseksi naamioituna sovellus myös toimii sellaisena ja aukeaa vain, kun oikea koodi kirjoitetaan oikeaan paikkaan.</li>
+      <li>Näppäimistöä pyydetään olemaan oppimatta siitä, mitä kirjoitat sovelluksessa, jotta sanasi eivät päädy sen sanakirjaan tai sen valmistajan pilveen.</li>
+      <li>Kuvakaappaukset ja esikatselu viimeisimmissä sovelluksissa on estetty, ja sovellus voi näkyä aloitusnäytöllä laskimena, muistiinpano- tai sääsovelluksena.</li>
+      <li>Viestit voivat kadota molemmista puhelimista keskustelukohtaisesti sovitun ajan jälkeen, ja keskustelut voi piilottaa koodin taakse. Sovellus ei koskaan kerro, onko koodi oikea.</li>
+      <li>Sovellus varoittaa, kun yhteyshenkilö aloittaa uuden istunnon, vaikka vanha oli vielä käytössä, mikä voi tarkoittaa, että jollakulla muulla on hänen avaimensa.</li>
+      <li>Sijainti, aika, laite ja muut piilotiedot poistetaan kuvista ennen niiden lähettämistä. Jos se epäonnistuu, kuvaa ei lähetetä.</li>
+      <li>Kuvia voi ottaa sovelluksessa ilman että ne kulkevat galleriaan, ja kasvot tunnistetaan ja peitetään puhelimessa ennen lähettämistä; mitä tahansa muuta voi peittää käsin.</li>
+      <li>Puhelinten tallentamissa muodoissa (MP4, MOV, 3GP) olevista videoista poistetaan myös sijainti, laite ja päivämäärät, ja raidat, kuten GPS, pudotetaan pois. Jos videota ei voi puhdistaa, sovellus kysyy ennen kuin lähettää sen sellaisenaan.</li>
+      <li>Vastaanotettuja tiedostoja ei koskaan avata toisessa sovelluksessa itsestään. Vain kuvat näytetään, pieninä, keskustelussa.</li>
+      <li>Ilmoitukset kertovat vain, että viesti on saapunut, ellet valitse nimien ja tekstin näyttämistä.</li>
+      <li>Viety profiili salataan AES-256-GCM:llä avaimella, joka johdetaan salasanastasi Argon2id:llä, mikä tekee arvaamisesta hidasta.</li>
+    </ul>
+    <h2>Mikä ei ole vielä suojattu</h2>
+    <ul>
+      <li><strong>Varastetut pitkäaikaiset avaimet.</strong> Ratchet toipuu kopioidusta istunnosta, mutta ei tästä: se, jolla on puhelimen pitkäaikaiset avaimet, voi aloittaa uusia istuntoja omistajan nimissä, kunnes profiili korvataan. Sovellus varoittaa, kun näin tapahtuu vanhan istunnon ollessa käytössä, mutta ei pysty erottamaan varasta uudesta asennuksesta.</li>
+      <li><strong>Piilotiedot muissa tiedostoissa.</strong> Muut videot, PDF-tiedostot, GIF-kuvat ja asiakirjat lähetetään sellaisinaan. Sovellus kertoo tästä ennen lähettämistä.</li>
+      <li><strong>Tiedostot, jotka avaat tai tallennat.</strong> Sovellus, jolla avaat tiedoston, voi säilyttää sen, eikä tallennettua kopiota ole salattu.</li>
+      <li><strong>Pyynnöillä voi tulvia.</strong> Joku, jolla on koodisi, voi keksiä minkä tahansa määrän lähettäjiä ja käyttää rajat loppuun, mikä estää muita pyytämästä. Jos niin käy, kytke avoimet pyynnöt pois ja jaa kutsuja.</li>
+      <li><strong>Vahvistettujen yhteyshenkilöiden kuvat puretaan saapuessaan.</strong> Yhteyshenkilö voisi käyttää Androidin kuvadekooderin vikaa sinua vastaan. Kun asetat automaattiset lataukset tilaan ”Ei koskaan”, voit päättää jokaisesta tiedostosta.</li>
+      <li><strong>Nimiä ja kuvia voi jäljitellä.</strong> Yhteyshenkilö voi vaihtaa omansa milloin tahansa, jopa jonkun toisen tuttusi nimeksi ja kuvaksi. Avaimen sormenjälkeä ei voi kopioida, ja nimi, jonka itse annat yhteyshenkilölle, säilyy.</li>
+      <li><strong>Viestihistoriasi.</strong> Keskustelut pysyvät puhelimessa, kunnes poistat yhteyshenkilön, ellei viestejä ole asetettu katoamaan. Kun sovellus on käynnissä lukitusnäyttönsä takana, sen avain on muistissa, joten joku, joka pystyy lukemaan puhelimen muistia, voi lukea ne. Vain ”Lukitse nyt” tai uudelleenkäynnistys poistaa avaimen.</li>
+      <li><strong>Naamioitu sovellus ei ole näkymätön.</strong> Järjestelmän asetukset listaavat sen yhä oikealla nimellään, eikä hätä-PIN tee mitään aiemmin otetulle kopiolle.</li>
+      <li><strong>Muut yhteydet paljastavat enemmän kuin Tor.</strong> Wi-Fi ja Bluetooth näyttävät lähellä oleville, että sovellus on käytössä. Suorat yhteydet näyttävät IP-osoitteesi yhteyshenkilöllesi ja verkko-operaattoreille. Käytä vain Toria, jos se on sinulle riski.</li>
+      <li><strong>Lähettäjän todennus ei ole kvanttikestävä.</strong> Tuleva kvanttitietokone voisi väärentää viestejä.</li>
+      <li><strong>Verkkotilasi näkyy</strong> kaikille, jotka tietävät onion- tai I2P-osoitteesi.</li>
+      <li><strong>Viestien pituus ja ajoitus on piilotettu vain osittain.</strong> Täyte piilottaa tarkan pituuden, mutta ei sitä, onko viesti pitkä tai milloin se lähetettiin.</li>
+      <li><strong>Tor-osoitteesi avain tallennetaan ilman tuota lisäsalausta</strong>, koska Torin on pystyttävä lukemaan se. Android pitää sen muiden sovellusten ulottumattomissa. Se, joka saa sen, voi ottaa osoitteesi haltuunsa, mutta ei voi lukea viestejäsi eikä esiintyä sinuna.</li>
+      <li><strong>Viety profiili on vain niin turvallinen kuin sen salasana.</strong> Kuka tahansa, jolla on tiedosto ja salasana, voi lukea sen ja toimia sinun nimissäsi.</li>
+      <li><strong>Vaarantunut puhelin</strong> voi paljastaa kaiken, mitä sovellus voi näyttää.</li>
+      <li><strong>Kädestä käteen annettu sovellus</strong> voi olla muutettu kopio, jos se ei tule suoraan luotettavasta puhelimesta. Vertaa sen varmennetta lataussivulla olevaan.</li>
+    </ul>
+    <h2>Yhteyshenkilöiden turvallinen lisääminen</h2>
+    <p>Yhteyshenkilö katsotaan vahvistamattomaksi, kunnes olet tarkistanut, kuka avainten takana on. Skannaa koodi suoraan hänen puhelimestaan, kun olette yhdessä, tai vertaa turvanumeroa kasvotusten tai puhelussa: se, joka voi vaihtaa koodin matkalla, voi vaihtaa myös sen takana olevan ihmisen.</p>
+    <p>Jos myöhemmin skannaat koodin, jossa on eri avaimet, tai lisäät jonkun, joka käyttää vahvistetun yhteyshenkilön osoitetta, sovellus varoittaa sinua, ja yhteyshenkilöstä tulee taas vahvistamaton.</p>

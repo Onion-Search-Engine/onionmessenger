@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Iwwersiicht",
+    "download.html": "Download",
+    "app.html": "D'App",
+    "architecture.html": "Wéi et funktionéiert",
+    "security.html": "Sécherheet",
+    "roadmap.html": "Fuerplang",
+    "contact.html": "Kontakt"
+  },
+  "nav_label": "Haaptmenü",
+  "language_label": "Sprooch",
+  "skip": "Op den Inhalt sprangen",
+  "warning": "<strong>Experimentell Beta, net auditéiert.</strong> Keen huet dës Software onofhängeg iwwerpréift, och net hir Verschlësselung. Benotz se net, wann deng Sécherheet dovun ofhänkt, datt eppes geheim bleift.",
+  "translation_note": "Dëst ass eng Iwwersetzung. Wann se vun der englescher Versioun ofweicht, gëllt déi englesch Versioun.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Fräi Software ënnert der GPL, Versioun 3: <a href=\"{repository}\">Quellcode</a>.<br>Net mam Tor Project verbonnen.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontakt a Rechtleches</a> · <a href=\"privacy.html\">Dateschutzerklärung</a><br>Dëse Site leeft keng Scripten, setzt keng Cookien a lued näischt vun anerwäerts.</p>",
+  "rings_title": "Eng Noriicht an dräi Schichten: d'Netz, déi verschlësselt Verbindung an den Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi oder Bluetooth",
+  "phones": {
+    "chats": "Lëscht vun de Chats an Onion Messenger, iwwer Tor verbonnen",
+    "chat": "E Gespréich mat Noriichten, engem Dokument an engem Bild",
+    "connections": "Verbindungsastellungen: Tor, I2P, direkt IP, Bluetooth a Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger fir Android, Ecran: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Den Ufank", "lead": "Keng Telefonsnummer, kee Kont. En Numm geet duer."},
+      {"title": "Matenee schwätzen", "lead": "Text, Biller a Fichiere bis 100 MB."},
+      {"title": "Wann een dir den Handy ewechhëlt", "lead": "Schutz fir de Moment, wou een aneren en an der Hand huet."},
+      {"title": "No dengem Wonsch", "lead": "All Optioun seet, wat se fir deng Privatsphär bedeit."}
+    ],
+    "captions": {
+      "welcome": ["Wëllkomm", "Wiel en Numm, oder importéier e Profil, deen s de virdru exportéiert hues."],
+      "my-code": ["Mäi Code", "Weis däin QR-Code engem Kontakt, oder deel en als Text."],
+      "add-contact": ["Kontakt derbäisetzen", "Scann oder setz säi Code an, a schéck e puer Wierder mat denger Ufro."],
+      "requests": ["Kontaktufroen", "Unhuelen, ofleenen oder blockéieren. Déi aner Persoun erfiert näischt, bis s du unhëls."],
+      "invitation": ["Invitatiounen", "E Code, deen fir eng Ufro gëllt, bannent 24 Stonnen."],
+      "verify": ["Kontakt verifizéieren", "Vergläich eng Nummer op béiden Handyen, fir sécher ze sinn, mat wiem s du schwätz."],
+      "chats": ["Chats", "Deng Kontakter mat hirer leschter Noriicht, an uewen d'Verbindungen, déi grad benotzt ginn."],
+      "chat": ["E Gespréich", "All Noriicht weist, ob se waart oder ofgeliwwert gouf. Biller, déi s du kriss, erschéngen am Chat."],
+      "send-file": ["E Fichier schécken", "D'App seet, wat mat verstoppten Detailer geschitt, ier eppes den Handy verléisst."],
+      "open-file": ["E Fichier opmaachen", "Näischt gëtt an enger anerer App opgemaach, bis s du et sees."],
+      "emoji": ["Emoji", "Wiel se am Noriichtefeld aus. Si gesinn op all Handy gläich aus, an näischt gëtt erofgelueden."],
+      "chats-dark": ["Donkelt Design", "Follegt der Astellung vun dengem Handy."],
+      "contact": ["Kontaktdetailer", "E Kontakt ëmbenennen, verifizéieren oder ewechhuelen."],
+      "disappearing": ["Verschwannend Noriichten", "Fir all Chat mam Kontakt ofgemaach. E Chat kann och hannert engem Code verstoppt ginn."],
+      "voice": ["Sproochnoriichten", "Änner deng Stëmm um Handy, ier s de schécks: Fra, Mann, Kand, déif oder Roboter. Lauschter se virdrun."],
+      "call": ["Sproochuriff", "Direkt op deen aneren Handy, och iwwer Tor. Deng Stëmm kann am Uruff verännert ginn."],
+      "video-call": ["Videouriff", "D'Kamera bleift aus, bis s du se umaachs. Gesiichter ginn ofgedeckt, ier d'Bild den Handy verléisst."],
+      "privacy": ["Spär a Privatsphär", "En App-Passwuert, en Noutfall-PIN, deen alles läscht, a blockéiert Screenshots."],
+      "disguise": ["E getarnten Ikon", "D'App ka sech als Rechemaschinn, Notizen oder Wieder-App weisen."],
+      "lock": ["Gespaart", "Näischt um Spärecran seet, wat fir eng App dat ass."],
+      "settings": ["Astellungen", "Alles an engem Menü, mat der aktueller Wiel bei all Entrée."],
+      "connections": ["Verbindungen", "All Verbindung seet, wat se verréid. Am Ufank ass just Tor un."],
+      "profile": ["Profil", "E Bild, wann s de wëlls, verschlësselt un deng Kontakter geschéckt."],
+      "background": ["Am Hannergrond lafen", "Firwat d'App waakreg bleiwe muss, a wéi s du dat erlaabs."],
+      "data": ["Daten an Downloads", "Biller, Videoen a Stëmm ginn um Handy méi kleng gemaach, ier se fortginn, a verstoppten Detailer ginn ewechgeholl."],
+      "check": ["Verbindungskontroll", "Wat Noriichten ophale kann, aus deem, wat den Handy scho weess. Fir d'Kontroll gëtt näischt geschéckt."],
+      "guide": ["Sécherheetsguide", "Kuerz Rotschléi fir Leit a Gefor, ouni Internet ze liesen, an eelef Sproochen."],
+      "backup": ["Backup", "Exportéier däi Profil an e Fichier, dee mat engem Passwuert geschützt ass, an importéier en op engem aneren Handy."],
+      "share-app": ["D'App deelen", "Gëff den Installatiounsfichier ouni Internet weider, oder weis de Wee op dëse Site."],
+      "calculator": ["Eng Rechemaschinn, déi funktionéiert", "Getarnt mécht d'App sech als richteg Rechemaschinn op. De richtege Code, dann „=“, mécht deng Chats op."],
+      "cover": ["Gesiichter ofdecken", "Gesiichter ginn um Handy fonnt a verschwomm; zéi iwwer alles anescht, fir et ofzedecken."],
+      "updates": ["Nei Versiounen", "Wann s de wëlls, sicht d'App eemol am Dag iwwer Tor no hinnen. Näischt gëtt erofgelueden."],
+      "chats-arabic": ["Eelef Sproochen", "Arabesch a Persesch ginn vu riets no lénks gelies."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: private Peer-to-Peer-Messenger iwwer Tor",
+      "description": "E private Messenger fir Android ouni Serveren, Konten oder Telefonsnummeren. Verschlësselt Noriichten a Fichieren ginn iwwer Tor, I2P oder Bluetooth vun Handy zu Handy."
+    },
+    "download.html": {
+      "title": "D'Beta fir Android eroflueden | Onion Messenger",
+      "description": "Lued d'Beta vun Onion Messenger fir Android 8.0 oder méi nei erof, installéier se a kontrolléier de Fichier mat sengem SHA-256 a sengem Ënnerschrëftszertifikat."
+    },
+    "app.html": {
+      "title": "Screenshots a Funktiounen | Onion Messenger fir Android",
+      "description": "Kuck Onion Messenger fir Android: Chats, Fichiere schécken, QR-Codë vu Kontakter, Verbindungen iwwer Tor an I2P, verschlësselte Backup an eelef Sproochen."
+    },
+    "architecture.html": {
+      "title": "Wéi Peer-to-Peer-Messaging iwwer Tor funktionéiert | Onion Messenger",
+      "description": "Wéi Onion Messenger Noriichten a Fichieren ouni Server tëscht zwee Handyen zoustellt, iwwer Tor, I2P, Wi-Fi, Bluetooth oder direkt IP."
+    },
+    "security.html": {
+      "title": "Sécherheet: Double Ratchet mat ML-KEM-768 | Onion Messenger",
+      "description": "Wat Onion Messenger schützt a wat net: Double Ratchet, X25519 mam post-quantesche ML-KEM-768, verschlësselt Späicherung a bekannte Grenzen."
+    },
+    "roadmap.html": {
+      "title": "Fuerplang | Onion Messenger",
+      "description": "Wat haut an Onion Messenger funktionéiert, wat geschéie muss, ier ee sech drop verléisst, a wat fir spéider geplangt ass."
+    },
+    "contact.html": {
+      "title": "Kontakt a Rechtleches | Onion Messenger",
+      "description": "Kontaktéier Onion Search Engine LLC, d'Firma hannert Onion Messenger, oder mell eng Sécherheetslück."
+    },
+    "privacy.html": {
+      "title": "Dateschutzerklärung | Onion Messenger",
+      "description": "Onion Messenger huet kee Server, kee Kont a keng Tracker. Wat op dengem Handy bleift, wat anerer kréien a fir wat all Autorisatioun do ass."
+    }
+  },
+  "not_found": {
+    "title": "Säit net fonnt | Onion Messenger",
+    "description": "Dës Säit gëtt et net.",
+    "body": "\n    <div class=\"page-head\"><h1>Säit net fonnt</h1>\n    <p class=\"lead\">Op dëser Adress ass näischt. Géi op d'<a href=\"index.html\">Iwwersiicht</a> oder op d'<a href=\"download.html\">Downloadsäit</a>.</p></div>\n"
+  }
+}

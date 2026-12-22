@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Negeseuon preifat, yn syth o ffôn i ffôn</h1>
+          <p>Negesydd cymar-i-gymar ar gyfer Android yw Onion Messenger. Mae testun, lluniau a ffeiliau'n teithio drwy Tor yn uniongyrchol at y person arall. Dim gweinydd yn y canol, dim rhif ffôn, dim cyfrif.</p>
+          <p class="actions"><a class="button" href="download.html">Cael y fersiwn beta</a> <a class="button" href="{play}">Ei gael ar Google Play</a> <a class="quiet" href="app.html">Gweld yr ap</a> <a class="quiet" href="security.html">Sut mae'n eich diogelu</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Fel unrhyw negesydd, ond heb y dyn canol</h2>
+        <p class="lead">Mae'r rhan fwyaf o apiau'n rhoi eich negeseuon i weinydd cwmni. Yma mae'r ddau ffôn yn dod o hyd i'w gilydd ac yn siarad yn uniongyrchol. Os nad yw eich cyswllt ar-lein, mae'r neges yn aros ar eich ffôn ac yn gadael pan fydd y cyswllt yn ôl.</p>
+        <p>Meddalwedd rydd yw'r ap, gyda'i <a href="{repository}">god ffynhonnell ar GitHub</a>. Mae ar gael mewn un iaith ar ddeg: Saesneg, Almaeneg, Ffrangeg, Sbaeneg, Portiwgaleg, Rwsieg, Tsieinëeg, Coreeg, Japaneeg, Arabeg a Perseg. Mae angen i siaradwyr brodorol adolygu'r cyfieithiadau o hyd.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Beth mae'n ei wneud</h2>
+      <dl class="features">
+        <div><dt>Yn cuddio ble rydych chi</dt><dd>Dros Tor, nid yw'r naill ochr na'r llall yn cael gwybod cyfeiriad IP y llall. Mae pontydd yn helpu lle mae Tor wedi'i rwystro, ac mae I2P yn cynnig ail ffordd.</dd></div>
+        <div><dt>Yn gweithio heb y rhyngrwyd</dt><dd>Gall ffonau ar yr un rhwydwaith Wi-Fi, neu o fewn ychydig fetrau dros Bluetooth, siarad yn uniongyrchol.</dd></div>
+        <div><dt>Yn amgryptio gyda dau ddull ar unwaith</dt><dd>Mae X25519 ac ML-KEM-768 ôl-gwantwm yn gweithio gyda'i gilydd. Rhaid i ymosodwr dorri'r ddau i ddarllen neges.</dd></div>
+        <div><dt>Yn newid allweddi drwy'r amser</dt><dd>Mae Double Ratchet yn rhoi ei allwedd ei hun i bob neges, felly nid yw allwedd wedi'i chopïo yn agor gweddill y sgwrs.</dd></div>
+        <div><dt>Yn anfon ffeiliau o bob math</dt><dd>Hyd at 100 MB, wedi'u hamgryptio, ac yn ailddechrau os bydd y cysylltiad yn torri. Mae'r lleoliad a manylion cudd eraill yn cael eu tynnu o luniau yn gyntaf.</dd></div>
+        <div><dt>Yn galw gyda llais a fideo</dt><dd>Yn syth i'r ffôn arall, dros Tor hefyd. Gallwch newid eich llais, ac mae wynebau'n cael eu cuddio wrth iddynt gael eu ffilmio.</dd></div>
+        <div><dt>Yn gadael i chi wirio pwy sydd yno</dt><dd>Rydych chi'n ychwanegu pobl gyda chod QR sy'n cynnwys ôl bys eu hallweddi. Mae rhif diogelwch, yr un fath ar y ddau ffôn, yn cadarnhau nad oes neb yn y canol.</dd></div>
+        <div><dt>Yn cadw dieithriaid wrth y drws</dt><dd>Mae pobl newydd yn anfon cais a dydyn nhw ddim yn cael gwybod dim nes i chi dderbyn. Gadewch i mewn dim ond y rhai a wahoddwyd gennych, os mynnwch, a rhwystrwch unrhyw un am byth.</dd></div>
+        <div><dt>Yn cadw eich proffil yn eiddo i chi</dt><dd>Allforiwch ef i ffeil wedi'i hamgryptio a daliwch ati ar ôl ailosod neu ar ffôn newydd, gyda'r un cysylltiadau a'r un cyfeiriad.</dd></div>
+        <div><dt>Yn mynd yn uniongyrchol os gofynnwch</dt><dd>Mae cysylltiadau uniongyrchol yn gyflymach ond yn datgelu eich cyfeiriad IP. Maen nhw i ffwrdd nes i chi eu caniatáu, fesul cyswllt.</dd></div>
+        <div><dt>Yn mynd o law i law</dt><dd>Lle mae'r wefan wedi'i rhwystro, gall ffôn ffrind anfon yr ap atoch heb y rhyngrwyd, gyda Quick Share neu Bluetooth.</dd></div>
+        <div><dt>Yn cadw'n dawel</dt><dd>Dim ond dweud bod neges wedi cyrraedd mae hysbysiadau, oni bai eich bod yn dewis dangos enwau a thestun.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Tri cham at y neges gyntaf</h2>
+        <ol class="steps">
+          <li><strong>Dewiswch enw.</strong> Mae'r ap yn creu eich allweddi a'ch cyfeiriad onion eich hun ar y ffôn.</li>
+          <li><strong>Rhannwch eich cod.</strong> Mae'r person arall yn ei sganio, ac rydych chi'n derbyn y cais. All neb ysgrifennu atoch chi cyn hynny.</li>
+          <li><strong>Ysgrifennwch.</strong> Mae'r ap yn dewis cysylltiad sy'n gweithio, yn amgryptio'r neges ac yn ei danfon.</li>
+        </ol>
+        <p><a href="architecture.html">Dilynwch neges yn fanwl</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Cwestiynau</h2>
+      <div class="faq">
+        <details open><summary>Oes rhaid i'r ddau ffôn fod ar-lein?</summary><p>Oes, ar yr un pryd, gan nad oes gweinydd yn cadw'r neges. Gall cysylltu drwy Tor gymryd o ychydig eiliadau i gwpl o funudau. Mae'r ap yn aros wedi'i gysylltu yn y cefndir, sy'n defnyddio ychydig o fatri.</p></details>
+        <details><summary>Pam mae negeseuon yn cyrraedd yn hwyr pan fydd y sgrin i ffwrdd?</summary><p>Mae'n debyg bod eich ffôn wedi rhoi'r ap i gysgu i arbed batri. Agorwch Gosodiadau, “Rhedeg yn y cefndir”, a chaniatewch i'r ap aros yn effro. Ar ffonau Samsung, ychwanegwch ef hefyd at yr apiau sydd byth yn cysgu, dan y cyfyngiadau defnydd cefndir yng ngosodiadau'r batri.</p></details>
+        <details><summary>Oes angen ap arall arna i ar gyfer Tor neu I2P?</summary><p>Nac oes. Mae'r ddau wedi'u cynnwys. Lle mae Tor wedi'i rwystro, dewiswch bontydd awtomatig yn y gosodiadau: mae'r ap yn gofyn i'r Tor Project pa bontydd sy'n gweithio yn eich gwlad, ac yn dweud wrthych ar y rhestr sgyrsiau pan na all Tor gysylltu. Gallwch hefyd ddewis obfs4 neu Snowflake, neu roi eich rhai eich hun.</p></details>
+        <details><summary>Alla i ei lwytho i lawr?</summary><p>Gallwch, fel fersiwn beta arbrofol ar gyfer Android 8.0 neu'n hwyrach. Mae'r <a href="download.html">dudalen llwytho i lawr</a> yn esbonio sut i'w osod, ac mae'r <a href="roadmap.html">cynllun</a> yn rhestru beth sydd ar goll. Meddalwedd rydd yw'r ap dan y GNU General Public License, fersiwn 3.</p></details>
+        <details><summary>Alla i ddibynnu arno os yw cyfrinachedd yn hanfodol?</summary><p>Na allwch. Does neb annibynnol wedi'i adolygu hyd yma. Mae'r <a href="security.html">dudalen ddiogelwch</a> yn dweud beth sy'n cael ei ddiogelu a beth sydd ddim.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,27 @@
+
+    <h1>Laadi alla beetaversioon</h1>
+    <p class="lead">Versioon {version} Android 8.0 või uuema jaoks, umbes {apk_size}. Mõlemal inimesel on rakendust vaja.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Laadi alla APK</a> <a class="button" href="{play}">Hangi Google Playst</a> <a href="{release}">Väljalaskemärkmed</a> <a href="{repository}">Lähtekood</a></p>
+    <h2>Kumb valida</h2>
+    <p>APK on alati uusim versioon ega vaja Google Playd ega Google'i kontot. Google Plays on rakendus avatud testimises: see paigaldub ja uueneb nagu iga teine rakendus, kuid uued versioonid jõuavad sinna hiljem, pärast Google'i ülevaatust, ja Google teab, et sa selle paigaldasid. Mõlemad on allkirjastatud sama sertifikaadiga, nii et saad ühelt teisele üle minna andmeid kaotamata, kui uus pole vanem.</p>
+    <h2>Paigalda APK</h2>
+    <ol>
+      <li><strong>Laadi fail oma telefoni.</strong> Ava see leht seal ja puuduta „Laadi alla APK“. Fail tuleb GitHubist. Su brauser võib seda tüüpi faili eest hoiatada. Allpool saad lugeda, kuidas seda kontrollida.</li>
+      <li><strong>Ava see</strong> teavitusest või kaustast Allalaadimised.</li>
+      <li><strong>Luba paigaldamine.</strong> Fail ei tule Play poest, seega küsib Android, kas su brauser või failihaldur tohib rakendusi paigaldada. Lülita see avanevates seadetes sisse ja mine tagasi. Hiljem võid selle uuesti välja lülitada.</li>
+      <li><strong>Kui Android hoiatab, et arendaja pole kinnitatud</strong>, võib see esmalt paluda sul seadet muuta ja päev oodata. Järgi ekraanil olevaid juhiseid.</li>
+      <li><strong>Ava Onion Messenger ja loo profiil.</strong> Järgi taustal töötamise kuva, muidu saabuvad sõnumid hilinemisega. Samsungi telefonides lisa rakendus ka nende hulka, mis kunagi ei maga.</li>
+    </ol>
+    <h2>Hoia see ajakohasena</h2>
+    <p>APK-st paigaldatuna ei uuenda rakendus ennast ise. Seadetes saab „Uued versioonid“ neid kord päevas Tori kaudu otsida ja sulle teada anda, midagi alla laadimata; muidu vaata aeg-ajalt <a href="{repository}/releases">väljalasete lehte</a>. Uus versioon paigaldub vana peale ja säilitab su andmed. Ekspordi oma profiil sellegipoolest aeg-ajalt.</p>
+    <h2>Kontrolli faili</h2>
+    <p>Allalaaditud faili SHA-256 peaks olema:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Kõik meie versioonid on allkirjastatud sama sertifikaadiga. Selle SHA-256 on:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android keeldub uuendusest, mis on allkirjastatud mõne teise sertifikaadiga.</p>
+    <h2>Saa see kelleltki, kellel see on</h2>
+    <p>Kus see sait või GitHub on blokeeritud, saab keegi, kellel rakendus juba on, selle ilma internetita edasi anda: seadetes saadab „Jaga rakendust“ paigaldusfaili Quick Share'i, Bluetoothi või vestluse kaudu. Võta see vastu ainult kelleltki, keda usaldad, ja võrdle ülalolevat sertifikaati sellega, mida tema ekraan näitab. Paigalda see, nagu ülal kirjeldatud, alates 2. sammust.</p>
+    <h2>Anna meile teada, mis juhtub</h2>
+    <p>Seda versiooni on proovitud kahes telefonis. Kui midagi sinu omas ei tööta, <a href="{repository}/issues">ava probleemiteade</a>, märkides telefoni mudeli ja Androidi versiooni. Jäta välja kontaktikoodid, nimed ja sõnumid, sest igaüks saab seda lugeda. Turvanõrkuste puhul kasuta <a href="contact.html">kontaktilehel</a> olevat aadressi.</p>

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Privéberichten, rechtstreeks van telefoon naar telefoon</h1>
+          <p>Onion Messenger is een peer-to-peer messenger voor Android. Tekst, foto's en bestanden gaan via Tor rechtstreeks naar de ander. Geen server ertussen, geen telefoonnummer, geen account.</p>
+          <p class="actions"><a class="button" href="download.html">Download de bèta</a> <a class="button" href="{play}">Ontdek het op Google Play</a> <a class="quiet" href="app.html">Bekijk de app</a> <a class="quiet" href="security.html">Hoe hij je beschermt</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Zoals elke messenger, maar zonder tussenpersoon</h2>
+        <p class="lead">De meeste apps geven je berichten aan de server van een bedrijf. Hier vinden de twee telefoons elkaar en praten ze rechtstreeks. Is je contact offline, dan wacht het bericht op je telefoon en vertrekt het zodra die persoon terug is.</p>
+        <p>De app is vrije software, met de <a href="{repository}">broncode op GitHub</a>. Hij is er in elf talen: Engels, Duits, Frans, Spaans, Portugees, Russisch, Chinees, Koreaans, Japans, Arabisch en Perzisch. De vertalingen moeten nog door moedertaalsprekers worden nagekeken.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Wat hij doet</h2>
+      <dl class="features">
+        <div><dt>Verbergt waar je bent</dt><dd>Via Tor komt geen van beide kanten het IP-adres van de ander te weten. Bridges helpen waar Tor geblokkeerd is, en I2P biedt een tweede weg.</dd></div>
+        <div><dt>Werkt zonder internet</dt><dd>Telefoons op hetzelfde Wi-Fi-netwerk, of binnen een paar meter via Bluetooth, kunnen rechtstreeks met elkaar praten.</dd></div>
+        <div><dt>Versleutelt met twee methoden tegelijk</dt><dd>X25519 en het post-quantum ML-KEM-768 werken samen. Een aanvaller moet ze allebei kraken om een bericht te lezen.</dd></div>
+        <div><dt>Wisselt steeds van sleutels</dt><dd>Een Double Ratchet geeft elk bericht een eigen sleutel, zodat een gekopieerde sleutel de rest van het gesprek niet opent.</dd></div>
+        <div><dt>Verstuurt bestanden van elk type</dt><dd>Tot 100 MB, versleuteld, en hervat als de verbinding wegvalt. Eerst worden de locatie en andere verborgen gegevens uit foto's verwijderd.</dd></div>
+        <div><dt>Belt met spraak en video</dt><dd>Rechtstreeks naar de andere telefoon, ook via Tor. Je kunt je stem veranderen, en gezichten worden al tijdens het filmen bedekt.</dd></div>
+        <div><dt>Laat je controleren wie het is</dt><dd>Je voegt mensen toe met een QR-code die een vingerafdruk van hun sleutels bevat. Een veiligheidsnummer, op beide telefoons hetzelfde, bevestigt dat er niemand tussen zit.</dd></div>
+        <div><dt>Houdt vreemden buiten de deur</dt><dd>Nieuwe mensen sturen een verzoek en komen niets te weten tot je accepteert. Laat als je wilt alleen mensen binnen die je hebt uitgenodigd, en blokkeer wie je wilt voorgoed.</dd></div>
+        <div><dt>Je profiel blijft van jou</dt><dd>Exporteer het naar een versleuteld bestand en ga verder na een herinstallatie of op een nieuwe telefoon, met dezelfde contacten en hetzelfde adres.</dd></div>
+        <div><dt>Gaat direct als je dat vraagt</dt><dd>Directe verbindingen zijn sneller maar onthullen je IP-adres. Ze staan uit tot je ze toestaat, contact per contact.</dd></div>
+        <div><dt>Gaat van hand tot hand</dt><dd>Waar de site geblokkeerd is, kan de telefoon van een vriend je de app sturen zonder internet, met Quick Share of Bluetooth.</dd></div>
+        <div><dt>Blijft stil</dt><dd>Meldingen zeggen alleen dat er een bericht is binnengekomen, tenzij je kiest om namen en tekst te tonen.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Drie stappen naar het eerste bericht</h2>
+        <ol class="steps">
+          <li><strong>Kies een naam.</strong> De app maakt je sleutels en je eigen onion-adres op de telefoon.</li>
+          <li><strong>Deel je code.</strong> De ander scant hem, en jij accepteert hun verzoek. Daarvoor kan niemand je schrijven.</li>
+          <li><strong>Schrijf.</strong> De app kiest een verbinding die werkt, versleutelt het bericht en levert het af.</li>
+        </ol>
+        <p><a href="architecture.html">Volg een bericht in detail</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Vragen</h2>
+      <div class="faq">
+        <details open><summary>Moeten beide telefoons online zijn?</summary><p>Ja, tegelijk, want geen server bewaart het bericht. Verbinden via Tor kan van een paar seconden tot een paar minuten duren. De app blijft op de achtergrond verbonden, wat wat batterij kost.</p></details>
+        <details><summary>Waarom komen berichten laat binnen als het scherm uit staat?</summary><p>Je telefoon heeft de app waarschijnlijk in slaap gezet om batterij te sparen. Open Instellingen, “Actief op de achtergrond”, en sta de app toe wakker te blijven. Voeg hem op Samsung-telefoons ook toe aan de apps die nooit slapen, bij de limieten voor achtergrondgebruik in de batterij-instellingen.</p></details>
+        <details><summary>Heb ik een andere app nodig voor Tor of I2P?</summary><p>Nee. Beide zijn ingebouwd. Waar Tor geblokkeerd is, kies je automatische bridges in de instellingen: de app vraagt het Tor Project welke in jouw land werken, en laat je in de chatlijst weten wanneer Tor geen verbinding kan maken. Je kunt ook obfs4 of Snowflake kiezen, of je eigen invoeren.</p></details>
+        <details><summary>Kan ik hem downloaden?</summary><p>Ja, als experimentele bèta voor Android 8.0 of nieuwer. De <a href="download.html">downloadpagina</a> legt uit hoe je hem installeert, en de <a href="roadmap.html">roadmap</a> zegt wat er nog ontbreekt. De app is vrije software onder de GNU General Public License, versie 3.</p></details>
+        <details><summary>Kan ik erop vertrouwen als geheimhouding van levensbelang is?</summary><p>Nee. Tot nu toe heeft niemand die onafhankelijk is hem gecontroleerd. De <a href="security.html">beveiligingspagina</a> zegt wat beschermd is en wat niet.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Privaatsed sõnumid otse telefonist telefoni</h1>
+          <p>Onion Messenger on partnervõrgu (peer-to-peer) sõnumirakendus Androidile. Tekst, pildid ja failid liiguvad Tori kaudu otse teise inimeseni. Vahel pole serverit, pole telefoninumbrit, pole kontot.</p>
+          <p class="actions"><a class="button" href="download.html">Hangi beetaversioon</a> <a class="button" href="{play}">Hangi Google Playst</a> <a class="quiet" href="app.html">Vaata rakendust</a> <a class="quiet" href="security.html">Kuidas see sind kaitseb</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Nagu iga sõnumirakendus, aga ilma vahendajata</h2>
+        <p class="lead">Enamik rakendusi annab su sõnumid mõne ettevõtte serverisse. Siin leiavad kaks telefoni teineteist ja räägivad otse. Kui su kontakt pole võrgus, ootab sõnum su telefonis ja läheb teele, kui ta tagasi on.</p>
+        <p>Rakendus on vaba tarkvara ja selle <a href="{repository}">lähtekood on GitHubis</a>. See on saadaval üheteistkümnes keeles: inglise, saksa, prantsuse, hispaania, portugali, vene, hiina, korea, jaapani, araabia ja pärsia keeles. Tõlked vajavad veel emakeelsete kõnelejate ülevaatust.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Mida see teeb</h2>
+      <dl class="features">
+        <div><dt>Peidab, kus sa oled</dt><dd>Tori kaudu ei saa kumbki pool teada teise IP-aadressi. Sillad aitavad seal, kus Tor on blokeeritud, ja I2P pakub teist teed.</dd></div>
+        <div><dt>Töötab ilma internetita</dt><dd>Samas Wi-Fi-võrgus või Bluetoothi kaudu mõne meetri kaugusel olevad telefonid saavad omavahel otse rääkida.</dd></div>
+        <div><dt>Krüpteerib korraga kahe meetodiga</dt><dd>X25519 ja kvantkindel ML-KEM-768 töötavad koos. Ründaja peab sõnumi lugemiseks murdma mõlemad.</dd></div>
+        <div><dt>Vahetab võtmeid kogu aeg</dt><dd>Double Ratchet annab igale sõnumile oma võtme, nii et kopeeritud võti ei ava ülejäänud vestlust.</dd></div>
+        <div><dt>Saadab igasuguseid faile</dt><dd>Kuni 100 MB, krüpteeritult ja ühenduse katkemisel jätkates. Piltidelt eemaldatakse kõigepealt asukoht ja muud peidetud andmed.</dd></div>
+        <div><dt>Hääl- ja videokõned</dt><dd>Otse teise telefoni, ka Tori kaudu. Saad oma häält muuta ja näod kaetakse filmimise ajal.</dd></div>
+        <div><dt>Laseb kontrollida, kes see on</dt><dd>Lisad inimesi QR-koodiga, mis sisaldab nende võtmete sõrmejälge. Turvanumber, mis on mõlemas telefonis sama, kinnitab, et keegi pole vahel.</dd></div>
+        <div><dt>Hoiab võõrad ukse taga</dt><dd>Uued inimesed saadavad taotluse ega saa midagi teada enne, kui nõustud. Soovi korral lase sisse ainult need, keda kutsusid, ja blokeeri ükskõik keda jäädavalt.</dd></div>
+        <div><dt>Su profiil jääb sinu omaks</dt><dd>Ekspordi see krüpteeritud faili ja jätka pärast uuesti paigaldamist või uues telefonis samade kontaktide ja aadressiga.</dd></div>
+        <div><dt>Ühendub soovi korral otse</dt><dd>Otseühendused on kiiremad, kuid paljastavad su IP-aadressi. Need on väljas, kuni lubad neid, kontakti kaupa.</dd></div>
+        <div><dt>Liigub käest kätte</dt><dd>Kus sait on blokeeritud, saab sõbra telefon saata sulle rakenduse ilma internetita, Quick Share'i või Bluetoothi abil.</dd></div>
+        <div><dt>Hoiab vaikust</dt><dd>Teavitused ütlevad ainult, et sõnum on saabunud, kui sa ei vali nimede ja teksti näitamist.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Kolm sammu esimese sõnumini</h2>
+        <ol class="steps">
+          <li><strong>Vali nimi.</strong> Rakendus loob telefonis sinu võtmed ja sinu enda onion-aadressi.</li>
+          <li><strong>Jaga oma koodi.</strong> Teine inimene skannib selle ja sina nõustud tema taotlusega. Enne seda ei saa keegi sulle kirjutada.</li>
+          <li><strong>Kirjuta.</strong> Rakendus valib töötava ühenduse, krüpteerib sõnumi ja toimetab selle kohale.</li>
+        </ol>
+        <p><a href="architecture.html">Jälgi sõnumi teekonda üksikasjalikult</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Küsimused</h2>
+      <div class="faq">
+        <details open><summary>Kas mõlemad telefonid peavad olema võrgus?</summary><p>Jah, samal ajal, sest ükski server sõnumit ei hoia. Tori kaudu ühendamine võib võtta mõnest sekundist paari minutini. Rakendus jääb taustal ühendatuks, mis kulutab natuke akut.</p></details>
+        <details><summary>Miks saabuvad sõnumid hilinemisega, kui ekraan on väljas?</summary><p>Su telefon on ilmselt rakenduse aku säästmiseks magama pannud. Ava Seaded, „Taustal töötamine“, ja luba rakendusel ärkvel püsida. Samsungi telefonides lisa see ka rakenduste hulka, mis kunagi ei maga, aku seadete taustakasutuse piirangute all.</p></details>
+        <details><summary>Kas mul on Tori või I2P jaoks vaja teist rakendust?</summary><p>Ei. Mõlemad on sisse ehitatud. Kus Tor on blokeeritud, vali seadetes automaatsed sillad: rakendus küsib Tor Projectilt, millised neist sinu riigis töötavad, ja ütleb vestluste loendis, kui Tor ei saa ühendust. Võid valida ka obfs4 või Snowflake'i või sisestada oma sillad.</p></details>
+        <details><summary>Kas ma saan selle alla laadida?</summary><p>Jah, katselise beetaversioonina Android 8.0 või uuema jaoks. <a href="download.html">Allalaadimise leht</a> selgitab, kuidas seda paigaldada, ja <a href="roadmap.html">plaanid</a> loetlevad, mis veel puudub. Rakendus on vaba tarkvara GNU General Public License'i versiooni 3 all.</p></details>
+        <details><summary>Kas ma saan sellele loota, kui saladus on eluliselt tähtis?</summary><p>Ei. Keegi sõltumatu pole seda seni üle vaadanud. <a href="security.html">Turvalisuse leht</a> ütleb, mis on kaitstud ja mis mitte.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,45 @@
+
+    <h1>Si funksionon</h1>
+    <p class="lead">Aplikacioni është ndërtuar me shtresa. Vetëm shtresa më e ulët di për rrjetin, kështu që mund të shtohen rrjete të tjera pa ndryshuar fshehtëzimin, kontaktet ose ndërfaqen.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Shtresa</th><th>Çfarë bën</th></tr></thead>
+      <tbody>
+        <tr><td>Ndërfaqja</td><td>Profili, kontaktet, kodet QR dhe biseda</td></tr>
+        <tr><td>Mesazhet</td><td>Vë në radhë, fshehtëzon, dërgon, riprovon, merr dhe ruan mesazhe dhe skedarë</td></tr>
+        <tr><td>Fshehtëzimi</td><td>Çelësat e identitetit, lidhjet e fshehtëzuara dhe një sesion Double Ratchet me çdo kontakt</td></tr>
+        <tr><td>Transporti</td><td>Bart bajtë mes dy pajisjeve: Tor, I2P, Wi-Fi, Bluetooth ose IP e drejtpërdrejtë</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Lidhjet</h2>
+    <p>Në fillim është aktiv vetëm Tor. Kur disa lidhje arrijnë te një kontakt, aplikacioni i provon në këtë rend.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Lidhja</th><th>Ku funksionon</th><th>Çfarë mund të shohin të tjerët</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Në të njëjtin rrjet, edhe pa internet</td><td>Të tjerët në rrjet shohin që e përdorni aplikacionin</td></tr>
+        <tr><td>Bluetooth</td><td>Brenda pak metrash, në Android 10 ose më të ri</td><td>Njerëzit afër shohin që dikush e përdor aplikacionin</td></tr>
+        <tr><td>IP e drejtpërdrejtë</td><td>Nëse të paktën njëra palë mund të arrihet nga interneti</td><td>Kontakti juaj dhe rrjetet në mes shohin të dyja adresat IP</td></tr>
+        <tr><td>Tor</td><td>Kudo ku ka internet</td><td>Rrjeti juaj sheh që përdorni Tor</td></tr>
+        <tr><td>I2P</td><td>Kudo ku ka internet</td><td>Rrjeti juaj dhe ruterët I2P me të cilët lidheni shohin që përdorni I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Aty ku Tor është i bllokuar, aplikacioni mund të përdorë ura. Me urat automatike, ai pyet shërbimin Moat të Tor Project, ashtu si bën Tor Browser, se cilat ura funksionojnë në vendin tuaj: obfs4, Snowflake, WebTunnel ose meek. Kërkesa maskohet si vizitë në një sajt të një rrjeti shpërndarjeje përmbajtjeje, dhe është e fshehtëzuar gjatë gjithë rrugës deri te Tor Project. Nëse një lloj ure nuk lidhet brenda pak minutash, aplikacioni provon tjetrin. Funksionojnë gjithashtu urat e integruara obfs4 dhe Snowflake dhe rreshtat e urave tuaja. Nëse asnjë urë nuk përgjigjet, ai pret, dhe nuk lidhet kurrë me Tor pa urë.</p>
+    <p>I2P nuk ka nevojë për aplikacion tjetër: ruteri i tij punon brenda këtij aplikacioni. Ai nuk e publikon adresën tuaj IP në drejtorinë e I2P dhe nuk bart trafik për të tjerët.</p>
+    <h2>Kodet e kontakteve</h2>
+    <p>Një kod kontakti përmban një emër, një listë adresash me llojin e tyre, si <code>tor:….onion</code>, dhe një gjurmë gishti SHA-256 të të dy çelësave publikë. Vetëm çelësi ML-KEM kalon një kilobajt, gjë që do ta bënte kodin QR të vështirë për t’u përdorur, prandaj çelësat shkarkohen në kontaktin e parë dhe kontrollohen kundrejt gjurmës së gishtit para përdorimit.</p>
+    <h2>Kërkesat për kontakt</h2>
+    <p>Kushdo që shton kodin tuaj ju dërgon një kërkesë me emrin, adresat, çelësat e tij dhe, nëse dëshiron, një mesazh të shkurtër. Ajo është e fshehtëzuar për ju dhe provon që çelësat janë të tijtë. Telefoni juaj konfirmon që ka mbërritur, dhe jep të njëjtën përgjigje, qoftë kërkesa e mbajtur, e shpërfillur apo e bllokuar.</p>
+    <p>Një dërgues mund të kërkojë tri herë në ditë, dhe të gjithë së bashku dhjetë herë në orë, me jo më shumë se tridhjetë në pritje. Një ftesë është një kod me një shenjë të rastësishme që i kapërcen këta kufij një herë, brenda 24 orësh. Mund t’i çaktivizoni kërkesat pa ftesë.</p>
+    <h2>Dërgimi i një mesazhi</h2>
+    <ol>
+      <li>Mesazhi ruhet në një radhë të fshehtëzuar në telefonin e dërguesit.</li>
+      <li>Aplikacioni lidhet me marrësin përmes lidhjes së parë që funksionon, dhe e fshehtëzon këtë lidhje me çelësa të përkohshëm.</li>
+      <li>Në kontaktin e parë aplikacioni shkarkon çelësat publikë të marrësit dhe kontrollon gjurmën e tyre të gishtit. Marrësi provon se zotëron çelësat privatë përkatës para se dërguesi të thotë kush është.</li>
+      <li>Mesazhi fshehtëzohet me çelësin e radhës të sesionit mes të dyve, dhe dërgohet. Nëse ende nuk ka sesion, ose njëra palë e ka humbur, këtu nis një i ri.</li>
+      <li>Aplikacioni i marrësit e deshifron, e ruan dhe konfirmon. Vetëm atëherë ai del nga radha.</li>
+    </ol>
+    <h2>Dërgimi i një skedari</h2>
+    <p>Telefoni i dërguesit bën një kopje të fshehtëzuar me një çelës të rastësishëm, dhe e ofron në një mesazh që përmban çelësin, emrin dhe madhësinë. Aplikacioni i marrësit pastaj e merr skedarin në blloqe prej 64 KiB dhe kontrollon secilin. Nëse lidhja bie, vazhdon me bllokun tjetër që mungon. Mesazhet me tekst dorëzohen mes blloqeve.</p>
+    <p>Skedarët mbi një madhësi që zgjidhni ju, dhe të gjithë skedarët nga kontakte të paverifikuara, merren vetëm kur i kërkoni. Të dy telefonat i ruajnë skedarët të fshehtëzuar, dhe hapja e një skedari e deshifron pjesë-pjesë, pa e shkruar në disk.</p>
+    <h2>Kur diçka ndryshon ose dështon</h2>
+    <p>Kur ndryshojnë adresat tuaja ose fotoja juaj, kontaktet tuaja njoftohen në të njëjtën mënyrë. Adresa juaj IP shkon vetëm te kontaktet që lejoni.</p>
+    <p>Nëse ndonjë hap dështon, aplikacioni provon përsëri, fillimisht pas pak sekondash dhe më vonë çdo dhjetë minuta. Mesazhet nga njerëz që nuk i keni pranuar refuzohen.</p>

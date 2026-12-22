@@ -1,0 +1,55 @@
+
+    <h1>Öryggislíkan</h1>
+    {warning}
+    <h2>Dulkóðun</h2>
+    <p>Hver tenging er dulkóðuð í heild sinni með tímabundnum X25519- og ML-KEM-768-lyklum, sem felur hverjir eru að tala saman á netum sem gera það ekki sjálf. Innan hennar hafa aðilarnir tveir lotu sem virkar eins og útgefinn Double Ratchet frá Signal, skrifuð frá grunni fyrir þetta app:</p>
+    <ul>
+      <li><strong>Hver skilaboð hafa sinn eigin AES-256-GCM-lykil.</strong> Lyklar eru leiddir af lyklinum á undan og síðan eytt, svo afrituð lota opnar ekki skilaboð sem voru lesin áður.</li>
+      <li><strong>Hver stefnubreyting færir nýja lykla.</strong> Sá sem afritaði lotu er aftur útilokaður eftir eitt skipti fram og til baka.</li>
+      <li><strong>Báðar tegundir lykla í hvert sinn.</strong> Þar sem forskriftin notar X25519 blandar þetta app ML-KEM-768 einnig saman við, til að standast skammtatölvur framtíðarinnar.</li>
+    </ul>
+    <p>Lota hefst með einnota lyklum sem sími viðtakandans býr til á staðnum, ásamt langtímalyklum beggja aðila. Hver skrá er dulkóðuð með sínum eigin handahófskennda lykli, sem ferðast innan skilaboða.</p>
+    <h2>Hvað er varið</h2>
+    <ul>
+      <li>Um Tor eða I2P sér sá sem fylgist með netinu þínu að þú notar það, en ekki við hvern þú talar eða hvað þú segir.</li>
+      <li>Skráð skilaboð haldast ólæsileg nema bæði X25519 og ML-KEM-768 séu brotin, jafnvel þótt langtímalyklum símans sé stolið síðar.</li>
+      <li>Ókunnugur sem hefur kóðann þinn getur aðeins sent beiðni og fær ekkert að vita fyrr en þú samþykkir hana. Viðkomandi getur ekki þóst vera einn af tengiliðum þínum, því lykla þeirra hefur viðkomandi ekki.</li>
+      <li>Skrám og myndum frá tengiliðum sem þú hefur ekki staðfest er aldrei hlaðið niður eða þær sýndar nema þú biðjir um það.</li>
+      <li>Lyklar, tengiliðir, myndir, stillingar og skilaboð eru dulkóðuð tvisvar í símanum: undir lykli sem Android Keystore geymir, og undir gagnalykli sem valfrjálst lykilorð appsins verndar með Argon2id. Eftir „Læsa núna“ eða endurræsingu er ekkert hægt að lesa án lykilorðsins.</li>
+      <li>Valfrjálst neyðar-PIN, slegið inn í stað lykilorðsins, eyðir öllu í appinu í einu og lætur það líta út eins og nýuppsett. Það sama getur gerst eftir of mörg röng lykilorð í röð, ef þú velur hámark.</li>
+      <li>Neyðarflís í flýtistillingunum, og neyðaröpp eins og Ripple, loka appinu og læsa því í einu, eða, ef þú velur það, dulbúa það eða eyða öllu. Það sama getur gerst ef appið er ekki opnað í þann fjölda daga sem þú velur, eftir að skilaboð sem þú skrifaðir fyrirfram eru send völdum tengiliðum.</li>
+      <li>Hlífðarprófíll, með eigin tengiliðum, opnast með öðru lykilorði, fyrir þau skipti sem einhver neyðir þig til að opna appið.</li>
+      <li>Dulbúið sem reiknivél, minnismiðar eða veðurapp virkar appið sem slíkt, og opnast aðeins fyrir réttan kóða sleginn inn á réttum stað.</li>
+      <li>Lyklaborðið er beðið um að læra ekki af því sem þú skrifar í appinu, svo orðin þín endi ekki í orðabók þess eða í skýi framleiðandans.</li>
+      <li>Lokað er fyrir skjámyndir og forskoðun í nýlegum öppum, og appið getur birst á heimaskjánum sem reiknivél, minnismiðar eða veðurapp.</li>
+      <li>Skilaboð geta horfið úr báðum símum eftir tíma sem samið er um fyrir hvert spjall, og fela má spjöll undir kóða. Appið segir aldrei hvort kóði sé réttur.</li>
+      <li>Appið varar við þegar tengiliður hefur nýja lotu meðan sú gamla var enn í notkun, sem getur þýtt að einhver annar hafi lykla viðkomandi.</li>
+      <li>Staðsetning, tími, tæki og aðrar faldar upplýsingar eru fjarlægðar úr myndum áður en þær eru sendar. Ef það mistekst er myndin ekki send.</li>
+      <li>Hægt er að taka myndir í appinu, án þess að þær fari um myndasafnið, og andlit eru fundin og hulin í símanum fyrir sendingu; allt annað má hylja með höndunum.</li>
+      <li>Myndbönd eins og símar taka þau upp (MP4, MOV, 3GP) missa einnig staðsetningu, tæki og dagsetningar, og rásum eins og GPS er sleppt. Ef ekki er hægt að hreinsa myndband spyr appið áður en það er sent óbreytt.</li>
+      <li>Mótteknar skrár eru aldrei opnaðar sjálfkrafa í öðru appi. Aðeins myndir eru sýndar, smáar, í spjallinu.</li>
+      <li>Tilkynningar segja aðeins að skilaboð hafi borist, nema þú veljir að sýna nöfn og texta.</li>
+      <li>Útfluttur prófíll er dulkóðaður með AES-256-GCM undir lykli sem er leiddur af lykilorðinu þínu með Argon2id, sem gerir ágiskanir hægar.</li>
+    </ul>
+    <h2>Hvað er ekki enn varið</h2>
+    <ul>
+      <li><strong>Stolnir langtímalyklar.</strong> Ratchet-kerfið nær sér eftir afritaða lotu, en ekki eftir þetta: sá sem hefur langtímalykla síma getur hafið nýjar lotur í nafni eigandans þar til prófílnum er skipt út. Appið varar við þegar það gerist meðan gömul lota var í notkun, en getur ekki greint þjóf frá nýrri uppsetningu.</li>
+      <li><strong>Faldar upplýsingar í öðrum skrám.</strong> Önnur myndbönd, PDF, GIF og skjöl eru send eins og þau eru. Appið segir það fyrir sendingu.</li>
+      <li><strong>Skrár sem þú opnar eða vistar.</strong> Appið sem þú opnar skrá með getur haldið henni, og vistað afrit er ekki dulkóðað.</li>
+      <li><strong>Hægt er að drekkja beiðnum.</strong> Einhver með kóðann þinn getur búið til hversu marga sendendur sem er og klárað takmörkin, sem hindrar aðra í að spyrja. Slökktu á opnum beiðnum og gefðu út boð ef það gerist.</li>
+      <li><strong>Myndir frá staðfestum tengiliðum eru afkóðaðar þegar þær berast.</strong> Tengiliður gæti nýtt sér galla í myndafkóðara Android gegn þér. Ef sjálfvirkt niðurhal er stillt á „Aldrei“ ákveður þú fyrir hverja skrá.</li>
+      <li><strong>Hægt er að herma eftir nöfnum og myndum.</strong> Tengiliður getur breytt sínum hvenær sem er, jafnvel í nafn og mynd einhvers annars sem þú þekkir. Ekki er hægt að afrita fingrafar lykilsins, og nafn sem þú gefur tengilið helst óbreytt.</li>
+      <li><strong>Skilaboðasagan þín.</strong> Samtöl haldast í símanum þar til þú fjarlægir tengiliðinn, nema skilaboð séu stillt á að hverfa. Meðan appið keyrir á bak við lásskjáinn sinn er lykill þess í minninu, svo sá sem getur lesið minni símans getur lesið þau. Aðeins „Læsa núna“ eða endurræsing fjarlægir lykilinn.</li>
+      <li><strong>Dulbúið app er ekki ósýnilegt.</strong> Kerfisstillingarnar telja það enn upp undir réttu nafni, og neyðar-PIN gerir ekkert gegn afriti sem var tekið áður.</li>
+      <li><strong>Aðrar tengingar afhjúpa meira en Tor.</strong> Wi-Fi og Bluetooth sýna fólki í grenndinni að appið er í notkun. Beinar tengingar sýna tengiliðnum þínum og netrekendum IP-töluna þína. Notaðu aðeins Tor ef það er hætta fyrir þig.</li>
+      <li><strong>Auðkenning sendanda er ekki skammtaþolin.</strong> Skammtatölva framtíðarinnar gæti falsað skilaboð.</li>
+      <li><strong>Staða þín á netinu er sýnileg</strong> hverjum sem þekkir onion- eða I2P-vistfangið þitt.</li>
+      <li><strong>Lengd og tímasetning skilaboða eru aðeins að hluta falin.</strong> Fylling felur nákvæma lengd, en ekki hvort skilaboð eru löng eða hvenær þau voru send.</li>
+      <li><strong>Lykill Tor-vistfangsins þíns er geymdur án þessarar aukadulkóðunar</strong>, því Tor þarf að lesa hann. Android heldur honum frá öðrum öppum. Sá sem kemst yfir hann getur tekið yfir vistfangið þitt, en getur hvorki lesið skilaboðin þín né þóst vera þú.</li>
+      <li><strong>Útfluttur prófíll er aðeins jafn öruggur og lykilorð hans.</strong> Hver sem hefur skrána og lykilorðið getur lesið hana og komið fram sem þú.</li>
+      <li><strong>Sýktur sími</strong> getur afhjúpað allt sem appið getur sýnt.</li>
+      <li><strong>App sem gengur frá hendi til handar</strong> getur verið breytt afrit ef það kemur ekki beint úr síma sem þú treystir. Berðu skírteini þess saman við það sem er á niðurhalssíðunni.</li>
+    </ul>
+    <h2>Að bæta við tengiliðum á öruggan hátt</h2>
+    <p>Tengiliður telst óstaðfestur þar til þú hefur athugað hver er á bak við lyklana. Skannaðu kóðann beint úr síma viðkomandi þegar þið eruð saman, eða berðu saman öryggisnúmerið augliti til auglitis eða í símtali: sá sem getur skipt út kóða á leiðinni getur skipt út manneskjunni á bak við hann.</p>
+    <p>Ef þú skannar síðar kóða með öðrum lyklum, eða bætir við einhverjum sem notar vistfang staðfests tengiliðar, varar appið þig við og tengiliðurinn verður aftur óstaðfestur.</p>

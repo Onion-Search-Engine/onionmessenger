@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Pārskats",
+    "download.html": "Lejupielāde",
+    "app.html": "Lietotne",
+    "architecture.html": "Kā tas darbojas",
+    "security.html": "Drošība",
+    "roadmap.html": "Plāni",
+    "contact.html": "Kontakti"
+  },
+  "nav_label": "Galvenā izvēlne",
+  "language_label": "Valoda",
+  "skip": "Pāriet uz saturu",
+  "warning": "<strong>Eksperimentāla beta versija, nav auditēta.</strong> Neviens nav neatkarīgi pārbaudījis šo programmatūru, arī tās šifrēšanu. Neizmantojiet to tur, kur jūsu drošība ir atkarīga no slepenības.",
+  "translation_note": "Šis ir tulkojums. Ja tas atšķiras no versijas angļu valodā, noteicošā ir versija angļu valodā.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Brīvā programmatūra saskaņā ar GPL 3. versiju: <a href=\"{repository}\">pirmkods</a>.<br>Nav saistīta ar Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontakti un juridiskā informācija</a> · <a href=\"privacy.html\">Privātuma politika</a><br>Šī vietne nepalaiž skriptus, neizmanto sīkdatnes un neielādē neko no citurienes.</p>",
+  "rings_title": "Ziņojums trīs slāņos: tīkls, šifrēts savienojums un Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi vai Bluetooth",
+  "phones": {
+    "chats": "Sarunu saraksts Onion Messenger, savienots caur Tor",
+    "chat": "Saruna ar ziņojumiem, dokumentu un attēlu",
+    "connections": "Savienojumu iestatījumi: Tor, I2P, tiešais IP, Bluetooth un Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger Android ierīcēm, ekrāns: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Darba sākšana", "lead": "Nav tālruņa numura, nav konta. Pietiek ar vārdu."},
+      {"title": "Saziņa", "lead": "Teksts, attēli un faili līdz 100 MB."},
+      {"title": "Ja jūsu tālruni atņem", "lead": "Aizsardzība brīdim, kad to tur kāds cits."},
+      {"title": "Pēc jūsu gaumes", "lead": "Katra izvēle pasaka, ko tā nozīmē jūsu privātumam."}
+    ],
+    "captions": {
+      "welcome": ["Laipni lūdzam", "Izvēlieties vārdu vai importējiet agrāk eksportētu profilu."],
+      "my-code": ["Mans kods", "Parādiet savu QR kodu kontaktam vai kopīgojiet to kā tekstu."],
+      "add-contact": ["Pievienot kontaktu", "Noskenējiet vai ielīmējiet viņa kodu un pievienojiet pieprasījumam dažus vārdus."],
+      "requests": ["Kontaktu pieprasījumi", "Pieņemiet, noraidiet vai bloķējiet. Otra persona neko neuzzina, kamēr jūs nepieņemat."],
+      "invitation": ["Ielūgumi", "Kods, kas der vienam pieprasījumam 24 stundu laikā."],
+      "verify": ["Pārbaudīt kontaktu", "Salīdziniet skaitli abos tālruņos, lai būtu droši, ar ko runājat."],
+      "chats": ["Sarunas", "Jūsu kontakti ar pēdējo ziņojumu, bet augšā – izmantotie savienojumi."],
+      "chat": ["Saruna", "Katrs ziņojums rāda, vai tas gaida vai ir piegādāts. Saņemtie attēli parādās sarunā."],
+      "send-file": ["Faila sūtīšana", "Lietotne pasaka, kas notiks ar slēptajiem datiem, pirms kaut kas atstāj tālruni."],
+      "open-file": ["Faila atvēršana", "Nekas netiek atvērts citā lietotnē, kamēr jūs to nepasakāt."],
+      "emoji": ["Emocijzīmes", "Izvēlieties tās ziņojuma laukā. Tās visos tālruņos izskatās vienādi, un nekas netiek lejupielādēts."],
+      "chats-dark": ["Tumšais motīvs", "Seko jūsu tālruņa iestatījumam."],
+      "contact": ["Kontakta informācija", "Pārdēvējiet, pārbaudiet vai noņemiet kontaktu."],
+      "disappearing": ["Gaistošie ziņojumi", "Katrai sarunai tiek saskaņoti ar kontaktu. Sarunu var arī paslēpt aiz koda."],
+      "voice": ["Balss ziņojumi", "Pirms sūtīšanas mainiet savu balsi tālrunī: sieviete, vīrietis, bērns, zema vai robots. Vispirms noklausieties."],
+      "call": ["Balss zvani", "Tieši uz otru tālruni, arī caur Tor. Jūsu balsi var mainīt zvana laikā."],
+      "video-call": ["Video zvani", "Kamera paliek izslēgta, līdz jūs to ieslēdzat. Sejas tiek aizsegtas, pirms attēls atstāj tālruni."],
+      "privacy": ["Bloķēšana un privātums", "Lietotnes parole, ārkārtas PIN, kas izdzēš visu, un bloķēti ekrānuzņēmumi."],
+      "disguise": ["Maskēta ikona", "Lietotne var izskatīties kā kalkulators, piezīmju vai laika apstākļu lietotne."],
+      "lock": ["Bloķēts", "Nekas bloķēšanas ekrānā neatklāj, kas tā ir par lietotni."],
+      "settings": ["Iestatījumi", "Viss vienā izvēlnē, pie katra punkta – pašreizējā izvēle."],
+      "connections": ["Savienojumi", "Katrs pasaka, ko tas atklāj. Sākumā ieslēgts ir tikai Tor."],
+      "profile": ["Profils", "Neobligāts attēls, kas šifrēti tiek nosūtīts jūsu kontaktiem."],
+      "background": ["Darbība fonā", "Kāpēc lietotnei jāpaliek aktīvai un kā to atļaut."],
+      "data": ["Dati un lejupielādes", "Attēli, video un balss pirms sūtīšanas tālrunī tiek samazināti, un slēptie dati tiek noņemti."],
+      "check": ["Savienojuma pārbaude", "Kas varētu traucēt ziņojumiem, balstoties uz to, ko tālrunis jau zina. Pārbaudei nekas netiek sūtīts."],
+      "guide": ["Drošības ceļvedis", "Īsi padomi apdraudētiem cilvēkiem, lasāmi bez interneta, vienpadsmit valodās."],
+      "backup": ["Rezerves kopija", "Eksportējiet profilu ar paroli aizsargātā failā un importējiet to citā tālrunī."],
+      "share-app": ["Kopīgot lietotni", "Nododiet instalācijas failu bez interneta vai parādiet ceļu uz šo vietni."],
+      "calculator": ["Kalkulators, kas darbojas", "Maskēta lietotne atveras kā īsts kalkulators. Pareizais kods un pēc tam „=” atver jūsu sarunas."],
+      "cover": ["Aizsegt sejas", "Sejas tiek atrastas tālrunī un izpludinātas; velciet ar pirkstu pāri jebkam citam, lai to aizsegtu."],
+      "updates": ["Jaunas versijas", "Ja vēlaties, lietotne reizi dienā tās meklē caur Tor. Nekas netiek lejupielādēts."],
+      "chats-arabic": ["Vienpadsmit valodas", "Arābu un persiešu valodu lasa no labās uz kreiso."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: privāta vienādranga ziņojumapmaiņas lietotne caur Tor",
+      "description": "Privāta ziņojumapmaiņas lietotne Android ierīcēm bez serveriem, kontiem vai tālruņa numuriem. Šifrēti ziņojumi un faili ceļo no tālruņa uz tālruni caur Tor, I2P vai Bluetooth."
+    },
+    "download.html": {
+      "title": "Lejupielādējiet beta versiju Android ierīcēm | Onion Messenger",
+      "description": "Lejupielādējiet Onion Messenger beta versiju Android 8.0 vai jaunākai, instalējiet to un pārbaudiet failu ar tā SHA-256 un parakstīšanas sertifikātu."
+    },
+    "app.html": {
+      "title": "Ekrānuzņēmumi un funkcijas | Onion Messenger Android ierīcēm",
+      "description": "Apskatiet Onion Messenger Android ierīcēm: sarunas, failu sūtīšana, kontaktu QR kodi, Tor un I2P savienojumi, šifrēta rezerves kopija un vienpadsmit valodas."
+    },
+    "architecture.html": {
+      "title": "Kā darbojas vienādranga ziņojumapmaiņa caur Tor | Onion Messenger",
+      "description": "Kā Onion Messenger piegādā ziņojumus un failus starp diviem tālruņiem bez servera, caur Tor, I2P, Wi-Fi, Bluetooth vai tiešo IP."
+    },
+    "security.html": {
+      "title": "Drošība: Double Ratchet ar ML-KEM-768 | Onion Messenger",
+      "description": "Ko Onion Messenger aizsargā un ko ne: Double Ratchet, X25519 ar postkvantu ML-KEM-768, šifrēta glabāšana un zināmie ierobežojumi."
+    },
+    "roadmap.html": {
+      "title": "Plāni | Onion Messenger",
+      "description": "Kas Onion Messenger darbojas šodien, kam jānotiek, pirms kāds uz to var paļauties, un kas plānots vēlāk."
+    },
+    "contact.html": {
+      "title": "Kontakti un juridiskā informācija | Onion Messenger",
+      "description": "Sazinieties ar Onion Search Engine LLC, uzņēmumu, kas veido Onion Messenger, vai ziņojiet par ievainojamību."
+    },
+    "privacy.html": {
+      "title": "Privātuma politika | Onion Messenger",
+      "description": "Onion Messenger nav servera, konta vai izsekotāju. Kas paliek jūsu tālrunī, ko saņem citi un kam vajadzīga katra atļauja."
+    }
+  },
+  "not_found": {
+    "title": "Lapa nav atrasta | Onion Messenger",
+    "description": "Šī lapa neeksistē.",
+    "body": "\n    <div class=\"page-head\"><h1>Lapa nav atrasta</h1>\n    <p class=\"lead\">Šajā adresē nekā nav. Dodieties uz <a href=\"index.html\">pārskatu</a> vai uz <a href=\"download.html\">lejupielādes lapu</a>.</p></div>\n"
+  }
+}

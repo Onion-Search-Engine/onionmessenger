@@ -1,0 +1,44 @@
+    <h1>Wéi et funktionéiert</h1>
+    <p class="lead">D'App ass a Schichten opgebaut. Just déi ënnescht weess eppes vum Netz, sou datt aner Netzer derbäikomme kënnen, ouni datt Verschlësselung, Kontakter oder Interface geännert musse ginn.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Schicht</th><th>Wat se mécht</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Profil, Kontakter, QR-Codes a Chat</td></tr>
+        <tr><td>Messenger</td><td>Stellt Noriichten a Fichieren an d'Waardeschlaang, verschlësselt, schéckt, probéiert nach eng Kéier, kritt a späichert se</td></tr>
+        <tr><td>Verschlësselung</td><td>Identitéitsschlësselen, verschlësselt Verbindungen, an eng Double-Ratchet-Sessioun mat all Kontakt</td></tr>
+        <tr><td>Transport</td><td>Beweegt Bytes tëscht zwee Apparater: Tor, I2P, Wi-Fi, Bluetooth oder direkt IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Verbindungen</h2>
+    <p>Am Ufank ass just Tor un. Wa méi Verbindungen e Kontakt erreechen, probéiert d'App se an dëser Reiefolleg.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Verbindung</th><th>Wou se funktionéiert</th><th>Wat anerer gesi kënnen</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Am selwechten Netz, och ouni Internet</td><td>Anerer am Netz gesinn, datt s du d'App benotz</td></tr>
+        <tr><td>Bluetooth</td><td>Op e puer Meter, op Android 10 oder méi nei</td><td>Leit an der Noperschaft gesinn, datt een d'App benotzt</td></tr>
+        <tr><td>Direkt IP</td><td>Wa mindestens eng Säit vum Internet aus z'erreechen ass</td><td>Däi Kontakt an d'Netzer dertëscht gesinn déi zwou IP-Adressen</td></tr>
+        <tr><td>Tor</td><td>Iwwerall mat Internet</td><td>Däin Netz gesäit, datt s du Tor benotz</td></tr>
+        <tr><td>I2P</td><td>Iwwerall mat Internet</td><td>Däin Netz an d'I2P-Router, mat deenen s du dech verbënns, gesinn, datt s du I2P benotz</td></tr>
+      </tbody>
+    </table></div>
+    <p>Wou Tor blockéiert ass, ka d'App Brécke benotzen. Mat automatesche Brécke freet se de Moat-Service vum Tor Project, sou wéi Tor Browser et mécht, wéi eng Brécken an dengem Land funktionéieren: obfs4, Snowflake, WebTunnel oder meek. D'Ufro gëtt als Besuch op engem Site an engem Content-Delivery-Netz getarnt, a bis bei den Tor Project verschlësselt. Wann eng Zort vu Bréck sech net bannent e puer Minutte verbënnt, probéiert d'App déi nächst. Agebauten obfs4- a Snowflake-Brécken an deng eege Bréckelinne funktionéieren och. Wa keng Bréck äntwert, waart se, a verbënnt sech ni ouni eng mat Tor.</p>
+    <p>I2P brauch keng aner App: säi Router leeft an dëser App. En publizéiert deng IP-Adress net am I2P-Verzeechnes a transportéiert keen Traffic fir anerer.</p>
+    <h2>Kontaktcodes</h2>
+    <p>E Kontaktcode enthält en Numm, eng Lëscht vun Adresse mat hirer Zort, wéi <code>tor:….onion</code>, an e SHA-256-Fangerofdrock vu béiden ëffentleche Schlësselen. De ML-KEM-Schlëssel eleng ass iwwer e Kilobyte grouss, wat en onhandlechen QR-Code géif ginn, dofir ginn d'Schlësselen beim éischte Kontakt erofgelueden a virum Benotze mam Fangerofdrock verglach.</p>
+    <h2>Kontaktufroen</h2>
+    <p>Wien däi Code derbäisetzt, schéckt dir eng Ufro mat sengem Numm, sengen Adressen, senge Schlësselen an, wann et wëll, enger kuerzer Noriicht. Si ass fir dech verschlësselt a beweist, datt d'Schlësselen hir sinn. Däin Handy bestätegt, datt se ukomm ass, a gëtt déi selwecht Äntwert, egal ob d'Ufro behale, ignoréiert oder blockéiert gëtt.</p>
+    <p>Een Ofsender kann dräimol am Dag froen, an all zesummen zéngmol an der Stonn, mat héchstens drësseg, déi waarden. Eng Invitatioun ass e Code mat engem zoufällegen Token, deen dës Limitten eemol iwwerwënnt, bannent 24 Stonnen. Du kanns Ufroen ouni Invitatioun ausschalten.</p>
+    <h2>Eng Noriicht schécken</h2>
+    <ol>
+      <li>D'Noriicht gëtt an enger verschlësselter Waardeschlaang um Handy vum Ofsender gespäichert.</li>
+      <li>D'App verbënnt sech iwwer déi éischt Verbindung, déi funktionéiert, mam Empfänger, a verschlësselt dës Verbindung mat temporäre Schlësselen.</li>
+      <li>Beim éischte Kontakt luet d'App déi ëffentlech Schlësselen vum Empfänger erof a kontrolléiert hire Fangerofdrock. Den Empfänger beweist, datt en déi passend privat Schlësselen huet, ier den Ofsender seet, wien en ass.</li>
+      <li>D'Noriicht gëtt mam nächste Schlëssel vun der Sessioun tëscht deenen zwee verschlësselt a geschéckt. Wann et nach keng Sessioun gëtt, oder eng Säit se verluer huet, fänkt hei eng nei un.</li>
+      <li>D'App vum Empfänger entschlësselt se, späichert se a bestätegt. Eréischt dann verléisst se d'Waardeschlaang.</li>
+    </ol>
+    <h2>E Fichier schécken</h2>
+    <p>Den Handy vum Ofsender mécht eng verschlësselt Kopie mat engem zoufällege Schlëssel, a bitt se an enger Noriicht un, déi de Schlëssel, den Numm an d'Gréisst enthält. D'App vum Empfänger hëlt de Fichier dann a Bléck vu 64 KiB eraf a kontrolléiert all eenzelen. Wann d'Verbindung ofbrécht, geet et mam nächste Block weider, dee feelt. Textnoriichte ginn tëscht de Bléck zougestallt.</p>
+    <p>Fichieren iwwer enger Gréisst, déi s du wiels, an all Fichiere vun net verifizéierte Kontakter ginn nëmmen erofgelueden, wann s du drëm frees. Béid Handyen späicheren d'Fichieren verschlësselt, an e Fichier opmaachen entschlësselt en Stéck fir Stéck, ouni en op d'Disk ze schreiwen.</p>
+    <h2>Wann eppes ännert oder schifgeet</h2>
+    <p>Wann deng eegen Adressen oder däi Bild änneren, kréien deng Kontakter dat op déi selwecht Aart a Weis matgedeelt. Deng IP-Adress geet just un d'Kontakter, déi s du erlaabs.</p>
+    <p>Wann e Schrëtt schifgeet, probéiert d'App et nach eng Kéier, fir d'éischt no e puer Sekonnen a spéider all zéng Minutten. Noriichte vu Leit, déi s du net ugeholl hues, ginn ofgewisen.</p>

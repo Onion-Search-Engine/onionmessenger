@@ -1,0 +1,45 @@
+
+    <h1>Miten se toimii</h1>
+    <p class="lead">Sovellus on rakennettu kerroksista. Vain alin niistä tietää verkosta, joten muita verkkoja voidaan lisätä muuttamatta salausta, yhteyshenkilöitä tai käyttöliittymää.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Kerros</th><th>Mitä se tekee</th></tr></thead>
+      <tbody>
+        <tr><td>Käyttöliittymä</td><td>Profiili, yhteyshenkilöt, QR-koodit ja keskustelu</td></tr>
+        <tr><td>Viestin</td><td>Asettaa jonoon, salaa, lähettää, yrittää uudelleen, vastaanottaa ja tallentaa viestit ja tiedostot</td></tr>
+        <tr><td>Salaus</td><td>Identiteettiavaimet, salatut yhteydet ja Double Ratchet -istunto jokaisen yhteyshenkilön kanssa</td></tr>
+        <tr><td>Siirto</td><td>Siirtää tavuja kahden laitteen välillä: Tor, I2P, Wi-Fi, Bluetooth tai suora IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Yhteydet</h2>
+    <p>Aluksi vain Tor on päällä. Kun useampi yhteys tavoittaa yhteyshenkilön, sovellus kokeilee niitä tässä järjestyksessä.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Yhteys</th><th>Missä se toimii</th><th>Mitä muut voivat nähdä</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Samassa verkossa, myös ilman internetiä</td><td>Muut verkossa olevat näkevät, että käytät sovellusta</td></tr>
+        <tr><td>Bluetooth</td><td>Muutaman metrin päässä, Android 10:ssä tai uudemmassa</td><td>Lähellä olevat näkevät, että joku käyttää sovellusta</td></tr>
+        <tr><td>Suora IP</td><td>Jos ainakin toiseen osapuoleen saadaan yhteys internetistä</td><td>Yhteyshenkilösi ja välissä olevat verkot näkevät molemmat IP-osoitteet</td></tr>
+        <tr><td>Tor</td><td>Kaikkialla, missä on internet</td><td>Verkkosi näkee, että käytät Toria</td></tr>
+        <tr><td>I2P</td><td>Kaikkialla, missä on internet</td><td>Verkkosi ja I2P-reitittimet, joihin yhdistät, näkevät, että käytät I2P:tä</td></tr>
+      </tbody>
+    </table></div>
+    <p>Jos Tor on estetty, sovellus voi käyttää siltoja. Automaattisilla silloilla se kysyy Tor Projectin Moat-palvelulta, kuten Tor Browser tekee, mitkä sillat toimivat maassasi: obfs4, Snowflake, WebTunnel tai meek. Pyyntö naamioidaan käynniksi sisällönjakeluverkossa olevalla sivustolla, ja se on salattu koko matkan Tor Projectiin asti. Jos jokin siltatyyppi ei saa yhteyttä muutamassa minuutissa, sovellus kokeilee seuraavaa. Myös sisäänrakennetut obfs4- ja Snowflake-sillat sekä omat siltarivisi toimivat. Jos mikään silta ei vastaa, sovellus odottaa eikä koskaan yhdistä Toriin ilman siltaa.</p>
+    <p>I2P ei tarvitse muuta sovellusta: sen reititin toimii tämän sisällä. Se ei julkaise IP-osoitettasi I2P-hakemistossa eikä välitä liikennettä muille.</p>
+    <h2>Yhteyskoodit</h2>
+    <p>Yhteyskoodi sisältää nimen, luettelon tyypitettyjä osoitteita, kuten <code>tor:….onion</code>, ja molempien julkisten avainten SHA-256-sormenjäljen. Pelkkä ML-KEM-avain on yli kilotavun kokoinen, mikä tekisi QR-koodista hankalan, joten avaimet ladataan ensimmäisellä yhteydenotolla ja tarkistetaan sormenjälkeä vasten ennen käyttöä.</p>
+    <h2>Yhteyspyynnöt</h2>
+    <p>Se, joka lisää koodisi, lähettää sinulle pyynnön, jossa on hänen nimensä, osoitteensa, avaimensa ja halutessaan lyhyt viesti. Se on salattu sinulle ja todistaa, että avaimet ovat hänen. Puhelimesi vahvistaa, että pyyntö on saapunut, ja antaa saman vastauksen, säilytetäänkö pyyntö, ohitetaanko se vai estetäänkö se.</p>
+    <p>Yksi lähettäjä voi pyytää kolme kertaa päivässä, ja kaikki yhteensä kymmenen kertaa tunnissa, ja odottamassa voi olla enintään kolmekymmentä. Kutsu on koodi, jossa on satunnainen tunniste, joka ohittaa nämä rajat kerran 24 tunnin sisällä. Voit kytkeä pois pyynnöt, joissa ei ole kutsua.</p>
+    <h2>Viestin lähettäminen</h2>
+    <ol>
+      <li>Viesti tallennetaan salattuun jonoon lähettäjän puhelimessa.</li>
+      <li>Sovellus yhdistää vastaanottajaan ensimmäisen toimivan yhteyden kautta ja salaa tämän yhteyden väliaikaisilla avaimilla.</li>
+      <li>Ensimmäisellä yhteydenotolla sovellus lataa vastaanottajan julkiset avaimet ja tarkistaa niiden sormenjäljen. Vastaanottaja todistaa, että sillä on vastaavat yksityiset avaimet, ennen kuin lähettäjä kertoo, kuka on.</li>
+      <li>Viesti salataan näiden kahden välisen istunnon seuraavalla avaimella ja lähetetään. Jos istuntoa ei vielä ole tai toinen osapuoli on kadottanut sen, uusi alkaa tässä.</li>
+      <li>Vastaanottajan sovellus purkaa salauksen, tallentaa viestin ja vahvistaa sen. Vasta silloin viesti poistuu jonosta.</li>
+    </ol>
+    <h2>Tiedoston lähettäminen</h2>
+    <p>Lähettäjän puhelin tekee salatun kopion satunnaisella avaimella ja tarjoaa sen viestissä, joka sisältää avaimen, nimen ja koon. Vastaanottajan sovellus hakee sitten tiedoston 64 KiB:n lohkoina ja tarkistaa jokaisen. Jos yhteys katkeaa, se jatkaa seuraavasta puuttuvasta lohkosta. Tekstiviestit toimitetaan lohkojen välissä.</p>
+    <p>Valitsemaasi kokoa suuremmat tiedostot sekä kaikki tiedostot vahvistamattomilta yhteyshenkilöiltä haetaan vasta, kun pyydät. Molemmat puhelimet tallentavat tiedostot salattuina, ja tiedoston avaaminen purkaa salauksen pala kerrallaan kirjoittamatta sitä levylle.</p>
+    <h2>Kun jokin muuttuu tai epäonnistuu</h2>
+    <p>Kun omat osoitteesi tai kuvasi muuttuvat, yhteyshenkilöillesi kerrotaan siitä samalla tavalla. IP-osoitteesi menee vain niille yhteyshenkilöille, joille sallit sen.</p>
+    <p>Jos jokin vaihe epäonnistuu, sovellus yrittää uudelleen, ensin muutaman sekunnin kuluttua ja myöhemmin kymmenen minuutin välein. Viestit ihmisiltä, joita et ole hyväksynyt, hylätään.</p>

@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Privát üzenetek, egyenesen telefonról telefonra</h1>
+          <p>Az Onion Messenger egy peer-to-peer üzenetküldő Androidra. A szöveg, a képek és a fájlok Toron keresztül közvetlenül a másik emberhez jutnak. Nincs köztes szerver, nincs telefonszám, nincs fiók.</p>
+          <p class="actions"><a class="button" href="download.html">A béta letöltése</a> <a class="button" href="{play}">Letöltés a Google Playről</a> <a class="quiet" href="app.html">Az alkalmazás megtekintése</a> <a class="quiet" href="security.html">Hogyan véd meg</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Mint bármelyik üzenetküldő, csak közvetítő nélkül</h2>
+        <p class="lead">A legtöbb alkalmazás egy cég szerverére adja az üzeneteidet. Itt a két telefon megtalálja egymást, és közvetlenül beszél. Ha a partnered nincs online, az üzenet a telefonodon vár, és elindul, amikor ő visszatér.</p>
+        <p>Az alkalmazás szabad szoftver, a <a href="{repository}">forráskódja a GitHubon</a> található. Tizenegy nyelven érhető el: angolul, németül, franciául, spanyolul, portugálul, oroszul, kínaiul, koreaiul, japánul, arabul és perzsául. A fordításokat még anyanyelvi beszélőknek kell átnézniük.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Mit tud</h2>
+      <dl class="features">
+        <div><dt>Elrejti, hol vagy</dt><dd>Toron keresztül egyik fél sem tudja meg a másik IP-címét. Ahol a Tor tiltva van, hidak segítenek, az I2P pedig egy második utat kínál.</dd></div>
+        <div><dt>Internet nélkül is működik</dt><dd>Az ugyanazon a Wi-Fi-hálózaton lévő, vagy Bluetoothon néhány méteren belüli telefonok közvetlenül beszélhetnek.</dd></div>
+        <div><dt>Egyszerre két módszerrel titkosít</dt><dd>Az X25519 és a kvantumbiztos ML-KEM-768 együtt dolgozik. Egy támadónak mindkettőt fel kell törnie, hogy elolvasson egy üzenetet.</dd></div>
+        <div><dt>Folyamatosan cseréli a kulcsokat</dt><dd>A Double Ratchet minden üzenetnek saját kulcsot ad, így egy lemásolt kulcs nem nyitja meg a beszélgetés többi részét.</dd></div>
+        <div><dt>Bármilyen fájlt elküld</dt><dd>Legfeljebb 100 MB-ig, titkosítva, és ha megszakad a kapcsolat, folytatja. A képekből előbb eltávolítja a helyet és más rejtett adatokat.</dd></div>
+        <div><dt>Hang- és videohívások</dt><dd>Közvetlenül a másik telefonra, Toron keresztül is. Megváltoztathatod a hangodat, az arcokat pedig felvétel közben eltakarja.</dd></div>
+        <div><dt>Ellenőrizheted, ki az</dt><dd>Embereket egy QR-kóddal adsz hozzá, amely a kulcsaik ujjlenyomatát tartalmazza. Egy biztonsági szám, amely mindkét telefonon ugyanaz, megerősíti, hogy senki sincs közöttetek.</dd></div>
+        <div><dt>Az idegeneket az ajtóban tartja</dt><dd>Az új emberek kérést küldenek, és semmit sem tudnak meg, amíg el nem fogadod. Ha szeretnéd, csak azokat engedd be, akiket meghívtál, és bárkit letilthatsz végleg.</dd></div>
+        <div><dt>A profilod a tiéd marad</dt><dd>Exportáld egy titkosított fájlba, és folytasd újratelepítés után vagy egy új telefonon, ugyanazokkal a névjegyekkel és címmel.</dd></div>
+        <div><dt>Kérésre közvetlenül kapcsolódik</dt><dd>A közvetlen kapcsolatok gyorsabbak, de felfedik az IP-címedet. Ki vannak kapcsolva, amíg nem engedélyezed őket, névjegyenként.</dd></div>
+        <div><dt>Kézről kézre jár</dt><dd>Ahol az oldal tiltva van, egy barát telefonja internet nélkül is elküldheti neked az alkalmazást, Quick Share-rel vagy Bluetoothon.</dd></div>
+        <div><dt>Csendben marad</dt><dd>Az értesítések csak annyit mondanak, hogy üzenet érkezett, hacsak nem választod a nevek és a szöveg megjelenítését.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Három lépés az első üzenetig</h2>
+        <ol class="steps">
+          <li><strong>Válassz egy nevet.</strong> Az alkalmazás a telefonon létrehozza a kulcsaidat és a saját onion-címedet.</li>
+          <li><strong>Oszd meg a kódodat.</strong> A másik ember beolvassa, te pedig elfogadod a kérését. Előtte senki sem írhat neked.</li>
+          <li><strong>Írj.</strong> Az alkalmazás kiválaszt egy működő kapcsolatot, titkosítja az üzenetet, és kézbesíti.</li>
+        </ol>
+        <p><a href="architecture.html">Kövess végig részletesen egy üzenetet</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Kérdések</h2>
+      <div class="faq">
+        <details open><summary>Mindkét telefonnak online kell lennie?</summary><p>Igen, egyszerre, mert egyetlen szerver sem őrzi az üzenetet. A Toron keresztüli kapcsolódás néhány másodperctől pár percig tarthat. Az alkalmazás a háttérben kapcsolatban marad, ami némi akkumulátort fogyaszt.</p></details>
+        <details><summary>Miért érkeznek késve az üzenetek, ha ki van kapcsolva a képernyő?</summary><p>A telefonod valószínűleg elaltatta az alkalmazást, hogy kímélje az akkumulátort. Nyisd meg a Beállításokat, a „Futás a háttérben” részt, és engedd, hogy az alkalmazás ébren maradjon. Samsung telefonokon add hozzá azokhoz az alkalmazásokhoz is, amelyek soha nem alszanak, az akkumulátor-beállítások háttérhasználati korlátai között.</p></details>
+        <details><summary>Kell másik alkalmazás a Torhoz vagy az I2P-hez?</summary><p>Nem. Mindkettő be van építve. Ahol a Tor tiltva van, válaszd a beállításokban az automatikus hidakat: az alkalmazás megkérdezi a Tor Projectet, melyek működnek az országodban, és a csevegéslistán szól, ha a Tor nem tud csatlakozni. Választhatsz obfs4-et vagy Snowflake-et is, vagy megadhatod a sajátjaidat.</p></details>
+        <details><summary>Letölthetem?</summary><p>Igen, kísérleti bétaként Android 8.0-s vagy újabb rendszerre. A <a href="download.html">letöltési oldal</a> elmagyarázza a telepítést, a <a href="roadmap.html">tervek</a> pedig felsorolják, mi hiányzik még. Az alkalmazás szabad szoftver a GNU General Public License 3-as verziója alatt.</p></details>
+        <details><summary>Rábízhatom magam, ha a titoktartás létfontosságú?</summary><p>Nem. Eddig senki független nem vizsgálta meg. A <a href="security.html">biztonsági oldal</a> leírja, mi védett és mi nem.</p></details>
+      </div>
+    </section>

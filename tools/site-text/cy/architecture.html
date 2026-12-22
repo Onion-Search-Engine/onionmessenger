@@ -1,0 +1,45 @@
+
+    <h1>Sut mae'n gweithio</h1>
+    <p class="lead">Mae'r ap wedi'i adeiladu mewn haenau. Dim ond yr haen isaf sy'n gwybod am y rhwydwaith, felly gellir ychwanegu rhwydweithiau eraill heb newid yr amgryptio, y cysylltiadau na'r rhyngwyneb.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Haen</th><th>Beth mae'n ei wneud</th></tr></thead>
+      <tbody>
+        <tr><td>Rhyngwyneb</td><td>Proffil, cysylltiadau, codau QR a sgwrs</td></tr>
+        <tr><td>Negesydd</td><td>Yn ciwio, amgryptio, anfon, ailgynnig, derbyn a storio negeseuon a ffeiliau</td></tr>
+        <tr><td>Amgryptio</td><td>Allweddi hunaniaeth, cysylltiadau wedi'u hamgryptio, a sesiwn Double Ratchet gyda phob cyswllt</td></tr>
+        <tr><td>Cludo</td><td>Yn symud beitiau rhwng dwy ddyfais: Tor, I2P, Wi-Fi, Bluetooth neu IP uniongyrchol</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Cysylltiadau</h2>
+    <p>Dim ond Tor sydd ymlaen ar y dechrau. Pan fydd mwy nag un cysylltiad yn cyrraedd cyswllt, mae'r ap yn rhoi cynnig arnynt yn y drefn hon.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Cysylltiad</th><th>Ble mae'n gweithio</th><th>Beth gall eraill ei weld</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Ar yr un rhwydwaith, hyd yn oed heb y rhyngrwyd</td><td>Mae eraill ar y rhwydwaith yn gweld eich bod yn defnyddio'r ap</td></tr>
+        <tr><td>Bluetooth</td><td>O fewn ychydig fetrau, ar Android 10 neu'n hwyrach</td><td>Mae pobl gerllaw yn gweld bod rhywun yn defnyddio'r ap</td></tr>
+        <tr><td>IP uniongyrchol</td><td>Os gellir cyrraedd o leiaf un ochr o'r rhyngrwyd</td><td>Mae eich cyswllt a'r rhwydweithiau yn y canol yn gweld y ddau gyfeiriad IP</td></tr>
+        <tr><td>Tor</td><td>Unrhyw le gyda'r rhyngrwyd</td><td>Mae eich rhwydwaith yn gweld eich bod yn defnyddio Tor</td></tr>
+        <tr><td>I2P</td><td>Unrhyw le gyda'r rhyngrwyd</td><td>Mae eich rhwydwaith a'r llwybryddion I2P rydych chi'n cysylltu â nhw yn gweld eich bod yn defnyddio I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Lle mae Tor wedi'i rwystro, gall yr ap ddefnyddio pontydd. Gyda phontydd awtomatig mae'n gofyn i wasanaeth Moat y Tor Project, fel mae Tor Browser yn ei wneud, pa bontydd sy'n gweithio yn eich gwlad: obfs4, Snowflake, WebTunnel neu meek. Mae'r cais wedi'i guddio fel ymweliad â gwefan ar rwydwaith dosbarthu cynnwys (CDN), ac wedi'i amgryptio yr holl ffordd i'r Tor Project. Os nad yw un math o bont yn cysylltu o fewn ychydig funudau, mae'r ap yn rhoi cynnig ar y nesaf. Mae pontydd obfs4 a Snowflake adeiledig a'ch llinellau pont eich hun yn gweithio hefyd. Os nad oes pont yn ateb mae'n aros, a dydy e byth yn cysylltu â Tor heb un.</p>
+    <p>Does dim angen ap arall ar I2P: mae ei lwybrydd yn rhedeg y tu mewn i'r ap hwn. Nid yw'n cyhoeddi eich cyfeiriad IP yng nghyfeiriadur I2P, ac nid yw'n cludo traffig ar gyfer eraill.</p>
+    <h2>Codau cyswllt</h2>
+    <p>Mae cod cyswllt yn cynnwys enw, rhestr o gyfeiriadau gyda'u math, fel <code>tor:….onion</code>, ac ôl bys SHA-256 o'r ddwy allwedd gyhoeddus. Mae'r allwedd ML-KEM ar ei phen ei hun dros gilobeit, a fyddai'n gwneud cod QR lletchwith, felly mae'r allweddi'n cael eu llwytho i lawr ar y cyswllt cyntaf a'u gwirio yn erbyn yr ôl bys cyn eu defnyddio.</p>
+    <h2>Ceisiadau cyswllt</h2>
+    <p>Mae pwy bynnag sy'n ychwanegu eich cod yn anfon cais atoch gyda'u henw, eu cyfeiriadau, eu hallweddi ac, os mynnant, neges fer. Mae wedi'i amgryptio atoch chi ac yn profi mai nhw piau'r allweddi. Mae eich ffôn yn cadarnhau ei fod wedi cyrraedd, ac yn rhoi'r un ateb p'un a yw'r cais yn cael ei gadw, ei anwybyddu neu ei rwystro.</p>
+    <p>Gall un anfonwr ofyn dair gwaith y dydd, a phawb gyda'i gilydd ddeg gwaith yr awr, gydag uchafswm o ddeg ar hugain yn aros. Cod gyda thocyn ar hap yw gwahoddiad, sy'n mynd heibio i'r cyfyngiadau hyn unwaith, o fewn 24 awr. Gallwch ddiffodd ceisiadau heb wahoddiad.</p>
+    <h2>Anfon neges</h2>
+    <ol>
+      <li>Mae'r neges yn cael ei chadw mewn ciw wedi'i amgryptio ar ffôn yr anfonwr.</li>
+      <li>Mae'r ap yn cysylltu â'r derbynnydd dros y cysylltiad cyntaf sy'n gweithio, ac yn amgryptio'r cysylltiad hwnnw gydag allweddi dros dro.</li>
+      <li>Ar y cyswllt cyntaf mae'r ap yn llwytho allweddi cyhoeddus y derbynnydd i lawr ac yn gwirio eu hôl bys. Mae'r derbynnydd yn profi bod ganddyn nhw'r allweddi preifat cyfatebol cyn i'r anfonwr ddweud pwy ydyn nhw.</li>
+      <li>Mae'r neges yn cael ei hamgryptio gydag allwedd nesaf y sesiwn rhwng y ddau, a'i hanfon. Os nad oes sesiwn eto, neu os yw un ochr wedi'i cholli, mae un newydd yn dechrau yma.</li>
+      <li>Mae ap y derbynnydd yn ei dadgryptio, ei storio a'i chadarnhau. Dim ond wedyn mae'n gadael y ciw.</li>
+    </ol>
+    <h2>Anfon ffeil</h2>
+    <p>Mae ffôn yr anfonwr yn gwneud copi wedi'i amgryptio dan allwedd ar hap, ac yn ei gynnig mewn neges sy'n cynnwys yr allwedd, yr enw a'r maint. Yna mae ap y derbynnydd yn nôl y ffeil mewn blociau o 64 KiB ac yn gwirio pob un. Os bydd y cysylltiad yn torri, mae'n parhau gyda'r bloc nesaf sydd ar goll. Mae negeseuon testun yn cael eu danfon rhwng y blociau.</p>
+    <p>Dim ond pan fyddwch yn gofyn amdanynt y mae ffeiliau dros faint a ddewiswch, a phob ffeil gan gysylltiadau heb eu gwirio, yn cael eu nôl. Mae'r ddau ffôn yn storio ffeiliau wedi'u hamgryptio, ac mae agor un yn ei dadgryptio fesul darn, heb ei hysgrifennu i'r ddisg.</p>
+    <h2>Pan fydd rhywbeth yn newid neu'n methu</h2>
+    <p>Pan fydd eich cyfeiriadau eich hun neu eich llun yn newid, mae eich cysylltiadau'n cael gwybod yn yr un ffordd. Dim ond at gysylltiadau rydych chi'n eu caniatáu y mae eich cyfeiriad IP yn mynd.</p>
+    <p>Os bydd unrhyw gam yn methu, mae'r ap yn rhoi cynnig arall arni, yn gyntaf ar ôl ychydig eiliadau ac yn ddiweddarach bob deg munud. Mae negeseuon gan bobl nad ydych chi wedi'u derbyn yn cael eu gwrthod.</p>

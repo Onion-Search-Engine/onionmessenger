@@ -1,0 +1,64 @@
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Yksityisiä viestejä suoraan puhelimesta puhelimeen</h1>
+          <p>Onion Messenger on Androidin vertaisverkkoviestin. Teksti, kuvat ja tiedostot kulkevat Torin kautta suoraan toiselle ihmiselle. Ei välissä olevaa palvelinta, ei puhelinnumeroa, ei tiliä.</p>
+          <p class="actions"><a class="button" href="download.html">Hanki beta</a> <a class="button" href="{play}">Hanki Google Playsta</a> <a class="quiet" href="app.html">Katso sovellusta</a> <a class="quiet" href="security.html">Miten se suojaa sinua</a></p>
+        </div>
+        {rings}
+      </div>
+    </section>
+    <div class="band">{warning}</div>
+
+    <section class="wide intro">
+      <div>
+        <h2>Kuin mikä tahansa viestisovellus, mutta ilman välikättä</h2>
+        <p class="lead">Useimmat sovellukset luovuttavat viestisi yrityksen palvelimelle. Tässä kaksi puhelinta löytää toisensa ja puhuu suoraan. Jos yhteyshenkilösi ei ole verkossa, viesti odottaa puhelimessasi ja lähtee, kun hän palaa.</p>
+        <p>Sovellus on vapaa ohjelmisto, ja sen <a href="{repository}">lähdekoodi on GitHubissa</a>. Se on saatavilla yhdellätoista kielellä: englanniksi, saksaksi, ranskaksi, espanjaksi, portugaliksi, venäjäksi, kiinaksi, koreaksi, japaniksi, arabiaksi ja persiaksi. Käännökset odottavat vielä äidinkielisten puhujien tarkistusta.</p>
+      </div>
+      <div class="phones">
+        {phones}
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Mitä se tekee</h2>
+      <dl class="features">
+        <div><dt>Piilottaa, missä olet</dt><dd>Torin kautta kumpikaan osapuoli ei saa tietää toisen IP-osoitetta. Sillat auttavat siellä, missä Tor on estetty, ja I2P tarjoaa toisen reitin.</dd></div>
+        <div><dt>Toimii ilman internetiä</dt><dd>Samassa Wi-Fi-verkossa olevat tai Bluetoothin kautta muutaman metrin päässä toisistaan olevat puhelimet voivat puhua suoraan.</dd></div>
+        <div><dt>Salaa kahdella menetelmällä yhtä aikaa</dt><dd>X25519 ja kvanttikestävä ML-KEM-768 toimivat yhdessä. Hyökkääjän on murrettava molemmat lukeakseen viestin.</dd></div>
+        <div><dt>Vaihtaa avaimia koko ajan</dt><dd>Double Ratchet antaa jokaiselle viestille oman avaimen, joten kopioitu avain ei avaa keskustelun muuta osaa.</dd></div>
+        <div><dt>Lähettää kaikenlaisia tiedostoja</dt><dd>Enintään 100 MB, salattuna, ja lähetys jatkuu, jos yhteys katkeaa. Sijainti ja muut piilotiedot poistetaan ensin kuvista.</dd></div>
+        <div><dt>Ääni- ja videopuhelut</dt><dd>Suoraan toiseen puhelimeen, myös Torin kautta. Voit muuttaa ääntäsi, ja kasvot peitetään kuvattaessa.</dd></div>
+        <div><dt>Voit tarkistaa, kuka se on</dt><dd>Lisäät ihmisiä QR-koodilla, joka sisältää heidän avaintensa sormenjäljen. Turvanumero, joka on sama molemmissa puhelimissa, vahvistaa, ettei välissä ole ketään.</dd></div>
+        <div><dt>Pitää vieraat oven ulkopuolella</dt><dd>Uudet ihmiset lähettävät pyynnön eivätkä saa tietää mitään ennen kuin hyväksyt. Voit halutessasi päästää sisään vain kutsumasi ja estää kenet tahansa pysyvästi.</dd></div>
+        <div><dt>Profiilisi pysyy omanasi</dt><dd>Vie se salattuun tiedostoon ja jatka uudelleenasennuksen jälkeen tai uudessa puhelimessa samoilla yhteyshenkilöillä ja samalla osoitteella.</dd></div>
+        <div><dt>Yhdistää suoraan, jos pyydät</dt><dd>Suorat yhteydet ovat nopeampia, mutta ne paljastavat IP-osoitteesi. Ne ovat pois päältä, kunnes sallit ne yhteyshenkilö kerrallaan.</dd></div>
+        <div><dt>Kulkee kädestä käteen</dt><dd>Jos sivusto on estetty, ystävän puhelin voi lähettää sinulle sovelluksen ilman internetiä Quick Sharella tai Bluetoothilla.</dd></div>
+        <div><dt>Pysyy hiljaa</dt><dd>Ilmoitukset kertovat vain, että viesti on saapunut, ellet valitse nimien ja tekstin näyttämistä.</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>Kolme vaihetta ensimmäiseen viestiin</h2>
+        <ol class="steps">
+          <li><strong>Valitse nimi.</strong> Sovellus luo puhelimessa avaimesi ja oman onion-osoitteesi.</li>
+          <li><strong>Jaa koodisi.</strong> Toinen ihminen skannaa sen, ja sinä hyväksyt hänen pyyntönsä. Kukaan ei voi kirjoittaa sinulle ennen sitä.</li>
+          <li><strong>Kirjoita.</strong> Sovellus valitsee toimivan yhteyden, salaa viestin ja toimittaa sen.</li>
+        </ol>
+        <p><a href="architecture.html">Seuraa viestin kulkua yksityiskohtaisesti</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Kysymyksiä</h2>
+      <div class="faq">
+        <details open><summary>Täytyykö molempien puhelinten olla verkossa?</summary><p>Kyllä, samaan aikaan, koska mikään palvelin ei säilytä viestiä. Yhdistäminen Torin kautta voi kestää muutamasta sekunnista pariin minuuttiin. Sovellus pysyy yhteydessä taustalla, mikä kuluttaa jonkin verran akkua.</p></details>
+        <details><summary>Miksi viestit saapuvat myöhässä, kun näyttö on pois päältä?</summary><p>Puhelimesi on luultavasti laittanut sovelluksen lepotilaan säästääkseen akkua. Avaa Asetukset, ”Toiminta taustalla”, ja salli sovelluksen pysyä hereillä. Samsung-puhelimissa lisää se myös sovelluksiin, jotka eivät koskaan mene lepotilaan, akkuasetusten taustakäytön rajoitusten kohdassa.</p></details>
+        <details><summary>Tarvitsenko toisen sovelluksen Toria tai I2P:tä varten?</summary><p>Et. Molemmat ovat sisäänrakennettuja. Jos Tor on estetty, valitse asetuksista automaattiset sillat: sovellus kysyy Tor Projectilta, mitkä niistä toimivat maassasi, ja kertoo keskustelulistassa, kun Tor ei saa yhteyttä. Voit myös valita obfs4:n tai Snowflaken tai syöttää omasi.</p></details>
+        <details><summary>Voinko ladata sen?</summary><p>Kyllä, kokeellisena betana Android 8.0:lle tai uudemmalle. <a href="download.html">Lataussivu</a> kertoo, miten se asennetaan, ja <a href="roadmap.html">suunnitelmat</a> luettelevat, mitä vielä puuttuu. Sovellus on vapaa ohjelmisto GNU General Public Licensen version 3 alaisena.</p></details>
+        <details><summary>Voinko luottaa siihen, jos salassapito on elintärkeää?</summary><p>Et. Kukaan riippumaton ei ole tähän mennessä tarkastanut sitä. <a href="security.html">Tietoturvasivu</a> kertoo, mikä on suojattu ja mikä ei.</p></details>
+      </div>
+    </section>

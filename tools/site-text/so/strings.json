@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Guudmar",
+    "download.html": "Soo dejiso",
+    "app.html": "Barnaamijka",
+    "architecture.html": "Sida uu u shaqeeyo",
+    "security.html": "Amniga",
+    "roadmap.html": "Qorshaha",
+    "contact.html": "Xiriir"
+  },
+  "nav_label": "Liiska ugu weyn",
+  "language_label": "Luqadda",
+  "skip": "U bood waxa ku jira",
+  "warning": "<strong>Nooc tijaabo ah (beta), aan la hubin.</strong> Qof madax-bannaan weli ma uusan eegin software-kan, oo ay ku jirto sir-qoriddiisa. Ha u isticmaalin meel badbaadadaadu ku xiran tahay qarsoodinimo.",
+  "translation_note": "Tani waa tarjumaad. Haddii ay ka duwan tahay nooca Ingiriisiga, nooca Ingiriisiga ayaa la raacayaa.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Software xor ah oo hoos yimaada GPL, nooca 3: <a href=\"{repository}\">koodka isha</a>.<br>Xiriir lama laha Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Xiriir iyo macluumaad sharci</a> · <a href=\"privacy.html\">Siyaasadda asturnaanta</a><br>Bogga internetkan ma socodsiiyo wax script ah, ma dhigo cookies, waxna kama soo raro meel kale.</p>",
+  "rings_title": "Fariin ku jirta saddex lakab: shabakadda, xiriirka sir-qoran iyo Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi ama Bluetooth",
+  "phones": {
+    "chats": "Liiska wada-hadallada ee Onion Messenger, oo ku xiran Tor",
+    "chat": "Wada-hadal leh fariimo, dukumenti iyo sawir",
+    "connections": "Dejinta xiriirrada: Tor, I2P, IP toos ah, Bluetooth iyo Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger ee Android, shaashadda: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Bilaabidda", "lead": "Lambar taleefan ma jiro, akoon ma jiro. Magac ayaa ku filan."},
+      {"title": "Wada-hadalka", "lead": "Qoraal, sawirro iyo faylal ilaa 100 MB."},
+      {"title": "Haddii taleefankaaga la qaado", "lead": "Ilaalin loogu talagalay xilliga qof kale uu haysto."},
+      {"title": "Ka dhig mid adiga kuu gaar ah", "lead": "Doorasho kastaa waxay sheegtaa waxa ay uga dhigan tahay asturnaantaada."}
+    ],
+    "captions": {
+      "welcome": ["Soo dhawoow", "Dooro magac, ama soo geli bog shakhsiyeed aad hore u dhoofisay."],
+      "my-code": ["Koodkayga", "Tus koodkaaga QR xiriir, ama u wadaag sidii qoraal."],
+      "add-contact": ["Ku dar xiriir", "Iskaan garee ama dhig koodkooda, oo codsigaaga la dir dhowr eray."],
+      "requests": ["Codsiyada xiriirka", "Aqbal, diid ama xannib. Qofka kale waxba ma oga ilaa aad aqbasho."],
+      "invitation": ["Martiqaadyo", "Kood u shaqeeya hal codsi, 24 saacadood gudahood."],
+      "verify": ["Xaqiiji xiriirka", "Isbarbardhig lambar labada taleefan ku yaal si aad u hubiso cidda aad la hadlayso."],
+      "chats": ["Wada-hadallada", "Xiriiradaada iyo fariintoodii ugu dambaysay, iyo xiriirrada la isticmaalayo oo kor ku yaal."],
+      "chat": ["Wada-hadal", "Fariin kastaa waxay muujinaysaa inay sugayso ama la gaarsiiyay. Sawirrada aad hesho waxay ka muuqdaan wada-hadalka."],
+      "send-file": ["Dirista fayl", "Barnaamijku wuxuu sheegaa waxa ku dhacaya faahfaahinta qarsoon ka hor inta aan waxba taleefanka ka bixin."],
+      "open-file": ["Furista fayl", "Waxba laguma furo barnaamij kale ilaa aad adigu sidaas tiraahdo."],
+      "emoji": ["Emoji", "Ka dooro goobta fariinta. Si isku mid ah ayay uga muuqdaan taleefan kasta, waxna lama soo dejiyo."],
+      "chats-dark": ["Muuqaal madow", "Wuxuu raacaa dejinta taleefankaaga."],
+      "contact": ["Faahfaahinta xiriirka", "Magac u bixi, xaqiiji ama ka saar xiriir."],
+      "disappearing": ["Fariimo lumaya", "Lagu heshiiyo xiriirka wada-hadal kasta. Wada-hadal waxaa sidoo kale lagu qarin karaa kood hoostiis."],
+      "voice": ["Fariimo cod ah", "Codkaaga ku beddel taleefanka ka hor intaadan dirin: haweeney, nin, ilmo, cod culus ama robot. Marka hore dhegayso."],
+      "call": ["Wicitaanno cod ah", "Si toos ah taleefanka kale, xitaa Tor. Codkaaga waa la beddeli karaa inta wicitaanku socdo."],
+      "video-call": ["Wicitaanno muuqaal ah", "Kamaraddu way damsanaanaysaa ilaa aad shiddo. Wejiyada waa la daboolaa ka hor inta sawirku aanu taleefanka ka bixin."],
+      "privacy": ["Quful iyo asturnaan", "Erayga sirta ah ee barnaamijka, PIN degdeg ah oo wax walba tirtira, iyo sawir-shaashadeed la xannibay."],
+      "disguise": ["Calaamad la qariyay", "Barnaamijku wuxuu u muuqan karaa sidii xisaabiye, barnaamij qoraallo ama mid cimilada."],
+      "lock": ["Waa xiran yahay", "Shaashadda qufulka waxba kuma qorna oo sheegaya waxa barnaamijku yahay."],
+      "settings": ["Dejinta", "Wax walba hal liis ku jira, iyadoo doorashada hadda ay ku qoran tahay qayb kasta."],
+      "connections": ["Xiriirrada", "Mid kastaa wuxuu sheegaa waxa uu muujiyo. Bilowga Tor oo keliya ayaa shidan."],
+      "profile": ["Bogga shakhsiyeed", "Sawir ikhtiyaari ah, oo xiriiradaada loogu diro isagoo sir-qoran."],
+      "background": ["Ka shaqaynta gadaasha", "Sababta barnaamijku u baahan yahay inuu soo jeedo, iyo sida loo oggolaado."],
+      "data": ["Xogta iyo soo dejinta", "Sawirrada, muuqaallada iyo codka waa la yareeyaa taleefanka dushiisa ka hor dirista, faahfaahinta qarsoonna waa laga saaraa."],
+      "check": ["Hubinta xiriirka", "Waxa joojin kara fariimaha, iyadoo laga eegayo waxa taleefanku horay u yaqaan. Waxba looma diro hubinta."],
+      "guide": ["Hagaha badbaadada", "Talo kooban oo loogu talagalay dadka khatarta ku jira, la akhrin karo internet la'aan, kow iyo toban luqadood."],
+      "backup": ["Kayd", "U dhoofi bogga shakhsiyeed fayl uu ilaaliyo eray sir ah, kuna soo geli taleefan kale."],
+      "share-app": ["La wadaag barnaamijka", "Gudbi faylka rakibidda internet la'aan, ama tus jidka loo maro bogga internetkan."],
+      "calculator": ["Xisaabiye shaqeeya", "Marka la qariyo, barnaamijku wuxuu u furmaa sidii xisaabiye dhab ah. Koodka saxda ah, kadibna “=”, ayaa fura wada-hadalladaada."],
+      "cover": ["Dabool wejiyada", "Wejiyada waxaa lagu helaa taleefanka waana la daboolaa; wax kasta oo kale ku jiid farta si aad u daboosho."],
+      "updates": ["Noocyo cusub", "Haddii aad rabto, barnaamijku wuxuu ku raadiyaa Tor maalintii hal mar. Waxba lama soo dejiyo."],
+      "chats-arabic": ["Kow iyo toban luqadood", "Carabiga iyo Faarisiga waxaa laga akhriyaa midig ilaa bidix."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: barnaamij fariimeed oo gaar ah, taleefan ilaa taleefan, Tor dhexdeeda",
+      "description": "Barnaamij fariimeed oo gaar ah oo Android ah, aan lahayn server, akoon ama lambar taleefan. Fariimo iyo faylal sir-qoran ayaa taleefan ilaa taleefan u socda, Tor, I2P ama Bluetooth dhexdooda."
+    },
+    "download.html": {
+      "title": "Soo dejiso nooca beta ee Android | Onion Messenger",
+      "description": "Soo dejiso nooca beta ee Onion Messenger ee Android 8.0 ama ka dambe, rakib, oo faylka ku hubi SHA-256-kiisa iyo shahaadada saxiixa."
+    },
+    "app.html": {
+      "title": "Sawir-shaashadeed iyo astaamo | Onion Messenger ee Android",
+      "description": "Arag Onion Messenger ee Android: wada-hadallada, dirista faylasha, koodhadhka QR ee xiriirrada, xiriirrada Tor iyo I2P, kayd sir-qoran iyo kow iyo toban luqadood."
+    },
+    "architecture.html": {
+      "title": "Sida fariimaha taleefan ilaa taleefan ee Tor u shaqeeyaan | Onion Messenger",
+      "description": "Sida Onion Messenger u gaarsiiyo fariimaha iyo faylasha laba taleefan dhexdooda server la'aan, Tor, I2P, Wi-Fi, Bluetooth ama IP toos ah."
+    },
+    "security.html": {
+      "title": "Amniga: Double Ratchet iyo ML-KEM-768 | Onion Messenger",
+      "description": "Waxa Onion Messenger ilaaliso iyo waxa aysan ilaalin: Double Ratchet, X25519 iyo ML-KEM-768 oo u adkaysta kombiyuutarrada quantum, kayd sir-qoran iyo xaddidaadyo la yaqaan."
+    },
+    "roadmap.html": {
+      "title": "Qorshaha | Onion Messenger",
+      "description": "Waxa Onion Messenger maanta ka shaqeeya, waxa ay tahay inuu dhaco ka hor inta aan qofna isku hallayn, iyo waxa mustaqbalka loo qorsheeyay."
+    },
+    "contact.html": {
+      "title": "Xiriir iyo macluumaad sharci | Onion Messenger",
+      "description": "La xiriir Onion Search Engine LLC, shirkadda ka dambaysa Onion Messenger, ama soo sheeg dal-dalool amni."
+    },
+    "privacy.html": {
+      "title": "Siyaasadda asturnaanta | Onion Messenger",
+      "description": "Onion Messenger ma laha server, akoon ama raad-raacayaal. Waxa taleefankaaga ku haraya, waxa dadka kale helaan iyo waxa oggolaansho kastaa u yahay."
+    }
+  },
+  "not_found": {
+    "title": "Bogga lama helin | Onion Messenger",
+    "description": "Boggan ma jiro.",
+    "body": "\n    <div class=\"page-head\"><h1>Bogga lama helin</h1>\n    <p class=\"lead\">Ciwaankan waxba kuma yaallaan. Tag <a href=\"index.html\">guudmarka</a> ama <a href=\"download.html\">bogga soo dejinta</a>.</p></div>\n"
+  }
+}

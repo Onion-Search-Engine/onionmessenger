@@ -1,0 +1,54 @@
+    <h1>Sécherheetsmodell</h1>
+    {warning}
+    <h2>Verschlësselung</h2>
+    <p>All Verbindung gëtt als Ganzt mat temporären X25519- an ML-KEM-768-Schlësselen verschlësselt, wat an Netzer, déi dat net selwer maachen, verstoppt, wien do mat wiem schwätzt. Dobannen hunn déi zwou Persounen eng Sessioun, déi wéi den Double Ratchet funktionéiert, deen Signal publizéiert huet, fir dës App vun Null un nei geschriwwen:</p>
+    <ul>
+      <li><strong>All Noriicht huet hiren eegenen AES-256-GCM-Schlëssel.</strong> Schlësselen ginn aus deem virdrun ofgeleet an dann geläscht, sou datt eng kopéiert Sessioun keng Noriichten opmécht, déi virdru gelies goufen.</li>
+      <li><strong>All Richtungswiessel bréngt nei Schlësselen.</strong> Wien eng Sessioun kopéiert huet, ass no engem Austausch erëm ausgespaart.</li>
+      <li><strong>Béid Zorte vu Schlësselen all Kéier.</strong> Wou d'Spezifikatioun X25519 benotzt, mëscht dës App och ML-KEM-768 derbäi, fir géint zukünfteg Quantecomputeren ze halen.</li>
+    </ul>
+    <p>Eng Sessioun fänkt mat Eemol-Schlësselen un, déi den Handy vum Empfänger op der Plaz mécht, zesumme mat de laangfristege Schlësselen vu béide Säiten. All Fichier gëtt mat sengem eegene zoufällege Schlëssel verschlësselt, deen an enger Noriicht matgeschéckt gëtt.</p>
+    <h2>Wat geschützt ass</h2>
+    <ul>
+      <li>Iwwer Tor oder I2P gesäit een, deen däin Netz iwwerwaacht, datt s du et benotz, mee net, mat wiem s du schwätz oder wat s du sees.</li>
+      <li>Opgeholl Noriichte bleiwen onliesbar, ausser X25519 an ML-KEM-768 gi béid geknackt, och wann déi laangfristeg Schlësselen vum Handy spéider geklaut ginn.</li>
+      <li>E Friemen, deen däi Code huet, ka just eng Ufro schécken, an erfiert näischt, bis s du se unhëls. Hie kann sech net fir ee vun denge Kontakter ausginn, well en hir Schlësselen net huet.</li>
+      <li>Fichieren a Biller vu Kontakter, déi s du net verifizéiert hues, ginn ni erofgelueden oder gewisen, ausser du freest drëm.</li>
+      <li>Schlësselen, Kontakter, Biller, Astellungen an Noriichte ginn um Handy zweemol verschlësselt: mat engem Schlëssel, deen den Android Keystore hält, a mat engem Dateschlëssel, deen en optionaalt App-Passwuert mat Argon2id schützt. No „Elo spären“ oder engem Neistart kann een ouni d'Passwuert näischt liesen.</li>
+      <li>En optionalen Noutfall-PIN, deen amplaz vum Passwuert aginn gëtt, läscht alles an der App op eemol a léisst se ausgesi wéi frësch installéiert. Dat selwecht kënnen ze vill falsch Passwierder hannerteneen, wann s du eng Limitt wiels.</li>
+      <li>Eng Panik-Kachel an de Schnellastellungen, a Panik-Appe wéi Ripple, maachen d'App op eemol zou a spären se, oder, wann s de dat wiels, tarnen se oder läschen alles. Dat selwecht kann geschéien, wann s du d'App déi Deeg, déi s du wiels, net opmaachs, nodeems eng Noriicht, déi s du am Viraus geschriwwen hues, u gewielte Kontakter geschéckt gouf.</li>
+      <li>En Deckprofil mat sengen eegene Kontakter geet mat engem zweete Passwuert op, fir de Fall, wou s du gezwonge gëss, d'App opzemaachen.</li>
+      <li>Als Rechemaschinn, Notizen oder Wieder-App getarnt, funktionéiert d'App och als sou eng, a geet nëmmen op, wann de richtege Code op der richteger Plaz aginn gëtt.</li>
+      <li>D'Tastatur gëtt gefrot, net aus deem ze léieren, wat s du an der App tipps, sou datt deng Wierder net an hirem Dictionnaire oder an der Cloud vun hirem Hiersteller landen.</li>
+      <li>Screenshots an d'Virschau an de rezenten Appe si blockéiert, an d'App kann um Startecran als Rechemaschinn, Notizen oder Wieder-App erschéngen.</li>
+      <li>Noriichte kënnen no enger Zäit, déi fir all Chat ofgemaach gëtt, vu béiden Handyen verschwannen, a Chats kënnen hannert engem Code verstoppt ginn. D'App seet ni, ob e Code richteg ass.</li>
+      <li>D'App warnt, wann e Kontakt eng nei Sessioun ufänkt, während déi al nach benotzt gouf, wat bedeite kann, datt een aneren seng Schlësselen huet.</li>
+      <li>Uert, Zäit, Apparat an aner verstoppten Detailer ginn aus Biller ewechgeholl, ier se geschéckt ginn. Wann dat net geléngt, gëtt d'Bild net geschéckt.</li>
+      <li>Biller kënnen an der App gemaach ginn, ouni iwwer d'Galerie ze goen, a Gesiichter ginn um Handy fonnt an ofgedeckt, ier se geschéckt ginn; alles anescht kann een mat der Hand ofdecken.</li>
+      <li>Videoen, sou wéi Handyen se ophuelen (MP4, MOV, 3GP), verléieren och Uert, Apparat an Datumer, a Spuere wéi GPS ginn ewechgeholl. Wann e Video net gebotzt ka ginn, freet d'App, ier se en esou schéckt, wéi en ass.</li>
+      <li>Fichieren, déi s du kriss, ginn ni vu selwer an enger anerer App opgemaach. Just Biller ginn am Chat gewisen, kleng.</li>
+      <li>Notifikatioune soen nëmmen, datt eng Noriicht ukomm ass, ausser du wiels, Nimm an Text ze weisen.</li>
+      <li>En exportéierte Profil gëtt mat AES-256-GCM verschlësselt, mat engem Schlëssel, deen mat Argon2id aus dengem Passwuert ofgeleet gëtt, wat d'Rode lues mécht.</li>
+    </ul>
+    <h2>Wat nach net geschützt ass</h2>
+    <ul>
+      <li><strong>Geklaut laangfristeg Schlësselen.</strong> De Ratchet erhëlt sech vun enger kopéierter Sessioun, mee net dovun: Wien déi laangfristeg Schlësselen vun engem Handy huet, ka nei Sessiounen am Numm vum Besëtzer ufänken, bis de Profil ersat gëtt. D'App warnt, wann dat geschitt, während eng al Sessioun benotzt gouf, mee ka keen Déif vun enger neier Installatioun ënnerscheeden.</li>
+      <li><strong>Verstoppten Detailer an anere Fichieren.</strong> Aner Videoen, PDFen, GIFen an Dokumenter ginn esou geschéckt, wéi se sinn. D'App seet dat, ier se se schéckt.</li>
+      <li><strong>Fichieren, déi s du opmaachs oder späichers.</strong> D'App, mat där s du e Fichier opmaachs, kann en behalen, an eng gespäichert Kopie ass net verschlësselt.</li>
+      <li><strong>Ufroe kënnen iwwerschwemmt ginn.</strong> Een, deen däi Code huet, ka sou vill Ofsender erfannen, wéi e wëll, an d'Limitten ausschöpfen, wat anerer dovun ofhält ze froen. Schalt dann oppen Ufroen aus a gëff Invitatiounen eraus.</li>
+      <li><strong>Biller vu verifizéierte Kontakter ginn dekodéiert, soubal se ukommen.</strong> E Feeler am Bilddecoder vun Android kéint vun engem Kontakt géint dech benotzt ginn. Wann s du automatesch Downloads op „Ni“ setz, entscheeds du fir all Fichier.</li>
+      <li><strong>Nimm a Biller kënnen nogemaach ginn.</strong> E Kontakt ka seng zu all Moment änneren, souguer op déi vun engem aneren, deen s du kenns. De Fangerofdrock vum Schlëssel kann net kopéiert ginn, an en Numm, deen s du selwer engem Kontakt gëss, bleift.</li>
+      <li><strong>Däi Noriichteverlaf.</strong> Gespréicher bleiwen um Handy, bis s du de Kontakt ewechhëls, ausser d'Noriichte sinn esou agestallt, datt se verschwannen. Während d'App hannert hirem Spärecran leeft, ass hire Schlëssel am Späicher, sou datt een, deen de Späicher vum Handy liese kann, se liese kann. Just „Elo spären“ oder en Neistart hëlt de Schlëssel ewech.</li>
+      <li><strong>Eng getarnt App ass net onsiichtbar.</strong> D'Systemastellunge weisen se nach ëmmer ënner hirem richtegen Numm, an den Noutfall-PIN mécht näischt géint eng Kopie, déi virdru gemaach gouf.</li>
+      <li><strong>Aner Verbindunge verroden méi wéi Tor.</strong> Wi-Fi a Bluetooth weisen de Leit an der Noperschaft, datt d'App benotzt gëtt. Direkt Verbindunge weisen deng IP-Adress dengem Kontakt an den Netzbedreiwer. Benotz just Tor, wann dat fir dech e Risiko ass.</li>
+      <li><strong>D'Authentifikatioun vum Ofsender ass net post-quantesch.</strong> En zukünftege Quantecomputer kéint Noriichte fälschen.</li>
+      <li><strong>Däin Online-Status ass siichtbar</strong> fir jiddereen, deen deng Onion- oder I2P-Adress kennt.</li>
+      <li><strong>Längt an Zäitpunkt vun Noriichte sinn nëmmen deelweis verstoppt.</strong> Padding verstoppt déi genee Längt, mee net, ob eng Noriicht laang ass oder wéini se geschéckt gouf.</li>
+      <li><strong>De Schlëssel vun denger Tor-Adress gëtt ouni déi zousätzlech Verschlësselung gespäichert</strong>, well Tor en liese muss. Android hält en vun aneren Appen ewech. Wien en kritt, ka deng Adress iwwerhuelen, mee kann deng Noriichten net liesen a sech net fir dech ausginn.</li>
+      <li><strong>En exportéierte Profil ass nëmmen esou sécher wéi säi Passwuert.</strong> Jiddereen, deen de Fichier an d'Passwuert huet, kann en liesen an an dengem Numm handelen.</li>
+      <li><strong>E kompromittéierten Handy</strong> ka alles verroden, wat d'App weise kann.</li>
+      <li><strong>Eng App, déi vun Hand zu Hand weiderginn gouf,</strong> ka eng verännert Kopie sinn, wann se net direkt vun engem Handy kënnt, deem s du vertraus. Vergläich hiren Zertifikat mat deem op der Downloadsäit.</li>
+    </ul>
+    <h2>Kontakter sécher derbäisetzen</h2>
+    <p>E Kontakt gëllt als net verifizéiert, bis s du kontrolléiert hues, wien hannert de Schlësselen ass. Scann de Code direkt vu sengem Handy, wann dir zesumme sidd, oder vergläich d'Sécherheetsnummer perséinlech oder an engem Uruff: Wien e Code ënnerwee ersetze kann, ka och d'Persoun dohannert ersetzen.</p>
+    <p>Wann s du spéider e Code mat anere Schlësselen scanns, oder een derbäisetz, deen d'Adress vun engem verifizéierte Kontakt benotzt, warnt d'App dech, an de Kontakt ass erëm net verifizéiert.</p>

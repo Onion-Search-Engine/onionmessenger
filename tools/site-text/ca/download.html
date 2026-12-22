@@ -1,0 +1,27 @@
+
+    <h1>Baixa la beta</h1>
+    <p class="lead">Versió {version} per a Android 8.0 o posterior, uns {apk_size}. Totes dues persones necessiten l’aplicació.</p>
+    {warning}
+    <p class="actions"><a class="button" href="{apk}">Baixa l’APK</a> <a class="button" href="{play}">Disponible a Google Play</a> <a href="{release}">Notes de la versió</a> <a href="{repository}">Codi font</a></p>
+    <h2>Quina triar</h2>
+    <p>L’APK és sempre la versió més nova, i no necessita ni Google Play ni un compte de Google. A Google Play l’aplicació està en prova oberta: s’instal·la i s’actualitza com qualsevol altra aplicació, però les versions noves hi arriben més tard, després de la revisió de Google, i Google sap que l’has instal·lada. Totes dues estan signades amb el mateix certificat, així que pots passar de l’una a l’altra sense perdre les teves dades, sempre que la nova no sigui més antiga.</p>
+    <h2>Instal·la l’APK</h2>
+    <ol>
+      <li><strong>Baixa el fitxer al telèfon.</strong> Obre aquesta pàgina al telèfon i toca «Baixa l’APK». El fitxer ve de GitHub. És possible que el navegador t’avisi sobre aquest tipus de fitxer. Més avall pots llegir com comprovar-lo.</li>
+      <li><strong>Obre’l</strong> des de la notificació o des de la carpeta Baixades.</li>
+      <li><strong>Permet la instal·lació.</strong> El fitxer no ve de Play Store, així que Android pregunta si el navegador o el gestor de fitxers pot instal·lar aplicacions. Activa-ho a la configuració que s’obre i torna enrere. Després ho pots tornar a desactivar.</li>
+      <li><strong>Si Android avisa que el desenvolupador no està verificat</strong>, potser primer et demana que canviïs una opció i esperis un dia. Segueix el que diu a la pantalla.</li>
+      <li><strong>Obre Onion Messenger i crea un perfil.</strong> Segueix la pantalla sobre el funcionament en segon pla, o els missatges arribaran tard. Als telèfons Samsung, afegeix també l’aplicació a les que no entren mai en repòs.</li>
+    </ol>
+    <h2>Mantén-la al dia</h2>
+    <p>Instal·lada des de l’APK, l’aplicació no s’actualitza sola. A Configuració, «Versions noves» pot buscar-les un cop al dia per Tor i avisar-te, sense baixar res; si no, mira de tant en tant la <a href="{repository}/releases">pàgina de versions</a>. Una versió nova s’instal·la per sobre de l’antiga i conserva les teves dades. Tot i així, exporta el teu perfil de tant en tant.</p>
+    <h2>Comprova el fitxer</h2>
+    <p>El SHA-256 del fitxer que has baixat ha de ser:</p>
+    <p><code class="hash">{apk_sha256}</code></p>
+    <p>Totes les nostres versions estan signades amb el mateix certificat. El seu SHA-256 és:</p>
+    <p><code class="hash">{certificate_sha256}</code></p>
+    <p>Android rebutja una actualització signada amb un altre certificat.</p>
+    <h2>Aconsegueix-la d’algú que la tingui</h2>
+    <p>On aquest web o GitHub estan bloquejats, algú que ja té l’aplicació te la pot passar sense internet: a Configuració, «Comparteix l’aplicació» envia el fitxer d’instal·lació per Quick Share, Bluetooth o un xat. Accepta-la només d’algú de confiança, i compara el certificat d’aquí dalt amb el que mostra la seva pantalla. Instal·la-la com es descriu més amunt, a partir del pas 2.</p>
+    <h2>Explica’ns què passa</h2>
+    <p>Aquesta versió s’ha provat en dos telèfons. Si alguna cosa no funciona al teu, <a href="{repository}/issues">obre una incidència</a> amb el model del telèfon i la versió d’Android. No hi posis codis de contacte, noms ni missatges, perquè tothom la pot llegir. Per a vulnerabilitats, fes servir l’adreça de la <a href="contact.html">pàgina de contacte</a>.</p>

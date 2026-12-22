@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Panoramica",
+    "download.html": "Scarica",
+    "app.html": "L’app",
+    "architecture.html": "Come funziona",
+    "security.html": "Sicurezza",
+    "roadmap.html": "Roadmap",
+    "contact.html": "Contatti"
+  },
+  "nav_label": "Principale",
+  "language_label": "Lingua",
+  "skip": "Vai al contenuto",
+  "warning": "<strong>Beta sperimentale, non verificata.</strong> Nessuno ha esaminato questo software in modo indipendente, compresa la sua crittografia. Non usarlo quando la tua sicurezza dipende dalla segretezza.",
+  "translation_note": "Questa è una traduzione. Se differisce dalla versione inglese, vale la versione inglese.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Software libero sotto GPL, versione 3: <a href=\"{repository}\">codice sorgente</a>.<br>Non affiliato al Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Contatti e note legali</a> · <a href=\"privacy.html\">Informativa sulla privacy</a><br>Questo sito non esegue script, non imposta cookie e non carica nulla da altrove.</p>",
+  "rings_title": "Un messaggio dentro tre strati: la rete, la connessione cifrata e il Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi o Bluetooth",
+  "phones": {
+    "chats": "Elenco delle chat in Onion Messenger, connesso tramite Tor",
+    "chat": "Una conversazione con messaggi, un documento e un’immagine",
+    "connections": "Impostazioni delle connessioni: Tor, I2P, IP diretto, Bluetooth e Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger per Android, schermata: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Per iniziare", "lead": "Nessun numero di telefono, nessun account. Basta un nome."},
+      {"title": "Parlare", "lead": "Testo, immagini e file fino a 100 MB."},
+      {"title": "Se ti prendono il telefono", "lead": "Protezione per il momento in cui ce l’ha in mano qualcun altro."},
+      {"title": "Su misura per te", "lead": "Ogni scelta spiega cosa significa per la tua privacy."}
+    ],
+    "captions": {
+      "welcome": ["Benvenuto", "Scegli un nome, o importa un profilo che hai esportato prima."],
+      "my-code": ["Il mio codice", "Mostra il tuo codice QR a un contatto, o condividilo come testo."],
+      "add-contact": ["Aggiungi contatto", "Scansiona o incolla il suo codice, e invia qualche parola con la tua richiesta."],
+      "requests": ["Richieste di contatto", "Accetta, rifiuta o blocca. L’altra persona non sa nulla finché non accetti."],
+      "invitation": ["Inviti", "Un codice valido per una sola richiesta, entro 24 ore."],
+      "verify": ["Verifica contatto", "Confronta un numero sui due telefoni per essere sicuro di con chi stai parlando."],
+      "chats": ["Chat", "I tuoi contatti con l’ultimo messaggio, e in alto le connessioni in uso."],
+      "chat": ["Una conversazione", "Ogni messaggio mostra se è in attesa o se è stato consegnato. Le immagini ricevute compaiono nella chat."],
+      "send-file": ["Inviare un file", "L’app dice cosa succede ai dettagli nascosti prima che qualcosa lasci il telefono."],
+      "open-file": ["Aprire un file", "Niente viene aperto in un’altra app finché non lo dici tu."],
+      "emoji": ["Emoji", "Sceglile dal campo del messaggio. Sono uguali su ogni telefono, e non viene scaricato nulla."],
+      "chats-dark": ["Tema scuro", "Segue l’impostazione del tuo telefono."],
+      "contact": ["Dettagli del contatto", "Rinomina, verifica o rimuovi un contatto."],
+      "disappearing": ["Messaggi a scomparsa", "Concordati con il contatto per ogni chat. Una chat si può anche nascondere dietro un codice."],
+      "voice": ["Messaggi vocali", "Cambia la tua voce sul telefono prima di inviare: donna, uomo, bambino, profonda o robot. Prima ascolta."],
+      "call": ["Chiamate vocali", "Direttamente all’altro telefono, anche tramite Tor. La tua voce può essere cambiata durante la chiamata."],
+      "video-call": ["Videochiamate", "La fotocamera resta spenta finché non la accendi. I volti vengono coperti prima che l’immagine lasci il telefono."],
+      "privacy": ["Blocco e privacy", "Una password per l’app, un PIN di emergenza che cancella tutto, e screenshot bloccati."],
+      "disguise": ["Un’icona camuffata", "L’app può presentarsi come calcolatrice, note o meteo."],
+      "lock": ["Bloccata", "Nulla sulla schermata di blocco dice di che app si tratta."],
+      "settings": ["Impostazioni", "Tutto in un unico menu, con la scelta attuale su ogni voce."],
+      "connections": ["Connessioni", "Ognuna dice cosa rivela. All’inizio è attivo solo Tor."],
+      "profile": ["Profilo", "Una foto facoltativa, inviata cifrata ai tuoi contatti."],
+      "background": ["Funzionamento in background", "Perché l’app deve restare attiva, e come permetterlo."],
+      "data": ["Dati e download", "Immagini, video e audio vengono rimpiccioliti sul telefono prima dell’invio, senza i dettagli nascosti."],
+      "check": ["Controllo della connessione", "Cosa può bloccare i messaggi, in base a ciò che il telefono sa già. Per controllare non viene inviato nulla."],
+      "guide": ["Guida alla sicurezza", "Brevi consigli per le persone a rischio, leggibili senza internet, in undici lingue."],
+      "backup": ["Backup", "Esporta il tuo profilo in un file protetto da password, e importalo su un altro telefono."],
+      "share-app": ["Condividi l’app", "Passa il file di installazione senza internet, o indica la strada per questo sito."],
+      "calculator": ["Una calcolatrice che funziona", "Camuffata, l’app si apre come una vera calcolatrice. Il codice giusto, poi «=», apre le tue chat."],
+      "cover": ["Copri i volti", "I volti vengono trovati sul telefono e sfocati; trascina il dito su qualsiasi altra cosa per coprirla."],
+      "updates": ["Nuove versioni", "Se vuoi, l’app le cerca tramite Tor una volta al giorno. Non viene scaricato nulla."],
+      "chats-arabic": ["Undici lingue", "L’arabo e il persiano si leggono da destra a sinistra."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: messaggistica privata peer-to-peer tramite Tor",
+      "description": "Un messenger privato per Android senza server, account o numeri di telefono. Messaggi e file cifrati vanno da telefono a telefono tramite Tor, I2P o Bluetooth."
+    },
+    "download.html": {
+      "title": "Scarica la beta per Android | Onion Messenger",
+      "description": "Scarica la beta di Onion Messenger per Android 8.0 o successivo, installala e controlla il file con il suo SHA-256 e il certificato di firma."
+    },
+    "app.html": {
+      "title": "Screenshot e funzioni | Onion Messenger per Android",
+      "description": "Guarda Onion Messenger per Android: chat, invio di file, codici QR dei contatti, connessioni Tor e I2P, backup cifrato e undici lingue."
+    },
+    "architecture.html": {
+      "title": "Come funziona la messaggistica peer-to-peer tramite Tor | Onion Messenger",
+      "description": "Come Onion Messenger consegna messaggi e file tra due telefoni senza server, tramite Tor, I2P, Wi-Fi, Bluetooth o IP diretto."
+    },
+    "security.html": {
+      "title": "Sicurezza: Double Ratchet con ML-KEM-768 | Onion Messenger",
+      "description": "Cosa protegge Onion Messenger e cosa no: Double Ratchet, X25519 con ML-KEM-768 post-quantistico, archiviazione cifrata e limiti noti."
+    },
+    "roadmap.html": {
+      "title": "Roadmap | Onion Messenger",
+      "description": "Cosa funziona oggi in Onion Messenger, cosa deve succedere prima che qualcuno possa farci affidamento, e cosa è previsto per dopo."
+    },
+    "contact.html": {
+      "title": "Contatti e note legali | Onion Messenger",
+      "description": "Contatta Onion Search Engine LLC, l’azienda dietro Onion Messenger, o segnala una vulnerabilità."
+    },
+    "privacy.html": {
+      "title": "Informativa sulla privacy | Onion Messenger",
+      "description": "Onion Messenger non ha server, account né tracker. Cosa resta sul tuo telefono, cosa ricevono gli altri e a cosa serve ogni permesso."
+    }
+  },
+  "not_found": {
+    "title": "Pagina non trovata | Onion Messenger",
+    "description": "Questa pagina non esiste.",
+    "body": "\n    <div class=\"page-head\"><h1>Pagina non trovata</h1>\n    <p class=\"lead\">Non c’è nulla a questo indirizzo. Vai alla <a href=\"index.html\">panoramica</a> o alla <a href=\"download.html\">pagina di download</a>.</p></div>\n"
+  }
+}

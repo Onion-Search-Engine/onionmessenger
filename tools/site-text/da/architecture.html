@@ -1,0 +1,45 @@
+
+    <h1>Sådan virker det</h1>
+    <p class="lead">Appen er bygget i lag. Kun det nederste kender til netværket, så andre netværk kan tilføjes uden at ændre krypteringen, kontakterne eller brugerfladen.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Lag</th><th>Hvad det gør</th></tr></thead>
+      <tbody>
+        <tr><td>Brugerflade</td><td>Profil, kontakter, QR-koder og chat</td></tr>
+        <tr><td>Beskeder</td><td>Sætter i kø, krypterer, sender, prøver igen, modtager og gemmer beskeder og filer</td></tr>
+        <tr><td>Kryptering</td><td>Identitetsnøgler, krypterede forbindelser og en Double Ratchet-session med hver kontakt</td></tr>
+        <tr><td>Transport</td><td>Flytter bytes mellem to enheder: Tor, I2P, Wi-Fi, Bluetooth eller direkte IP</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Forbindelser</h2>
+    <p>Kun Tor er slået til fra start. Når flere forbindelser når en kontakt, prøver appen dem i denne rækkefølge.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Forbindelse</th><th>Hvor den virker</th><th>Hvad andre kan se</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>På det samme netværk, også uden internet</td><td>Andre på netværket ser, at du bruger appen</td></tr>
+        <tr><td>Bluetooth</td><td>Inden for få meter, på Android 10 eller nyere</td><td>Folk i nærheden ser, at nogen bruger appen</td></tr>
+        <tr><td>Direkte IP</td><td>Hvis mindst én side kan nås fra internettet</td><td>Din kontakt og netværkene imellem ser begge IP-adresser</td></tr>
+        <tr><td>Tor</td><td>Overalt med internet</td><td>Dit netværk ser, at du bruger Tor</td></tr>
+        <tr><td>I2P</td><td>Overalt med internet</td><td>Dit netværk og de I2P-routere, du forbinder til, ser, at du bruger I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Hvor Tor er blokeret, kan appen bruge broer. Med automatiske broer spørger den Tor Projects Moat-tjeneste, ligesom Tor Browser gør, hvilke broer der virker i dit land: obfs4, Snowflake, WebTunnel eller meek. Forespørgslen er forklædt som et besøg på et websted i et netværk til indholdslevering, og krypteret hele vejen til Tor Project. Hvis en slags bro ikke forbinder inden for få minutter, prøver appen den næste. Indbyggede obfs4- og Snowflake-broer og dine egne brolinjer virker også. Hvis ingen bro svarer, venter den, og den forbinder aldrig til Tor uden en.</p>
+    <p>I2P kræver ingen anden app: dens router kører inde i denne. Den offentliggør ikke din IP-adresse i I2P-kataloget og videresender ikke trafik for andre.</p>
+    <h2>Kontaktkoder</h2>
+    <p>En kontaktkode indeholder et navn, en liste over adresser med deres type, såsom <code>tor:….onion</code>, og et SHA-256-fingeraftryk af begge offentlige nøgler. ML-KEM-nøglen alene er over en kilobyte, hvilket giver en klodset QR-kode, så nøglerne downloades ved første kontakt og tjekkes mod fingeraftrykket før brug.</p>
+    <h2>Kontaktanmodninger</h2>
+    <p>Den, der tilføjer din kode, sender dig en anmodning med sit navn, sine adresser, sine nøgler og, hvis vedkommende vil, en kort besked. Den er krypteret til dig og beviser, at nøglerne tilhører vedkommende. Din telefon bekræfter, at den er kommet frem, og giver det samme svar, uanset om anmodningen gemmes, ignoreres eller blokeres.</p>
+    <p>En afsender kan spørge tre gange om dagen, og alle tilsammen ti gange i timen, med højst tredive ventende. En invitation er en kode med et tilfældigt token, der kommer forbi disse grænser én gang, inden for 24 timer. Du kan slå anmodninger uden invitation fra.</p>
+    <h2>Send en besked</h2>
+    <ol>
+      <li>Beskeden gemmes i en krypteret kø på afsenderens telefon.</li>
+      <li>Appen forbinder til modtageren via den første forbindelse, der virker, og krypterer den forbindelse med midlertidige nøgler.</li>
+      <li>Ved første kontakt downloader appen modtagerens offentlige nøgler og tjekker deres fingeraftryk. Modtageren beviser, at den har de tilsvarende private nøgler, før afsenderen siger, hvem den er.</li>
+      <li>Beskeden krypteres med den næste nøgle i sessionen mellem de to og sendes. Hvis der endnu ikke er en session, eller en af siderne har mistet den, starter en ny her.</li>
+      <li>Modtagerens app dekrypterer den, gemmer den og bekræfter. Først da forlader den køen.</li>
+    </ol>
+    <h2>Send en fil</h2>
+    <p>Afsenderens telefon laver en krypteret kopi med en tilfældig nøgle og tilbyder den i en besked, der indeholder nøglen, navnet og størrelsen. Modtagerens app henter derefter filen i blokke på 64 KiB og tjekker hver enkelt. Hvis forbindelsen falder ud, fortsætter den med den næste manglende blok. Tekstbeskeder leveres mellem blokkene.</p>
+    <p>Filer over en størrelse, du vælger, og alle filer fra ubekræftede kontakter hentes kun, når du beder om det. Begge telefoner gemmer filer krypteret, og når en fil åbnes, dekrypteres den stykke for stykke uden at blive skrevet til lageret.</p>
+    <h2>Når noget ændrer sig eller fejler</h2>
+    <p>Når dine egne adresser eller dit billede ændrer sig, får dine kontakter det at vide på samme måde. Din IP-adresse går kun til kontakter, du tillader det.</p>
+    <p>Hvis et trin fejler, prøver appen igen, først efter få sekunder og senere hvert tiende minut. Beskeder fra personer, du ikke har accepteret, afvises.</p>

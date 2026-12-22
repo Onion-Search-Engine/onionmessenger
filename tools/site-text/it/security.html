@@ -1,0 +1,55 @@
+
+    <h1>Modello di sicurezza</h1>
+    {warning}
+    <h2>Crittografia</h2>
+    <p>Ogni connessione è cifrata per intero con chiavi X25519 e ML-KEM-768 temporanee, che nascondono chi sta parlando sulle reti che non lo fanno da sole. Al suo interno, le due persone hanno una sessione che funziona come il Double Ratchet pubblicato da Signal, scritto da zero per questa app:</p>
+    <ul>
+      <li><strong>Ogni messaggio ha la sua chiave AES-256-GCM.</strong> Le chiavi vengono ricavate dalla precedente e poi cancellate, così una sessione copiata non apre i messaggi letti prima.</li>
+      <li><strong>Ogni cambio di direzione porta chiavi nuove.</strong> Chi ha copiato una sessione ne resta di nuovo fuori dopo uno scambio.</li>
+      <li><strong>Entrambi i tipi di chiave ogni volta.</strong> Dove la specifica usa X25519, questa app aggiunge anche ML-KEM-768, per resistere ai futuri computer quantistici.</li>
+    </ul>
+    <p>Una sessione inizia con chiavi monouso che il telefono del destinatario crea sul momento, insieme alle chiavi a lungo termine di entrambe le parti. Ogni file è cifrato con una sua chiave casuale, che viaggia dentro un messaggio.</p>
+    <h2>Cosa è protetto</h2>
+    <ul>
+      <li>Tramite Tor o I2P, chi osserva la tua rete vede che lo usi, ma non con chi parli né cosa dici.</li>
+      <li>I messaggi registrati restano illeggibili a meno che X25519 e ML-KEM-768 vengano violati entrambi, anche se le chiavi a lungo termine del telefono vengono rubate in seguito.</li>
+      <li>Uno sconosciuto che ha il tuo codice può solo inviare una richiesta, e non sa nulla finché non la accetti. Non può spacciarsi per uno dei tuoi contatti, di cui non ha le chiavi.</li>
+      <li>File e immagini dei contatti che non hai verificato non vengono mai scaricati né mostrati se non lo chiedi.</li>
+      <li>Chiavi, contatti, immagini, impostazioni e messaggi sono cifrati due volte sul telefono: con una chiave custodita dall’Android Keystore, e con una chiave dei dati che una password facoltativa dell’app protegge con Argon2id. Dopo «Blocca ora» o un riavvio, senza la password non si può leggere nulla.</li>
+      <li>Un PIN di emergenza facoltativo, digitato al posto della password, cancella subito tutto nell’app e la lascia come appena installata. Lo stesso possono fare troppe password sbagliate di fila, se scegli un limite.</li>
+      <li>Un riquadro di panico nelle impostazioni rapide, e le app di panico come Ripple, chiudono e bloccano subito l’app, oppure, se lo scegli, la camuffano o cancellano tutto. Lo stesso può fare il non aprire l’app per i giorni che scegli, dopo aver inviato a contatti scelti un messaggio scritto in anticipo.</li>
+      <li>Un profilo di copertura, con i suoi contatti, si apre con una seconda password, per quando ti costringono ad aprire l’app.</li>
+      <li>Camuffata da calcolatrice, note o meteo, l’app funziona come tale, e si apre solo con il codice giusto digitato nel punto giusto.</li>
+      <li>Alla tastiera viene chiesto di non imparare da ciò che scrivi nell’app, perché le tue parole non finiscano nel suo dizionario o nel cloud del suo produttore.</li>
+      <li>Gli screenshot e l’anteprima nelle app recenti sono bloccati, e l’app può comparire nella schermata Home come calcolatrice, note o meteo.</li>
+      <li>I messaggi possono sparire da entrambi i telefoni dopo un tempo concordato per ogni chat, e le chat si possono nascondere dietro un codice. L’app non dice mai se un codice è giusto.</li>
+      <li>L’app avvisa quando un contatto avvia una nuova sessione mentre quella vecchia era ancora in uso, il che può significare che qualcun altro ha le sue chiavi.</li>
+      <li>Il luogo, l’ora, il dispositivo e gli altri dettagli nascosti vengono tolti dalle immagini prima dell’invio. Se non ci riesce, l’immagine non viene inviata.</li>
+      <li>Le foto si possono scattare nell’app, senza passare dalla galleria, e i volti vengono trovati e coperti sul telefono prima dell’invio; qualsiasi altra cosa si può coprire a mano.</li>
+      <li>Anche i video come li registrano i telefoni (MP4, MOV, 3GP) perdono il luogo, il dispositivo e le date, e tracce come il GPS vengono eliminate. Se un video non si può ripulire, l’app chiede prima di inviarlo così com’è.</li>
+      <li>I file ricevuti non vengono mai aperti da soli in un’altra app. Solo le immagini vengono mostrate, in piccolo, nella chat.</li>
+      <li>Le notifiche dicono solo che è arrivato un messaggio, a meno che tu non scelga di mostrare nomi e testo.</li>
+      <li>Un profilo esportato è cifrato con AES-256-GCM con una chiave ricavata dalla tua password tramite Argon2id, il che rende lenti i tentativi di indovinarla.</li>
+    </ul>
+    <h2>Cosa non è ancora protetto</h2>
+    <ul>
+      <li><strong>Chiavi a lungo termine rubate.</strong> Il ratchet si riprende da una sessione copiata, non da questo: chi ha le chiavi a lungo termine di un telefono può avviare nuove sessioni a nome del proprietario finché il profilo non viene sostituito. L’app avvisa quando succede mentre era in uso una vecchia sessione, ma non può distinguere un ladro da una nuova installazione.</li>
+      <li><strong>Dettagli nascosti in altri file.</strong> Gli altri video, i PDF, le GIF e i documenti vengono inviati così come sono. L’app lo dice prima dell’invio.</li>
+      <li><strong>File che apri o salvi.</strong> L’app con cui apri un file può tenerlo, e una copia salvata non è cifrata.</li>
+      <li><strong>Le richieste possono essere sommerse.</strong> Chi ha il tuo codice può inventare tutti i mittenti che vuole ed esaurire i limiti, impedendo agli altri di chiedere. Se succede, disattiva le richieste aperte e distribuisci inviti.</li>
+      <li><strong>Le immagini dei contatti verificati vengono decodificate all’arrivo.</strong> Un difetto nel decodificatore di immagini di Android potrebbe essere usato contro di te da un contatto. Impostare i download automatici su «Mai» ti lascia decidere per ogni file.</li>
+      <li><strong>Nomi e foto si possono imitare.</strong> Un contatto può cambiare i suoi in qualsiasi momento, anche con quelli di un’altra persona che conosci. L’impronta delle chiavi non si può copiare, e un nome che dai tu a un contatto resta.</li>
+      <li><strong>La tua cronologia dei messaggi.</strong> Le conversazioni restano sul telefono finché non rimuovi il contatto, a meno che i messaggi non siano impostati per sparire. Mentre l’app gira dietro la sua schermata di blocco, la sua chiave è in memoria, quindi chi può leggere la memoria del telefono può leggerli. Solo «Blocca ora» o un riavvio tolgono la chiave.</li>
+      <li><strong>Un’app camuffata non è invisibile.</strong> Le impostazioni di sistema la elencano ancora con il suo vero nome, e il PIN di emergenza non può nulla contro una copia fatta prima.</li>
+      <li><strong>Le altre connessioni rivelano più di Tor.</strong> Wi-Fi e Bluetooth mostrano alle persone vicine che l’app è in uso. Le connessioni dirette mostrano il tuo indirizzo IP al tuo contatto e agli operatori di rete. Usa solo Tor se per te è un rischio.</li>
+      <li><strong>L’autenticazione del mittente non è post-quantistica.</strong> Un futuro computer quantistico potrebbe falsificare messaggi.</li>
+      <li><strong>Il tuo stato online è visibile</strong> a chiunque conosca il tuo indirizzo onion o I2P.</li>
+      <li><strong>Lunghezza e momento dei messaggi sono nascosti solo in parte.</strong> Il riempimento nasconde la lunghezza esatta, ma non se un messaggio è lungo né quando è stato inviato.</li>
+      <li><strong>La chiave del tuo indirizzo Tor è conservata senza quella cifratura in più</strong>, perché Tor deve leggerla. Android la tiene lontana dalle altre app. Chi la ottiene può prendersi il tuo indirizzo, ma non può leggere i tuoi messaggi né spacciarsi per te.</li>
+      <li><strong>Un profilo esportato è sicuro solo quanto la sua password.</strong> Chiunque abbia il file e la password può leggerlo e agire come te.</li>
+      <li><strong>Un telefono compromesso</strong> può rivelare tutto ciò che l’app può mostrare.</li>
+      <li><strong>Un’app passata di mano in mano</strong> può essere una copia modificata se non viene direttamente da un telefono di cui ti fidi. Confronta il suo certificato con quello della pagina di download.</li>
+    </ul>
+    <h2>Aggiungere contatti in sicurezza</h2>
+    <p>Un contatto conta come non verificato finché non hai controllato chi c’è dietro le chiavi. Scansiona il codice direttamente dal suo telefono quando siete insieme, o confronta il numero di sicurezza di persona o durante una chiamata: chi può sostituire un codice durante il tragitto può sostituire la persona che c’è dietro.</p>
+    <p>Se in seguito scansioni un codice con altre chiavi, o aggiungi qualcuno che usa l’indirizzo di un contatto verificato, l’app ti avvisa e il contatto torna non verificato.</p>

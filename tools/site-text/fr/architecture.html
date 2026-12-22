@@ -1,0 +1,45 @@
+
+    <h1>Fonctionnement</h1>
+    <p class="lead">L’application est construite en couches. Seule la plus basse connaît le réseau : on peut donc ajouter d’autres réseaux sans toucher au chiffrement, aux contacts ni à l’interface.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Couche</th><th>Ce qu’elle fait</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Profil, contacts, codes QR et discussion</td></tr>
+        <tr><td>Messagerie</td><td>Met en file d’attente, chiffre, envoie, réessaie, reçoit et stocke messages et fichiers</td></tr>
+        <tr><td>Chiffrement</td><td>Clés d’identité, connexions chiffrées, et une session Double Ratchet avec chaque contact</td></tr>
+        <tr><td>Transport</td><td>Transfère des octets entre deux appareils : Tor, I2P, Wi-Fi, Bluetooth ou IP directe</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Connexions</h2>
+    <p>Au départ, seul Tor est activé. Quand plusieurs connexions permettent de joindre un contact, l’application les essaie dans cet ordre.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Connexion</th><th>Où elle fonctionne</th><th>Ce que les autres peuvent voir</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Sur le même réseau, même sans internet</td><td>Les autres personnes du réseau voient que vous utilisez l’application</td></tr>
+        <tr><td>Bluetooth</td><td>À quelques mètres, sur Android 10 ou plus récent</td><td>Les personnes à proximité voient que quelqu’un utilise l’application</td></tr>
+        <tr><td>IP directe</td><td>Si au moins une des deux parties est joignable depuis internet</td><td>Votre contact et les réseaux intermédiaires voient les deux adresses IP</td></tr>
+        <tr><td>Tor</td><td>Partout où il y a internet</td><td>Votre réseau voit que vous utilisez Tor</td></tr>
+        <tr><td>I2P</td><td>Partout où il y a internet</td><td>Votre réseau et les routeurs I2P auxquels vous vous connectez voient que vous utilisez I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Là où Tor est bloqué, l’application peut utiliser des ponts. Avec les ponts automatiques, elle demande au service Moat du Tor Project, comme le fait Tor Browser, quels ponts fonctionnent dans votre pays : obfs4, Snowflake, WebTunnel ou meek. La demande est déguisée en visite d’un site sur un réseau de diffusion de contenu, et chiffrée jusqu’au Tor Project. Si un type de pont ne se connecte pas en quelques minutes, l’application essaie le suivant. Les ponts obfs4 et Snowflake intégrés et vos propres lignes de pont fonctionnent aussi. Si aucun pont ne répond, elle attend, et ne se connecte jamais à Tor sans pont.</p>
+    <p>I2P ne demande aucune autre application : son routeur tourne à l’intérieur de celle-ci. Il ne publie pas votre adresse IP dans l’annuaire I2P, et ne transporte aucun trafic pour d’autres.</p>
+    <h2>Codes de contact</h2>
+    <p>Un code de contact contient un nom, une liste d’adresses typées comme <code>tor:….onion</code>, et une empreinte SHA-256 des deux clés publiques. La clé ML-KEM à elle seule dépasse un kilo-octet, ce qui donnerait un code QR peu pratique : les clés sont donc téléchargées au premier contact et vérifiées par rapport à l’empreinte avant d’être utilisées.</p>
+    <h2>Demandes de contact</h2>
+    <p>Quiconque ajoute votre code vous envoie une demande avec son nom, ses adresses, ses clés et, s’il le souhaite, un court message. Elle est chiffrée pour vous et prouve que les clés sont bien les siennes. Votre téléphone confirme sa réception, et donne la même réponse que la demande soit gardée, ignorée ou bloquée.</p>
+    <p>Un même expéditeur peut demander trois fois par jour, et tous ensemble dix fois par heure, avec au plus trente demandes en attente. Une invitation est un code avec un jeton aléatoire qui passe ces limites une fois, dans les 24 heures. Vous pouvez désactiver les demandes sans invitation.</p>
+    <h2>Envoi d’un message</h2>
+    <ol>
+      <li>Le message est enregistré dans une file d’attente chiffrée sur le téléphone de l’expéditeur.</li>
+      <li>L’application se connecte au destinataire par la première connexion qui fonctionne, et chiffre cette connexion avec des clés temporaires.</li>
+      <li>Au premier contact, l’application télécharge les clés publiques du destinataire et vérifie leur empreinte. Le destinataire prouve qu’il détient les clés privées correspondantes avant que l’expéditeur ne dise qui il est.</li>
+      <li>Le message est chiffré avec la clé suivante de la session entre les deux, puis envoyé. S’il n’y a pas encore de session, ou si l’une des parties l’a perdue, une nouvelle commence ici.</li>
+      <li>L’application du destinataire le déchiffre, le stocke et confirme. C’est seulement alors qu’il quitte la file d’attente.</li>
+    </ol>
+    <h2>Envoi d’un fichier</h2>
+    <p>Le téléphone de l’expéditeur crée une copie chiffrée avec une clé aléatoire, et la propose dans un message qui contient la clé, le nom et la taille. L’application du destinataire récupère ensuite le fichier par blocs de 64 KiB et vérifie chacun. Si la connexion coupe, elle reprend au prochain bloc manquant. Les messages texte sont remis entre les blocs.</p>
+    <p>Les fichiers au-delà d’une taille que vous choisissez, et tous les fichiers des contacts non vérifiés, ne sont récupérés que si vous le demandez. Les deux téléphones stockent les fichiers chiffrés, et en ouvrir un le déchiffre morceau par morceau, sans l’écrire sur le disque.</p>
+    <h2>Quand quelque chose change ou échoue</h2>
+    <p>Quand vos propres adresses ou votre photo changent, vos contacts en sont informés de la même manière. Votre adresse IP ne va qu’aux contacts que vous autorisez.</p>
+    <p>Si une étape échoue, l’application réessaie, d’abord après quelques secondes, puis toutes les dix minutes. Les messages des personnes que vous n’avez pas acceptées sont refusés.</p>

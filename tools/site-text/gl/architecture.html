@@ -1,0 +1,44 @@
+    <h1>Como funciona</h1>
+    <p class="lead">A app está construída en capas. Só a máis baixa sabe da rede, así que se poden engadir outras redes sen cambiar a cifraxe, os contactos nin a interface.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Capa</th><th>Que fai</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Perfil, contactos, códigos QR e conversa</td></tr>
+        <tr><td>Mensaxería</td><td>Pon en cola, cifra, envía, reintenta, recibe e garda mensaxes e ficheiros</td></tr>
+        <tr><td>Cifraxe</td><td>Chaves de identidade, conexións cifradas e unha sesión Double Ratchet con cada contacto</td></tr>
+        <tr><td>Transporte</td><td>Move bytes entre dous dispositivos: Tor, I2P, Wi-Fi, Bluetooth ou IP directa</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Conexións</h2>
+    <p>Ao comezo só Tor está activado. Cando varias conexións chegan a un contacto, a app próbaas nesta orde.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Conexión</th><th>Onde funciona</th><th>Que poden ver outras persoas</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Na mesma rede, mesmo sen internet</td><td>Outras persoas na rede ven que usas a app</td></tr>
+        <tr><td>Bluetooth</td><td>A poucos metros, en Android 10 ou posterior</td><td>A xente que está preto ve que alguén usa a app</td></tr>
+        <tr><td>IP directa</td><td>Se polo menos unha das partes é accesible desde internet</td><td>O teu contacto e as redes intermedias ven os dous enderezos IP</td></tr>
+        <tr><td>Tor</td><td>En calquera lugar con internet</td><td>A túa rede ve que usas Tor</td></tr>
+        <tr><td>I2P</td><td>En calquera lugar con internet</td><td>A túa rede e os routers I2P aos que te conectas ven que usas I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Onde Tor está bloqueado, a app pode usar pontes. Coas pontes automáticas pregúntalle ao servizo Moat do Tor Project, como fai Tor Browser, que pontes funcionan no teu país: obfs4, Snowflake, WebTunnel ou meek. A solicitude disfrázase como unha visita a un sitio nunha rede de distribución de contidos, e vai cifrada ata o Tor Project. Se un tipo de ponte non se conecta en poucos minutos, a app proba o seguinte. Tamén funcionan as pontes obfs4 e Snowflake integradas e as túas propias liñas de ponte. Se ningunha ponte responde, agarda, e nunca se conecta a Tor sen unha.</p>
+    <p>I2P non necesita outra app: o seu router funciona dentro desta. Non publica o teu enderezo IP no directorio de I2P e non leva tráfico doutras persoas.</p>
+    <h2>Códigos de contacto</h2>
+    <p>Un código de contacto contén un nome, unha lista de enderezos con tipo, como <code>tor:….onion</code>, e unha pegada dixital SHA-256 das dúas chaves públicas. Só a chave ML-KEM supera o kilobyte, o que daría un código QR incómodo, así que as chaves descárganse no primeiro contacto e compróbanse coa pegada dixital antes de usalas.</p>
+    <h2>Solicitudes de contacto</h2>
+    <p>Quen engade o teu código envíache unha solicitude co seu nome, os seus enderezos, as súas chaves e, se quere, unha mensaxe curta. Vai cifrada para ti e proba que as chaves son súas. O teu teléfono confirma que chegou e dá a mesma resposta tanto se a solicitude se garda como se se ignora ou se bloquea.</p>
+    <p>Un mesmo remitente pode pedir tres veces ao día, e entre todos dez veces por hora, con trinta en espera como máximo. Un convite é un código cun token aleatorio que salta estes límites unha vez, dentro de 24 horas. Podes desactivar as solicitudes sen convite.</p>
+    <h2>Enviar unha mensaxe</h2>
+    <ol>
+      <li>A mensaxe gárdase nunha cola cifrada no teléfono de quen a envía.</li>
+      <li>A app conéctase co destinatario pola primeira conexión que funcione e cifra esa conexión con chaves temporais.</li>
+      <li>No primeiro contacto, a app descarga as chaves públicas do destinatario e comproba a súa pegada dixital. O destinatario demostra que ten as chaves privadas correspondentes antes de que quen envía diga quen é.</li>
+      <li>A mensaxe cífrase coa seguinte chave da sesión entre os dous e envíase. Se aínda non hai sesión, ou unha das partes a perdeu, comeza unha nova aquí.</li>
+      <li>A app do destinatario descífraa, gárdaa e confírmao. Só entón sae da cola.</li>
+    </ol>
+    <h2>Enviar un ficheiro</h2>
+    <p>O teléfono de quen envía fai unha copia cifrada cunha chave aleatoria e ofrécea nunha mensaxe que contén a chave, o nome e o tamaño. A app do destinatario descarga entón o ficheiro en bloques de 64 KiB e comproba cada un. Se a conexión se corta, continúa co seguinte bloque que falte. As mensaxes de texto entréganse entre os bloques.</p>
+    <p>Os ficheiros que superan un tamaño que ti escolles, e todos os ficheiros de contactos sen verificar, só se descargan cando os pides. Os dous teléfonos gardan os ficheiros cifrados, e ao abrir un descífrase anaco a anaco, sen escribilo no disco.</p>
+    <h2>Cando algo cambia ou falla</h2>
+    <p>Cando cambian os teus propios enderezos ou a túa imaxe, os teus contactos son avisados do mesmo xeito. O teu enderezo IP só vai aos contactos que ti permitas.</p>
+    <p>Se falla algún paso, a app volve intentalo, primeiro despois duns segundos e despois cada dez minutos. As mensaxes de persoas que non aceptaches rexéitanse.</p>

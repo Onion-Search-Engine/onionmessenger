@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Muhtasari",
+    "download.html": "Pakua",
+    "app.html": "Programu",
+    "architecture.html": "Jinsi inavyofanya kazi",
+    "security.html": "Usalama",
+    "roadmap.html": "Mpango",
+    "contact.html": "Mawasiliano"
+  },
+  "nav_label": "Kuu",
+  "language_label": "Lugha",
+  "skip": "Ruka hadi maudhui",
+  "warning": "<strong>Toleo la majaribio, halijakaguliwa.</strong> Hakuna mtu huru aliyekagua programu hii, ikiwemo usimbaji fiche wake. Usiitumie pale ambapo usalama wako unategemea usiri.",
+  "translation_note": "Hii ni tafsiri. Ikiwa inatofautiana na toleo la Kiingereza, toleo la Kiingereza ndilo linalotumika.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Programu huria chini ya GPL, toleo la 3: <a href=\"{repository}\">msimbo chanzo</a>.<br>Haihusiani na Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Mawasiliano na taarifa za kisheria</a> · <a href=\"privacy.html\">Sera ya faragha</a><br>Tovuti hii haiendeshi hati yoyote, haiweki vidakuzi na haipakii chochote kutoka mahali pengine.</p>",
+  "rings_title": "Ujumbe ndani ya tabaka tatu: mtandao, muunganisho uliosimbwa kwa njia fiche na Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi au Bluetooth",
+  "phones": {
+    "chats": "Orodha ya mazungumzo katika Onion Messenger, imeunganishwa kupitia Tor",
+    "chat": "Mazungumzo yenye jumbe, hati na picha",
+    "connections": "Mipangilio ya miunganisho: Tor, I2P, IP ya moja kwa moja, Bluetooth na Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger kwa Android, skrini: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Kuanza", "lead": "Hakuna nambari ya simu, hakuna akaunti. Jina linatosha."},
+      {"title": "Kuzungumza", "lead": "Maandishi, picha na faili hadi MB 100."},
+      {"title": "Simu yako ikichukuliwa", "lead": "Ulinzi kwa wakati ambapo mtu mwingine anaishika."},
+      {"title": "Kuifanya iwe yako", "lead": "Kila chaguo linaeleza maana yake kwa faragha yako."}
+    ],
+    "captions": {
+      "welcome": ["Karibu", "Chagua jina, au ingiza wasifu uliouhamisha awali."],
+      "my-code": ["Msimbo wangu", "Mwonyeshe mwasiliani msimbo wako wa QR, au uushiriki kama maandishi."],
+      "add-contact": ["Ongeza mwasiliani", "Changanua au bandika msimbo wake, na utume maneno machache pamoja na ombi lako."],
+      "requests": ["Maombi ya mawasiliano", "Kubali, kataa au zuia. Mtu mwingine hajui chochote hadi ukubali."],
+      "invitation": ["Mialiko", "Msimbo unaofanya kazi kwa ombi moja, ndani ya saa 24."],
+      "verify": ["Thibitisha mwasiliani", "Linganisha nambari kwenye simu zote mbili ili uwe na uhakika unazungumza na nani."],
+      "chats": ["Orodha ya mazungumzo", "Waasiliani wako na ujumbe wao wa mwisho, na miunganisho inayotumika juu."],
+      "chat": ["Mazungumzo moja", "Kila ujumbe unaonyesha kama unasubiri au umefika. Picha unazopokea zinaonekana kwenye mazungumzo."],
+      "send-file": ["Kutuma faili", "Programu inaeleza kinachotokea kwa taarifa zilizofichwa kabla chochote hakijatoka kwenye simu."],
+      "open-file": ["Kufungua faili", "Hakuna kinachofunguliwa katika programu nyingine hadi useme hivyo."],
+      "emoji": ["Emoji", "Zichague kutoka kwenye sehemu ya ujumbe. Zinaonekana sawa kwenye kila simu, na hakuna kinachopakuliwa."],
+      "chats-dark": ["Mandhari meusi", "Hufuata mpangilio wa simu yako."],
+      "contact": ["Maelezo ya mwasiliani", "Badilisha jina, thibitisha au ondoa mwasiliani."],
+      "disappearing": ["Jumbe zinazotoweka", "Hukubaliwa na mwasiliani kwa kila mazungumzo. Mazungumzo yanaweza pia kufichwa chini ya msimbo."],
+      "voice": ["Jumbe za sauti", "Badilisha sauti yako kwenye simu kabla ya kutuma: mwanamke, mwanamume, mtoto, nzito au roboti. Sikiliza kwanza."],
+      "call": ["Simu za sauti", "Moja kwa moja hadi simu nyingine, pia kupitia Tor. Sauti yako inaweza kubadilishwa wakati wa simu."],
+      "video-call": ["Simu za video", "Kamera inabaki imezimwa hadi uiwashe. Nyuso hufunikwa kabla picha haijatoka kwenye simu."],
+      "privacy": ["Kufunga na faragha", "Nenosiri la programu, PIN ya dharura inayofuta kila kitu, na picha za skrini zilizozuiwa."],
+      "disguise": ["Aikoni iliyofichwa", "Programu inaweza kuonekana kama kikokotoo, programu ya maandishi au ya hali ya hewa."],
+      "lock": ["Imefungwa", "Hakuna kitu kwenye skrini ya kufunga kinachoonyesha programu ni nini."],
+      "settings": ["Mipangilio", "Kila kitu katika menyu moja, na chaguo la sasa kwenye kila kipengele."],
+      "connections": ["Miunganisho", "Kila mmoja unaeleza unachofichua. Mwanzoni ni Tor pekee iliyowashwa."],
+      "profile": ["Wasifu", "Picha ya hiari, hutumwa kwa waasiliani wako ikiwa imesimbwa kwa njia fiche."],
+      "background": ["Kufanya kazi chinichini", "Kwa nini programu inapaswa kubaki macho, na jinsi ya kuiruhusu."],
+      "data": ["Data na upakuaji", "Picha, video na sauti hupunguzwa ukubwa kwenye simu kabla ya kutumwa, na taarifa zilizofichwa huondolewa."],
+      "check": ["Ukaguzi wa muunganisho", "Kile kinachoweza kuzuia jumbe, kulingana na kile simu tayari inajua. Hakuna kinachotumwa ili kukagua."],
+      "guide": ["Mwongozo wa usalama", "Ushauri mfupi kwa watu walio hatarini, unaosomeka bila intaneti, kwa lugha kumi na moja."],
+      "backup": ["Nakala rudufu", "Hamisha wasifu wako kwenye faili linalolindwa kwa nenosiri, na uliingize kwenye simu nyingine."],
+      "share-app": ["Shiriki programu", "Pitisha faili la usakinishaji bila intaneti, au onyesha njia ya kufika kwenye tovuti hii."],
+      "calculator": ["Kikokotoo kinachofanya kazi", "Ikiwa imefichwa, programu hufunguka kama kikokotoo halisi. Msimbo sahihi, kisha “=”, hufungua mazungumzo yako."],
+      "cover": ["Funika nyuso", "Nyuso hutambuliwa kwenye simu na kufifishwa; buruta juu ya kitu kingine chochote ili ukifunike."],
+      "updates": ["Matoleo mapya", "Ukipenda, programu huyatafuta kupitia Tor mara moja kwa siku. Hakuna kinachopakuliwa."],
+      "chats-arabic": ["Lugha kumi na moja", "Kiarabu na Kiajemi husomwa kutoka kulia kwenda kushoto."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: programu ya ujumbe ya faragha ya rika-kwa-rika kupitia Tor",
+      "description": "Programu ya ujumbe ya faragha kwa Android bila seva, akaunti wala nambari za simu. Jumbe na faili zilizosimbwa kwa njia fiche husafiri kutoka simu hadi simu kupitia Tor, I2P au Bluetooth."
+    },
+    "download.html": {
+      "title": "Pakua toleo la majaribio kwa Android | Onion Messenger",
+      "description": "Pakua toleo la majaribio la Onion Messenger kwa Android 8.0 au mpya zaidi, lisakinishe, na ukague faili kwa SHA-256 yake na cheti chake cha kutia sahihi."
+    },
+    "app.html": {
+      "title": "Picha za skrini na vipengele | Onion Messenger kwa Android",
+      "description": "Tazama Onion Messenger kwa Android: mazungumzo, kutuma faili, misimbo ya QR ya waasiliani, miunganisho ya Tor na I2P, nakala rudufu iliyosimbwa kwa njia fiche na lugha kumi na moja."
+    },
+    "architecture.html": {
+      "title": "Jinsi ujumbe wa rika-kwa-rika kupitia Tor unavyofanya kazi | Onion Messenger",
+      "description": "Jinsi Onion Messenger inavyowasilisha jumbe na faili kati ya simu mbili bila seva, kupitia Tor, I2P, Wi-Fi, Bluetooth au IP ya moja kwa moja."
+    },
+    "security.html": {
+      "title": "Usalama: Double Ratchet pamoja na ML-KEM-768 | Onion Messenger",
+      "description": "Kile Onion Messenger inacholinda na kisicholinda: Double Ratchet, X25519 pamoja na ML-KEM-768 ya baada ya kwanta, hifadhi iliyosimbwa kwa njia fiche na mipaka inayojulikana."
+    },
+    "roadmap.html": {
+      "title": "Mpango | Onion Messenger",
+      "description": "Kile kinachofanya kazi katika Onion Messenger leo, kinachopaswa kufanyika kabla mtu yeyote hajaitegemea, na kilichopangwa kwa baadaye."
+    },
+    "contact.html": {
+      "title": "Mawasiliano na taarifa za kisheria | Onion Messenger",
+      "description": "Wasiliana na Onion Search Engine LLC, kampuni iliyo nyuma ya Onion Messenger, au ripoti udhaifu wa usalama."
+    },
+    "privacy.html": {
+      "title": "Sera ya faragha | Onion Messenger",
+      "description": "Onion Messenger haina seva, akaunti wala vifuatiliaji. Kinachobaki kwenye simu yako, kile wengine wanachopokea na kila ruhusa ni ya nini."
+    }
+  },
+  "not_found": {
+    "title": "Ukurasa haukupatikana | Onion Messenger",
+    "description": "Ukurasa huu haupo.",
+    "body": "\n    <div class=\"page-head\"><h1>Ukurasa haukupatikana</h1>\n    <p class=\"lead\">Hakuna kitu kwenye anwani hii. Nenda kwenye <a href=\"index.html\">muhtasari</a> au kwenye <a href=\"download.html\">ukurasa wa kupakua</a>.</p></div>\n"
+  }
+}

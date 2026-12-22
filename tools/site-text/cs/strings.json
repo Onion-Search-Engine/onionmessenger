@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "index.html": "Přehled",
+    "download.html": "Stáhnout",
+    "app.html": "Aplikace",
+    "architecture.html": "Jak to funguje",
+    "security.html": "Bezpečnost",
+    "roadmap.html": "Plán vývoje",
+    "contact.html": "Kontakt"
+  },
+  "nav_label": "Hlavní",
+  "language_label": "Jazyk",
+  "skip": "Přejít na obsah",
+  "warning": "<strong>Experimentální beta, bez auditu.</strong> Tento software nikdo nezávisle neprověřil, ani jeho šifrování. Nepoužívejte ho tam, kde vaše bezpečí závisí na utajení.",
+  "translation_note": "Toto je překlad. Pokud se liší od anglické verze, platí anglická verze.",
+  "footer": "      <p><strong>Onion Messenger</strong><br>Svobodný software pod licencí GPL, verze 3: <a href=\"{repository}\">zdrojový kód</a>.<br>Bez vazby na Tor Project.</p>\n      <p>{company}<br>{street}<br>New York, NY 10016, United States</p>\n      <p><a href=\"contact.html\">Kontakt a právní informace</a> · <a href=\"privacy.html\">Zásady ochrany soukromí</a><br>Tento web nespouští žádné skripty, neukládá cookies a nic nenačítá odjinud.</p>",
+  "rings_title": "Zpráva ve třech vrstvách: síť, šifrované spojení a Double Ratchet",
+  "rings_network": "Tor, I2P, Wi-Fi nebo Bluetooth",
+  "phones": {
+    "chats": "Seznam chatů v Onion Messenger, připojeno přes Tor",
+    "chat": "Konverzace se zprávami, dokumentem a obrázkem",
+    "connections": "Nastavení připojení: Tor, I2P, přímá IP, Bluetooth a Wi-Fi"
+  },
+  "shot_alt": "Onion Messenger pro Android, obrazovka: {caption}",
+  "shots": {
+    "sections": [
+      {"title": "Začínáme", "lead": "Žádné telefonní číslo, žádný účet. Stačí jméno."},
+      {"title": "Komunikace", "lead": "Text, obrázky a soubory do 100 MB."},
+      {"title": "Když vám vezmou telefon", "lead": "Ochrana pro chvíli, kdy ho drží někdo jiný."},
+      {"title": "Podle vás", "lead": "U každé volby je uvedeno, co znamená pro vaše soukromí."}
+    ],
+    "captions": {
+      "welcome": ["Vítejte", "Zvolte si jméno, nebo importujte dříve exportovaný profil."],
+      "my-code": ["Můj kód", "Ukažte svůj QR kód kontaktu, nebo ho sdílejte jako text."],
+      "add-contact": ["Přidat kontakt", "Naskenujte nebo vložte jeho kód a připojte k žádosti pár slov."],
+      "requests": ["Žádosti o kontakt", "Přijmout, odmítnout nebo zablokovat. Druhá osoba se nic nedozví, dokud nepřijmete."],
+      "invitation": ["Pozvánky", "Kód, který platí pro jednu žádost, do 24 hodin."],
+      "verify": ["Ověřit kontakt", "Porovnejte číslo na obou telefonech, abyste měli jistotu, s kým mluvíte."],
+      "chats": ["Chaty", "Vaše kontakty s poslední zprávou a nahoře používaná připojení."],
+      "chat": ["Konverzace", "U každé zprávy je vidět, zda čeká, nebo byla doručena. Přijaté obrázky se zobrazují v chatu."],
+      "send-file": ["Odeslání souboru", "Než cokoli opustí telefon, aplikace řekne, co se stane se skrytými údaji."],
+      "open-file": ["Otevření souboru", "Nic se neotevře v jiné aplikaci, dokud to neřeknete."],
+      "emoji": ["Emoji", "Vybíráte je v poli zprávy. Na každém telefonu vypadají stejně a nic se nestahuje."],
+      "chats-dark": ["Tmavý motiv", "Řídí se nastavením telefonu."],
+      "contact": ["Podrobnosti kontaktu", "Přejmenovat, ověřit nebo odebrat kontakt."],
+      "disappearing": ["Mizející zprávy", "Dohodnuté s kontaktem pro každý chat. Chat lze také skrýt pod kód."],
+      "voice": ["Hlasové zprávy", "Před odesláním si v telefonu změňte hlas: žena, muž, dítě, hluboký nebo robot. Nejdřív si to poslechněte."],
+      "call": ["Hlasové hovory", "Přímo do druhého telefonu, i přes Tor. Hlas lze během hovoru změnit."],
+      "video-call": ["Videohovory", "Kamera zůstane vypnutá, dokud ji nezapnete. Obličeje se zakryjí dřív, než obraz opustí telefon."],
+      "privacy": ["Zámek a soukromí", "Heslo aplikace, nouzový PIN, který vše smaže, a blokované snímky obrazovky."],
+      "disguise": ["Maskovaná ikona", "Aplikace se může tvářit jako kalkulačka, poznámky nebo počasí."],
+      "lock": ["Zamčeno", "Na zamykací obrazovce nic neprozrazuje, co je to za aplikaci."],
+      "settings": ["Nastavení", "Vše v jedné nabídce, u každé položky aktuální volba."],
+      "connections": ["Připojení", "U každého je uvedeno, co prozrazuje. Na začátku je zapnutý jen Tor."],
+      "profile": ["Profil", "Volitelný obrázek, posílaný kontaktům šifrovaně."],
+      "background": ["Běh na pozadí", "Proč musí aplikace zůstat vzhůru a jak to povolit."],
+      "data": ["Data a stahování", "Obrázky, videa a hlas se před odesláním v telefonu zmenší a odstraní se z nich skryté údaje."],
+      "check": ["Kontrola připojení", "Co může zdržovat zprávy, podle toho, co telefon už ví. Kvůli kontrole se nic neodesílá."],
+      "guide": ["Bezpečnostní průvodce", "Krátké rady pro ohrožené lidi, čitelné bez internetu, v jedenácti jazycích."],
+      "backup": ["Záloha", "Exportujte profil do souboru chráněného heslem a importujte ho na jiném telefonu."],
+      "share-app": ["Sdílet aplikaci", "Předejte instalační soubor bez internetu, nebo ukažte cestu na tento web."],
+      "calculator": ["Kalkulačka, která funguje", "Maskovaná aplikace se otevře jako skutečná kalkulačka. Správný kód a pak „=“ otevře vaše chaty."],
+      "cover": ["Zakrytí obličejů", "Obličeje se najdou v telefonu a rozmažou; tažením prstem zakryjete cokoli dalšího."],
+      "updates": ["Nové verze", "Pokud chcete, aplikace je jednou denně hledá přes Tor. Nic se nestahuje."],
+      "chats-arabic": ["Jedenáct jazyků", "Arabština a perština se čtou zprava doleva."]
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Onion Messenger: soukromý peer-to-peer messenger přes Tor",
+      "description": "Soukromý messenger pro Android bez serverů, účtů a telefonních čísel. Šifrované zprávy a soubory jdou z telefonu do telefonu přes Tor, I2P nebo Bluetooth."
+    },
+    "download.html": {
+      "title": "Stáhněte si betu pro Android | Onion Messenger",
+      "description": "Stáhněte si betu Onion Messenger pro Android 8.0 nebo novější, nainstalujte ji a ověřte soubor pomocí SHA-256 a podpisového certifikátu."
+    },
+    "app.html": {
+      "title": "Snímky obrazovky a funkce | Onion Messenger pro Android",
+      "description": "Podívejte se na Onion Messenger pro Android: chaty, posílání souborů, QR kódy kontaktů, připojení přes Tor a I2P, šifrovaná záloha a jedenáct jazyků."
+    },
+    "architecture.html": {
+      "title": "Jak funguje peer-to-peer komunikace přes Tor | Onion Messenger",
+      "description": "Jak Onion Messenger doručuje zprávy a soubory mezi dvěma telefony bez serveru, přes Tor, I2P, Wi-Fi, Bluetooth nebo přímou IP."
+    },
+    "security.html": {
+      "title": "Bezpečnost: Double Ratchet s ML-KEM-768 | Onion Messenger",
+      "description": "Co Onion Messenger chrání a co ne: Double Ratchet, X25519 s postkvantovým ML-KEM-768, šifrované úložiště a známá omezení."
+    },
+    "roadmap.html": {
+      "title": "Plán vývoje | Onion Messenger",
+      "description": "Co v Onion Messenger funguje dnes, co se musí stát, než se na něj kdokoli spolehne, a co je plánováno na později."
+    },
+    "contact.html": {
+      "title": "Kontakt a právní informace | Onion Messenger",
+      "description": "Kontaktujte Onion Search Engine LLC, společnost, která stojí za Onion Messenger, nebo nahlaste zranitelnost."
+    },
+    "privacy.html": {
+      "title": "Zásady ochrany soukromí | Onion Messenger",
+      "description": "Onion Messenger nemá server, účty ani sledovací prvky. Co zůstává ve vašem telefonu, co dostávají ostatní a k čemu slouží každé oprávnění."
+    }
+  },
+  "not_found": {
+    "title": "Stránka nenalezena | Onion Messenger",
+    "description": "Tato stránka neexistuje.",
+    "body": "\n    <div class=\"page-head\"><h1>Stránka nenalezena</h1>\n    <p class=\"lead\">Na této adrese nic není. Přejděte na <a href=\"index.html\">přehled</a> nebo na <a href=\"download.html\">stránku ke stažení</a>.</p></div>\n"
+  }
+}

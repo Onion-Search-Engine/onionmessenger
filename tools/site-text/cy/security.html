@@ -1,0 +1,55 @@
+
+    <h1>Model diogelwch</h1>
+    {warning}
+    <h2>Amgryptio</h2>
+    <p>Mae pob cysylltiad wedi'i amgryptio yn ei gyfanrwydd gydag allweddi X25519 ac ML-KEM-768 dros dro, sy'n cuddio pwy sy'n siarad ar rwydweithiau nad ydynt yn gwneud hynny eu hunain. O'i fewn, mae gan y ddau berson sesiwn sy'n gweithio fel Double Ratchet cyhoeddedig Signal, wedi'i ysgrifennu o'r dechrau ar gyfer yr ap hwn:</p>
+    <ul>
+      <li><strong>Mae gan bob neges ei hallwedd AES-256-GCM ei hun.</strong> Mae allweddi'n cael eu gwneud o'r un blaenorol ac yna'n cael eu dileu, felly nid yw sesiwn wedi'i chopïo yn agor negeseuon a ddarllenwyd yn gynharach.</li>
+      <li><strong>Mae pob newid cyfeiriad yn dod ag allweddi newydd.</strong> Mae pwy bynnag a gopïodd sesiwn yn cael ei gloi allan eto ar ôl un cyfnewid.</li>
+      <li><strong>Y ddau fath o allwedd bob tro.</strong> Lle mae'r fanyleb yn defnyddio X25519, mae'r ap hwn yn cymysgu ML-KEM-768 i mewn hefyd, i wrthsefyll cyfrifiaduron cwantwm y dyfodol.</li>
+    </ul>
+    <p>Mae sesiwn yn dechrau gydag allweddi untro y mae ffôn y derbynnydd yn eu gwneud yn y fan a'r lle, ynghyd ag allweddi hirdymor y ddwy ochr. Mae pob ffeil wedi'i hamgryptio gyda'i hallwedd ar hap ei hun, sy'n teithio y tu mewn i neges.</p>
+    <h2>Beth sy'n cael ei ddiogelu</h2>
+    <ul>
+      <li>Dros Tor neu I2P, mae rhywun sy'n gwylio eich rhwydwaith yn gweld eich bod yn ei ddefnyddio, ond nid gyda phwy rydych chi'n siarad na beth rydych chi'n ei ddweud.</li>
+      <li>Mae negeseuon a gofnodwyd yn aros yn annarllenadwy oni bai bod X25519 ac ML-KEM-768 ill dau wedi'u torri, hyd yn oed os caiff allweddi hirdymor y ffôn eu dwyn yn nes ymlaen.</li>
+      <li>Dim ond anfon cais y gall dieithryn sydd â'ch cod ei wneud, a dydyn nhw ddim yn cael gwybod dim nes i chi ei dderbyn. Allan nhw ddim esgus bod yn un o'ch cysylltiadau, gan nad oes ganddyn nhw eu hallweddi.</li>
+      <li>Nid yw ffeiliau a lluniau gan gysylltiadau nad ydych wedi'u gwirio byth yn cael eu llwytho i lawr na'u dangos oni bai eich bod yn gofyn.</li>
+      <li>Mae allweddi, cysylltiadau, lluniau, gosodiadau a negeseuon wedi'u hamgryptio ddwywaith ar y ffôn: dan allwedd a gedwir gan Android Keystore, a dan allwedd data y mae cyfrinair ap dewisol yn ei diogelu gydag Argon2id. Ar ôl “Cloi nawr” neu ailgychwyn, does dim modd darllen dim heb y cyfrinair.</li>
+      <li>Mae PIN argyfwng dewisol, wedi'i deipio yn lle'r cyfrinair, yn dileu popeth yn yr ap ar unwaith ac yn ei adael yn edrych fel petai newydd ei osod. Gall gormod o gyfrineiriau anghywir yn olynol wneud yr un peth, os dewiswch derfyn.</li>
+      <li>Mae teilsen banig yn y gosodiadau cyflym, ac apiau panig fel Ripple, yn cau ac yn cloi'r ap ar unwaith, neu, os dewiswch, yn ei guddio neu'n dileu popeth. Gall peidio ag agor yr ap am y nifer o ddyddiau a ddewiswch wneud yr un peth, ar ôl anfon neges a ysgrifennwyd gennych ymlaen llaw at gysylltiadau dethol.</li>
+      <li>Mae proffil ffug, gyda'i gysylltiadau ei hun, yn agor gydag ail gyfrinair, ar gyfer pan fydd rhywun yn eich gorfodi i agor yr ap.</li>
+      <li>Mewn cuddwisg fel cyfrifiannell, nodiadau neu ap tywydd, mae'r ap yn gweithio fel un, a dim ond yn agor ar gyfer y cod cywir wedi'i deipio yn y lle cywir.</li>
+      <li>Gofynnir i'r bysellfwrdd beidio â dysgu o'r hyn rydych chi'n ei deipio yn yr ap, fel nad yw eich geiriau'n mynd i'w eiriadur nac i gwmwl ei wneuthurwr.</li>
+      <li>Mae sgrinluniau a'r rhagolwg yn yr apiau diweddar wedi'u rhwystro, a gall yr ap ymddangos ar y sgrin gartref fel cyfrifiannell, nodiadau neu ap tywydd.</li>
+      <li>Gall negeseuon ddiflannu o'r ddau ffôn ar ôl amser a gytunwyd ar gyfer pob sgwrs, a gellir cuddio sgyrsiau y tu ôl i god. Nid yw'r ap byth yn dweud a yw cod yn gywir.</li>
+      <li>Mae'r ap yn rhybuddio pan fydd cyswllt yn dechrau sesiwn newydd tra oedd yr hen un yn dal i gael ei defnyddio, a all olygu bod gan rywun arall eu hallweddi.</li>
+      <li>Mae'r lleoliad, yr amser, y ddyfais a manylion cudd eraill yn cael eu tynnu o luniau cyn eu hanfon. Os bydd hynny'n methu, nid yw'r llun yn cael ei anfon.</li>
+      <li>Gellir tynnu lluniau yn yr ap, heb fynd drwy'r oriel, ac mae wynebau'n cael eu canfod a'u cuddio ar y ffôn cyn anfon; gellir cuddio unrhyw beth arall â llaw.</li>
+      <li>Mae fideos fel mae ffonau'n eu recordio (MP4, MOV, 3GP) yn colli'r lleoliad, y ddyfais a'r dyddiadau hefyd, ac mae traciau fel GPS yn cael eu gollwng. Os na ellir glanhau fideo, mae'r ap yn gofyn cyn ei anfon fel y mae.</li>
+      <li>Nid yw ffeiliau a dderbyniwyd byth yn cael eu hagor mewn ap arall ohonynt eu hunain. Dim ond lluniau sy'n cael eu dangos, yn fach, yn y sgwrs.</li>
+      <li>Dim ond dweud bod neges wedi cyrraedd mae hysbysiadau, oni bai eich bod yn dewis dangos enwau a thestun.</li>
+      <li>Mae proffil a allforiwyd wedi'i amgryptio gydag AES-256-GCM dan allwedd sy'n deillio o'ch cyfrinair gydag Argon2id, sy'n gwneud dyfalu'n araf.</li>
+    </ul>
+    <h2>Beth sydd ddim wedi'i ddiogelu eto</h2>
+    <ul>
+      <li><strong>Allweddi hirdymor wedi'u dwyn.</strong> Mae'r ratchet yn adfer ar ôl sesiwn wedi'i chopïo, ond nid ar ôl hyn: gall pwy bynnag sydd ag allweddi hirdymor ffôn ddechrau sesiynau newydd yn enw ei berchennog nes bod y proffil yn cael ei ddisodli. Mae'r ap yn rhybuddio pan fydd hynny'n digwydd tra oedd hen sesiwn yn cael ei defnyddio, ond ni all wahaniaethu rhwng lleidr a gosodiad newydd.</li>
+      <li><strong>Manylion cudd mewn ffeiliau eraill.</strong> Mae fideos eraill, PDFs, GIFs a dogfennau'n cael eu hanfon fel y maent. Mae'r ap yn dweud hynny cyn anfon.</li>
+      <li><strong>Ffeiliau rydych chi'n eu hagor neu'n eu cadw.</strong> Gall yr ap rydych chi'n agor ffeil ag ef ei chadw, ac nid yw copi wedi'i gadw wedi'i amgryptio.</li>
+      <li><strong>Gellir boddi ceisiadau.</strong> Gall rhywun sydd â'ch cod ddyfeisio unrhyw nifer o anfonwyr a defnyddio'r cyfyngiadau i gyd, sy'n atal eraill rhag gofyn. Diffoddwch geisiadau agored a rhowch wahoddiadau os bydd hynny'n digwydd.</li>
+      <li><strong>Mae lluniau gan gysylltiadau wedi'u gwirio yn cael eu datgodio pan fyddant yn cyrraedd.</strong> Gallai cyswllt ddefnyddio nam yn natgodiwr lluniau Android yn eich erbyn. Mae gosod llwytho i lawr awtomatig i “Byth” yn gadael i chi benderfynu ar gyfer pob ffeil.</li>
+      <li><strong>Gellir dynwared enwau a lluniau.</strong> Gall cyswllt newid y rhain unrhyw bryd, hyd yn oed i rai rhywun arall rydych chi'n ei adnabod. Ni ellir copïo ôl bys yr allwedd, ac mae enw rydych chi'ch hun yn ei roi i gyswllt yn aros.</li>
+      <li><strong>Hanes eich negeseuon.</strong> Mae sgyrsiau'n aros ar y ffôn nes i chi ddileu'r cyswllt, oni bai bod negeseuon wedi'u gosod i ddiflannu. Tra bod yr ap yn rhedeg y tu ôl i'w sgrin clo, mae ei allwedd yn y cof, felly gall rhywun sy'n gallu darllen cof y ffôn eu darllen. Dim ond “Cloi nawr” neu ailgychwyn sy'n tynnu'r allwedd.</li>
+      <li><strong>Nid yw ap mewn cuddwisg yn anweledig.</strong> Mae gosodiadau'r system yn dal i'w restru dan ei enw go iawn, ac nid yw'r PIN argyfwng yn gwneud dim yn erbyn copi a wnaed ymlaen llaw.</li>
+      <li><strong>Mae cysylltiadau eraill yn datgelu mwy na Tor.</strong> Mae Wi-Fi a Bluetooth yn dangos i bobl gerllaw fod yr ap yn cael ei ddefnyddio. Mae cysylltiadau uniongyrchol yn dangos eich cyfeiriad IP i'ch cyswllt ac i weithredwyr rhwydwaith. Defnyddiwch Tor yn unig os yw hynny'n risg i chi.</li>
+      <li><strong>Nid yw dilysu'r anfonwr yn ôl-gwantwm.</strong> Gallai cyfrifiadur cwantwm yn y dyfodol ffugio negeseuon.</li>
+      <li><strong>Mae eich statws ar-lein yn weladwy</strong> i unrhyw un sy'n gwybod eich cyfeiriad onion neu I2P.</li>
+      <li><strong>Dim ond yn rhannol y mae hyd ac amseriad negeseuon wedi'u cuddio.</strong> Mae padin yn cuddio'r union hyd, ond nid a yw neges yn hir na phryd y cafodd ei hanfon.</li>
+      <li><strong>Mae allwedd eich cyfeiriad Tor yn cael ei storio heb yr amgryptio ychwanegol hwnnw</strong>, oherwydd rhaid i Tor ei darllen. Mae Android yn ei chadw oddi wrth apiau eraill. Gall pwy bynnag sy'n cael gafael arni gymryd drosodd eich cyfeiriad, ond ni all ddarllen eich negeseuon nac esgus bod yn chi.</li>
+      <li><strong>Mae proffil a allforiwyd mor ddiogel â'i gyfrinair yn unig.</strong> Gall unrhyw un sydd â'r ffeil a'r cyfrinair ei ddarllen a gweithredu fel chi.</li>
+      <li><strong>Gall ffôn sydd wedi'i gyfaddawdu</strong> ddatgelu popeth y gall yr ap ei ddangos.</li>
+      <li><strong>Gall ap a roddwyd o law i law</strong> fod yn gopi wedi'i newid os nad yw'n dod yn syth o ffôn rydych chi'n ymddiried ynddo. Cymharwch ei dystysgrif â'r un ar y dudalen llwytho i lawr.</li>
+    </ul>
+    <h2>Ychwanegu cysylltiadau'n ddiogel</h2>
+    <p>Mae cyswllt yn cael ei ystyried heb ei wirio nes i chi wirio pwy sydd y tu ôl i'r allweddi. Sganiwch y cod yn uniongyrchol o ffôn y person pan fyddwch gyda'ch gilydd, neu cymharwch y rhif diogelwch wyneb yn wyneb neu ar alwad: gall rhywun sy'n gallu disodli cod ar y ffordd ddisodli'r person y tu ôl iddo.</p>
+    <p>Os byddwch yn sganio cod gydag allweddi eraill yn nes ymlaen, neu'n ychwanegu rhywun sy'n defnyddio cyfeiriad cyswllt wedi'i wirio, mae'r ap yn eich rhybuddio ac mae'r cyswllt yn mynd yn ôl i fod heb ei wirio.</p>
