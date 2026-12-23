@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Амният: Double Ratchet бо ML-KEM-768 | Onion Messenger</title>
+  <meta name="description" content="Onion Messenger чиро ҳимоя мекунад ва чиро не: Double Ratchet, X25519 бо ML-KEM-768-и баъдиквантӣ, нигаҳдории рамзгузоришуда ва маҳдудиятҳои маълум.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="Амният: Double Ratchet бо ML-KEM-768 | Onion Messenger">
+  <meta property="og:description" content="Onion Messenger чиро ҳимоя мекунад ва чиро не: Double Ratchet, X25519 бо ML-KEM-768-и баъдиквантӣ, нигаҳдории рамзгузоришуда ва маҳдудиятҳои маълум.">
+  <link rel="canonical" href="https://onionmessenger.org/tg/security.html">
+  <meta property="og:url" content="https://onionmessenger.org/tg/security.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/security.html">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/security.html">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/security.html">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/security.html">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/security.html">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/security.html">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/security.html">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/security.html">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/security.html">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/security.html">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/security.html">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/security.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/security.html">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/security.html">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/security.html">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/security.html">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/security.html">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/security.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/security.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/security.html">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/security.html">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/security.html">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/security.html">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/security.html">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/security.html">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/security.html">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/security.html">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/security.html">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/security.html">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/security.html">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/security.html">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/security.html">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/security.html">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/security.html">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/security.html">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/security.html">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/security.html">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/security.html">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/security.html">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/security.html">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/security.html">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/security.html">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/security.html">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/security.html">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/security.html">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/security.html">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/security.html">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/security.html">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/security.html">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/security.html">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/security.html">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/security.html">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/security.html">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/security.html">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/security.html">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/security.html">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/security.html">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/security.html">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/security.html">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/security.html">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/security.html">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/security.html">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/security.html">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/security.html">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/security.html">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/security.html">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/security.html">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/security.html">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/security.html">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/security.html">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/security.html">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/security.html">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/security.html">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/security.html">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/security.html">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/security.html">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/security.html">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/security.html">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/security.html">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/security.html">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Гузариш ба мундариҷа</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../tg/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="Асосӣ">
+        <a href="index.html">Шарҳи умумӣ</a>
+        <a href="download.html">Боргирӣ</a>
+        <a href="app.html">Барнома</a>
+        <a href="architecture.html">Чӣ тавр кор мекунад</a>
+        <a href="security.html" aria-current="page">Амният</a>
+        <a href="roadmap.html">Нақша</a>
+        <a href="contact.html">Тамос</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="Забон"><span aria-hidden="true">🌐</span> Тоҷикӣ</summary>
+        <ul>
+            <li><a href="../security.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/security.html" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/security.html" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/security.html" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/security.html" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="../it/security.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/security.html" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/security.html" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/security.html" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/security.html" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/security.html" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/security.html" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/security.html" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/security.html" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/security.html" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/security.html" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/security.html" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/security.html" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/security.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-hk/security.html" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/security.html" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/security.html" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/security.html" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/security.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/security.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/security.html" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/security.html" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/security.html" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/security.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/security.html" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/security.html" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/security.html" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/security.html" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/security.html" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/security.html" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/security.html" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/security.html" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/security.html" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/security.html" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/security.html" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/security.html" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/security.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/security.html" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/security.html" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/security.html" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/security.html" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/security.html" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/security.html" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/security.html" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/security.html" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/security.html" lang="cy" hreflang="cy">Cymraeg</a></li>
+            <li><a href="../ga/security.html" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/security.html" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/security.html" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/security.html" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/security.html" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/security.html" lang="tg" hreflang="tg" aria-current="true">Тоҷикӣ</a></li>
+            <li><a href="../mn/security.html" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/security.html" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/security.html" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/security.html" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/security.html" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/security.html" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/security.html" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/security.html" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/security.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/security.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/security.html" lang="lo" hreflang="lo">ລາວ</a></li>
+            <li><a href="../ta/security.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/security.html" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/security.html" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/security.html" lang="bo" hreflang="bo">བོད་ཡིག</a></li>
+            <li><a href="../sw/security.html" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/security.html" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/security.html" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/security.html" lang="so" hreflang="so">Soomaali</a></li>
+            <li><a href="../ps/security.html" lang="ps" hreflang="ps">پښتو</a></li>
+            <li><a href="../ug/security.html" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <div class="page-head"><h1>Модели амният</h1>
+    <p class="warning"><strong>Версияи бетаи озмоишӣ, бе аудит.</strong> Ҳеҷ кас ин барномаро, аз ҷумла рамзгузории онро, мустақилона тафтиш накардааст. Агар амнияти шумо аз махфият вобаста бошад, онро истифода набаред.</p></div>
+    <section class="split">
+    <h2>Рамзгузорӣ</h2>
+      <div>
+    <p>Ҳар пайваст пурра бо калидҳои муваққатии X25519 ва ML-KEM-768 рамзгузорӣ мешавад, ки дар шабакаҳое, ки худашон ин корро намекунанд, пинҳон медорад, ки кӣ бо кӣ гап мезанад. Дар дохили он ду нафар сессияе доранд, ки мисли Double Ratchet-и нашршудаи Signal кор мекунад ва барои ин барнома аз сифр навишта шудааст:</p>
+    <ul>
+      <li><strong>Ҳар паём калиди AES-256-GCM-и худро дорад.</strong> Калидҳо аз калиди қаблӣ сохта мешаванд ва баъд нест карда мешаванд, бинобар ин сессияи нусхабардоршуда паёмҳои қаблан хондашударо намекушояд.</li>
+      <li><strong>Ҳар тағйири самт калидҳои нав меорад.</strong> Касе, ки сессияро нусха бардоштааст, пас аз як мубодила боз берун мемонад.</li>
+      <li><strong>Ҳар бор ҳарду навъи калид.</strong> Ҷое ки мушаххасот X25519-ро истифода мебарад, ин барнома ML-KEM-768-ро низ ҳамроҳ мекунад, то ба компютерҳои квантии оянда тоб орад.</li>
+    </ul>
+    <p>Сессия бо калидҳои якдафъаина, ки телефони гиранда дар ҳамон лаҳза месозад, якҷоя бо калидҳои дарозмуддати ҳарду тараф оғоз мешавад. Ҳар файл бо калиди тасодуфии худ рамзгузорӣ мешавад, ки дар дохили паём интиқол меёбад.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Чӣ ҳимоя шудааст</h2>
+      <div>
+    <ul>
+      <li>Тавассути Tor ё I2P касе, ки шабакаи шуморо назорат мекунад, мебинад, ки шумо онро истифода мебаред, вале намебинад, ки бо кӣ гап мезанед ва чӣ мегӯед.</li>
+      <li>Паёмҳои сабтшуда хонданашаванда мемонанд, магар ин ки ҳам X25519 ва ҳам ML-KEM-768 шикаста шаванд, ҳатто агар калидҳои дарозмуддати телефон баъдтар дуздида шаванд.</li>
+      <li>Шахси бегона, ки коди шуморо дорад, танҳо метавонад дархост фиристад ва то қабули шумо чизе намедонад. Ӯ худро ба ҷои яке аз тамосҳои шумо, ки калидҳояшро надорад, ҷо зада наметавонад.</li>
+      <li>Файлҳо ва аксҳо аз тамосҳое, ки шумо тасдиқ накардаед, ҳеҷ гоҳ бе талаби шумо боргирӣ ё нишон дода намешаванд.</li>
+      <li>Калидҳо, тамосҳо, аксҳо, танзимот ва паёмҳо дар телефон ду бор рамзгузорӣ мешаванд: бо калиде, ки Android Keystore нигоҳ медорад, ва бо калиди маълумоте, ки пароли ихтиёрии барнома онро бо Argon2id ҳифз мекунад. Пас аз «Ҳозир қулф кардан» ё бозоғозӣ бе парол ҳеҷ чизро хондан мумкин нест.</li>
+      <li>PIN-и фавқулоддаи ихтиёрӣ, ки ба ҷои парол ворид карда мешавад, якбора ҳама чизро дар барнома пок мекунад ва онро мисли навнасбшуда мегузорад. Агар шумо ҳад интихоб кунед, аз ҳад зиёд пароли нодуруст пай дар пай низ ҳаминро мекунад.</li>
+      <li>Плиткаи изтирорӣ дар танзимоти зуд ва барномаҳои изтирорӣ ба монанди Ripple барномаро якбора мебанданд ва қулф мекунанд ё, агар шумо интихоб кунед, онро ниқоб мекунанд ё ҳама чизро пок мекунанд. Агар барнома дар давоми рӯзҳои интихобкардаи шумо кушода нашавад, пас аз фиристодани паёме, ки пешакӣ ба тамосҳои интихобшуда навиштаед, ҳамин кор низ мешавад.</li>
+      <li>Профили пӯшиш бо тамосҳои худ бо пароли дуюм кушода мешавад, барои ҳолате ки шуморо маҷбур мекунанд барномаро кушоед.</li>
+      <li>Дар ниқоби ҳисобкунак, ёддоштҳо ё барномаи обу ҳаво барнома ҳамчун ҳамон барнома кор мекунад ва танҳо бо коди дуруст, ки дар ҷои дуруст ворид шудааст, кушода мешавад.</li>
+      <li>Аз клавиатура хоҳиш карда мешавад, ки аз он чи шумо дар барнома менависед, наомӯзад, то калимаҳои шумо ба луғати он ё ба абри истеҳсолкунандаи он нараванд.</li>
+      <li>Скриншотҳо ва пешнамоиш дар барномаҳои охирин манъ мешаванд ва барнома метавонад дар экрани асосӣ ҳамчун ҳисобкунак, ёддоштҳо ё барномаи обу ҳаво намоён шавад.</li>
+      <li>Паёмҳо метавонанд пас аз вақте, ки барои ҳар чат мувофиқа шудааст, аз ҳарду телефон нопадид шаванд ва чатҳоро зери код пинҳон кардан мумкин аст. Барнома ҳеҷ гоҳ намегӯяд, ки код дуруст аст ё не.</li>
+      <li>Барнома огоҳ мекунад, вақте ки тамос сессияи нав оғоз мекунад, дар ҳоле ки сессияи кӯҳна ҳанӯз истифода мешуд; ин метавонад маънои онро дошта бошад, ки калидҳои ӯ дар дасти каси дигар аст.</li>
+      <li>Ҷой, вақт, дастгоҳ ва дигар маълумоти пинҳон пеш аз фиристодан аз аксҳо тоза карда мешаванд. Агар ин ноком шавад, акс фиристода намешавад.</li>
+      <li>Аксҳоро дар худи барнома, бе гузаштан аз галерея, гирифтан мумкин аст ва чеҳраҳо пеш аз фиристодан дар телефон ёфта ва пӯшонида мешаванд; ҳар чизи дигарро бо даст пӯшонидан мумкин аст.</li>
+      <li>Видеоҳо, ки телефонҳо онҳоро сабт мекунанд (MP4, MOV, 3GP), низ ҷой, дастгоҳ ва санаҳоро гум мекунанд ва роҳчаҳо ба монанди GPS хориҷ мешаванд. Агар видеоро тоза кардан имконнопазир бошад, барнома пеш аз фиристодани он дар ҳамон ҳолат мепурсад.</li>
+      <li>Файлҳои гирифташуда ҳеҷ гоҳ худ ба худ дар барномаи дигар кушода намешаванд. Танҳо аксҳо, хурд, дар чат нишон дода мешаванд.</li>
+      <li>Огоҳиномаҳо танҳо мегӯянд, ки паём омадааст, магар ин ки шумо нишон додани ном ва матнро интихоб кунед.</li>
+      <li>Профили содиршуда бо AES-256-GCM бо калиде, ки аз пароли шумо бо Argon2id ҳосил шудааст, рамзгузорӣ мешавад, ки тахмин заданро суст мекунад.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Чӣ ҳанӯз ҳимоя нашудааст</h2>
+      <div>
+    <ul>
+      <li><strong>Калидҳои дарозмуддати дуздидашуда.</strong> Ratchet аз сессияи нусхабардоршуда барқарор мешавад, на аз ин: касе, ки калидҳои дарозмуддати телефонро дорад, метавонад то иваз шудани профил аз номи соҳиби он сессияҳои нав оғоз кунад. Барнома огоҳ мекунад, вақте ки ин ҳангоми истифодаи сессияи кӯҳна рӯй медиҳад, вале дуздро аз насби нав фарқ карда наметавонад.</li>
+      <li><strong>Маълумоти пинҳон дар файлҳои дигар.</strong> Видеоҳои дигар, PDF, GIF ва ҳуҷҷатҳо дар ҳамон ҳолат фиристода мешаванд. Барнома инро пеш аз фиристодан мегӯяд.</li>
+      <li><strong>Файлҳое, ки шумо мекушоед ё нигоҳ медоред.</strong> Барномае, ки бо он файлро мекушоед, метавонад онро нигоҳ дорад ва нусхаи нигоҳдошташуда рамзгузорӣ нашудааст.</li>
+      <li><strong>Дархостҳоро метавон ғарқ кард.</strong> Касе, ки коди шуморо дорад, метавонад ҳар қадар фиристанда созад ва маҳдудиятҳоро тамом кунад, ки ба дигарон имкони дархост доданро намедиҳад. Дар ин ҳолат дархостҳои кушодаро хомӯш кунед ва даъватномаҳо диҳед.</li>
+      <li><strong>Аксҳо аз тамосҳои тасдиқшуда ҳангоми расидан рамзкушоӣ (декод) мешаванд.</strong> Камбудӣ дар декодери аксҳои Android метавонад аз ҷониби тамос бар зидди шумо истифода шавад. Гузоштани боргирии худкор ба «Ҳеҷ гоҳ» имкон медиҳад, ки барои ҳар файл худатон қарор диҳед.</li>
+      <li><strong>Номҳо ва аксҳоро тақлид кардан мумкин аст.</strong> Тамос метавонад онҳоро дар ҳар вақт иваз кунад, ҳатто ба ном ва акси каси дигаре, ки шумо мешиносед. Изи ангушти калидро нусха бардоштан мумкин нест ва номе, ки шумо худатон ба тамос медиҳед, боқӣ мемонад.</li>
+      <li><strong>Таърихи паёмҳои шумо.</strong> Сӯҳбатҳо то он даме ки шумо тамосро нест накунед, дар телефон мемонанд, магар ин ки паёмҳо нопадидшаванда гузошта шуда бошанд. Вақте ки барнома паси экрани қулфи худ кор мекунад, калиди он дар хотира аст, бинобар ин касе, ки хотираи телефонро хонда метавонад, онҳоро хонда метавонад. Танҳо «Ҳозир қулф кардан» ё бозоғозӣ калидро нест мекунад.</li>
+      <li><strong>Барномаи ниқобпӯш ноаён нест.</strong> Танзимоти система ҳанӯз онро бо номи аслиаш нишон медиҳанд ва PIN-и фавқулодда бар зидди нусхае, ки пештар гирифта шудааст, кор намекунад.</li>
+      <li><strong>Пайвастҳои дигар нисбат ба Tor бештар ошкор мекунанд.</strong> Wi-Fi ва Bluetooth ба одамони наздик нишон медиҳанд, ки барнома истифода мешавад. Пайвастҳои мустақим суроғаи IP-и шуморо ба тамос ва ба операторҳои шабака нишон медиҳанд. Агар ин барои шумо хатар бошад, танҳо Tor-ро истифода баред.</li>
+      <li><strong>Тасдиқи ҳаққонияти фиристанда баъдиквантӣ нест.</strong> Компютери квантии оянда метавонад паёмҳоро сохта барорад.</li>
+      <li><strong>Ҳолати онлайни шумо намоён аст</strong> ба ҳар касе, ки суроғаи onion ё I2P-и шуморо медонад.</li>
+      <li><strong>Дарозӣ ва вақти паёмҳо танҳо қисман пинҳон аст.</strong> Пуркунӣ (padding) дарозии дақиқро пинҳон мекунад, вале на он ки паём дароз аст ё кай фиристода шудааст.</li>
+      <li><strong>Калиди суроғаи Tor-и шумо бе он рамзгузории иловагӣ нигоҳ дошта мешавад</strong>, зеро Tor бояд онро хонад. Android онро аз барномаҳои дигар дур нигоҳ медорад. Касе, ки онро ба даст орад, метавонад суроғаи шуморо ғасб кунад, вале паёмҳои шуморо хонда ва худро ба ҷои шумо ҷо зада наметавонад.</li>
+      <li><strong>Профили содиршуда ҳамон қадар бехатар аст, ки пароли он.</strong> Ҳар касе, ки файл ва паролро дорад, метавонад онро хонад ва аз номи шумо амал кунад.</li>
+      <li><strong>Телефони ҳакшуда</strong> метавонад ҳама чизеро, ки барнома нишон дода метавонад, ошкор кунад.</li>
+      <li><strong>Барномае, ки аз даст ба даст дода шудааст,</strong> агар мустақиман аз телефоне, ки ба он бовар доред, наояд, метавонад нусхаи тағйирёфта бошад. Сертификати онро бо сертификати саҳифаи боргирӣ муқоиса кунед.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Бехатар илова кардани тамосҳо</h2>
+      <div>
+    <p>Тамос то он даме ки шумо насанҷидаед, ки паси калидҳо кист, тасдиқнашуда ҳисоб мешавад. Вақте ки бо ҳам ҳастед, кодро мустақиман аз телефони ӯ скан кунед ё рақами амниятро рӯ ба рӯ ё ҳангоми занг муқоиса кунед: касе, ки кодро дар роҳ иваз карда метавонад, шахси паси онро низ иваз карда метавонад.</p>
+    <p>Агар баъдтар коди дорои калидҳои дигарро скан кунед ё касеро илова кунед, ки суроғаи тамоси тасдиқшударо истифода мебарад, барнома шуморо огоҳ мекунад ва тамос боз тасдиқнашуда мешавад.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>Барномаи озод таҳти GPL, версияи 3: <a href="https://github.com/Onion-Search-Engine/onionmessenger">коди манбаъ</a>.<br>Ба Tor Project алоқаманд нест.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">Тамос ва маълумоти ҳуқуқӣ</a> · <a href="privacy.html">Сиёсати махфият</a><br>Ин сомона ягон скрипт иҷро намекунад, cookie намегузорад ва аз ҷои дигар чизе бор намекунад.</p>
+    </div>
+  </footer>
+</body>
+</html>

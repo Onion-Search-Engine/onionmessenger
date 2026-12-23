@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amniga: Double Ratchet iyo ML-KEM-768 | Onion Messenger</title>
+  <meta name="description" content="Waxa Onion Messenger ilaaliso iyo waxa aysan ilaalin: Double Ratchet, X25519 iyo ML-KEM-768 oo u adkaysta kombiyuutarrada quantum, kayd sir-qoran iyo xaddidaadyo la yaqaan.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="Amniga: Double Ratchet iyo ML-KEM-768 | Onion Messenger">
+  <meta property="og:description" content="Waxa Onion Messenger ilaaliso iyo waxa aysan ilaalin: Double Ratchet, X25519 iyo ML-KEM-768 oo u adkaysta kombiyuutarrada quantum, kayd sir-qoran iyo xaddidaadyo la yaqaan.">
+  <link rel="canonical" href="https://onionmessenger.org/so/security.html">
+  <meta property="og:url" content="https://onionmessenger.org/so/security.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/security.html">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/security.html">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/security.html">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/security.html">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/security.html">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/security.html">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/security.html">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/security.html">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/security.html">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/security.html">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/security.html">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/security.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/security.html">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/security.html">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/security.html">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/security.html">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/security.html">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/security.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/security.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/security.html">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/security.html">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/security.html">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/security.html">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/security.html">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/security.html">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/security.html">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/security.html">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/security.html">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/security.html">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/security.html">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/security.html">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/security.html">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/security.html">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/security.html">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/security.html">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/security.html">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/security.html">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/security.html">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/security.html">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/security.html">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/security.html">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/security.html">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/security.html">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/security.html">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/security.html">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/security.html">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/security.html">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/security.html">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/security.html">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/security.html">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/security.html">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/security.html">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/security.html">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/security.html">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/security.html">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/security.html">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/security.html">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/security.html">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/security.html">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/security.html">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/security.html">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/security.html">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/security.html">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/security.html">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/security.html">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/security.html">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/security.html">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/security.html">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/security.html">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/security.html">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/security.html">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/security.html">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/security.html">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/security.html">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/security.html">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/security.html">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/security.html">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/security.html">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/security.html">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/security.html">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">U bood waxa ku jira</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../so/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="Liiska ugu weyn">
+        <a href="index.html">Guudmar</a>
+        <a href="download.html">Soo dejiso</a>
+        <a href="app.html">Barnaamijka</a>
+        <a href="architecture.html">Sida uu u shaqeeyo</a>
+        <a href="security.html" aria-current="page">Amniga</a>
+        <a href="roadmap.html">Qorshaha</a>
+        <a href="contact.html">Xiriir</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="Luqadda"><span aria-hidden="true">🌐</span> Soomaali</summary>
+        <ul>
+            <li><a href="../security.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/security.html" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/security.html" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/security.html" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/security.html" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="../it/security.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/security.html" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/security.html" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/security.html" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/security.html" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/security.html" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/security.html" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/security.html" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/security.html" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/security.html" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/security.html" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/security.html" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/security.html" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/security.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-hk/security.html" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/security.html" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/security.html" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/security.html" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/security.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/security.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/security.html" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/security.html" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/security.html" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/security.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/security.html" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/security.html" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/security.html" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/security.html" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/security.html" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/security.html" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/security.html" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/security.html" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/security.html" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/security.html" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/security.html" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/security.html" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/security.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/security.html" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/security.html" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/security.html" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/security.html" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/security.html" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/security.html" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/security.html" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/security.html" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/security.html" lang="cy" hreflang="cy">Cymraeg</a></li>
+            <li><a href="../ga/security.html" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/security.html" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/security.html" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/security.html" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/security.html" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/security.html" lang="tg" hreflang="tg">Тоҷикӣ</a></li>
+            <li><a href="../mn/security.html" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/security.html" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/security.html" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/security.html" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/security.html" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/security.html" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/security.html" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/security.html" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/security.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/security.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/security.html" lang="lo" hreflang="lo">ລາວ</a></li>
+            <li><a href="../ta/security.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/security.html" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/security.html" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/security.html" lang="bo" hreflang="bo">བོད་ཡིག</a></li>
+            <li><a href="../sw/security.html" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/security.html" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/security.html" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/security.html" lang="so" hreflang="so" aria-current="true">Soomaali</a></li>
+            <li><a href="../ps/security.html" lang="ps" hreflang="ps">پښتو</a></li>
+            <li><a href="../ug/security.html" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <div class="page-head"><h1>Habka amniga</h1>
+    <p class="warning"><strong>Nooc tijaabo ah (beta), aan la hubin.</strong> Qof madax-bannaan weli ma uusan eegin software-kan, oo ay ku jirto sir-qoriddiisa. Ha u isticmaalin meel badbaadadaadu ku xiran tahay qarsoodinimo.</p></div>
+    <section class="split">
+    <h2>Sir-qoridda</h2>
+      <div>
+    <p>Xiriir kasta waxaa gebi ahaantiis lagu sir-qoraa furayaal ku meel gaar ah oo X25519 iyo ML-KEM-768 ah, taas oo qarisa cidda wada hadlaysa shabakadaha aan iyagu sidaas samayn. Gudihiisa, labada qof waxay leeyihiin fadhi u shaqeeya sida Double Ratchet ee Signal ay daabacday, oo eber laga qoray barnaamijkan darteed:</p>
+    <ul>
+      <li><strong>Fariin kastaa waxay leedahay fure AES-256-GCM ah oo u gaar ah.</strong> Furayaasha waxaa laga sameeyaa kii ka horreeyay kadibna waa la tirtiraa, sidaas darteed fadhi la koobiyeeyay ma furo fariimihii hore loo akhriyay.</li>
+      <li><strong>Isbeddel kasta oo jihada ah wuxuu keenaa furayaal cusub.</strong> Qof kasta oo koobiyeeyay fadhi mar kale ayaa laga xiraa hal isweydaarsi kadib.</li>
+      <li><strong>Labada nooc ee fure mar kasta.</strong> Meesha qeexiddu ay isticmaasho X25519, barnaamijkan wuxuu sidoo kale ku daraa ML-KEM-768, si uu ugu adkaysto kombiyuutarrada quantum ee mustaqbalka.</li>
+    </ul>
+    <p>Fadhigu wuxuu ku bilaabmaa furayaal hal mar la isticmaalo oo taleefanka qaatuhu isla markiiba sameeyo, iyo furayaasha muddada dheer ee labada dhinac. Fayl kasta waxaa lagu sir-qoraa fure aan kala sooc lahayn oo u gaar ah, kaas oo fariin dhexdeeda ku socda.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Waxa la ilaaliyo</h2>
+      <div>
+    <ul>
+      <li>Tor ama I2P dhexdooda, qof daawanaya shabakaddaada wuxuu arkaa inaad isticmaasho, laakiin ma arko cidda aad la hadlayso ama waxa aad leedahay.</li>
+      <li>Fariimaha la duubay lama akhrin karo ilaa labada X25519 iyo ML-KEM-768 la jebiyo, xitaa haddii furayaasha muddada dheer ee taleefanka goor dambe la xado.</li>
+      <li>Shisheeye haysta koodkaaga wuxuu diri karaa oo keliya codsi, waxna ma oga ilaa aad aqbasho. Ma iska dhigi karo mid ka mid ah xiriirradaada, maxaa yeelay ma haysto furayaashooda.</li>
+      <li>Faylasha iyo sawirrada ka yimaada xiriirro aadan xaqiijin weligood lama soo dejiyo lamana muujiyo ilaa aad codsato.</li>
+      <li>Furayaasha, xiriirrada, sawirrada, dejinta iyo fariimaha waxaa taleefanka lagu sir-qoraa laba jeer: fure ay haysato Android Keystore, iyo fure xogeed uu eray sir ah oo ikhtiyaari ah ku ilaaliyo Argon2id. Kadib “Hadda xir” ama dib-u-shidid, waxba lama akhrin karo erayga sirta ah la'aantiis.</li>
+      <li>PIN degdeg ah oo ikhtiyaari ah, oo lagu qoro meesha erayga sirta ah, wuxuu hal mar tirtiraa wax walba oo barnaamijka ku jira wuxuuna uga tagaa isagoo u eg mid cusub oo la rakibay. Sidaas oo kale ayay samayn karaan erayo sir ah oo khaldan oo badan oo isku xiga, haddii aad doorato xad.</li>
+      <li>Badhanka argagaxa ee dejinta degdegga ah, iyo barnaamijyada argagaxa sida Ripple, isla markiiba way xiraan oo qufulaan barnaamijka, ama, haddii aad doorato, way qariyaan ama wax walba tirtiraan. Sidaas oo kale ayay samaysaa haddii aadan barnaamijka furin maalmaha aad doorato, kadib marka loo diro fariin aad hore u qortay xiriirro aad dooratay.</li>
+      <li>Bog shakhsiyeed oo dabool ah, oo leh xiriirro u gaar ah, ayaa ku furma eray sir ah oo labaad, xilliga lagugu qasbo inaad furto barnaamijka.</li>
+      <li>Marka loo qariyo sidii xisaabiye, barnaamij qoraallo ama mid cimilada, barnaamijku sidaas ayuu u shaqeeyaa, wuxuuna furmaa oo keliya marka koodka saxda ah la geliyo meesha saxda ah.</li>
+      <li>Kiiboodhka waxaa la weydiistaa inuusan wax ka baran waxa aad barnaamijka ku qorto, si aysan erayadaadu ugu dambayn qaamuuskiisa ama daruuraha (cloud) shirkadda samaysay.</li>
+      <li>Sawir-shaashadeedka iyo muuqaalka hore ee barnaamijyada dhowaan la isticmaalay waa la xannibaa, barnaamijkuna wuxuu shaashadda guriga uga muuqan karaa sidii xisaabiye, barnaamij qoraallo ama mid cimilada.</li>
+      <li>Fariimuhu waxay ka lumi karaan labada taleefan waqti lagu heshiiyay kadib wada-hadal kasta, wada-hadalladana waxaa lagu qarin karaa kood hoostiis. Barnaamijku weligiis ma sheego in kood sax yahay.</li>
+      <li>Barnaamijku wuu digaa marka xiriir uu bilaabo fadhi cusub iyadoo kii hore weli la isticmaalayay, taas oo macnaheedu noqon karo in qof kale haysto furayaashiisa.</li>
+      <li>Goobta, waqtiga, qalabka iyo faahfaahinta kale ee qarsoon waa laga saaraa sawirrada ka hor inta aan la dirin. Haddii taasi fashilanto, sawirka lama diro.</li>
+      <li>Sawirro waxaa lagu qaadi karaa barnaamijka gudihiisa, iyadoon la marin galka sawirrada, wejiyadana waxaa lagu helaa oo lagu daboolaa taleefanka ka hor dirista; wax kasta oo kale gacan ayaa lagu dabooli karaa.</li>
+      <li>Muuqaallada sida taleefannadu u duubaan (MP4, MOV, 3GP) sidoo kale waxay lumiyaan goobta, qalabka iyo taariikhaha, raadadka sida GPS-na waa laga saaraa. Haddii muuqaal aan la nadiifin karin, barnaamijku wuu weydiiyaa ka hor intuusan dirin sida uu yahay.</li>
+      <li>Faylasha la helay weligood iskood ugama furmaan barnaamij kale. Sawirrada oo keliya ayaa la muujiyaa, iyagoo yaryar, wada-hadalka dhexdiisa.</li>
+      <li>Ogeysiisyadu waxay sheegaan oo keliya in fariin timid, haddii aadan dooran inaad muujiso magacyada iyo qoraalka.</li>
+      <li>Bog shakhsiyeed la dhoofiyay waxaa lagu sir-qoraa AES-256-GCM fure laga soo saaray erayga sirta ah ee aad leedahay iyadoo la adeegsanayo Argon2id, taas oo ka dhigaysa qiyaasidda mid gaabis ah.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Waxa aan weli la ilaalin</h2>
+      <div>
+    <ul>
+      <li><strong>Furayaal muddada dheer ah oo la xaday.</strong> Ratchet-ku wuxuu ka soo kabsadaa fadhi la koobiyeeyay, laakiin kan kama soo kabsado: qof kasta oo haysta furayaasha muddada dheer ee taleefan wuxuu bilaabi karaa fadhiyo cusub isagoo adeegsanaya magaca milkiilaha ilaa bogga shakhsiyeed la beddelo. Barnaamijku wuu digaa marka taasi dhacdo iyadoo fadhi hore la isticmaalayay, laakiin ma kala saari karo tuug iyo rakibid cusub.</li>
+      <li><strong>Faahfaahin qarsoon oo ku jirta faylal kale.</strong> Muuqaallada kale, PDF-yada, GIF-yada iyo dukumentiyada sida ay yihiin ayaa loo diraa. Barnaamijku sidaas ayuu sheegaa ka hor dirista.</li>
+      <li><strong>Faylasha aad furto ama kaydiso.</strong> Barnaamijka aad fayl ku furto wuu hayn karaa, nuqulka la kaydiyayna ma aha mid sir-qoran.</li>
+      <li><strong>Codsiyada waa la buuxin karaa.</strong> Qof haysta koodkaaga wuxuu abuuri karaa diraayaal tiro kasta ah oo dhammeyn kara xadadka, taas oo dadka kale ka joojisa inay codsadaan. Dami codsiyada furan oo bixi martiqaadyo haddii taasi dhacdo.</li>
+      <li><strong>Sawirrada ka yimaada xiriirro la xaqiijiyay waa la furaa marka ay yimaadaan.</strong> Cillad ku jirta furaha sawirrada ee Android waxaa adiga kaa dhan u isticmaali kara xiriir. Haddii aad soo dejinta otomaatigga ah u dhigto “Marnaba”, adiga ayaa go'aan ka gaari kara fayl kasta.</li>
+      <li><strong>Magacyada iyo sawirrada waa lagu dayan karaa.</strong> Xiriir wuu beddeli karaa kuwiisa waqti kasta, xitaa kuwa qof kale oo aad taqaan. Raadka farta furaha lama koobiyeyn karo, magaca aad adigu xiriir siisona wuu sii jiraa.</li>
+      <li><strong>Taariikhda fariimahaaga.</strong> Wada-hadalladu taleefanka ayay ku jiraan ilaa aad xiriirka ka saarto, haddii aan fariimaha loo dejin inay lumaan. Inta barnaamijku ka shaqaynayo shaashaddiisa qufulka gadaasheeda, furahiisu wuxuu ku jiraa xusuusta, sidaas darteed qof akhrin kara xusuusta taleefanka wuu akhrin karaa. Kaliya “Hadda xir” ama dib-u-shidid ayaa furaha ka saara.</li>
+      <li><strong>Barnaamij la qariyay ma aha mid aan la arki karin.</strong> Dejinta nidaamku weli waxay ku taxdaa magaciisa dhabta ah, PIN-ka degdegguna waxba kama qabto nuqul hore loo qaaday.</li>
+      <li><strong>Xiriirrada kale waxay muujiyaan wax ka badan Tor.</strong> Wi-Fi iyo Bluetooth waxay dadka ku dhow tusaan in barnaamijka la isticmaalayo. Xiriirrada tooska ahi waxay ciwaankaaga IP tusaan xiriirkaaga iyo hawl-wadeennada shabakadaha. Isticmaal Tor oo keliya haddii taasi khatar kuu tahay.</li>
+      <li><strong>Xaqiijinta diraha uma adkaysto quantum.</strong> Kombiyuutar quantum ah oo mustaqbalka ah ayaa been-abuuri kara fariimo.</li>
+      <li><strong>Joogitaankaaga khadka waa la arki karaa</strong>, qof kasta oo yaqaan ciwaankaaga onion ama I2P.</li>
+      <li><strong>Dhererka iyo waqtiga fariimaha qayb ahaan oo keliya ayaa la qariyaa.</strong> Buuxintu waxay qarisaa dhererka saxda ah, laakiin ma qariso in fariintu dheer tahay ama goorta la diray.</li>
+      <li><strong>Furaha ciwaankaaga Tor waxaa la kaydiyaa iyadoon lagu darin sir-qoriddaas dheeraadka ah</strong>, maxaa yeelay Tor waa inay akhrido. Android waxay ka fogaysaa barnaamijyada kale. Qofkii hela wuu la wareegi karaa ciwaankaaga, laakiin ma akhrin karo fariimahaaga mana iska dhigi karo adiga.</li>
+      <li><strong>Bog shakhsiyeed la dhoofiyay ammaankiisu wuxuu le'eg yahay erayga sirta ah.</strong> Qof kasta oo haysta faylka iyo erayga sirta ah wuu akhrin karaa wuuna kuu dhaqmi karaa sidii adiga.</li>
+      <li><strong>Taleefan la jabsaday</strong> wuxuu muujin karaa wax kasta oo barnaamijku muujin karo.</li>
+      <li><strong>Barnaamij gacan lagu gudbiyay</strong> wuxuu noqon karaa nuqul la beddelay haddii uusan si toos ah uga imaan taleefan aad aaminsan tahay. Isbarbardhig shahaadadiisa iyo midda bogga soo dejinta ku taal.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Ku darista xiriirrada si ammaan ah</h2>
+      <div>
+    <p>Xiriir waxaa loo tixgeliyaa mid aan la xaqiijin ilaa aad hubiso cidda ka dambaysa furayaasha. Koodka si toos ah uga iskaan garee taleefankiisa marka aad wada joogtaan, ama isbarbardhiga lambarka badbaadada fool ka fool ama wicitaan: qof beddeli kara kood inta uu jidka ku jiro wuxuu beddeli karaa qofka ka dambeeya.</p>
+    <p>Haddii aad goor dambe iskaan gareyso kood leh furayaal kale, ama aad ku darto qof isticmaala ciwaanka xiriir la xaqiijiyay, barnaamijku wuu kaa digayaa, xiriirkuna mar kale wuxuu noqdaa mid aan la xaqiijin.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>Software xor ah oo hoos yimaada GPL, nooca 3: <a href="https://github.com/Onion-Search-Engine/onionmessenger">koodka isha</a>.<br>Xiriir lama laha Tor Project.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">Xiriir iyo macluumaad sharci</a> · <a href="privacy.html">Siyaasadda asturnaanta</a><br>Bogga internetkan ma socodsiiyo wax script ah, ma dhigo cookies, waxna kama soo raro meel kale.</p>
+    </div>
+  </footer>
+</body>
+</html>

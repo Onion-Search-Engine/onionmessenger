@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onion Messenger：透過 Tor 的私密點對點通訊軟體</title>
+  <meta name="description" content="一款適用於 Android 的私密通訊軟體，沒有伺服器、帳號或手機號碼。加密的訊息和檔案透過 Tor、I2P 或 Bluetooth 從手機直接傳到手機。">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="Onion Messenger：透過 Tor 的私密點對點通訊軟體">
+  <meta property="og:description" content="一款適用於 Android 的私密通訊軟體，沒有伺服器、帳號或手機號碼。加密的訊息和檔案透過 Tor、I2P 或 Bluetooth 從手機直接傳到手機。">
+  <link rel="canonical" href="https://onionmessenger.org/zh-tw/">
+  <meta property="og:url" content="https://onionmessenger.org/zh-tw/">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到主要內容</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../zh-tw/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="主選單">
+        <a href="index.html" aria-current="page">總覽</a>
+        <a href="download.html">下載</a>
+        <a href="app.html">應用程式</a>
+        <a href="architecture.html">運作方式</a>
+        <a href="security.html">安全性</a>
+        <a href="roadmap.html">發展藍圖</a>
+        <a href="contact.html">聯絡我們</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="語言"><span aria-hidden="true">🌐</span> 繁體中文</summary>
+        <ul>
+            <li><a href="../" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="../it/" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁體中文</a></li>
+            <li><a href="../zh-hk/" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/" lang="cy" hreflang="cy">Cymraeg</a></li>
+            <li><a href="../ga/" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/" lang="tg" hreflang="tg">Тоҷикӣ</a></li>
+            <li><a href="../mn/" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/" lang="lo" hreflang="lo">ລາວ</a></li>
+            <li><a href="../ta/" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/" lang="bo" hreflang="bo">བོད་ཡིག</a></li>
+            <li><a href="../sw/" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/" lang="so" hreflang="so">Soomaali</a></li>
+            <li><a href="../ps/" lang="ps" hreflang="ps">پښتو</a></li>
+            <li><a href="../ug/" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>私密訊息，從手機直達手機</h1>
+          <p>Onion Messenger 是一款適用於 Android 的點對點通訊軟體。文字、圖片和檔案透過 Tor 直接傳給對方。中間沒有伺服器，不需要手機號碼，也不需要帳號。</p>
+          <p class="actions"><a class="button" href="download.html">取得測試版</a> <a class="button" href="https://play.google.com/store/apps/details?id=com.onionmessenger.app">在 Google Play 上取得</a> <a class="quiet" href="app.html">看看這個應用程式</a> <a class="quiet" href="security.html">它如何保護您</a></p>
+        </div>
+        <svg class="rings" viewBox="0 0 640 640" role="img" aria-labelledby="rings-title">
+          <title id="rings-title">一則訊息被三層包覆：網路、加密連線和 Double Ratchet</title>
+          <defs>
+            <path id="r1" d="M56,320 A264,264 0 0 1 584,320"/>
+            <path id="r2" d="M121,320 A199,199 0 0 1 519,320"/>
+            <path id="r3" d="M186,320 A134,134 0 0 1 454,320"/>
+          </defs>
+          <circle class="ring1" cx="320" cy="320" r="304"/>
+          <circle class="ring2" cx="320" cy="320" r="238"/>
+          <circle class="ring3" cx="320" cy="320" r="173"/>
+          <circle class="core" cx="320" cy="320" r="112"/>
+          <text><textPath href="#r1" startOffset="50%">Tor、I2P、Wi-Fi 或 Bluetooth</textPath></text>
+          <text><textPath href="#r2" startOffset="50%">X25519 + ML-KEM-768</textPath></text>
+          <text><textPath href="#r3" startOffset="50%">Double Ratchet</textPath></text>
+          <image href="../logo.webp" x="216" y="212" width="208" height="208"/>
+        </svg>
+      </div>
+    </section>
+    <div class="band"><p class="warning"><strong>實驗性測試版，未經稽核。</strong>沒有人獨立審查過這個軟體，包括它的加密。如果您的安全取決於保密，請不要使用它。</p></div>
+
+    <section class="wide intro">
+      <div>
+        <h2>和其他通訊軟體一樣，只是少了中間人</h2>
+        <p class="lead">大多數應用程式會把您的訊息交給某家公司的伺服器。在這裡，兩支手機會找到彼此並直接交談。如果您的聯絡人不在線上，訊息會在您的手機上等待，等對方回來後再送出。</p>
+        <p>這個應用程式是自由軟體，<a href="https://github.com/Onion-Search-Engine/onionmessenger">原始碼放在 GitHub 上</a>。它提供十一種語言：英文、德文、法文、西班牙文、葡萄牙文、俄文、中文、韓文、日文、阿拉伯文和波斯文。這些翻譯仍需要以該語言為母語的人審閱。</p>
+      </div>
+      <div class="phones">
+        <img src="../screenshots/chats.webp" alt="Onion Messenger 的聊天列表，透過 Tor 連線" width="540" height="1200" loading="lazy">
+        <img src="../screenshots/chat.webp" alt="一段對話，包含訊息、一份文件和一張圖片" width="540" height="1200" loading="lazy">
+        <img src="../screenshots/connections.webp" alt="連線設定：Tor、I2P、直接 IP、Bluetooth 和 Wi-Fi" width="540" height="1200" loading="lazy">
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>它能做什麼</h2>
+      <dl class="features">
+        <div><dt>隱藏您的所在位置</dt><dd>透過 Tor 連線時，雙方都不會知道對方的 IP 位址。在 Tor 被封鎖的地方，橋接器可以幫忙，I2P 則提供另一條途徑。</dd></div>
+        <div><dt>沒有網路也能用</dt><dd>連上同一個 Wi-Fi 網路的手機，或透過 Bluetooth 相距幾公尺以內的手機，可以直接交談。</dd></div>
+        <div><dt>同時使用兩種加密方法</dt><dd>X25519 和後量子的 ML-KEM-768 一起運作。攻擊者必須兩者都破解，才能讀取訊息。</dd></div>
+        <div><dt>不斷更換金鑰</dt><dd>Double Ratchet 讓每則訊息都有自己的金鑰，所以一把被複製的金鑰打不開對話的其他部分。</dd></div>
+        <div><dt>傳送任何類型的檔案</dt><dd>最大 100 MB，經過加密，連線中斷後可以續傳。圖片中的地點和其他隱藏資訊會先被移除。</dd></div>
+        <div><dt>語音和視訊通話</dt><dd>直接連到對方的手機，也可以透過 Tor。您可以改變自己的聲音，拍攝時臉部會被遮住。</dd></div>
+        <div><dt>讓您確認對方是誰</dt><dd>您用 QR 碼新增聯絡人，QR 碼中包含對方金鑰的指紋。兩支手機上相同的安全號碼，可以確認中間沒有其他人。</dd></div>
+        <div><dt>把陌生人擋在門外</dt><dd>新的人必須送出請求，在您接受之前什麼都不會知道。如果您願意，可以只讓您邀請的人進來，也可以永久封鎖任何人。</dd></div>
+        <div><dt>您的個人檔案屬於您</dt><dd>把它匯出成加密檔案，重新安裝後或在新手機上繼續使用，聯絡人和位址都不變。</dd></div>
+        <div><dt>依您的要求直接連線</dt><dd>直接連線比較快，但會透露您的 IP 位址。在您逐一為聯絡人允許之前，它們都是關閉的。</dd></div>
+        <div><dt>可以手手相傳</dt><dd>在本網站被封鎖的地方，朋友的手機可以用 Quick Share 或 Bluetooth 把應用程式傳給您，不需要網路。</dd></div>
+        <div><dt>保持低調</dt><dd>通知只會說有新訊息，除非您選擇顯示名字和內容。</dd></div>
+      </dl>
+    </section>
+
+    <section class="steps-band">
+      <div class="wide">
+        <h2>三個步驟送出第一則訊息</h2>
+        <ol class="steps">
+          <li><strong>選擇一個名字。</strong>應用程式會在手機上產生您的金鑰和您自己的 onion 位址。</li>
+          <li><strong>分享您的代碼。</strong>對方掃描後，您接受對方的請求。在那之前，沒有人能傳訊息給您。</li>
+          <li><strong>開始寫吧。</strong>應用程式會挑選一種可用的連線方式，加密訊息並送達。</li>
+        </ol>
+        <p><a href="architecture.html">詳細了解一則訊息的旅程</a></p>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>常見問題</h2>
+      <div class="faq">
+        <details open><summary>兩支手機都必須在線上嗎？</summary><p>是的，而且要同時在線上，因為沒有伺服器保存訊息。透過 Tor 連線可能需要幾秒到幾分鐘。應用程式會在背景保持連線，這會消耗一些電力。</p></details>
+        <details><summary>為什麼螢幕關閉時訊息會延遲？</summary><p>您的手機可能為了省電而讓應用程式進入休眠。開啟「設定」中的「在背景執行」，允許應用程式保持執行。在 Samsung 手機上，還要在電池設定的背景使用限制中，把它加入永不休眠的應用程式。</p></details>
+        <details><summary>我需要為 Tor 或 I2P 另外安裝應用程式嗎？</summary><p>不需要。兩者都已內建。在 Tor 被封鎖的地方，請在設定中選擇自動橋接器：應用程式會詢問 Tor Project 哪些橋接器在您所在的國家可用，並在 Tor 無法連線時於聊天列表上告訴您。您也可以選擇 obfs4 或 Snowflake，或輸入您自己的橋接器。</p></details>
+        <details><summary>我可以下載嗎？</summary><p>可以，它是適用於 Android 8.0 以上版本的實驗性測試版。<a href="download.html">下載頁面</a>說明了如何安裝，<a href="roadmap.html">發展藍圖</a>列出了還缺少的功能。這個應用程式是以 GNU General Public License 第 3 版發布的自由軟體。</p></details>
+        <details><summary>如果保密攸關重大，我可以依賴它嗎？</summary><p>不行。到目前為止，還沒有獨立的人審查過它。<a href="security.html">安全性頁面</a>說明了哪些受到保護、哪些沒有。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>以 GPL 第 3 版發布的自由軟體：<a href="https://github.com/Onion-Search-Engine/onionmessenger">原始碼</a>。<br>與 Tor Project 沒有關聯。</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">聯絡與法律資訊</a> · <a href="privacy.html">隱私權政策</a><br>本網站不執行任何指令碼、不設定 Cookie，也不從其他地方載入任何內容。</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>امنیت: Double Ratchet له ML-KEM-768 سره | Onion Messenger</title>
+  <meta name="description" content="Onion Messenger څه ساتي او څه نه: Double Ratchet، X25519 له پوسټ‌کوانټم ML-KEM-768 سره، کوډ شوې زېرمه او پېژندل شوې پولې.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="امنیت: Double Ratchet له ML-KEM-768 سره | Onion Messenger">
+  <meta property="og:description" content="Onion Messenger څه ساتي او څه نه: Double Ratchet، X25519 له پوسټ‌کوانټم ML-KEM-768 سره، کوډ شوې زېرمه او پېژندل شوې پولې.">
+  <link rel="canonical" href="https://onionmessenger.org/ps/security.html">
+  <meta property="og:url" content="https://onionmessenger.org/ps/security.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/security.html">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/security.html">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/security.html">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/security.html">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/security.html">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/security.html">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/security.html">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/security.html">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/security.html">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/security.html">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/security.html">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/security.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/security.html">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/security.html">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/security.html">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/security.html">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/security.html">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/security.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/security.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/security.html">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/security.html">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/security.html">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/security.html">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/security.html">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/security.html">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/security.html">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/security.html">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/security.html">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/security.html">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/security.html">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/security.html">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/security.html">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/security.html">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/security.html">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/security.html">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/security.html">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/security.html">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/security.html">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/security.html">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/security.html">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/security.html">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/security.html">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/security.html">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/security.html">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/security.html">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/security.html">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/security.html">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/security.html">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/security.html">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/security.html">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/security.html">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/security.html">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/security.html">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/security.html">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/security.html">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/security.html">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/security.html">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/security.html">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/security.html">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/security.html">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/security.html">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/security.html">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/security.html">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/security.html">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/security.html">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/security.html">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/security.html">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/security.html">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/security.html">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/security.html">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/security.html">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/security.html">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/security.html">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/security.html">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/security.html">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/security.html">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/security.html">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/security.html">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/security.html">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/security.html">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">منځپانګې ته ورشئ</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../ps/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="اصلي">
+        <a href="index.html">لنډیز</a>
+        <a href="download.html">ښکته کول</a>
+        <a href="app.html">اپ</a>
+        <a href="architecture.html">څنګه کار کوي</a>
+        <a href="security.html" aria-current="page">امنیت</a>
+        <a href="roadmap.html">د کار نقشه</a>
+        <a href="contact.html">اړیکه</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="ژبه"><span aria-hidden="true">🌐</span> پښتو</summary>
+        <ul>
+            <li><a href="../security.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/security.html" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/security.html" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/security.html" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/security.html" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="../it/security.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/security.html" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/security.html" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/security.html" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/security.html" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/security.html" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/security.html" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/security.html" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/security.html" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/security.html" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/security.html" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/security.html" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/security.html" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/security.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-hk/security.html" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/security.html" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/security.html" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/security.html" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/security.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/security.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/security.html" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/security.html" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/security.html" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/security.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/security.html" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/security.html" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/security.html" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/security.html" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/security.html" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/security.html" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/security.html" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/security.html" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/security.html" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/security.html" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/security.html" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/security.html" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/security.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/security.html" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/security.html" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/security.html" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/security.html" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/security.html" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/security.html" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/security.html" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/security.html" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/security.html" lang="cy" hreflang="cy">Cymraeg</a></li>
+            <li><a href="../ga/security.html" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/security.html" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/security.html" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/security.html" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/security.html" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/security.html" lang="tg" hreflang="tg">Тоҷикӣ</a></li>
+            <li><a href="../mn/security.html" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/security.html" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/security.html" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/security.html" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/security.html" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/security.html" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/security.html" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/security.html" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/security.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/security.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/security.html" lang="lo" hreflang="lo">ລາວ</a></li>
+            <li><a href="../ta/security.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/security.html" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/security.html" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/security.html" lang="bo" hreflang="bo">བོད་ཡིག</a></li>
+            <li><a href="../sw/security.html" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/security.html" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/security.html" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/security.html" lang="so" hreflang="so">Soomaali</a></li>
+            <li><a href="../ps/security.html" lang="ps" hreflang="ps" aria-current="true">پښتو</a></li>
+            <li><a href="../ug/security.html" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <div class="page-head"><h1>د امنیت ماډل</h1>
+    <p class="warning"><strong>ازمېښتي بیټا، نه دی ارزول شوی.</strong> هېچا دا سافټویر، د هغه د کوډ کولو په ګډون، په خپلواکه توګه نه دی کتلی. که ستاسو خوندیتوب په پټ ساتلو پورې تړلی وي، مه یې کاروئ.</p></div>
+    <section class="split">
+    <h2>کوډ کول</h2>
+      <div>
+    <p>هره نښلونه په بشپړه توګه د X25519 او ML-KEM-768 په لنډمهاله کیلیو کوډ کېږي، چې په هغو شبکو کې چې پخپله دا کار نه کوي پټوي چې څوک خبرې کوي. د هغې دننه، دوه کسان یوه ناسته لري چې د Signal د خپاره شوي Double Ratchet په څېر کار کوي، او د دې اپ لپاره له سره لیکل شوې:</p>
+    <ul>
+      <li><strong>هر پیغام خپله AES-256-GCM کیلي لري.</strong> کیلي له مخکنۍ نه جوړېږي او بیا پاکېږي، نو یوه کاپي شوې ناسته هغه پیغامونه نه پرانیزي چې مخکې لوستل شوي.</li>
+      <li><strong>د لوري هر بدلون نوې کیلي راوړي.</strong> هر چا چې ناسته کاپي کړې وي، له یوې تبادلې وروسته بیا بهر پاتې کېږي.</li>
+      <li><strong>هر ځل دواړه ډوله کیلي.</strong> چېرې چې مشخصات X25519 کاروي، دا اپ ML-KEM-768 هم ورګډوي، ترڅو د راتلونکو کوانټم کمپیوټرونو پر وړاندې ټینګ پاتې شي.</li>
+    </ul>
+    <p>ناسته په یو ځل کارېدونکو کیلیو پیلېږي چې د ترلاسه کوونکي تلیفون یې همدا شېبه جوړوي، د دواړو خواوو له اوږدمهاله کیلیو سره یوځای. هر فایل په خپله تصادفي کیلي کوډ کېږي، چې د یوه پیغام دننه لېږدول کېږي.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>څه ساتل کېږي</h2>
+      <div>
+    <ul>
+      <li>د Tor یا I2P له لارې، هغه څوک چې ستاسو شبکه څاري ګوري چې تاسو یې کاروئ، خو دا نه چې له چا سره خبرې کوئ یا څه وایاست.</li>
+      <li>ثبت شوي پیغامونه د نه لوستلو وړ پاتې کېږي مګر دا چې X25519 او ML-KEM-768 دواړه مات شي، حتی که د تلیفون اوږدمهاله کیلي وروسته غلا شي.</li>
+      <li>یو ناپېژاندی چې ستاسو کوډ لري یوازې غوښتنه لېږلای شي، او تر هغه هېڅ نه پوهېږي چې تاسو یې ونه منئ. هغه نه شي کولای ځان ستاسو د یوې اړیکې په توګه وښيي، ځکه چې د هغوی کیلي نه لري.</li>
+      <li>د هغو اړیکو فایلونه او انځورونه چې تاسو نه دي تایید کړي هېڅکله نه ښکته کېږي او نه ښودل کېږي، مګر دا چې تاسو یې وغواړئ.</li>
+      <li>کیلي، اړیکې، انځورونه، امستنې او پیغامونه په تلیفون کې دوه ځله کوډ کېږي: د هغې کیلي لاندې چې Android Keystore یې ساتي، او د یوې ډېټا کیلي لاندې چې یو اختیاري د اپ پټنوم یې په Argon2id ساتي. له «اوس قفل کړئ» یا بیا پیلولو وروسته، پرته له پټنومه هېڅ نه لوستل کېږي.</li>
+      <li>یو اختیاري بېړني PIN، چې د پټنوم پر ځای ولیکل شي، په اپ کې هر څه سمدستي پاکوي او داسې یې پرېږدي لکه نوی نصب شوی. که تاسو حد وټاکئ، پرله‌پسې ډېر غلط پټنومونه هم همدا کار کوي.</li>
+      <li>په چټکو امستنو کې د بېړني حالت یوه ټایل، او د Ripple په څېر بېړني اپونه، اپ سمدستي تړي او قفلوي، یا، که تاسو وغواړئ، پټ یې کوي یا هر څه پاکوي. د هغو ورځو لپاره د اپ نه پرانیستل چې تاسو یې ټاکئ هم همدا کار کوي، وروسته له دې چې یو پیغام چې مخکې مو لیکلی ټاکل شویو اړیکو ته ولېږل شي.</li>
+      <li>یو پوښښي پروفایل، له خپلو اړیکو سره، په دویم پټنوم پرانیستل کېږي، د هغه وخت لپاره چې تاسو مجبور کړل شئ اپ پرانیزئ.</li>
+      <li>کله چې د حساب ماشین، یادښتونو یا هوا د اپ په بڼه پټ شي، اپ په رښتیا هم همدا کار کوي، او یوازې په سم ځای کې د سم کوډ په لیکلو پرانیستل کېږي.</li>
+      <li>له کیبورډ نه غوښتل کېږي چې له هغه څه زده کړه ونه کړي چې تاسو په اپ کې لیکئ، ترڅو ستاسو کلمې د هغه په قاموس یا د جوړوونکي په کلاوډ کې ونه رسېږي.</li>
+      <li>سکرین شاټونه او په وروستیو اپونو کې مخکتنه بند دي، او اپ کولای شي په کور پرده کې د حساب ماشین، یادښتونو یا هوا د اپ په بڼه ښکاره شي.</li>
+      <li>پیغامونه کولای شي د هرې خبرې اترې لپاره له موافق شوي وخت وروسته له دواړو تلیفونونو ورک شي، او خبرې اترې د یوه کوډ لاندې پټېدای شي. اپ هېڅکله نه وايي چې یو کوډ سم دی که نه.</li>
+      <li>اپ خبرداری ورکوي کله چې یوه اړیکه نوې ناسته پیل کړي په داسې حال کې چې زړه لا په کار وه، چې کېدای شي مانا یې دا وي چې بل څوک د هغه کیلي لري.</li>
+      <li>ځای، وخت، وسیله او نور پټ جزییات د لېږلو مخکې له انځورونو لرې کېږي. که دا پاتې راشي، انځور نه لېږل کېږي.</li>
+      <li>انځورونه په اپ کې اخیستل کېدای شي، پرته له دې چې ګالرۍ ته لاړ شي، او مخونه د لېږلو مخکې په تلیفون کې موندل کېږي او پټېږي؛ هر بل شی په لاس پټېدای شي.</li>
+      <li>هغه ویډیوګانې چې تلیفونونه یې ثبتوي (MP4، MOV، 3GP) هم ځای، وسیله او نېټې له لاسه ورکوي، او د GPS په څېر لیکې لرې کېږي. که یوه ویډیو پاکه نه شي، اپ د لېږلو مخکې پوښتنه کوي چې همداسې یې ولېږي.</li>
+      <li>ترلاسه شوي فایلونه هېڅکله پخپله په بل اپ کې نه پرانیستل کېږي. یوازې انځورونه، کوچني، په خبرو اترو کې ښودل کېږي.</li>
+      <li>خبرتیاوې یوازې وايي چې یو پیغام راغلی، مګر دا چې تاسو د نومونو او متن ښودل وټاکئ.</li>
+      <li>یو صادر شوی پروفایل په AES-256-GCM د داسې کیلي لاندې کوډ کېږي چې ستاسو له پټنومه په Argon2id اخیستل شوې، چې اټکل کول ورو کوي.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>څه لا نه دي ساتل شوي</h2>
+      <div>
+    <ul>
+      <li><strong>غلا شوې اوږدمهاله کیلي.</strong> Ratchet له کاپي شوې ناستې نه رغېږي، نه له دې نه: هر څوک چې د یوه تلیفون اوږدمهاله کیلي ولري کولای شي د هغه د خاوند په نوم نوې ناستې پیل کړي تر هغه چې پروفایل بدل شي. اپ خبرداری ورکوي کله چې دا پېښ شي په داسې حال کې چې زړه ناسته په کار وه، خو غل له نوي نصب نه نه شي جلا کولای.</li>
+      <li><strong>په نورو فایلونو کې پټ جزییات.</strong> نورې ویډیوګانې، PDF، GIF او اسناد همداسې لېږل کېږي. اپ د لېږلو مخکې دا وايي.</li>
+      <li><strong>هغه فایلونه چې پرانیزئ یا یې ساتئ.</strong> هغه اپ چې فایل پرې پرانیزئ کولای شي هغه وساتي، او ساتل شوې کاپي کوډ شوې نه ده.</li>
+      <li><strong>غوښتنې ډېرېدای شي.</strong> هغه څوک چې ستاسو کوډ لري کولای شي هر شمېر لېږونکي جوړ کړي او حدونه ډک کړي، چې نور له غوښتنې منع کوي. که دا پېښ شي، پرانیستې غوښتنې بندې کړئ او بلنې ورکړئ.</li>
+      <li><strong>د تایید شویو اړیکو انځورونه د رسېدو پر مهال ډیکوډ کېږي.</strong> د Android د انځور په ډیکوډر کې یوه نیمګړتیا ښايي د یوې اړیکې له خوا ستاسو پر ضد وکارول شي. د اتوماتو ښکته کولو «هېڅکله» ته ټاکل تاسو ته اجازه درکوي چې د هر فایل لپاره پرېکړه وکړئ.</li>
+      <li><strong>نومونه او انځورونه تقلید کېدای شي.</strong> یوه اړیکه کولای شي هر وخت خپل بدل کړي، حتی د بل چا هغو ته چې تاسو یې پېژنئ. د کیلي ګوتې نښه نه شي کاپي کېدای، او هغه نوم چې تاسو پخپله یوې اړیکې ته ورکوئ پاتې کېږي.</li>
+      <li><strong>ستاسو د پیغامونو تاریخچه.</strong> خبرې اترې تر هغه په تلیفون کې پاتې کېږي چې تاسو اړیکه لرې کړئ، مګر دا چې پیغامونه د ورکېدو لپاره ټاکل شوي وي. کله چې اپ د خپلې قفل پردې شاته چلېږي، د هغه کیلي په حافظه کې وي، نو هغه څوک چې د تلیفون حافظه لوستلای شي هغه لوستلای شي. یوازې «اوس قفل کړئ» یا بیا پیلول کیلي لرې کوي.</li>
+      <li><strong>پټ شوی اپ نه لیدونکی نه دی.</strong> د سیسټم امستنې لا هم هغه په خپل رښتیني نوم ښيي، او بېړني PIN د هغې کاپي پر وړاندې هېڅ نه کوي چې مخکې اخیستل شوې.</li>
+      <li><strong>نورې نښلونې له Tor نه ډېر څه ښکاره کوي.</strong> Wi-Fi او Bluetooth نږدې خلکو ته ښيي چې اپ کارول کېږي. مستقیمې نښلونې ستاسو IP پته ستاسو اړیکې او د شبکې چلوونکو ته ښيي. که دا ستاسو لپاره خطر وي، یوازې Tor وکاروئ.</li>
+      <li><strong>د لېږونکي تصدیق پوسټ‌کوانټم نه دی.</strong> یو راتلونکی کوانټم کمپیوټر کولای شي پیغامونه جعل کړي.</li>
+      <li><strong>ستاسو آنلاین حالت ښکاري</strong> هر هغه چا ته چې ستاسو onion یا I2P پته پېژني.</li>
+      <li><strong>د پیغام اوږدوالی او وخت یوازې تر یوه حده پټ دي.</strong> ډکوونه دقیق اوږدوالی پټوي، خو دا نه چې یو پیغام اوږد دی یا کله لېږل شوی.</li>
+      <li><strong>ستاسو د Tor پتې کیلي له هغه اضافي کوډ کولو پرته ساتل کېږي</strong>، ځکه چې Tor باید هغه ولولي. Android یې له نورو اپونو لرې ساتي. هر څوک چې ترلاسه یې کړي کولای شي ستاسو پته ونیسي، خو نه شي کولای ستاسو پیغامونه ولولي یا ځان ستاسو په توګه وښيي.</li>
+      <li><strong>یو صادر شوی پروفایل یوازې د خپل پټنوم په اندازه خوندي دی.</strong> هر څوک چې فایل او پټنوم ولري کولای شي هغه ولولي او ستاسو په توګه عمل وکړي.</li>
+      <li><strong>یو ککړ شوی تلیفون</strong> کولای شي هر هغه څه ښکاره کړي چې اپ یې ښودلای شي.</li>
+      <li><strong>یو اپ چې له لاسه لاس ته ورکړل شوی</strong> کېدای شي بدل شوې کاپي وي که مستقیم له داسې تلیفونه نه وي راغلی چې باور پرې لرئ. د هغه سند د ښکته کولو په پاڼه کې له سند سره پرتله کړئ.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>په خوندي ډول د اړیکو ورزیاتول</h2>
+      <div>
+    <p>یوه اړیکه تر هغه ناتایید شوې ګڼل کېږي چې تاسو نه وي کتلي چې د کیلیو شاته څوک دی. کله چې یوځای یاست کوډ مستقیم د هغه له تلیفونه سکن کړئ، یا د خوندیتوب شمېره مخامخ یا په یوه اړیکه کې پرتله کړئ: هغه څوک چې کولای شي یو کوډ په لاره کې بدل کړي، کولای شي د هغه شاته کس هم بدل کړي.</p>
+    <p>که وروسته داسې کوډ سکن کړئ چې نورې کیلي لري، یا داسې څوک ورزیات کړئ چې د یوې تایید شوې اړیکې پته کاروي، اپ تاسو ته خبرداری درکوي او اړیکه بیا ناتایید شوې کېږي.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>د GPL، نسخه 3، لاندې وړیا سافټویر: <a href="https://github.com/Onion-Search-Engine/onionmessenger">سرچینه کوډ</a>.<br>له Tor Project سره تړاو نه لري.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">اړیکه او حقوقي معلومات</a> · <a href="privacy.html">د محرمیت تګلاره</a><br>دا سایټ هېڅ سکرېپټ نه چلوي، کوکي نه ږدي او له بل ځایه هېڅ نه راوړي.</p>
+    </div>
+  </footer>
+</body>
+</html>

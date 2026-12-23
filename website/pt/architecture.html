@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como funcionam as mensagens ponto a ponto pelo Tor | Onion Messenger</title>
+  <meta name="description" content="Como o Onion Messenger entrega mensagens e arquivos entre dois celulares sem servidor, pelo Tor, I2P, Wi-Fi, Bluetooth ou IP direto.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="Como funcionam as mensagens ponto a ponto pelo Tor | Onion Messenger">
+  <meta property="og:description" content="Como o Onion Messenger entrega mensagens e arquivos entre dois celulares sem servidor, pelo Tor, I2P, Wi-Fi, Bluetooth ou IP direto.">
+  <link rel="canonical" href="https://onionmessenger.org/pt/architecture.html">
+  <meta property="og:url" content="https://onionmessenger.org/pt/architecture.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/architecture.html">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/architecture.html">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/architecture.html">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/architecture.html">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/architecture.html">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/architecture.html">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/architecture.html">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/architecture.html">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/architecture.html">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/architecture.html">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/architecture.html">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/architecture.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/architecture.html">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/architecture.html">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/architecture.html">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/architecture.html">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/architecture.html">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/architecture.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/architecture.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/architecture.html">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/architecture.html">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/architecture.html">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/architecture.html">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/architecture.html">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/architecture.html">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/architecture.html">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/architecture.html">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/architecture.html">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/architecture.html">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/architecture.html">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/architecture.html">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/architecture.html">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/architecture.html">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/architecture.html">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/architecture.html">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/architecture.html">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/architecture.html">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/architecture.html">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/architecture.html">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/architecture.html">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/architecture.html">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/architecture.html">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/architecture.html">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/architecture.html">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/architecture.html">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/architecture.html">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/architecture.html">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/architecture.html">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/architecture.html">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/architecture.html">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/architecture.html">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/architecture.html">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/architecture.html">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/architecture.html">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/architecture.html">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/architecture.html">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/architecture.html">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/architecture.html">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/architecture.html">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/architecture.html">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/architecture.html">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/architecture.html">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/architecture.html">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/architecture.html">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/architecture.html">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/architecture.html">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/architecture.html">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/architecture.html">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/architecture.html">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/architecture.html">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/architecture.html">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/architecture.html">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/architecture.html">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/architecture.html">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/architecture.html">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/architecture.html">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/architecture.html">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/architecture.html">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/architecture.html">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/architecture.html">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Pular para o conteúdo</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../pt/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="Principal">
+        <a href="index.html">Visão geral</a>
+        <a href="download.html">Baixar</a>
+        <a href="app.html">O app</a>
+        <a href="architecture.html" aria-current="page">Como funciona</a>
+        <a href="security.html">Segurança</a>
+        <a href="roadmap.html">Planos</a>
+        <a href="contact.html">Contato</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="Idioma"><span aria-hidden="true">🌐</span> Português</summary>
+        <ul>
+            <li><a href="../architecture.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/architecture.html" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/architecture.html" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/architecture.html" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/architecture.html" lang="pt" hreflang="pt" aria-current="true">Português</a></li>
+            <li><a href="../it/architecture.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/architecture.html" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/architecture.html" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/architecture.html" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/architecture.html" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/architecture.html" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/architecture.html" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/architecture.html" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/architecture.html" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/architecture.html" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/architecture.html" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/architecture.html" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/architecture.html" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/architecture.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/architecture.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-hk/architecture.html" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/architecture.html" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/architecture.html" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/architecture.html" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/architecture.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/architecture.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/architecture.html" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/architecture.html" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/architecture.html" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/architecture.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/architecture.html" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/architecture.html" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/architecture.html" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/architecture.html" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/architecture.html" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/architecture.html" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/architecture.html" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/architecture.html" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/architecture.html" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/architecture.html" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/architecture.html" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/architecture.html" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/architecture.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/architecture.html" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/architecture.html" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/architecture.html" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/architecture.html" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/architecture.html" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/architecture.html" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/architecture.html" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/architecture.html" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/architecture.html" lang="cy" hreflang="cy">Cymraeg</a></li>
+            <li><a href="../ga/architecture.html" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/architecture.html" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/architecture.html" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/architecture.html" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/architecture.html" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/architecture.html" lang="tg" hreflang="tg">Тоҷикӣ</a></li>
+            <li><a href="../mn/architecture.html" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/architecture.html" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/architecture.html" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/architecture.html" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/architecture.html" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/architecture.html" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/architecture.html" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/architecture.html" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/architecture.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/architecture.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/architecture.html" lang="lo" hreflang="lo">ລາວ</a></li>
+            <li><a href="../ta/architecture.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/architecture.html" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/architecture.html" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/architecture.html" lang="bo" hreflang="bo">བོད་ཡིག</a></li>
+            <li><a href="../sw/architecture.html" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/architecture.html" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/architecture.html" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/architecture.html" lang="so" hreflang="so">Soomaali</a></li>
+            <li><a href="../ps/architecture.html" lang="ps" hreflang="ps">پښتو</a></li>
+            <li><a href="../ug/architecture.html" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <div class="page-head"><h1>Como funciona</h1>
+    <p class="lead">O app é construído em camadas. Só a mais baixa conhece a rede, então outras redes podem ser adicionadas sem mudar a criptografia, os contatos ou a interface.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Camada</th><th>O que faz</th></tr></thead>
+      <tbody>
+        <tr><td>Interface</td><td>Perfil, contatos, códigos QR e conversa</td></tr>
+        <tr><td>Mensageiro</td><td>Coloca na fila, criptografa, envia, tenta de novo, recebe e armazena mensagens e arquivos</td></tr>
+        <tr><td>Criptografia</td><td>Chaves de identidade, conexões criptografadas e uma sessão Double Ratchet com cada contato</td></tr>
+        <tr><td>Transporte</td><td>Move bytes entre dois aparelhos: Tor, I2P, Wi-Fi, Bluetooth ou IP direto</td></tr>
+      </tbody>
+    </table></div></div>
+    <section class="split">
+    <h2>Conexões</h2>
+      <div>
+    <p>No início só o Tor está ativado. Quando várias conexões alcançam um contato, o app as tenta nesta ordem.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Conexão</th><th>Onde funciona</th><th>O que os outros podem ver</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>Na mesma rede, mesmo sem internet</td><td>Os outros na rede veem que você usa o app</td></tr>
+        <tr><td>Bluetooth</td><td>A poucos metros, no Android 10 ou mais recente</td><td>Pessoas por perto veem que alguém usa o app</td></tr>
+        <tr><td>IP direto</td><td>Se pelo menos um dos lados puder ser alcançado pela internet</td><td>O seu contato e as redes no meio do caminho veem os dois endereços IP</td></tr>
+        <tr><td>Tor</td><td>Em qualquer lugar com internet</td><td>A sua rede vê que você usa o Tor</td></tr>
+        <tr><td>I2P</td><td>Em qualquer lugar com internet</td><td>A sua rede e os roteadores I2P a que você se conecta veem que você usa o I2P</td></tr>
+      </tbody>
+    </table></div>
+    <p>Onde o Tor está bloqueado, o app pode usar pontes. Com as pontes automáticas, ele pergunta ao serviço Moat do Tor Project, como faz o Tor Browser, quais pontes funcionam no seu país: obfs4, Snowflake, WebTunnel ou meek. O pedido é disfarçado como uma visita a um site em uma rede de distribuição de conteúdo, e vai criptografado até o Tor Project. Se um tipo de ponte não se conectar em alguns minutos, o app tenta o próximo. As pontes obfs4 e Snowflake integradas e as suas próprias linhas de ponte também funcionam. Se nenhuma ponte responder, ele espera, e nunca se conecta ao Tor sem uma.</p>
+    <p>O I2P não precisa de outro app: o roteador dele roda dentro deste. Ele não publica o seu endereço IP no diretório do I2P, e não transporta tráfego de outras pessoas.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Códigos de contato</h2>
+      <div>
+    <p>Um código de contato contém um nome, uma lista de endereços com o seu tipo, como <code>tor:….onion</code>, e uma impressão digital SHA-256 das duas chaves públicas. Só a chave ML-KEM já passa de um kilobyte, o que daria um código QR difícil de usar, então as chaves são baixadas no primeiro contato e conferidas com a impressão digital antes do uso.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Pedidos de contato</h2>
+      <div>
+    <p>Quem adiciona o seu código envia a você um pedido com o nome, os endereços, as chaves e, se quiser, uma mensagem curta. Ele é criptografado para você e prova que as chaves são de quem o enviou. O seu celular confirma que ele chegou, e dá a mesma resposta seja o pedido guardado, ignorado ou bloqueado.</p>
+    <p>Um mesmo remetente pode pedir três vezes por dia, e todos juntos dez vezes por hora, com no máximo trinta esperando. Um convite é um código com um token aleatório que passa por esses limites uma vez, em até 24 horas. Você pode desativar os pedidos sem convite.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Enviando uma mensagem</h2>
+      <div>
+    <ol>
+      <li>A mensagem é salva em uma fila criptografada no celular do remetente.</li>
+      <li>O app se conecta ao destinatário pela primeira conexão que funcionar, e criptografa essa conexão com chaves temporárias.</li>
+      <li>No primeiro contato, o app baixa as chaves públicas do destinatário e confere a impressão digital delas. O destinatário prova que tem as chaves privadas correspondentes antes que o remetente diga quem é.</li>
+      <li>A mensagem é criptografada com a próxima chave da sessão entre os dois e enviada. Se ainda não houver sessão, ou se um dos lados a tiver perdido, uma nova começa aqui.</li>
+      <li>O app do destinatário a descriptografa, armazena e confirma. Só então ela sai da fila.</li>
+    </ol>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Enviando um arquivo</h2>
+      <div>
+    <p>O celular do remetente faz uma cópia criptografada com uma chave aleatória, e a oferece em uma mensagem que contém a chave, o nome e o tamanho. Depois, o app do destinatário busca o arquivo em blocos de 64 KiB e confere cada um. Se a conexão cair, ele continua pelo próximo bloco que falta. As mensagens de texto são entregues entre os blocos.</p>
+    <p>Arquivos acima de um tamanho que você escolhe, e todos os arquivos de contatos não verificados, só são buscados quando você pede. Os dois celulares armazenam os arquivos criptografados, e abrir um o descriptografa aos poucos, sem gravá-lo no disco.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Quando algo muda ou falha</h2>
+      <div>
+    <p>Quando os seus próprios endereços ou a sua foto mudam, os seus contatos são avisados da mesma forma. O seu endereço IP só vai para os contatos que você permitir.</p>
+    <p>Se alguma etapa falhar, o app tenta de novo, primeiro depois de alguns segundos e depois a cada dez minutos. Mensagens de pessoas que você não aceitou são recusadas.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>Software livre sob a GPL, versão 3: <a href="https://github.com/Onion-Search-Engine/onionmessenger">código-fonte</a>.<br>Sem vínculo com o Tor Project.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">Contato e informações legais</a> · <a href="privacy.html">Política de privacidade</a><br>Este site não executa scripts, não define cookies e não carrega nada de outros lugares.</p>
+    </div>
+  </footer>
+</body>
+</html>

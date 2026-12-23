@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ຄວາມປອດໄພ: Double Ratchet ກັບ ML-KEM-768 | Onion Messenger</title>
+  <meta name="description" content="ສິ່ງທີ່ Onion Messenger ປ້ອງກັນ ແລະ ສິ່ງທີ່ມັນບໍ່ປ້ອງກັນ: Double Ratchet, X25519 ກັບ ML-KEM-768 ແບບ post-quantum, ການເກັບຮັກສາທີ່ເຂົ້າລະຫັດ ແລະ ຂໍ້ຈຳກັດທີ່ຮູ້ຈັກ">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="ຄວາມປອດໄພ: Double Ratchet ກັບ ML-KEM-768 | Onion Messenger">
+  <meta property="og:description" content="ສິ່ງທີ່ Onion Messenger ປ້ອງກັນ ແລະ ສິ່ງທີ່ມັນບໍ່ປ້ອງກັນ: Double Ratchet, X25519 ກັບ ML-KEM-768 ແບບ post-quantum, ການເກັບຮັກສາທີ່ເຂົ້າລະຫັດ ແລະ ຂໍ້ຈຳກັດທີ່ຮູ້ຈັກ">
+  <link rel="canonical" href="https://onionmessenger.org/lo/security.html">
+  <meta property="og:url" content="https://onionmessenger.org/lo/security.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/security.html">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/security.html">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/security.html">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/security.html">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/security.html">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/security.html">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/security.html">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/security.html">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/security.html">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/security.html">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/security.html">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/security.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/security.html">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/security.html">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/security.html">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/security.html">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/security.html">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/security.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/security.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/security.html">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/security.html">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/security.html">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/security.html">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/security.html">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/security.html">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/security.html">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/security.html">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/security.html">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/security.html">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/security.html">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/security.html">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/security.html">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/security.html">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/security.html">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/security.html">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/security.html">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/security.html">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/security.html">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/security.html">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/security.html">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/security.html">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/security.html">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/security.html">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/security.html">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/security.html">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/security.html">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/security.html">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/security.html">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/security.html">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/security.html">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/security.html">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/security.html">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/security.html">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/security.html">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/security.html">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/security.html">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/security.html">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/security.html">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/security.html">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/security.html">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/security.html">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/security.html">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/security.html">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/security.html">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/security.html">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/security.html">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/security.html">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/security.html">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/security.html">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/security.html">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/security.html">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/security.html">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/security.html">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/security.html">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/security.html">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/security.html">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/security.html">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/security.html">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/security.html">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/security.html">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">ຂ້າມໄປຫາເນື້ອຫາ</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../lo/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="ຫຼັກ">
+        <a href="index.html">ພາບລວມ</a>
+        <a href="download.html">ດາວໂຫຼດ</a>
+        <a href="app.html">ແອັບ</a>
+        <a href="architecture.html">ມັນເຮັດວຽກແນວໃດ</a>
+        <a href="security.html" aria-current="page">ຄວາມປອດໄພ</a>
+        <a href="roadmap.html">ແຜນງານ</a>
+        <a href="contact.html">ຕິດຕໍ່</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="ພາສາ"><span aria-hidden="true">🌐</span> ລາວ</summary>
+        <ul>
+            <li><a href="../security.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/security.html" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/security.html" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/security.html" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/security.html" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="../it/security.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/security.html" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/security.html" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/security.html" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/security.html" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/security.html" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/security.html" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/security.html" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/security.html" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/security.html" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/security.html" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/security.html" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/security.html" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/security.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-hk/security.html" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/security.html" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/security.html" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/security.html" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/security.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/security.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/security.html" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/security.html" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/security.html" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/security.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/security.html" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/security.html" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/security.html" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/security.html" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/security.html" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/security.html" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/security.html" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/security.html" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/security.html" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/security.html" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/security.html" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/security.html" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/security.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/security.html" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/security.html" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/security.html" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/security.html" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/security.html" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/security.html" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/security.html" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/security.html" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/security.html" lang="cy" hreflang="cy">Cymraeg</a></li>
+            <li><a href="../ga/security.html" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/security.html" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/security.html" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/security.html" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/security.html" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/security.html" lang="tg" hreflang="tg">Тоҷикӣ</a></li>
+            <li><a href="../mn/security.html" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/security.html" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/security.html" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/security.html" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/security.html" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/security.html" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/security.html" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/security.html" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/security.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/security.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/security.html" lang="lo" hreflang="lo" aria-current="true">ລາວ</a></li>
+            <li><a href="../ta/security.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/security.html" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/security.html" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/security.html" lang="bo" hreflang="bo">བོད་ཡིག</a></li>
+            <li><a href="../sw/security.html" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/security.html" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/security.html" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/security.html" lang="so" hreflang="so">Soomaali</a></li>
+            <li><a href="../ps/security.html" lang="ps" hreflang="ps">پښتو</a></li>
+            <li><a href="../ug/security.html" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <div class="page-head"><h1>ແບບຈຳລອງຄວາມປອດໄພ</h1>
+    <p class="warning"><strong>ລຸ້ນ beta ທົດລອງ, ຍັງບໍ່ໄດ້ຮັບການກວດສອບ</strong> ຍັງບໍ່ມີໃຜກວດສອບຊອບແວນີ້ຢ່າງເປັນອິດສະຫຼະ ລວມທັງການເຂົ້າລະຫັດຂອງມັນ ຢ່າໃຊ້ມັນໃນບ່ອນທີ່ຄວາມປອດໄພຂອງທ່ານຂຶ້ນກັບການຮັກສາຄວາມລັບ</p></div>
+    <section class="split">
+    <h2>ການເຂົ້າລະຫັດ</h2>
+      <div>
+    <p>ທຸກການເຊື່ອມຕໍ່ຖືກເຂົ້າລະຫັດທັງໝົດດ້ວຍກະແຈ X25519 ແລະ ML-KEM-768 ຊົ່ວຄາວ, ເຊິ່ງເຊື່ອງວ່າໃຜກຳລັງລົມກັນ ໃນເຄືອຂ່າຍທີ່ບໍ່ໄດ້ເຮັດແບບນັ້ນເອງ ພາຍໃນນັ້ນ, ທັງສອງຄົນມີເຊດຊັນທີ່ເຮັດວຽກຄືກັບ Double Ratchet ທີ່ Signal ເຜີຍແຜ່, ຂຽນຂຶ້ນໃໝ່ທັງໝົດສຳລັບແອັບນີ້:</p>
+    <ul>
+      <li><strong>ແຕ່ລະຂໍ້ຄວາມມີກະແຈ AES-256-GCM ຂອງຕົນເອງ</strong> ກະແຈຖືກສ້າງຈາກກະແຈກ່ອນໜ້າ ແລ້ວຖືກລຶບ, ດັ່ງນັ້ນເຊດຊັນທີ່ຖືກສຳເນົາຈຶ່ງບໍ່ສາມາດເປີດຂໍ້ຄວາມທີ່ອ່ານກ່ອນໜ້ານີ້ໄດ້</li>
+      <li><strong>ທຸກຄັ້ງທີ່ປ່ຽນທິດທາງຈະມີກະແຈໃໝ່</strong> ໃຜກໍຕາມທີ່ສຳເນົາເຊດຊັນຈະຖືກລັອກອອກອີກຄັ້ງຫຼັງຈາກການແລກປ່ຽນໜຶ່ງຮອບ</li>
+      <li><strong>ກະແຈທັງສອງປະເພດທຸກຄັ້ງ</strong> ໃນບ່ອນທີ່ຂໍ້ກຳນົດໃຊ້ X25519, ແອັບນີ້ປະສົມ ML-KEM-768 ເຂົ້າໄປນຳ, ເພື່ອຕ້ານທານກັບຄອມພິວເຕີຄວອນຕຳໃນອະນາຄົດ</li>
+    </ul>
+    <p>ເຊດຊັນເລີ່ມຕົ້ນດ້ວຍກະແຈໃຊ້ຄັ້ງດຽວທີ່ໂທລະສັບຂອງຜູ້ຮັບສ້າງຂຶ້ນທັນທີ, ພ້ອມກັບກະແຈໄລຍະຍາວຂອງທັງສອງຝ່າຍ ແຕ່ລະໄຟລ໌ຖືກເຂົ້າລະຫັດດ້ວຍກະແຈສຸ່ມຂອງມັນເອງ, ເຊິ່ງເດີນທາງຢູ່ພາຍໃນຂໍ້ຄວາມ</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>ສິ່ງທີ່ຖືກປ້ອງກັນ</h2>
+      <div>
+    <ul>
+      <li>ຜ່ານ Tor ຫຼື I2P, ຄົນທີ່ເຝົ້າເບິ່ງເຄືອຂ່າຍຂອງທ່ານເຫັນວ່າທ່ານໃຊ້ມັນ, ແຕ່ບໍ່ເຫັນວ່າທ່ານລົມກັບໃຜ ຫຼື ທ່ານເວົ້າຫຍັງ</li>
+      <li>ຂໍ້ຄວາມທີ່ຖືກບັນທຶກໄວ້ຍັງອ່ານບໍ່ໄດ້ ເວັ້ນເສຍແຕ່ທັງ X25519 ແລະ ML-KEM-768 ຖືກທຳລາຍ, ເຖິງແມ່ນວ່າກະແຈໄລຍະຍາວຂອງໂທລະສັບຈະຖືກລັກໃນພາຍຫຼັງ</li>
+      <li>ຄົນແປກໜ້າທີ່ມີລະຫັດຂອງທ່ານສາມາດສົ່ງໄດ້ພຽງຄຳຂໍ, ແລະ ບໍ່ຮູ້ຫຍັງເລີຍຈົນກວ່າທ່ານຈະຍອມຮັບ ເຂົາເຈົ້າບໍ່ສາມາດປອມເປັນຜູ້ຕິດຕໍ່ຂອງທ່ານໄດ້, ເພາະບໍ່ມີກະແຈຂອງຜູ້ຕິດຕໍ່ເຫຼົ່ານັ້ນ</li>
+      <li>ໄຟລ໌ ແລະ ຮູບພາບຈາກຜູ້ຕິດຕໍ່ທີ່ທ່ານຍັງບໍ່ໄດ້ຢືນຢັນຈະບໍ່ຖືກດາວໂຫຼດ ຫຼື ສະແດງ ເວັ້ນເສຍແຕ່ທ່ານຂໍ</li>
+      <li>ກະແຈ, ຜູ້ຕິດຕໍ່, ຮູບພາບ, ການຕັ້ງຄ່າ ແລະ ຂໍ້ຄວາມຖືກເຂົ້າລະຫັດສອງຊັ້ນໃນໂທລະສັບ: ພາຍໃຕ້ກະແຈທີ່ Android Keystore ຖືໄວ້, ແລະ ພາຍໃຕ້ກະແຈຂໍ້ມູນທີ່ລະຫັດຜ່ານແອັບແບບບໍ່ບັງຄັບປ້ອງກັນດ້ວຍ Argon2id ຫຼັງຈາກ “ລັອກດຽວນີ້” ຫຼື ການເປີດເຄື່ອງໃໝ່, ບໍ່ມີຫຍັງອ່ານໄດ້ໂດຍບໍ່ມີລະຫັດຜ່ານ</li>
+      <li>PIN ສຸກເສີນແບບບໍ່ບັງຄັບ, ທີ່ພິມແທນລະຫັດຜ່ານ, ຈະລຶບທຸກຢ່າງໃນແອັບທັນທີ ແລະ ເຮັດໃຫ້ມັນເບິ່ງຄືກັບຫາກໍຕິດຕັ້ງໃໝ່ ການໃສ່ລະຫັດຜ່ານຜິດຫຼາຍເທື່ອຕິດຕໍ່ກັນກໍເຮັດໄດ້ຄືກັນ, ຖ້າທ່ານເລືອກຂີດຈຳກັດ</li>
+      <li>ປຸ່ມສຸກເສີນ (panic tile) ໃນການຕັ້ງຄ່າດ່ວນ, ແລະ ແອັບສຸກເສີນເຊັ່ນ Ripple, ຈະປິດ ແລະ ລັອກແອັບທັນທີ, ຫຼື, ຖ້າທ່ານເລືອກ, ປອມຕົວມັນ ຫຼື ລຶບທຸກຢ່າງ ການບໍ່ເປີດແອັບຕາມຈຳນວນມື້ທີ່ທ່ານເລືອກກໍເຮັດໄດ້ຄືກັນ, ຫຼັງຈາກສົ່ງຂໍ້ຄວາມທີ່ທ່ານຂຽນໄວ້ລ່ວງໜ້າໄປຫາຜູ້ຕິດຕໍ່ທີ່ເລືອກໄວ້</li>
+      <li>ໂປຣໄຟລ໌ອຳພາງ, ທີ່ມີຜູ້ຕິດຕໍ່ຂອງຕົນເອງ, ເປີດດ້ວຍລະຫັດຜ່ານທີສອງ, ສຳລັບເວລາທີ່ທ່ານຖືກບັງຄັບໃຫ້ເປີດແອັບ</li>
+      <li>ເມື່ອປອມເປັນເຄື່ອງຄິດເລກ, ບັນທຶກ ຫຼື ແອັບສະພາບອາກາດ, ແອັບຈະເຮັດວຽກເປັນແອັບນັ້ນແທ້, ແລະ ເປີດສະເພາະເມື່ອພິມລະຫັດທີ່ຖືກຕ້ອງໃນບ່ອນທີ່ຖືກຕ້ອງເທົ່ານັ້ນ</li>
+      <li>ແປ້ນພິມຖືກຂໍບໍ່ໃຫ້ຮຽນຮູ້ຈາກສິ່ງທີ່ທ່ານພິມໃນແອັບ, ເພື່ອບໍ່ໃຫ້ຄຳສັບຂອງທ່ານໄປຢູ່ໃນວັດຈະນານຸກົມຂອງມັນ ຫຼື ຄລາວຂອງຜູ້ຜະລິດມັນ</li>
+      <li>ພາບໜ້າຈໍ ແລະ ຕົວຢ່າງໃນແອັບລ່າສຸດຖືກບລັອກ, ແລະ ແອັບສາມາດປາກົດໃນໜ້າຫຼັກເປັນເຄື່ອງຄິດເລກ, ບັນທຶກ ຫຼື ແອັບສະພາບອາກາດ</li>
+      <li>ຂໍ້ຄວາມສາມາດຫາຍໄປຈາກໂທລະສັບທັງສອງເຄື່ອງຫຼັງຈາກເວລາທີ່ຕົກລົງກັນສຳລັບແຕ່ລະແຊັດ, ແລະ ແຊັດສາມາດເຊື່ອງໄວ້ພາຍໃຕ້ລະຫັດ ແອັບບໍ່ເຄີຍບອກວ່າລະຫັດຖືກຫຼືບໍ່</li>
+      <li>ແອັບຈະເຕືອນເມື່ອຜູ້ຕິດຕໍ່ເລີ່ມເຊດຊັນໃໝ່ ໃນຂະນະທີ່ເຊດຊັນເກົ່າຍັງໃຊ້ຢູ່, ເຊິ່ງອາດໝາຍຄວາມວ່າມີຄົນອື່ນມີກະແຈຂອງເຂົາເຈົ້າ</li>
+      <li>ສະຖານທີ່, ເວລາ, ອຸປະກອນ ແລະ ລາຍລະອຽດອື່ນທີ່ເຊື່ອງໄວ້ຖືກລຶບອອກຈາກຮູບພາບກ່ອນສົ່ງ ຖ້າເຮັດບໍ່ສຳເລັດ, ຮູບພາບຈະບໍ່ຖືກສົ່ງ</li>
+      <li>ຮູບພາບສາມາດຖ່າຍໃນແອັບ, ໂດຍບໍ່ຜ່ານຄັງຮູບ, ແລະ ໃບໜ້າຖືກຊອກຫາ ແລະ ປິດບັງໃນໂທລະສັບກ່ອນສົ່ງ; ສິ່ງອື່ນສາມາດປິດບັງດ້ວຍມື</li>
+      <li>ວິດີໂອຕາມທີ່ໂທລະສັບບັນທຶກ (MP4, MOV, 3GP) ກໍສູນເສຍສະຖານທີ່, ອຸປະກອນ ແລະ ວັນທີເຊັ່ນກັນ, ແລະ ແທຣັກເຊັ່ນ GPS ຖືກລຶບອອກ ຖ້າວິດີໂອບໍ່ສາມາດເຮັດຄວາມສະອາດໄດ້, ແອັບຈະຖາມກ່ອນສົ່ງມັນຕາມສະພາບເດີມ</li>
+      <li>ໄຟລ໌ທີ່ໄດ້ຮັບຈະບໍ່ຖືກເປີດໃນແອັບອື່ນເອງ ມີພຽງຮູບພາບທີ່ຖືກສະແດງ, ຂະໜາດນ້ອຍ, ໃນແຊັດ</li>
+      <li>ການແຈ້ງເຕືອນບອກພຽງແຕ່ວ່າມີຂໍ້ຄວາມມາຮອດ, ເວັ້ນເສຍແຕ່ທ່ານເລືອກໃຫ້ສະແດງຊື່ ແລະ ຂໍ້ຄວາມ</li>
+      <li>ໂປຣໄຟລ໌ທີ່ສົ່ງອອກຖືກເຂົ້າລະຫັດດ້ວຍ AES-256-GCM ພາຍໃຕ້ກະແຈທີ່ໄດ້ມາຈາກລະຫັດຜ່ານຂອງທ່ານດ້ວຍ Argon2id, ເຊິ່ງເຮັດໃຫ້ການເດົາຊ້າລົງ</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>ສິ່ງທີ່ຍັງບໍ່ໄດ້ຖືກປ້ອງກັນ</h2>
+      <div>
+    <ul>
+      <li><strong>ກະແຈໄລຍະຍາວທີ່ຖືກລັກ</strong> ratchet ຟື້ນຕົວຈາກເຊດຊັນທີ່ຖືກສຳເນົາໄດ້, ແຕ່ບໍ່ແມ່ນຈາກກໍລະນີນີ້: ໃຜກໍຕາມທີ່ມີກະແຈໄລຍະຍາວຂອງໂທລະສັບສາມາດເລີ່ມເຊດຊັນໃໝ່ໃນນາມຂອງເຈົ້າຂອງໄດ້ ຈົນກວ່າໂປຣໄຟລ໌ຈະຖືກແທນທີ່ ແອັບຈະເຕືອນເມື່ອສິ່ງນັ້ນເກີດຂຶ້ນໃນຂະນະທີ່ເຊດຊັນເກົ່າຍັງໃຊ້ຢູ່, ແຕ່ບໍ່ສາມາດແຍກໂຈນອອກຈາກການຕິດຕັ້ງໃໝ່ໄດ້</li>
+      <li><strong>ລາຍລະອຽດທີ່ເຊື່ອງໄວ້ໃນໄຟລ໌ອື່ນ</strong> ວິດີໂອອື່ນ, PDF, GIF ແລະ ເອກະສານຖືກສົ່ງຕາມສະພາບເດີມ ແອັບຈະບອກແບບນັ້ນກ່ອນສົ່ງ</li>
+      <li><strong>ໄຟລ໌ທີ່ທ່ານເປີດ ຫຼື ບັນທຶກ</strong> ແອັບທີ່ທ່ານໃຊ້ເປີດໄຟລ໌ສາມາດເກັບມັນໄວ້ໄດ້, ແລະ ສຳເນົາທີ່ບັນທຶກໄວ້ບໍ່ໄດ້ຖືກເຂົ້າລະຫັດ</li>
+      <li><strong>ຄຳຂໍສາມາດຖືກສົ່ງມາຖ້ວມ</strong> ຄົນທີ່ມີລະຫັດຂອງທ່ານສາມາດສ້າງຜູ້ສົ່ງຈັກຄົນກໍໄດ້ ແລະ ໃຊ້ຂີດຈຳກັດໝົດ, ເຊິ່ງເຮັດໃຫ້ຄົນອື່ນຂໍບໍ່ໄດ້ ໃຫ້ປິດຄຳຂໍແບບເປີດ ແລະ ແຈກຄຳເຊີນແທນ ຖ້າສິ່ງນັ້ນເກີດຂຶ້ນ</li>
+      <li><strong>ຮູບພາບຈາກຜູ້ຕິດຕໍ່ທີ່ຢືນຢັນແລ້ວຖືກຖອດລະຫັດຮູບທັນທີທີ່ມາຮອດ</strong> ຂໍ້ບົກພ່ອງໃນຕົວຖອດລະຫັດຮູບພາບຂອງ Android ອາດຖືກຜູ້ຕິດຕໍ່ໃຊ້ເພື່ອທຳຮ້າຍທ່ານ ການຕັ້ງການດາວໂຫຼດອັດຕະໂນມັດເປັນ “ບໍ່ເຄີຍ” ຈະໃຫ້ທ່ານຕັດສິນໃຈສຳລັບແຕ່ລະໄຟລ໌</li>
+      <li><strong>ຊື່ ແລະ ຮູບພາບສາມາດຖືກປອມແປງ</strong> ຜູ້ຕິດຕໍ່ສາມາດປ່ຽນຊື່ ແລະ ຮູບຂອງຕົນໄດ້ທຸກເວລາ, ເຖິງແມ່ນປ່ຽນເປັນຂອງຄົນອື່ນທີ່ທ່ານຮູ້ຈັກ ລາຍນິ້ວມືກະແຈບໍ່ສາມາດສຳເນົາໄດ້, ແລະ ຊື່ທີ່ທ່ານຕັ້ງໃຫ້ຜູ້ຕິດຕໍ່ເອງຈະບໍ່ປ່ຽນ</li>
+      <li><strong>ປະຫວັດຂໍ້ຄວາມຂອງທ່ານ</strong> ການສົນທະນາຢູ່ໃນໂທລະສັບຈົນກວ່າທ່ານຈະລຶບຜູ້ຕິດຕໍ່, ເວັ້ນເສຍແຕ່ຂໍ້ຄວາມຖືກຕັ້ງໃຫ້ຫາຍໄປ ໃນຂະນະທີ່ແອັບແລ່ນຢູ່ຫຼັງໜ້າຈໍລັອກຂອງມັນ, ກະແຈຂອງມັນຢູ່ໃນໜ່ວຍຄວາມຈຳ, ດັ່ງນັ້ນຄົນທີ່ສາມາດອ່ານໜ່ວຍຄວາມຈຳຂອງໂທລະສັບກໍສາມາດອ່ານມັນໄດ້ ມີພຽງ “ລັອກດຽວນີ້” ຫຼື ການເປີດເຄື່ອງໃໝ່ທີ່ລຶບກະແຈອອກ</li>
+      <li><strong>ແອັບທີ່ປອມຕົວບໍ່ໄດ້ເບິ່ງບໍ່ເຫັນ</strong> ການຕັ້ງຄ່າລະບົບຍັງສະແດງມັນພາຍໃຕ້ຊື່ແທ້ຂອງມັນ, ແລະ PIN ສຸກເສີນບໍ່ສາມາດເຮັດຫຍັງກັບສຳເນົາທີ່ຖືກເອົາໄປກ່ອນແລ້ວ</li>
+      <li><strong>ການເຊື່ອມຕໍ່ອື່ນເປີດເຜີຍຫຼາຍກວ່າ Tor</strong> Wi-Fi ແລະ Bluetooth ສະແດງໃຫ້ຄົນທີ່ຢູ່ໃກ້ເຫັນວ່າແອັບກຳລັງຖືກໃຊ້ ການເຊື່ອມຕໍ່ໂດຍກົງສະແດງທີ່ຢູ່ IP ຂອງທ່ານໃຫ້ຜູ້ຕິດຕໍ່ ແລະ ຜູ້ໃຫ້ບໍລິການເຄືອຂ່າຍເຫັນ ໃຫ້ໃຊ້ພຽງ Tor ຖ້າສິ່ງນັ້ນເປັນຄວາມສ່ຽງສຳລັບທ່ານ</li>
+      <li><strong>ການຢືນຢັນຕົວຕົນຂອງຜູ້ສົ່ງບໍ່ແມ່ນແບບ post-quantum</strong> ຄອມພິວເຕີຄວອນຕຳໃນອະນາຄົດອາດປອມແປງຂໍ້ຄວາມໄດ້</li>
+      <li><strong>ສະຖານະອອນລາຍຂອງທ່ານສາມາດເຫັນໄດ້</strong> ໂດຍໃຜກໍຕາມທີ່ຮູ້ທີ່ຢູ່ onion ຫຼື I2P ຂອງທ່ານ</li>
+      <li><strong>ຄວາມຍາວ ແລະ ເວລາຂອງຂໍ້ຄວາມຖືກເຊື່ອງໄວ້ພຽງບາງສ່ວນ</strong> ການເພີ່ມຂໍ້ມູນ (padding) ເຊື່ອງຄວາມຍາວທີ່ແນ່ນອນ, ແຕ່ບໍ່ເຊື່ອງວ່າຂໍ້ຄວາມຍາວຫຼືບໍ່ ຫຼື ຖືກສົ່ງເມື່ອໃດ</li>
+      <li><strong>ກະແຈຂອງທີ່ຢູ່ Tor ຂອງທ່ານຖືກເກັບໄວ້ໂດຍບໍ່ມີການເຂົ້າລະຫັດເພີ່ມເຕີມນັ້ນ</strong>, ເພາະວ່າ Tor ຕ້ອງອ່ານມັນ Android ຮັກສາມັນໃຫ້ຫ່າງຈາກແອັບອື່ນ ໃຜທີ່ໄດ້ມັນໄປສາມາດຍຶດທີ່ຢູ່ຂອງທ່ານໄດ້, ແຕ່ບໍ່ສາມາດອ່ານຂໍ້ຄວາມຂອງທ່ານ ຫຼື ປອມເປັນທ່ານໄດ້</li>
+      <li><strong>ໂປຣໄຟລ໌ທີ່ສົ່ງອອກປອດໄພພຽງເທົ່າກັບລະຫັດຜ່ານຂອງມັນ</strong> ໃຜກໍຕາມທີ່ມີໄຟລ໌ ແລະ ລະຫັດຜ່ານສາມາດອ່ານມັນ ແລະ ເຮັດຕົວເປັນທ່ານໄດ້</li>
+      <li><strong>ໂທລະສັບທີ່ຖືກເຈາະລະບົບ</strong> ສາມາດເປີດເຜີຍທຸກຢ່າງທີ່ແອັບສາມາດສະແດງໄດ້</li>
+      <li><strong>ແອັບທີ່ສົ່ງຕໍ່ດ້ວຍມື</strong> ອາດເປັນສຳເນົາທີ່ຖືກດັດແປງ ຖ້າມັນບໍ່ໄດ້ມາຈາກໂທລະສັບທີ່ທ່ານໄວ້ໃຈໂດຍກົງ ໃຫ້ປຽບທຽບໃບຢັ້ງຢືນຂອງມັນກັບອັນທີ່ຢູ່ໃນໜ້າດາວໂຫຼດ</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>ການເພີ່ມຜູ້ຕິດຕໍ່ຢ່າງປອດໄພ</h2>
+      <div>
+    <p>ຜູ້ຕິດຕໍ່ຖືວ່າຍັງບໍ່ໄດ້ຢືນຢັນ ຈົນກວ່າທ່ານຈະກວດສອບແລ້ວວ່າໃຜຢູ່ເບື້ອງຫຼັງກະແຈ ສະແກນລະຫັດໂດຍກົງຈາກໂທລະສັບຂອງເຂົາເຈົ້າເມື່ອທ່ານຢູ່ນຳກັນ, ຫຼື ປຽບທຽບໝາຍເລກຄວາມປອດໄພດ້ວຍຕົນເອງ ຫຼື ທາງໂທລະສັບ: ຄົນທີ່ສາມາດແທນທີ່ລະຫັດລະຫວ່າງທາງ ກໍສາມາດແທນທີ່ຄົນທີ່ຢູ່ເບື້ອງຫຼັງມັນໄດ້</p>
+    <p>ຖ້າພາຍຫຼັງທ່ານສະແກນລະຫັດທີ່ມີກະແຈອື່ນ, ຫຼື ເພີ່ມຄົນທີ່ໃຊ້ທີ່ຢູ່ຂອງຜູ້ຕິດຕໍ່ທີ່ຢືນຢັນແລ້ວ, ແອັບຈະເຕືອນທ່ານ ແລະ ຜູ້ຕິດຕໍ່ນັ້ນຈະກັບເປັນຍັງບໍ່ໄດ້ຢືນຢັນອີກຄັ້ງ</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>ຊອບແວເສລີພາຍໃຕ້ GPL ລຸ້ນ 3: <a href="https://github.com/Onion-Search-Engine/onionmessenger">ລະຫັດຕົ້ນສະບັບ</a><br>ບໍ່ມີສ່ວນກ່ຽວຂ້ອງກັບ Tor Project</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">ຕິດຕໍ່ ແລະ ຂໍ້ມູນທາງກົດໝາຍ</a> · <a href="privacy.html">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</a><br>ເວັບໄຊນີ້ບໍ່ແລ່ນສະຄຣິບ, ບໍ່ຕັ້ງຄຸກກີ້ ແລະ ບໍ່ໂຫຼດຫຍັງຈາກບ່ອນອື່ນ</p>
+    </div>
+  </footer>
+</body>
+</html>

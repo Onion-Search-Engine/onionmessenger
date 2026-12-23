@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>བདེ་འཇགས། ML-KEM-768 དང་བཅས་པའི་ Double Ratchet | Onion Messenger</title>
+  <meta name="description" content="Onion Messenger གྱིས་གང་ལ་སྲུང་སྐྱོབ་བྱེད་པ་དང་མི་བྱེད་པ། Double Ratchet, post-quantum ML-KEM-768 དང་བཅས་པའི་ X25519, གསང་སྡོམ་བྱས་པའི་ཉར་ཚགས། ཤེས་ཟིན་པའི་ཚད་བཀག">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="བདེ་འཇགས། ML-KEM-768 དང་བཅས་པའི་ Double Ratchet | Onion Messenger">
+  <meta property="og:description" content="Onion Messenger གྱིས་གང་ལ་སྲུང་སྐྱོབ་བྱེད་པ་དང་མི་བྱེད་པ། Double Ratchet, post-quantum ML-KEM-768 དང་བཅས་པའི་ X25519, གསང་སྡོམ་བྱས་པའི་ཉར་ཚགས། ཤེས་ཟིན་པའི་ཚད་བཀག">
+  <link rel="canonical" href="https://onionmessenger.org/bo/security.html">
+  <meta property="og:url" content="https://onionmessenger.org/bo/security.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/security.html">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/security.html">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/security.html">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/security.html">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/security.html">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/security.html">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/security.html">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/security.html">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/security.html">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/security.html">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/security.html">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/security.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/security.html">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/security.html">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/security.html">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/security.html">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/security.html">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/security.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/security.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/security.html">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/security.html">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/security.html">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/security.html">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/security.html">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/security.html">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/security.html">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/security.html">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/security.html">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/security.html">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/security.html">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/security.html">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/security.html">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/security.html">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/security.html">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/security.html">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/security.html">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/security.html">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/security.html">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/security.html">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/security.html">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/security.html">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/security.html">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/security.html">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/security.html">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/security.html">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/security.html">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/security.html">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/security.html">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/security.html">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/security.html">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/security.html">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/security.html">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/security.html">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/security.html">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/security.html">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/security.html">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/security.html">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/security.html">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/security.html">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/security.html">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/security.html">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/security.html">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/security.html">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/security.html">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/security.html">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/security.html">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/security.html">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/security.html">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/security.html">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/security.html">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/security.html">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/security.html">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/security.html">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/security.html">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/security.html">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/security.html">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/security.html">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/security.html">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/security.html">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/security.html">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">ནང་དོན་ལ་མཆོང་།</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../bo/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="གཙོ་བོ།">
+        <a href="index.html">སྤྱི་ཁྱབ།</a>
+        <a href="download.html">ཕབ་ལེན།</a>
+        <a href="app.html">མཉེན་ཆས།</a>
+        <a href="architecture.html">ལས་ཀ་བྱེད་སྟངས།</a>
+        <a href="security.html" aria-current="page">བདེ་འཇགས།</a>
+        <a href="roadmap.html">འཆར་གཞི།</a>
+        <a href="contact.html">འབྲེལ་གཏུག</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="སྐད་ཡིག"><span aria-hidden="true">🌐</span> བོད་ཡིག</summary>
+        <ul>
+            <li><a href="../security.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/security.html" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/security.html" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/security.html" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/security.html" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="../it/security.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/security.html" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/security.html" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/security.html" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/security.html" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/security.html" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/security.html" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/security.html" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/security.html" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/security.html" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/security.html" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/security.html" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/security.html" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/security.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-hk/security.html" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/security.html" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/security.html" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/security.html" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/security.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/security.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/security.html" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/security.html" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/security.html" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/security.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/security.html" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/security.html" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/security.html" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/security.html" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/security.html" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/security.html" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/security.html" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/security.html" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/security.html" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/security.html" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/security.html" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/security.html" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/security.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/security.html" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/security.html" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/security.html" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/security.html" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/security.html" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/security.html" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/security.html" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/security.html" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/security.html" lang="cy" hreflang="cy">Cymraeg</a></li>
+            <li><a href="../ga/security.html" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/security.html" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/security.html" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/security.html" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/security.html" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/security.html" lang="tg" hreflang="tg">Тоҷикӣ</a></li>
+            <li><a href="../mn/security.html" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/security.html" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/security.html" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/security.html" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/security.html" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/security.html" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/security.html" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/security.html" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/security.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/security.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/security.html" lang="lo" hreflang="lo">ລາວ</a></li>
+            <li><a href="../ta/security.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/security.html" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/security.html" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/security.html" lang="bo" hreflang="bo" aria-current="true">བོད་ཡིག</a></li>
+            <li><a href="../sw/security.html" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/security.html" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/security.html" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/security.html" lang="so" hreflang="so">Soomaali</a></li>
+            <li><a href="../ps/security.html" lang="ps" hreflang="ps">پښتو</a></li>
+            <li><a href="../ug/security.html" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <div class="page-head"><h1>བདེ་འཇགས་ཀྱི་དཔེ་དབྱིབས།</h1>
+    <p class="warning"><strong>ཚོད་ལྟའི་ beta པར་གཞི་ཡིན་ཞིང་། ཞིབ་བཤེར་བྱས་མེད།</strong> མཉེན་ཆས་འདི་དང་དེའི་གསང་སྡོམ་ལ་མི་སུས་ཀྱང་རང་དབང་ངང་ཞིབ་དཔྱད་བྱས་མེད། ཁྱེད་ཀྱི་བདེ་འཇགས་གསང་བ་སྲུང་བར་རག་ལས་པའི་ས་ཆར་འདི་བེད་སྤྱོད་མ་བྱེད།</p></div>
+    <section class="split">
+    <h2>གསང་སྡོམ།</h2>
+      <div>
+    <p>འབྲེལ་མཐུད་རེ་རེ་གནས་སྐབས་ཀྱི་ X25519 དང་ ML-KEM-768 ལྡེ་མིག་གིས་ཧྲིལ་པོར་གསང་སྡོམ་བྱས་ཡོད་ཅིང་། རང་ཉིད་ཀྱིས་དེ་ལྟར་མི་བྱེད་པའི་དྲ་རྒྱའི་ཐོག་སུ་ཞིག་གླེང་མོལ་བྱེད་བཞིན་པ་སྦས། དེའི་ནང་དུ་མི་གཉིས་ལ་ Signal གྱིས་ཁྱབ་བསྒྲགས་བྱས་པའི་ Double Ratchet ལྟར་ལས་ཀ་བྱེད་པའི་སྐབས་ཚིགས་ཤིག་ཡོད་ཅིང་། མཉེན་ཆས་འདིའི་ཆེད་དུ་གཞི་ནས་གསར་དུ་བྲིས་པ་ཡིན།</p>
+    <ul>
+      <li><strong>འཕྲིན་ཡིག་རེ་རེར་རང་གི་ AES-256-GCM ལྡེ་མིག་ཡོད།</strong> ལྡེ་མིག་རྣམས་སྔ་མ་ནས་བཟོས་ཏེ་དེ་རྗེས་སུབ་པས། འདྲ་བཤུས་བྱས་པའི་སྐབས་ཚིགས་ཀྱིས་སྔོན་ལ་ཀློག་ཟིན་པའི་འཕྲིན་ཡིག་ཁ་ཕྱེ་མི་ཐུབ།</li>
+      <li><strong>ཁ་ཕྱོགས་བརྗེ་ཐེངས་རེར་ལྡེ་མིག་གསར་པ་ཡོང་།</strong> སྐབས་ཚིགས་འདྲ་བཤུས་བྱས་མཁན་དེ་ཕན་ཚུན་བརྗེ་རེས་ཐེངས་གཅིག་རྗེས་ཡང་བསྐྱར་ཕྱི་ལོགས་སུ་ཟྭ་བརྒྱབ།</li>
+      <li><strong>ཐེངས་རེར་ལྡེ་མིག་རིགས་གཉིས་ཀ</strong> ཚད་གཞིའི་ནང་ X25519 བེད་སྤྱོད་བྱེད་སར། མ་འོངས་པའི་ quantum རྩིས་འཁོར་ལ་འགོག་ཐུབ་ཆེད་མཉེན་ཆས་འདིས་ ML-KEM-768 ཡང་བསྲེས།</li>
+    </ul>
+    <p>སྐབས་ཚིགས་ཤིག་ལེན་མཁན་གྱི་ཁ་པར་གྱིས་དེ་མ་ཐག་བཟོས་པའི་ཐེངས་གཅིག་སྤྱོད་ལྡེ་མིག་དང་། ཕྱོགས་གཉིས་ཀའི་ཡུན་རིང་ལྡེ་མིག་བཅས་ཀྱིས་འགོ་འཛུགས། ཡིག་ཆ་རེ་རེ་རང་གི་ཕྱོགས་མེད་ལྡེ་མིག་གིས་གསང་སྡོམ་བྱས་ཡོད་ཅིང་། ལྡེ་མིག་དེ་འཕྲིན་ཡིག་ཅིག་གི་ནང་དུ་འགྲོ།</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>སྲུང་སྐྱོབ་ཡོད་པ།</h2>
+      <div>
+    <ul>
+      <li>Tor ཡང་ན་ I2P བརྒྱུད་ན། ཁྱེད་ཀྱི་དྲ་རྒྱར་ལྟ་རྟོག་བྱེད་མཁན་གྱིས་ཁྱེད་ཀྱིས་དེ་བེད་སྤྱོད་བྱེད་པ་མཐོང་ཡང་། ཁྱེད་སུ་དང་གླེང་མོལ་བྱེད་པ་འམ་ཅི་བཤད་པ་མི་མཐོང་།</li>
+      <li>ཁ་པར་གྱི་ཡུན་རིང་ལྡེ་མིག་ཕྱིས་སུ་བརྐུས་ཀྱང་། X25519 དང་ ML-KEM-768 གཉིས་ཀ་མ་ཆག་ན་ཟིན་ཐོ་བྱས་པའི་འཕྲིན་ཡིག་ཀློག་མི་ཐུབ།</li>
+      <li>ཁྱེད་ཀྱི་ཨང་རྟགས་ཡོད་པའི་ངོ་མི་ཤེས་པ་ཞིག་གིས་རེ་ཞུ་ཁོ་ན་གཏོང་ཐུབ་ཅིང་། ཁྱེད་ཀྱིས་དང་ལེན་མ་བྱས་བར་ཅི་ཡང་མི་ཤེས། ཁོང་ལ་ཁྱེད་ཀྱི་འབྲེལ་གཏུག་པ་རྣམས་ཀྱི་ལྡེ་མིག་མེད་པས། དེ་དག་གི་ཟོལ་བཟོ་མི་ཐུབ།</li>
+      <li>ཁྱེད་ཀྱིས་ར་སྤྲོད་མ་བྱས་པའི་འབྲེལ་གཏུག་པ་ནས་ཡོང་བའི་ཡིག་ཆ་དང་པར་རིས། ཁྱེད་ཀྱིས་མ་བཤད་ན་ནམ་ཡང་ཕབ་ལེན་དང་སྟོན་པ་མི་བྱེད།</li>
+      <li>ལྡེ་མིག འབྲེལ་གཏུག་པ། པར་རིས། སྒྲིག་འགོད། འཕྲིན་ཡིག་བཅས་ཁ་པར་ཐོག་ཐེངས་གཉིས་གསང་སྡོམ་བྱས་ཡོད། Android Keystore ཡིས་ཉར་བའི་ལྡེ་མིག་འོག་དང་། དགོས་མཁོ་ལྟར་གྱི་མཉེན་ཆས་གསང་ཨང་གིས་ Argon2id བརྒྱུད་སྲུང་བའི་གཞི་གྲངས་ལྡེ་མིག་འོག་ཏུའོ། “ད་ལྟ་ཟྭ་རྒྱག” གམ་བསྐྱར་འགོ་འཛུགས་རྗེས། གསང་ཨང་མེད་པར་ཅི་ཡང་ཀློག་མི་ཐུབ།</li>
+      <li>གསང་ཨང་གི་ཚབ་ཏུ་ནང་འཇུག་བྱེད་པའི་དགོས་མཁོ་ལྟར་གྱི་ཛ་དྲག་ PIN ཞིག་གིས་མཉེན་ཆས་ནང་གི་ཡོད་ཚད་དེ་མ་ཐག་སུབ་ནས། གསར་དུ་སྒྲིག་འཇུག་བྱས་པ་ལྟར་མངོན་པར་བྱེད། ཁྱེད་ཀྱིས་ཚད་བཀག་ཅིག་བདམས་ན། རྒྱུན་མཐུད་དུ་གསང་ཨང་ནོར་བ་མང་དྲགས་ན་ཡང་དེ་ལྟར་བྱེད།</li>
+      <li>མྱུར་སྒྲིག་ནང་གི་ཛ་དྲག་གཏན་ཁ་ (panic tile) དང་། Ripple ལྟ་བུའི་ཛ་དྲག་མཉེན་ཆས་ཀྱིས་མཉེན་ཆས་དེ་མ་ཐག་སྒོ་བརྒྱབ་ནས་ཟྭ་རྒྱག་གམ། ཁྱེད་ཀྱིས་བདམས་ན་ཟོལ་བཟོ་བའམ་ཡོད་ཚད་སུབ། སྔོན་ལ་བྲིས་པའི་འཕྲིན་ཡིག་ཅིག་བདམས་པའི་འབྲེལ་གཏུག་པར་བཏང་རྗེས། ཁྱེད་ཀྱིས་བདམས་པའི་ཉིན་གྲངས་རིང་མཉེན་ཆས་ཁ་མ་ཕྱེ་ན་ཡང་དེ་ལྟར་བྱེད།</li>
+      <li>རང་གི་འབྲེལ་གཏུག་པ་ཡོད་པའི་ཡིབ་སྒྲིབ་ངོ་སྤྲོད་ཐོ་ཞིག ཁྱེད་ལ་མཉེན་ཆས་ཁ་ཕྱེ་དགོས་པའི་བཙན་དབང་བྱས་སྐབས་ཆེད། གསང་ཨང་གཉིས་པ་ཞིག་གིས་ཁ་ཕྱེ།</li>
+      <li>རྩིས་འཁོར་དང་། ཟིན་ཐོ། ཡང་ན་གནམ་གཤིས་མཉེན་ཆས་ཀྱི་ཟོལ་བཟོས་སྐབས། མཉེན་ཆས་དེ་དེ་ལྟར་ལས་ཀ་བྱེད་ཅིང་། ས་ཆ་ཡང་དག་པར་ཨང་རྟགས་ཡང་དག་པ་ནང་འཇུག་བྱས་ན་ཁོ་ན་ཁ་ཕྱེ།</li>
+      <li>ཁྱེད་ཀྱི་ཚིག་རྣམས་མཐེབ་གཞོང་གི་ཚིག་མཛོད་དམ་དེའི་བཟོ་མཁན་གྱི་སྤྲིན་ (cloud) ནང་མི་འབྱོར་ཆེད། མཉེན་ཆས་ནང་ཁྱེད་ཀྱིས་འབྲི་བ་ལས་མི་སློབ་པར་མཐེབ་གཞོང་ལ་རེ་ཞུ་བྱས་ཡོད།</li>
+      <li>བརྙན་ཡོལ་པར་དང་ཉེ་ཆར་གྱི་མཉེན་ཆས་ནང་གི་སྔོན་ལྟ་བཀག་འགོག་བྱས་ཡོད་ཅིང་། མཉེན་ཆས་འདི་གཙོ་ངོས་ཐོག་རྩིས་འཁོར་དང་། ཟིན་ཐོ། ཡང་ན་གནམ་གཤིས་མཉེན་ཆས་ཀྱི་རྣམ་པར་མངོན་ཐུབ།</li>
+      <li>གླེང་མོལ་རེ་རེར་གྲོས་མཐུན་བྱས་པའི་དུས་ཚོད་རྗེས་འཕྲིན་ཡིག་ཁ་པར་གཉིས་ཀ་ནས་ཡལ་ཐུབ་ཅིང་། གླེང་མོལ་ཨང་རྟགས་ཀྱི་འོག་ཏུ་སྦས་ཐུབ། ཨང་རྟགས་ཤིག་ཡང་དག་ཡིན་མིན་མཉེན་ཆས་ཀྱིས་ནམ་ཡང་མི་བཤད།</li>
+      <li>སྐབས་ཚིགས་རྙིང་པ་ད་དུང་བེད་སྤྱོད་བཞིན་པའི་སྐབས་འབྲེལ་གཏུག་པ་ཞིག་གིས་སྐབས་ཚིགས་གསར་པ་འགོ་བཙུགས་ན་མཉེན་ཆས་ཀྱིས་ཉེན་བརྡ་གཏོང་། དེས་མི་གཞན་ཞིག་ལ་ཁོང་གི་ལྡེ་མིག་ཡོད་པའི་དོན་སྟོན་སྲིད།</li>
+      <li>ས་གནས་དང་། དུས་ཚོད། སྒྲིག་ཆས། སྦས་པའི་ཞིབ་ཕྲ་གཞན་བཅས་པར་རིས་མ་བཏང་གོང་མེད་པར་བཟོ། དེ་ཕམ་ན་པར་རིས་མི་གཏོང་།</li>
+      <li>པར་མཛོད་བརྒྱུད་མི་དགོས་པར་མཉེན་ཆས་ནང་པར་ལེན་ཐུབ་ཅིང་། མ་བཏང་གོང་ཁ་པར་ཐོག་ཏུ་གདོང་པ་རྙེད་ནས་སྒྲིབ། གཞན་གང་ཡིན་ཡང་ལག་པས་སྒྲིབ་ཐུབ།</li>
+      <li>ཁ་པར་གྱིས་པར་ལེན་བྱེད་པའི་རྣམ་པའི་བརྙན་ཟློས་ (MP4, MOV, 3GP) ཀྱང་ས་གནས་དང་། སྒྲིག་ཆས། ཚེས་གྲངས་བཅས་མེད་པར་བཟོ་ཞིང་། GPS ལྟ་བུའི་ལམ་ཐིག་ (tracks) ཕྱིར་འདོན། བརྙན་ཟློས་ཤིག་གཙང་མ་བཟོ་མ་ཐུབ་ན། དེ་ཇི་བཞིན་མ་བཏང་གོང་མཉེན་ཆས་ཀྱིས་དྲི།</li>
+      <li>ལེན་པའི་ཡིག་ཆ་རང་བཞིན་གྱིས་མཉེན་ཆས་གཞན་ནང་ནམ་ཡང་ཁ་མི་ཕྱེ། པར་རིས་ཁོ་ན་ཆུང་ངུར་གླེང་མོལ་ནང་སྟོན།</li>
+      <li>ཁྱེད་ཀྱིས་མིང་དང་ཡི་གེ་སྟོན་པར་མ་བདམས་ན། བརྡ་ཐོ་ཡིས་འཕྲིན་ཡིག་ཅིག་འབྱོར་བ་ཁོ་ན་བཤད།</li>
+      <li>ཕྱིར་འདོན་བྱས་པའི་ངོ་སྤྲོད་ཐོ་ནི། Argon2id བརྒྱུད་ཁྱེད་ཀྱི་གསང་ཨང་ལས་བཏོན་པའི་ལྡེ་མིག་ཅིག་གི་འོག་ཏུ་ AES-256-GCM གྱིས་གསང་སྡོམ་བྱས་ཡོད་ཅིང་། དེས་ཚོད་དཔག་བྱེད་པ་དལ་པོར་གཏོང་།</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>ད་དུང་སྲུང་སྐྱོབ་མེད་པ།</h2>
+      <div>
+    <ul>
+      <li><strong>བརྐུས་པའི་ཡུན་རིང་ལྡེ་མིག</strong> ratchet ཡིས་འདྲ་བཤུས་བྱས་པའི་སྐབས་ཚིགས་ལས་སླར་གསོ་ཐུབ་ཀྱང་། འདི་ལས་མི་ཐུབ། ཁ་པར་ཞིག་གི་ཡུན་རིང་ལྡེ་མིག་ཡོད་མཁན་གྱིས་ངོ་སྤྲོད་ཐོ་མ་བརྗེས་བར་དུ་དེའི་བདག་པོའི་མིང་ཐོག་སྐབས་ཚིགས་གསར་པ་འགོ་འཛུགས་ཐུབ། སྐབས་ཚིགས་རྙིང་པ་བེད་སྤྱོད་བཞིན་པའི་སྐབས་དེ་བྱུང་ན་མཉེན་ཆས་ཀྱིས་ཉེན་བརྡ་གཏོང་ཡང་། རྐུན་མ་དང་སྒྲིག་འཇུག་གསར་པ་ཁ་གྱེས་མི་ཐུབ།</li>
+      <li><strong>ཡིག་ཆ་གཞན་དག་ནང་གི་སྦས་པའི་ཞིབ་ཕྲ།</strong> བརྙན་ཟློས་གཞན་དང་། PDF, GIF དང་ཡིག་ཆ་རྣམས་ཇི་བཞིན་གཏོང་། མ་བཏང་གོང་མཉེན་ཆས་ཀྱིས་དེ་བཤད།</li>
+      <li><strong>ཁྱེད་ཀྱིས་ཁ་ཕྱེ་བའམ་ཉར་བའི་ཡིག་ཆ།</strong> ཁྱེད་ཀྱིས་ཡིག་ཆ་ཁ་ཕྱེ་བའི་མཉེན་ཆས་ཀྱིས་དེ་ཉར་ཐུབ་ཅིང་། ཉར་བའི་འདྲ་བཤུས་གསང་སྡོམ་བྱས་མེད།</li>
+      <li><strong>རེ་ཞུས་ཁེངས་སུ་འཇུག་ཐུབ།</strong> ཁྱེད་ཀྱི་ཨང་རྟགས་ཡོད་མཁན་ཞིག་གིས་གཏོང་མཁན་གྲངས་མེད་བཟོས་ནས་ཚད་བཀག་ཟད་པར་བྱེད་ཐུབ་ཅིང་། དེས་མི་གཞན་དྲི་མི་ཐུབ་པ་བཟོ། དེ་ལྟར་བྱུང་ན་སྒོ་འབྱེད་རེ་ཞུ་བཀག་ནས་གདན་ཞུ་སྤྲོད།</li>
+      <li><strong>ར་སྤྲོད་བྱས་པའི་འབྲེལ་གཏུག་པའི་པར་རིས་འབྱོར་མ་ཐག་ decode བྱེད།</strong> Android གྱི་པར་རིས་ decoder ནང་གི་སྐྱོན་ཞིག་འབྲེལ་གཏུག་པ་ཞིག་གིས་ཁྱེད་ལ་གནོད་པར་བེད་སྤྱོད་བྱེད་སྲིད། རང་འགུལ་ཕབ་ལེན་ “ནམ་ཡང་མིན།” ལ་བཀོད་ན། ཡིག་ཆ་རེ་རེར་ཁྱེད་རང་གིས་ཐག་གཅོད་ཐུབ།</li>
+      <li><strong>མིང་དང་པར་རིས་ལ་ལད་ཟློས་བྱེད་ཐུབ།</strong> འབྲེལ་གཏུག་པ་ཞིག་གིས་རང་གི་དེ་དག་དུས་ནམ་ཡིན་ཡང་བསྒྱུར་ཐུབ། ཁྱེད་ཀྱིས་ངོ་ཤེས་པའི་མི་གཞན་ཞིག་གི་དེ་དག་ཏུ་བསྒྱུར་ཡང་ཐུབ། ལྡེ་མིག་གི་མཛུབ་རིས་འདྲ་བཤུས་བྱེད་མི་ཐུབ་ལ། ཁྱེད་རང་གིས་འབྲེལ་གཏུག་པར་བཏགས་པའི་མིང་མི་འགྱུར།</li>
+      <li><strong>ཁྱེད་ཀྱི་འཕྲིན་ཡིག་གི་ལོ་རྒྱུས།</strong> འཕྲིན་ཡིག་ཡལ་བར་མ་བཀོད་ན། ཁྱེད་ཀྱིས་འབྲེལ་གཏུག་པ་མེད་པར་མ་བཟོས་བར་གླེང་མོལ་ཁ་པར་ཐོག་ལུས། མཉེན་ཆས་རང་གི་ཟྭ་བརྒྱབ་པའི་བརྙན་ཡོལ་རྒྱབ་ཏུ་འཁོར་བཞིན་པའི་སྐབས་དེའི་ལྡེ་མིག་དྲན་ཆས་ནང་ཡོད་པས། ཁ་པར་གྱི་དྲན་ཆས་ཀློག་ཐུབ་མཁན་གྱིས་དེ་དག་ཀློག་ཐུབ། “ད་ལྟ་ཟྭ་རྒྱག” གམ་བསྐྱར་འགོ་འཛུགས་ཁོ་ནས་ལྡེ་མིག་མེད་པར་བཟོ།</li>
+      <li><strong>ཟོལ་བཟོས་པའི་མཉེན་ཆས་མིག་གིས་མི་མཐོང་བ་མིན།</strong> མ་ལག་གི་སྒྲིག་འགོད་ནང་ད་དུང་དེའི་མིང་ངོ་མའི་འོག་ཏུ་ཐོ་འགོད་ཡོད་ཅིང་། སྔོན་ལ་བླངས་ཟིན་པའི་འདྲ་བཤུས་ལ་ཛ་དྲག་ PIN གྱིས་ཅི་ཡང་བྱེད་མི་ཐུབ།</li>
+      <li><strong>འབྲེལ་མཐུད་གཞན་དག་གིས་ Tor ལས་མང་བ་མངོན་པར་བྱེད།</strong> Wi-Fi དང་ Bluetooth གྱིས་ཉེ་འཁོར་གྱི་མི་ཚོར་མཉེན་ཆས་བེད་སྤྱོད་བཞིན་པ་སྟོན། ཐད་ཀའི་འབྲེལ་མཐུད་ཀྱིས་ཁྱེད་ཀྱི་ IP ཁ་བྱང་ཁྱེད་ཀྱི་འབྲེལ་གཏུག་པ་དང་དྲ་རྒྱ་བཀོལ་སྤྱོད་པ་རྣམས་ལ་སྟོན། དེ་ཁྱེད་ལ་ཉེན་ཁ་ཡིན་ན་ Tor ཁོ་ན་བེད་སྤྱོད་གནང་།</li>
+      <li><strong>གཏོང་མཁན་གྱི་ངོ་བོ་ར་སྤྲོད་ post-quantum མིན།</strong> མ་འོངས་པའི་ quantum རྩིས་འཁོར་ཞིག་གིས་འཕྲིན་ཡིག་རྫུན་བཟོ་བྱེད་སྲིད།</li>
+      <li>ཁྱེད་ཀྱི་ onion ནམ་ I2P ཁ་བྱང་ཤེས་མཁན་སུས་ཀྱང་<strong>ཁྱེད་དྲ་ཐོག་ཏུ་ཡོད་མེད་མཐོང་ཐུབ།</strong></li>
+      <li><strong>འཕྲིན་ཡིག་གི་རིང་ཐུང་དང་དུས་ཚོད་ཆ་ཤས་ཙམ་ཞིག་སྦས་ཡོད།</strong> ཁ་སྐོང་ (padding) གིས་རིང་ཐུང་ཏག་ཏག་སྦས་ཀྱང་། འཕྲིན་ཡིག་རིང་མིན་ནམ་ནམ་བཏང་བ་མི་སྦས།</li>
+      <li><strong>ཁྱེད་ཀྱི་ Tor ཁ་བྱང་གི་ལྡེ་མིག་ཁ་སྣོན་གསང་སྡོམ་དེ་མེད་པར་ཉར་ཡོད།</strong> Tor གྱིས་དེ་ཀློག་དགོས་པའི་ཕྱིར། Android གྱིས་དེ་མཉེན་ཆས་གཞན་ལས་ཐག་རིང་དུ་ཉར། དེ་ཐོབ་མཁན་གྱིས་ཁྱེད་ཀྱི་ཁ་བྱང་བཙན་བཟུང་བྱེད་ཐུབ་ཀྱང་། ཁྱེད་ཀྱི་འཕྲིན་ཡིག་ཀློག་པ་དང་ཁྱེད་ཀྱི་ཟོལ་བཟོ་མི་ཐུབ།</li>
+      <li><strong>ཕྱིར་འདོན་བྱས་པའི་ངོ་སྤྲོད་ཐོ་ནི་དེའི་གསང་ཨང་ཙམ་དུ་བདེ་འཇགས་ཡིན།</strong> ཡིག་ཆ་དང་གསང་ཨང་ཡོད་མཁན་སུས་ཀྱང་དེ་ཀློག་ནས་ཁྱེད་ཀྱི་ཚབ་བྱེད་ཐུབ།</li>
+      <li><strong>ཉེན་ཁར་ཚུད་པའི་ཁ་པར་</strong>གྱིས་མཉེན་ཆས་ཀྱིས་སྟོན་ཐུབ་པ་ཚང་མ་མངོན་པར་བྱེད་སྲིད།</li>
+      <li><strong>ལག་པས་སྤྲད་པའི་མཉེན་ཆས་</strong>ཁྱེད་ཀྱིས་ཡིད་ཆེས་པའི་ཁ་པར་ནས་ཐད་ཀར་མ་ཡོང་ན། བཟོ་བཅོས་བྱས་པའི་འདྲ་བཤུས་ཡིན་སྲིད། དེའི་ལག་ཁྱེར་ཕབ་ལེན་ཤོག་ངོས་ཐོག་གི་དེ་དང་བསྡུར།</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>འབྲེལ་གཏུག་པ་བདེ་འཇགས་ངང་སྣོན་པ།</h2>
+      <div>
+    <p>ལྡེ་མིག་གི་རྒྱབ་ཏུ་སུ་ཡོད་པ་ཁྱེད་ཀྱིས་ཞིབ་བཤེར་མ་བྱས་བར་འབྲེལ་གཏུག་པ་ནི་ར་སྤྲོད་མ་བྱས་པར་བརྩི། ཁྱེད་གཉིས་མཉམ་དུ་ཡོད་སྐབས་ཁོང་གི་ཁ་པར་ནས་ཨང་རྟགས་ཐད་ཀར་བཤེར་འབེབས་བྱེད་དམ། བདེ་འཇགས་ཨང་གྲངས་ངོ་ཐུག་གམ་ཁ་པར་ཐོག་བསྡུར་ཞིབ་བྱེད། ལམ་བར་དུ་ཨང་རྟགས་ཤིག་བརྗེ་ཐུབ་མཁན་གྱིས་དེའི་རྒྱབ་ཀྱི་མི་ཡང་བརྗེ་ཐུབ།</p>
+    <p>ཕྱིས་སུ་ཁྱེད་ཀྱིས་ལྡེ་མིག་གཞན་ཡོད་པའི་ཨང་རྟགས་ཤིག་བཤེར་འབེབས་བྱས་སམ། ར་སྤྲོད་བྱས་པའི་འབྲེལ་གཏུག་པ་ཞིག་གི་ཁ་བྱང་བེད་སྤྱོད་བྱེད་མཁན་ཞིག་སྣོན་ན། མཉེན་ཆས་ཀྱིས་ཁྱེད་ལ་ཉེན་བརྡ་གཏོང་ཞིང་། འབྲེལ་གཏུག་པ་དེ་ཡང་བསྐྱར་ར་སྤྲོད་མ་བྱས་པར་འགྱུར།</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>GPL པར་གཞི་ 3 འོག་གི་རང་དབང་མཉེན་ཆས། <a href="https://github.com/Onion-Search-Engine/onionmessenger">འབྱུང་ཁུངས་ཨང་རྟགས།</a><br>Tor Project དང་འབྲེལ་བ་མེད།</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">འབྲེལ་གཏུག་དང་ཁྲིམས་དོན།</a> · <a href="privacy.html">སྒེར་གྱི་གསང་དོན་སྲིད་ཇུས།</a><br>དྲ་ཚིགས་འདིས་ script གང་ཡང་མི་འཁོར། cookie མི་འཇོག ས་གནས་གཞན་ནས་ཅི་ཡང་ཕབ་ལེན་མི་བྱེད།</p>
+    </div>
+  </footer>
+</body>
+</html>

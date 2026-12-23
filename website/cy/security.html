@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="cy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diogelwch: Double Ratchet gydag ML-KEM-768 | Onion Messenger</title>
+  <meta name="description" content="Beth mae Onion Messenger yn ei ddiogelu a beth nad yw&#x27;n ei ddiogelu: Double Ratchet, X25519 gydag ML-KEM-768 ôl-gwantwm, storio wedi&#x27;i amgryptio a chyfyngiadau hysbys.">
+  <meta name="theme-color" content="#16132a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onion Messenger">
+  <meta property="og:title" content="Diogelwch: Double Ratchet gydag ML-KEM-768 | Onion Messenger">
+  <meta property="og:description" content="Beth mae Onion Messenger yn ei ddiogelu a beth nad yw&#x27;n ei ddiogelu: Double Ratchet, X25519 gydag ML-KEM-768 ôl-gwantwm, storio wedi&#x27;i amgryptio a chyfyngiadau hysbys.">
+  <link rel="canonical" href="https://onionmessenger.org/cy/security.html">
+  <meta property="og:url" content="https://onionmessenger.org/cy/security.html">
+  <meta property="og:image" content="https://onionmessenger.org/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://onionmessenger.org/security.html">
+  <link rel="alternate" hreflang="fr" href="https://onionmessenger.org/fr/security.html">
+  <link rel="alternate" hreflang="de" href="https://onionmessenger.org/de/security.html">
+  <link rel="alternate" hreflang="es" href="https://onionmessenger.org/es/security.html">
+  <link rel="alternate" hreflang="pt" href="https://onionmessenger.org/pt/security.html">
+  <link rel="alternate" hreflang="it" href="https://onionmessenger.org/it/security.html">
+  <link rel="alternate" hreflang="nl" href="https://onionmessenger.org/nl/security.html">
+  <link rel="alternate" hreflang="pl" href="https://onionmessenger.org/pl/security.html">
+  <link rel="alternate" hreflang="ro" href="https://onionmessenger.org/ro/security.html">
+  <link rel="alternate" hreflang="hu" href="https://onionmessenger.org/hu/security.html">
+  <link rel="alternate" hreflang="el" href="https://onionmessenger.org/el/security.html">
+  <link rel="alternate" hreflang="sq" href="https://onionmessenger.org/sq/security.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://onionmessenger.org/sr/security.html">
+  <link rel="alternate" hreflang="mk" href="https://onionmessenger.org/mk/security.html">
+  <link rel="alternate" hreflang="bg" href="https://onionmessenger.org/bg/security.html">
+  <link rel="alternate" hreflang="ru" href="https://onionmessenger.org/ru/security.html">
+  <link rel="alternate" hreflang="uk" href="https://onionmessenger.org/uk/security.html">
+  <link rel="alternate" hreflang="tr" href="https://onionmessenger.org/tr/security.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://onionmessenger.org/zh/security.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://onionmessenger.org/zh-tw/security.html">
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://onionmessenger.org/zh-hk/security.html">
+  <link rel="alternate" hreflang="yue-Hant" href="https://onionmessenger.org/yue/security.html">
+  <link rel="alternate" hreflang="ja" href="https://onionmessenger.org/ja/security.html">
+  <link rel="alternate" hreflang="ko" href="https://onionmessenger.org/ko/security.html">
+  <link rel="alternate" hreflang="id" href="https://onionmessenger.org/id/security.html">
+  <link rel="alternate" hreflang="vi" href="https://onionmessenger.org/vi/security.html">
+  <link rel="alternate" hreflang="th" href="https://onionmessenger.org/th/security.html">
+  <link rel="alternate" hreflang="my" href="https://onionmessenger.org/my/security.html">
+  <link rel="alternate" hreflang="fil" href="https://onionmessenger.org/tl/security.html">
+  <link rel="alternate" hreflang="hi" href="https://onionmessenger.org/hi/security.html">
+  <link rel="alternate" hreflang="bn" href="https://onionmessenger.org/bn/security.html">
+  <link rel="alternate" hreflang="he" href="https://onionmessenger.org/he/security.html">
+  <link rel="alternate" hreflang="ur" href="https://onionmessenger.org/ur/security.html">
+  <link rel="alternate" hreflang="ar" href="https://onionmessenger.org/ar/security.html">
+  <link rel="alternate" hreflang="fa" href="https://onionmessenger.org/fa/security.html">
+  <link rel="alternate" hreflang="cs" href="https://onionmessenger.org/cs/security.html">
+  <link rel="alternate" hreflang="sk" href="https://onionmessenger.org/sk/security.html">
+  <link rel="alternate" hreflang="hr" href="https://onionmessenger.org/hr/security.html">
+  <link rel="alternate" hreflang="bs" href="https://onionmessenger.org/bs/security.html">
+  <link rel="alternate" hreflang="sl" href="https://onionmessenger.org/sl/security.html">
+  <link rel="alternate" hreflang="sv" href="https://onionmessenger.org/sv/security.html">
+  <link rel="alternate" hreflang="da" href="https://onionmessenger.org/da/security.html">
+  <link rel="alternate" hreflang="nb" href="https://onionmessenger.org/no/security.html">
+  <link rel="alternate" hreflang="is" href="https://onionmessenger.org/is/security.html">
+  <link rel="alternate" hreflang="fi" href="https://onionmessenger.org/fi/security.html">
+  <link rel="alternate" hreflang="lt" href="https://onionmessenger.org/lt/security.html">
+  <link rel="alternate" hreflang="lv" href="https://onionmessenger.org/lv/security.html">
+  <link rel="alternate" hreflang="et" href="https://onionmessenger.org/et/security.html">
+  <link rel="alternate" hreflang="ca" href="https://onionmessenger.org/ca/security.html">
+  <link rel="alternate" hreflang="eu" href="https://onionmessenger.org/eu/security.html">
+  <link rel="alternate" hreflang="gl" href="https://onionmessenger.org/gl/security.html">
+  <link rel="alternate" hreflang="cy" href="https://onionmessenger.org/cy/security.html">
+  <link rel="alternate" hreflang="ga" href="https://onionmessenger.org/ga/security.html">
+  <link rel="alternate" hreflang="lb" href="https://onionmessenger.org/lb/security.html">
+  <link rel="alternate" hreflang="be" href="https://onionmessenger.org/be/security.html">
+  <link rel="alternate" hreflang="kk" href="https://onionmessenger.org/kk/security.html">
+  <link rel="alternate" hreflang="ky" href="https://onionmessenger.org/ky/security.html">
+  <link rel="alternate" hreflang="tg" href="https://onionmessenger.org/tg/security.html">
+  <link rel="alternate" hreflang="mn" href="https://onionmessenger.org/mn/security.html">
+  <link rel="alternate" hreflang="uz-Latn" href="https://onionmessenger.org/uz/security.html">
+  <link rel="alternate" hreflang="tk" href="https://onionmessenger.org/tk/security.html">
+  <link rel="alternate" hreflang="az" href="https://onionmessenger.org/az/security.html">
+  <link rel="alternate" hreflang="ka" href="https://onionmessenger.org/ka/security.html">
+  <link rel="alternate" hreflang="hy" href="https://onionmessenger.org/hy/security.html">
+  <link rel="alternate" hreflang="kmr" href="https://onionmessenger.org/ku/security.html">
+  <link rel="alternate" hreflang="ckb" href="https://onionmessenger.org/ckb/security.html">
+  <link rel="alternate" hreflang="ms" href="https://onionmessenger.org/ms/security.html">
+  <link rel="alternate" hreflang="km" href="https://onionmessenger.org/km/security.html">
+  <link rel="alternate" hreflang="lo" href="https://onionmessenger.org/lo/security.html">
+  <link rel="alternate" hreflang="ta" href="https://onionmessenger.org/ta/security.html">
+  <link rel="alternate" hreflang="ne" href="https://onionmessenger.org/ne/security.html">
+  <link rel="alternate" hreflang="si" href="https://onionmessenger.org/si/security.html">
+  <link rel="alternate" hreflang="bo" href="https://onionmessenger.org/bo/security.html">
+  <link rel="alternate" hreflang="sw" href="https://onionmessenger.org/sw/security.html">
+  <link rel="alternate" hreflang="am" href="https://onionmessenger.org/am/security.html">
+  <link rel="alternate" hreflang="ha" href="https://onionmessenger.org/ha/security.html">
+  <link rel="alternate" hreflang="so" href="https://onionmessenger.org/so/security.html">
+  <link rel="alternate" hreflang="ps" href="https://onionmessenger.org/ps/security.html">
+  <link rel="alternate" hreflang="ug" href="https://onionmessenger.org/ug/security.html">
+  <link rel="alternate" hreflang="x-default" href="https://onionmessenger.org/security.html">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Neidio i'r cynnwys</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../cy/index.html"><img src="../icon.webp" alt="" width="44" height="44">Onion Messenger</a>
+      <nav aria-label="Prif ddewislen">
+        <a href="index.html">Trosolwg</a>
+        <a href="download.html">Llwytho i lawr</a>
+        <a href="app.html">Yr ap</a>
+        <a href="architecture.html">Sut mae'n gweithio</a>
+        <a href="security.html" aria-current="page">Diogelwch</a>
+        <a href="roadmap.html">Cynllun</a>
+        <a href="contact.html">Cysylltu</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="Iaith"><span aria-hidden="true">🌐</span> Cymraeg</summary>
+        <ul>
+            <li><a href="../security.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="../fr/security.html" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="../de/security.html" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="../es/security.html" lang="es" hreflang="es">Español</a></li>
+            <li><a href="../pt/security.html" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="../it/security.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="../nl/security.html" lang="nl" hreflang="nl">Nederlands</a></li>
+            <li><a href="../pl/security.html" lang="pl" hreflang="pl">Polski</a></li>
+            <li><a href="../ro/security.html" lang="ro" hreflang="ro">Română</a></li>
+            <li><a href="../hu/security.html" lang="hu" hreflang="hu">Magyar</a></li>
+            <li><a href="../el/security.html" lang="el" hreflang="el">Ελληνικά</a></li>
+            <li><a href="../sq/security.html" lang="sq" hreflang="sq">Shqip</a></li>
+            <li><a href="../sr/security.html" lang="sr-Latn" hreflang="sr-Latn">Srpski</a></li>
+            <li><a href="../mk/security.html" lang="mk" hreflang="mk">Македонски</a></li>
+            <li><a href="../bg/security.html" lang="bg" hreflang="bg">Български</a></li>
+            <li><a href="../ru/security.html" lang="ru" hreflang="ru">Русский</a></li>
+            <li><a href="../uk/security.html" lang="uk" hreflang="uk">Українська</a></li>
+            <li><a href="../tr/security.html" lang="tr" hreflang="tr">Türkçe</a></li>
+            <li><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a href="../zh-tw/security.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-hk/security.html" lang="zh-Hant-HK" hreflang="zh-Hant-HK">繁體中文（香港）</a></li>
+            <li><a href="../yue/security.html" lang="yue-Hant" hreflang="yue-Hant">粵語</a></li>
+            <li><a href="../ja/security.html" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="../ko/security.html" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="../id/security.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+            <li><a href="../vi/security.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/security.html" lang="th" hreflang="th">ไทย</a></li>
+            <li><a href="../my/security.html" lang="my" hreflang="my">မြန်မာ</a></li>
+            <li><a href="../tl/security.html" lang="fil" hreflang="fil">Filipino</a></li>
+            <li><a href="../hi/security.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+            <li><a href="../bn/security.html" lang="bn" hreflang="bn">বাংলা</a></li>
+            <li><a href="../he/security.html" lang="he" hreflang="he">עברית</a></li>
+            <li><a href="../ur/security.html" lang="ur" hreflang="ur">اردو</a></li>
+            <li><a href="../ar/security.html" lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="../fa/security.html" lang="fa" hreflang="fa">فارسی</a></li>
+            <li><a href="../cs/security.html" lang="cs" hreflang="cs">Čeština</a></li>
+            <li><a href="../sk/security.html" lang="sk" hreflang="sk">Slovenčina</a></li>
+            <li><a href="../hr/security.html" lang="hr" hreflang="hr">Hrvatski</a></li>
+            <li><a href="../bs/security.html" lang="bs" hreflang="bs">Bosanski</a></li>
+            <li><a href="../sl/security.html" lang="sl" hreflang="sl">Slovenščina</a></li>
+            <li><a href="../sv/security.html" lang="sv" hreflang="sv">Svenska</a></li>
+            <li><a href="../da/security.html" lang="da" hreflang="da">Dansk</a></li>
+            <li><a href="../no/security.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+            <li><a href="../is/security.html" lang="is" hreflang="is">Íslenska</a></li>
+            <li><a href="../fi/security.html" lang="fi" hreflang="fi">Suomi</a></li>
+            <li><a href="../lt/security.html" lang="lt" hreflang="lt">Lietuvių</a></li>
+            <li><a href="../lv/security.html" lang="lv" hreflang="lv">Latviešu</a></li>
+            <li><a href="../et/security.html" lang="et" hreflang="et">Eesti</a></li>
+            <li><a href="../ca/security.html" lang="ca" hreflang="ca">Català</a></li>
+            <li><a href="../eu/security.html" lang="eu" hreflang="eu">Euskara</a></li>
+            <li><a href="../gl/security.html" lang="gl" hreflang="gl">Galego</a></li>
+            <li><a href="../cy/security.html" lang="cy" hreflang="cy" aria-current="true">Cymraeg</a></li>
+            <li><a href="../ga/security.html" lang="ga" hreflang="ga">Gaeilge</a></li>
+            <li><a href="../lb/security.html" lang="lb" hreflang="lb">Lëtzebuergesch</a></li>
+            <li><a href="../be/security.html" lang="be" hreflang="be">Беларуская</a></li>
+            <li><a href="../kk/security.html" lang="kk" hreflang="kk">Қазақ тілі</a></li>
+            <li><a href="../ky/security.html" lang="ky" hreflang="ky">Кыргызча</a></li>
+            <li><a href="../tg/security.html" lang="tg" hreflang="tg">Тоҷикӣ</a></li>
+            <li><a href="../mn/security.html" lang="mn" hreflang="mn">Монгол</a></li>
+            <li><a href="../uz/security.html" lang="uz-Latn" hreflang="uz-Latn">Oʻzbekcha</a></li>
+            <li><a href="../tk/security.html" lang="tk" hreflang="tk">Türkmençe</a></li>
+            <li><a href="../az/security.html" lang="az" hreflang="az">Azərbaycanca</a></li>
+            <li><a href="../ka/security.html" lang="ka" hreflang="ka">ქართული</a></li>
+            <li><a href="../hy/security.html" lang="hy" hreflang="hy">Հայերեն</a></li>
+            <li><a href="../ku/security.html" lang="kmr" hreflang="kmr">Kurdî (Kurmancî)</a></li>
+            <li><a href="../ckb/security.html" lang="ckb" hreflang="ckb">کوردی (سۆرانی)</a></li>
+            <li><a href="../ms/security.html" lang="ms" hreflang="ms">Bahasa Melayu</a></li>
+            <li><a href="../km/security.html" lang="km" hreflang="km">ខ្មែរ</a></li>
+            <li><a href="../lo/security.html" lang="lo" hreflang="lo">ລາວ</a></li>
+            <li><a href="../ta/security.html" lang="ta" hreflang="ta">தமிழ்</a></li>
+            <li><a href="../ne/security.html" lang="ne" hreflang="ne">नेपाली</a></li>
+            <li><a href="../si/security.html" lang="si" hreflang="si">සිංහල</a></li>
+            <li><a href="../bo/security.html" lang="bo" hreflang="bo">བོད་ཡིག</a></li>
+            <li><a href="../sw/security.html" lang="sw" hreflang="sw">Kiswahili</a></li>
+            <li><a href="../am/security.html" lang="am" hreflang="am">አማርኛ</a></li>
+            <li><a href="../ha/security.html" lang="ha" hreflang="ha">Hausa</a></li>
+            <li><a href="../so/security.html" lang="so" hreflang="so">Soomaali</a></li>
+            <li><a href="../ps/security.html" lang="ps" hreflang="ps">پښتو</a></li>
+            <li><a href="../ug/security.html" lang="ug" hreflang="ug">ئۇيغۇرچە</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <div class="page-head"><h1>Model diogelwch</h1>
+    <p class="warning"><strong>Fersiwn beta arbrofol, heb ei harchwilio.</strong> Does neb annibynnol wedi adolygu'r feddalwedd hon, gan gynnwys ei hamgryptio. Peidiwch â'i defnyddio lle mae eich diogelwch yn dibynnu ar gyfrinachedd.</p></div>
+    <section class="split">
+    <h2>Amgryptio</h2>
+      <div>
+    <p>Mae pob cysylltiad wedi'i amgryptio yn ei gyfanrwydd gydag allweddi X25519 ac ML-KEM-768 dros dro, sy'n cuddio pwy sy'n siarad ar rwydweithiau nad ydynt yn gwneud hynny eu hunain. O'i fewn, mae gan y ddau berson sesiwn sy'n gweithio fel Double Ratchet cyhoeddedig Signal, wedi'i ysgrifennu o'r dechrau ar gyfer yr ap hwn:</p>
+    <ul>
+      <li><strong>Mae gan bob neges ei hallwedd AES-256-GCM ei hun.</strong> Mae allweddi'n cael eu gwneud o'r un blaenorol ac yna'n cael eu dileu, felly nid yw sesiwn wedi'i chopïo yn agor negeseuon a ddarllenwyd yn gynharach.</li>
+      <li><strong>Mae pob newid cyfeiriad yn dod ag allweddi newydd.</strong> Mae pwy bynnag a gopïodd sesiwn yn cael ei gloi allan eto ar ôl un cyfnewid.</li>
+      <li><strong>Y ddau fath o allwedd bob tro.</strong> Lle mae'r fanyleb yn defnyddio X25519, mae'r ap hwn yn cymysgu ML-KEM-768 i mewn hefyd, i wrthsefyll cyfrifiaduron cwantwm y dyfodol.</li>
+    </ul>
+    <p>Mae sesiwn yn dechrau gydag allweddi untro y mae ffôn y derbynnydd yn eu gwneud yn y fan a'r lle, ynghyd ag allweddi hirdymor y ddwy ochr. Mae pob ffeil wedi'i hamgryptio gyda'i hallwedd ar hap ei hun, sy'n teithio y tu mewn i neges.</p>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Beth sy'n cael ei ddiogelu</h2>
+      <div>
+    <ul>
+      <li>Dros Tor neu I2P, mae rhywun sy'n gwylio eich rhwydwaith yn gweld eich bod yn ei ddefnyddio, ond nid gyda phwy rydych chi'n siarad na beth rydych chi'n ei ddweud.</li>
+      <li>Mae negeseuon a gofnodwyd yn aros yn annarllenadwy oni bai bod X25519 ac ML-KEM-768 ill dau wedi'u torri, hyd yn oed os caiff allweddi hirdymor y ffôn eu dwyn yn nes ymlaen.</li>
+      <li>Dim ond anfon cais y gall dieithryn sydd â'ch cod ei wneud, a dydyn nhw ddim yn cael gwybod dim nes i chi ei dderbyn. Allan nhw ddim esgus bod yn un o'ch cysylltiadau, gan nad oes ganddyn nhw eu hallweddi.</li>
+      <li>Nid yw ffeiliau a lluniau gan gysylltiadau nad ydych wedi'u gwirio byth yn cael eu llwytho i lawr na'u dangos oni bai eich bod yn gofyn.</li>
+      <li>Mae allweddi, cysylltiadau, lluniau, gosodiadau a negeseuon wedi'u hamgryptio ddwywaith ar y ffôn: dan allwedd a gedwir gan Android Keystore, a dan allwedd data y mae cyfrinair ap dewisol yn ei diogelu gydag Argon2id. Ar ôl “Cloi nawr” neu ailgychwyn, does dim modd darllen dim heb y cyfrinair.</li>
+      <li>Mae PIN argyfwng dewisol, wedi'i deipio yn lle'r cyfrinair, yn dileu popeth yn yr ap ar unwaith ac yn ei adael yn edrych fel petai newydd ei osod. Gall gormod o gyfrineiriau anghywir yn olynol wneud yr un peth, os dewiswch derfyn.</li>
+      <li>Mae teilsen banig yn y gosodiadau cyflym, ac apiau panig fel Ripple, yn cau ac yn cloi'r ap ar unwaith, neu, os dewiswch, yn ei guddio neu'n dileu popeth. Gall peidio ag agor yr ap am y nifer o ddyddiau a ddewiswch wneud yr un peth, ar ôl anfon neges a ysgrifennwyd gennych ymlaen llaw at gysylltiadau dethol.</li>
+      <li>Mae proffil ffug, gyda'i gysylltiadau ei hun, yn agor gydag ail gyfrinair, ar gyfer pan fydd rhywun yn eich gorfodi i agor yr ap.</li>
+      <li>Mewn cuddwisg fel cyfrifiannell, nodiadau neu ap tywydd, mae'r ap yn gweithio fel un, a dim ond yn agor ar gyfer y cod cywir wedi'i deipio yn y lle cywir.</li>
+      <li>Gofynnir i'r bysellfwrdd beidio â dysgu o'r hyn rydych chi'n ei deipio yn yr ap, fel nad yw eich geiriau'n mynd i'w eiriadur nac i gwmwl ei wneuthurwr.</li>
+      <li>Mae sgrinluniau a'r rhagolwg yn yr apiau diweddar wedi'u rhwystro, a gall yr ap ymddangos ar y sgrin gartref fel cyfrifiannell, nodiadau neu ap tywydd.</li>
+      <li>Gall negeseuon ddiflannu o'r ddau ffôn ar ôl amser a gytunwyd ar gyfer pob sgwrs, a gellir cuddio sgyrsiau y tu ôl i god. Nid yw'r ap byth yn dweud a yw cod yn gywir.</li>
+      <li>Mae'r ap yn rhybuddio pan fydd cyswllt yn dechrau sesiwn newydd tra oedd yr hen un yn dal i gael ei defnyddio, a all olygu bod gan rywun arall eu hallweddi.</li>
+      <li>Mae'r lleoliad, yr amser, y ddyfais a manylion cudd eraill yn cael eu tynnu o luniau cyn eu hanfon. Os bydd hynny'n methu, nid yw'r llun yn cael ei anfon.</li>
+      <li>Gellir tynnu lluniau yn yr ap, heb fynd drwy'r oriel, ac mae wynebau'n cael eu canfod a'u cuddio ar y ffôn cyn anfon; gellir cuddio unrhyw beth arall â llaw.</li>
+      <li>Mae fideos fel mae ffonau'n eu recordio (MP4, MOV, 3GP) yn colli'r lleoliad, y ddyfais a'r dyddiadau hefyd, ac mae traciau fel GPS yn cael eu gollwng. Os na ellir glanhau fideo, mae'r ap yn gofyn cyn ei anfon fel y mae.</li>
+      <li>Nid yw ffeiliau a dderbyniwyd byth yn cael eu hagor mewn ap arall ohonynt eu hunain. Dim ond lluniau sy'n cael eu dangos, yn fach, yn y sgwrs.</li>
+      <li>Dim ond dweud bod neges wedi cyrraedd mae hysbysiadau, oni bai eich bod yn dewis dangos enwau a thestun.</li>
+      <li>Mae proffil a allforiwyd wedi'i amgryptio gydag AES-256-GCM dan allwedd sy'n deillio o'ch cyfrinair gydag Argon2id, sy'n gwneud dyfalu'n araf.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Beth sydd ddim wedi'i ddiogelu eto</h2>
+      <div>
+    <ul>
+      <li><strong>Allweddi hirdymor wedi'u dwyn.</strong> Mae'r ratchet yn adfer ar ôl sesiwn wedi'i chopïo, ond nid ar ôl hyn: gall pwy bynnag sydd ag allweddi hirdymor ffôn ddechrau sesiynau newydd yn enw ei berchennog nes bod y proffil yn cael ei ddisodli. Mae'r ap yn rhybuddio pan fydd hynny'n digwydd tra oedd hen sesiwn yn cael ei defnyddio, ond ni all wahaniaethu rhwng lleidr a gosodiad newydd.</li>
+      <li><strong>Manylion cudd mewn ffeiliau eraill.</strong> Mae fideos eraill, PDFs, GIFs a dogfennau'n cael eu hanfon fel y maent. Mae'r ap yn dweud hynny cyn anfon.</li>
+      <li><strong>Ffeiliau rydych chi'n eu hagor neu'n eu cadw.</strong> Gall yr ap rydych chi'n agor ffeil ag ef ei chadw, ac nid yw copi wedi'i gadw wedi'i amgryptio.</li>
+      <li><strong>Gellir boddi ceisiadau.</strong> Gall rhywun sydd â'ch cod ddyfeisio unrhyw nifer o anfonwyr a defnyddio'r cyfyngiadau i gyd, sy'n atal eraill rhag gofyn. Diffoddwch geisiadau agored a rhowch wahoddiadau os bydd hynny'n digwydd.</li>
+      <li><strong>Mae lluniau gan gysylltiadau wedi'u gwirio yn cael eu datgodio pan fyddant yn cyrraedd.</strong> Gallai cyswllt ddefnyddio nam yn natgodiwr lluniau Android yn eich erbyn. Mae gosod llwytho i lawr awtomatig i “Byth” yn gadael i chi benderfynu ar gyfer pob ffeil.</li>
+      <li><strong>Gellir dynwared enwau a lluniau.</strong> Gall cyswllt newid y rhain unrhyw bryd, hyd yn oed i rai rhywun arall rydych chi'n ei adnabod. Ni ellir copïo ôl bys yr allwedd, ac mae enw rydych chi'ch hun yn ei roi i gyswllt yn aros.</li>
+      <li><strong>Hanes eich negeseuon.</strong> Mae sgyrsiau'n aros ar y ffôn nes i chi ddileu'r cyswllt, oni bai bod negeseuon wedi'u gosod i ddiflannu. Tra bod yr ap yn rhedeg y tu ôl i'w sgrin clo, mae ei allwedd yn y cof, felly gall rhywun sy'n gallu darllen cof y ffôn eu darllen. Dim ond “Cloi nawr” neu ailgychwyn sy'n tynnu'r allwedd.</li>
+      <li><strong>Nid yw ap mewn cuddwisg yn anweledig.</strong> Mae gosodiadau'r system yn dal i'w restru dan ei enw go iawn, ac nid yw'r PIN argyfwng yn gwneud dim yn erbyn copi a wnaed ymlaen llaw.</li>
+      <li><strong>Mae cysylltiadau eraill yn datgelu mwy na Tor.</strong> Mae Wi-Fi a Bluetooth yn dangos i bobl gerllaw fod yr ap yn cael ei ddefnyddio. Mae cysylltiadau uniongyrchol yn dangos eich cyfeiriad IP i'ch cyswllt ac i weithredwyr rhwydwaith. Defnyddiwch Tor yn unig os yw hynny'n risg i chi.</li>
+      <li><strong>Nid yw dilysu'r anfonwr yn ôl-gwantwm.</strong> Gallai cyfrifiadur cwantwm yn y dyfodol ffugio negeseuon.</li>
+      <li><strong>Mae eich statws ar-lein yn weladwy</strong> i unrhyw un sy'n gwybod eich cyfeiriad onion neu I2P.</li>
+      <li><strong>Dim ond yn rhannol y mae hyd ac amseriad negeseuon wedi'u cuddio.</strong> Mae padin yn cuddio'r union hyd, ond nid a yw neges yn hir na phryd y cafodd ei hanfon.</li>
+      <li><strong>Mae allwedd eich cyfeiriad Tor yn cael ei storio heb yr amgryptio ychwanegol hwnnw</strong>, oherwydd rhaid i Tor ei darllen. Mae Android yn ei chadw oddi wrth apiau eraill. Gall pwy bynnag sy'n cael gafael arni gymryd drosodd eich cyfeiriad, ond ni all ddarllen eich negeseuon nac esgus bod yn chi.</li>
+      <li><strong>Mae proffil a allforiwyd mor ddiogel â'i gyfrinair yn unig.</strong> Gall unrhyw un sydd â'r ffeil a'r cyfrinair ei ddarllen a gweithredu fel chi.</li>
+      <li><strong>Gall ffôn sydd wedi'i gyfaddawdu</strong> ddatgelu popeth y gall yr ap ei ddangos.</li>
+      <li><strong>Gall ap a roddwyd o law i law</strong> fod yn gopi wedi'i newid os nad yw'n dod yn syth o ffôn rydych chi'n ymddiried ynddo. Cymharwch ei dystysgrif â'r un ar y dudalen llwytho i lawr.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="split">
+    <h2>Ychwanegu cysylltiadau'n ddiogel</h2>
+      <div>
+    <p>Mae cyswllt yn cael ei ystyried heb ei wirio nes i chi wirio pwy sydd y tu ôl i'r allweddi. Sganiwch y cod yn uniongyrchol o ffôn y person pan fyddwch gyda'ch gilydd, neu cymharwch y rhif diogelwch wyneb yn wyneb neu ar alwad: gall rhywun sy'n gallu disodli cod ar y ffordd ddisodli'r person y tu ôl iddo.</p>
+    <p>Os byddwch yn sganio cod gydag allweddi eraill yn nes ymlaen, neu'n ychwanegu rhywun sy'n defnyddio cyfeiriad cyswllt wedi'i wirio, mae'r ap yn eich rhybuddio ac mae'r cyswllt yn mynd yn ôl i fod heb ei wirio.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <p><strong>Onion Messenger</strong><br>Meddalwedd rydd dan y GPL, fersiwn 3: <a href="https://github.com/Onion-Search-Engine/onionmessenger">cod ffynhonnell</a>.<br>Dim cysylltiad â'r Tor Project.</p>
+      <p>Onion Search Engine LLC<br>244 Madison Avenue #1031<br>New York, NY 10016, United States</p>
+      <p><a href="contact.html">Cysylltu a materion cyfreithiol</a> · <a href="privacy.html">Polisi preifatrwydd</a><br>Nid yw'r wefan hon yn rhedeg sgriptiau, nid yw'n gosod cwcis ac nid yw'n llwytho dim o unman arall.</p>
+    </div>
+  </footer>
+</body>
+</html>
